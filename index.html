@@ -603,7 +603,8 @@ nav.tabs .ic{width:22px;height:22px}
 <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importBackup(this)">
 
 <script type="application/json" id="changelog">
-{"v18":{"si":["අලුත් app icon එක (කළු pick + රන් note)","Powered by JS Sound & Lighting, Angunakolapelessa — logo එකත් එක්ක","Loading screen එකේ JS Sound & Lighting logo එක"],"en":["New app icon (black pick + gold note)","Powered by JS Sound & Lighting, Angunakolapelessa — with the logo","JS Sound & Lighting logo on the loading screen"]},
+{"v19":{"si":["Home Screen එකේ app එක (iPhone / Android) අලුත් version එකට තනියම update වෙනවා","Update වෙද්දී “Update වෙනවා…” box එක, ඊට පස්සේ “Update වුණා!” box එක"],"en":["Home Screen apps (iPhone / Android) update to the new version by themselves","Shows “Updating…” then “Updated!” when a new version arrives"]},
+"v18":{"si":["අලුත් app icon එක (කළු pick + රන් note)","Powered by JS Sound & Lighting, Angunakolapelessa — logo එකත් එක්ක","Loading screen එකේ JS Sound & Lighting logo එක"],"en":["New app icon (black pick + gold note)","Powered by JS Sound & Lighting, Angunakolapelessa — with the logo","JS Sound & Lighting logo on the loading screen"]},
 "v17":{"si":["පරණ Android phones වලත් app එක open වෙනවා","සින්දුවක් බලද්දී වම් කෙළවරෙන් ඇද්දාම set list අංක පටියක් එනවා","Screenshot / PDF එකකින් සින්දුවක් හදන්න පුළුවන්","අයිතිකාරයාට ආරක්ෂක අනතුරු ඇඟවීම්","Set list එකේ සින්දු තියෙන අංක රන්වන් පාටින්","Scroll ON / OFF lock බොත්තම","Umesh ට message කරන්න පුළුවන්","Internet නැත්නම් “No connection” කියලා පේනවා","අලුත් loading screen එක සහ icon එක"],
 "en":["Opens on older Android phones too","While viewing a song, swipe from the left edge for a strip of set-list numbers","Make a song from a screenshot / PDF","Security alerts for the owner","Set-list numbers with a song are gold","Scroll ON / OFF lock button","Message Umesh from the app","Shows “No connection” when offline","New loading screen and icon"]}}
 </script>
@@ -1258,7 +1259,7 @@ function savePreview(){
   if(saveSongs()){toast('Saved ✓ — Songs ලැයිස්තුවේ තියෙනවා. PDF එකට PDF ඔබන්න.');showSong(id);}
 }
 /* ================= Settings that only the owner can change ================= */
-const APP_VERSION='v18';
+const APP_VERSION='v19';
 const OWNER_NAME_SI='උමේෂ් සමරවීර', OWNER_NAME_EN='Umesh Samaraweera';
 const DEFAULT_SERVER='https://cordsbook.elvenart-pvt.workers.dev';
 // Umesh's own Facebook page and WhatsApp link
@@ -2208,9 +2209,29 @@ function iconTip(){
 }
 function showNews(){tab('about');setTimeout(()=>{const d=$('newsBox');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});}},250);}
 // quietly look for a newer version and offer it
-async function autoUpdateCheck(){try{const t=await (await fetch('./index.html?u='+Date.now(),{cache:'no-store'})).text();const v=(t.match(/APP_VERSION='([^']+)'/)||[])[1];
-  if(v&&v!==APP_VERSION&&!$('modal').classList.contains('on')){let log={};try{log=JSON.parse((t.match(/<script type="application\/json" id="changelog">([\s\S]*?)<\/script>/)||[])[1]);}catch(e){}
-    openModal(`<h2>${L('අලුත් version එකක් ආවා','A new version is here')} <span class="src">${esc(v)}</span></h2>${changeList(log,v)}<button class="btn wide" onclick="doUpdate()">${ic('down')}${L('දැන් update කරන්න','Update now')}</button><button class="btn sec wide" style="margin-top:8px" onclick="closeModal()">${L('පස්සේ','Later')}</button>`,true);}}catch(e){}}
+// Home Screen apps (iPhone & Android) keep running in the background and do not reload by themselves.
+// So every time the app opens or comes back to the screen we look for a newer version and switch to it at once.
+// After the reload the "Update වුණා!" glass box tells the person what changed.
+let updBusy=false,updLast=0;
+async function autoUpdateCheck(){
+  if(updBusy||!navigator.onLine||Date.now()-updLast<20000)return;updLast=Date.now();
+  try{
+    const reg=navigator.serviceWorker?await navigator.serviceWorker.getRegistration():null;if(reg)reg.update().catch(()=>{});
+    const t=await (await fetch('./index.html?u='+Date.now(),{cache:'no-store'})).text();const v=(t.match(/APP_VERSION='([^']+)'/)||[])[1];
+    const num=x=>parseFloat(String(x).replace(/[^0-9.]/g,''))||0;
+    if(!v||num(v)<=num(APP_VERSION))return; // only move forward, never back to an older copy
+    const tr=load('cb_upd_try',{});if(tr.v===v&&Date.now()-tr.at<3*60e3)return; // tried a moment ago: don't loop
+    save('cb_upd_try',{v,at:Date.now()});
+    // don't jump away while a song is auto-scrolling on stage; try again next time the app opens
+    if(autoRun){toast(L('අලුත් update එකක් ආවා ('+v+') — ඊළඟ පාර app එක open කරද්දී දාගන්නවා','Update '+v+' is ready — it installs next time you open the app'));return;}
+    updBusy=true;
+    openModal(`<div style="text-align:center"><h2 style="margin:4px 0">${L('Update වෙනවා…','Updating…')} <span class="src" style="font-size:12px;vertical-align:middle">${esc(v)}</span></h2>${loaderHTML('')}</div>${POWERED('sm')}`,'glass');
+    setTimeout(doUpdate,900);
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')autoUpdateCheck();});
+window.addEventListener('online',()=>autoUpdateCheck());
+setInterval(()=>{if(document.visibilityState==='visible'&&!autoRun&&!$('modal').classList.contains('on'))autoUpdateCheck();},30*60e3);
 
 /* ================= Ask for a review after ~3 minutes ================= */
 let useSec=load('cb_use',0);
@@ -2358,8 +2379,8 @@ function init(){
   renderChord();renderScale();renderKF();showList();netStatus();renderAbout();
   checkImportLink();
   setTimeout(()=>{if(!$('modal').classList.contains('on')&&!whatsNew()&&!iconTip())welcomeReviews();},1700);
-  if(navigator.onLine){pullSites();ownerBadge();setTimeout(autoUpdateCheck,8000);setTimeout(()=>pingServer(false),4000);}
-  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if(navigator.onLine){pullSites();ownerBadge();setTimeout(autoUpdateCheck,1500);setTimeout(()=>pingServer(false),4000);}
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 }
 init();window.__appOK=true;
