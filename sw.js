@@ -1,8 +1,8 @@
 // Keeps the app working without internet.
 // Online: always takes the newest app from the site (so updates show at once).
 // Offline: uses the saved copy.
-const CACHE = 'chordbook-v12';
-const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './favicon-32.png'];
+const CACHE = 'chordbook-v18';
+const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './favicon-32.png', './icon-maskable-512.png', './js-logo.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
