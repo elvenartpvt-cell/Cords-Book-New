@@ -152,6 +152,10 @@ pre.song{font-family:ui-monospace,"SF Mono",Menlo,monospace;white-space:pre;over
 pre.song .ch{display:inline-block;padding:0 3px;margin:0 -3px;border-radius:6px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(240,185,11,.14);line-height:1.35}
 pre.song .ch:active{background:rgba(240,185,11,.15)}
 .tools{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.tools{gap:6px;padding:6px 16px}
+.tools .btn.sm{min-height:31px;padding:4px 10px;font-size:13px;border-radius:9px}.tools .btn.sm .ic{width:15px;height:15px}
+.tools .grp{min-height:31px;border-radius:9px}.tools .grp button{padding:3px 10px;font-size:15px}.tools .grp span{min-width:84px;font-size:13px}
+h2.stitle{margin:2px 0 8px;line-height:1.3}h2.stitle .src{font-size:12px;font-weight:600;vertical-align:middle;margin-left:6px}
 .tools.hide{transform:translateY(calc(-100% - env(safe-area-inset-top,0px) - 4px));opacity:0;pointer-events:none}
 .song .cl{position:relative;height:1.8em}
 .song .cp{position:absolute;top:.1em;white-space:pre}
@@ -218,6 +222,11 @@ ol li::marker{color:var(--gold);font-weight:700}
 .prog .chip{padding:6px 10px}
 .src{display:inline-block;font-size:11px;font-weight:600;color:var(--gold);background:rgba(240,185,11,.1);border:1px solid rgba(240,185,11,.25);border-radius:6px;padding:0 6px;line-height:1.6}
 nav.tabs{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.busyline{position:absolute;top:-1px;left:0;right:0;height:2px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .25s}
+.busyline::before{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;background:linear-gradient(90deg,transparent,#B8860B,#FCD535,#FFF6C8,#FCD535,transparent);box-shadow:0 0 8px #FCD535,0 0 18px rgba(240,185,11,.7);transform:translateX(-100%)}
+body.busy .busyline{opacity:1}body.busy .busyline::before{animation:busyRun 1.05s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes busyRun{from{transform:translateX(-100%)}to{transform:translateX(265%)}}
+body.busy.immersive nav.tabs{transform:none}
 body.immersive nav.tabs{transform:translateY(110%)}
 body.immersive #songsBody .tools{transform:translateY(calc(-100% - env(safe-area-inset-top,0px) - 4px));opacity:0;pointer-events:none}
 body.immersive .hint{opacity:.0;transition:opacity .4s}
@@ -225,6 +234,8 @@ main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env
 @media (orientation:landscape) and (max-height:500px){main{max-width:none}h2{font-size:19px;margin:4px 0 8px}.song{padding:12px 16px}}
 .hdr{display:flex;align-items:center;gap:8px}
 .brand{cursor:pointer}
+.lgn{display:inline-flex;align-items:center;gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;color:var(--text);cursor:pointer}
+.lgn .ic{width:15px;height:15px;color:var(--gold)}.lgn.on{color:var(--gold);border-color:rgba(240,185,11,.5)}
 .lang{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:2px}
 .lang{cursor:pointer;color:inherit;font:inherit}
 .lang span{color:var(--muted);font-size:12px;font-weight:700;padding:6px 9px;border-radius:8px;min-height:30px;display:inline-flex;align-items:center;transition:all .2s}
@@ -243,6 +254,37 @@ main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env
 .about-hero .pulse .logo{width:60px;height:60px}
 .stars{display:flex;gap:4px}.stars button{border:0;background:none;font-size:30px;color:var(--line2);padding:0 2px;line-height:1}.stars button.on{color:var(--gold);text-shadow:0 0 10px var(--glow)}
 details.srcs summary{cursor:pointer;color:var(--gold);font-weight:600;padding:8px 0}
+.tun{text-align:center;padding:16px 14px 18px;position:relative;overflow:hidden;background:radial-gradient(90% 60% at 50% 30%,rgba(240,185,11,.08),transparent 70%),var(--panel)}
+.tun.ok{box-shadow:0 0 0 1px rgba(14,203,129,.6),0 0 40px -10px rgba(14,203,129,.6)}
+.tunings{display:flex;gap:6px;overflow-x:auto;margin:0 -4px 8px;padding:0 4px 4px;scrollbar-width:none}.tunings::-webkit-scrollbar{display:none}
+.tunings button{flex:none;font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:6px 12px;cursor:pointer}
+.tunings button.on{color:#181A20;background:linear-gradient(180deg,#FCD535,#F0B90B);border-color:transparent}
+.tdial{position:relative;max-width:330px;margin:0 auto}
+.tarc{display:block;width:100%;height:auto}
+.tneedle{transform-origin:150px 160px;transition:transform .14s linear}.tneedle line{stroke:#FCD535;filter:drop-shadow(0 0 6px rgba(240,185,11,.8))}.tneedle circle{fill:#FCD535}
+.tun.ok .tneedle line{stroke:#0ECB81;filter:drop-shadow(0 0 8px rgba(14,203,129,.9))}.tun.ok .tneedle circle{fill:#0ECB81}
+.tflat,.tsharp{position:absolute;bottom:2px;font-size:26px;font-weight:800;color:rgba(255,255,255,.18);transition:color .15s,text-shadow .15s}
+.tflat{left:6%}.tsharp{right:6%}.tflat.on,.tsharp.on{color:#F0B90B;text-shadow:0 0 14px rgba(240,185,11,.7)}
+.tcore{width:128px;height:128px;margin:-46px auto 8px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;
+  background:radial-gradient(circle at 50% 35%,#2B3139,#14171C);border:2px solid rgba(240,185,11,.55);box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.06);transition:border-color .2s,box-shadow .2s}
+.tun.ok .tcore{border-color:#0ECB81;box-shadow:0 0 0 6px rgba(14,203,129,.12),0 0 34px rgba(14,203,129,.55)}
+.tun .tnote{font-size:56px;font-weight:800;line-height:1;color:#fff}.tun .tnote small{font-size:18px;color:var(--muted);margin-left:2px}
+.tun.ok .tnote{color:#0ECB81;text-shadow:0 0 18px rgba(14,203,129,.6)}
+.tun .tcents{font-size:13px;font-weight:700;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums;display:block;max-width:none}
+.tun .tfreq{color:var(--muted);margin:4px 0 4px;font-size:13px;font-variant-numeric:tabular-nums}
+.tun .tstate{min-height:24px;margin:2px 0 10px;font-weight:800;font-size:15px}.tstate.ok{color:#0ECB81}.tstate.near{color:#FCD535}.tstate.warn{color:#F0B90B}
+.thead{display:grid;grid-template-columns:1fr 118px 1fr;align-items:center;gap:6px;max-width:330px;margin:0 auto 12px}
+.thead .hs{width:118px;height:auto;display:block}
+.hstr{stroke:#C8C2B0;stroke-width:1;opacity:.55;transition:stroke .15s,opacity .15s}.hstr.on{stroke:#FCD535;stroke-width:1.8;opacity:1;filter:drop-shadow(0 0 3px #FCD535)}
+.pcol{display:flex;flex-direction:column;gap:12px}
+.peg{font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:14px;background:linear-gradient(180deg,#2B3139,#1E2329);border:1px solid var(--line);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.peg b{font-size:20px}.peg small{font-size:11px;color:var(--muted);background:rgba(255,255,255,.06);border-radius:8px;padding:1px 6px}
+.peg.on{border-color:#F0B90B;color:#FCD535;box-shadow:0 0 18px -4px rgba(240,185,11,.8)}
+.peg.good{border-color:#0ECB81;color:#0ECB81;box-shadow:0 0 18px -4px rgba(14,203,129,.9)}
+.peg.lock{background:linear-gradient(180deg,rgba(240,185,11,.25),rgba(240,185,11,.08))}
+.trow{margin:0 0 10px}
+.tref{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--muted)}.tref b{color:#fff;min-width:62px}
+.tref .btn.sm{min-height:30px;padding:2px 10px}#tAuto.on{color:#181A20;background:linear-gradient(180deg,#FCD535,#F0B90B);border-color:transparent}
 .tuner{text-align:center;padding:22px 16px}
 .tnote{font-size:84px;font-weight:800;line-height:1;color:#fff;transition:color .2s,text-shadow .2s}
 .tnote small{font-size:26px;color:var(--muted);margin-left:4px}
@@ -304,7 +346,7 @@ nav.tabs .ic{width:22px;height:22px}
 .fold-pick button.in{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--gold);background:rgba(240,185,11,.08)}
 .badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font-size:10px;font-weight:800;line-height:17px}
 .news{margin:6px 0 14px;padding-left:24px}.news li{margin:6px 0;color:#D5D8DC}.news li::marker{color:var(--gold)}
-.status.off{color:var(--red);border-color:rgba(246,70,93,.4)}.status.off i{background:var(--red);box-shadow:0 0 8px var(--red)}
+.status.off{cursor:pointer;color:var(--red);border-color:rgba(246,70,93,.4)}.status.off i{background:var(--red);box-shadow:0 0 8px var(--red)}
 .offline{display:flex;align-items:center;gap:8px;margin:-4px 0 12px;padding:10px 12px;border-radius:12px;background:rgba(246,70,93,.08);border:1px solid rgba(246,70,93,.35);color:#ffb3bf;font-size:13px}
 .offline .ic{color:var(--red);width:18px;height:18px}
 .chat{max-height:42vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px}
@@ -318,14 +360,20 @@ nav.tabs .ic{width:22px;height:22px}
 .ustats div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
 .ustats b{display:block;font-size:26px;color:var(--gold)}.ustats span{font-size:12px;color:var(--muted)}
 /* small glass pop-up */
-.modal.glass{background:rgba(0,0,0,.18);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.modal.glass{background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .modal.center:not(.glass) .sheet{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(240,185,11,.05)),rgba(20,24,30,.72);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,.14)}
-.modal.glass .sheet{max-width:300px;padding:18px 18px 16px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 45%,rgba(240,185,11,.06));-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);
+.modal.glass .sheet{max-width:320px;padding:18px 18px 16px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%,rgba(240,185,11,.06)),rgba(18,21,26,.92);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);
   border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}
 .modal.glass h2{font-size:19px}
 .updd{margin-top:10px;max-height:38vh;overflow:auto;text-align:left}.updd summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:14px}.updd .news{margin:8px 0 0;font-size:13.5px}
 .glogo{width:46px;height:46px;margin:0 auto 6px}.glogo .logo{width:46px;height:46px;filter:drop-shadow(0 0 10px rgba(240,185,11,.5))}
-.imp{margin-bottom:14px}.chk{display:flex;align-items:center;gap:8px;color:var(--text);font-size:14px;margin:0 0 8px}.chk input{width:20px;height:20px;accent-color:#F0B90B}
+.imp{margin-bottom:14px}
+.ed .blk{position:relative}.ed .blk.gap .ly{min-height:.9em}
+.ed .el{cursor:copy}.ed .ly{cursor:text;border-radius:6px}.ed .ly:active{background:rgba(255,255,255,.05)}
+.ed .mv.lbl{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#B7BDC6}
+.edhelp{font-size:13px;padding:10px 14px}.edhelp ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}.edhelp li{margin:2px 0}
+.qch{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.qch .btn{min-width:48px;padding:0 10px}
+.lsheet{display:flex;flex-direction:column;gap:8px}.lsheet .btn{justify-content:flex-start}.chk{display:flex;align-items:center;gap:8px;color:var(--text);font-size:14px;margin:0 0 8px}.chk input{width:20px;height:20px;accent-color:#F0B90B}
 .btn.wa{background:linear-gradient(180deg,#2ee07a,#1fb35e);color:#06210f;box-shadow:0 6px 18px -8px rgba(37,211,102,.7);margin-top:12px}
 .res.alert{border-color:rgba(246,70,93,.5);background:linear-gradient(180deg,rgba(246,70,93,.10),transparent),var(--panel)}
 .stats{z-index:14}
@@ -401,7 +449,7 @@ nav.tabs .ic{width:22px;height:22px}
 .pw span{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#8A93A0}
 .pw img{width:210px;height:auto;display:block;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
 .pw span:last-child{letter-spacing:1px;text-transform:none;font-size:11.5px;color:#B7BDC6}
-.pw.sm img{width:170px}.pw.sm{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.pw.sm img{width:200px}.pw.sm span{font-size:12px;color:#C9CED6}.pw.sm span:last-child{font-size:13.5px;color:#E6E8EB;font-weight:600}.modal.glass .muted{color:#C9CED6}.pw.sm{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
 #splash .pulse .logo{width:104px;height:104px}
 #splash .pulse::before{top:-40px;right:-40px;bottom:-40px;left:-40px}
 #splash .word{font-size:28px;font-weight:800;letter-spacing:-.3px}
@@ -504,7 +552,7 @@ nav.tabs .ic{width:22px;height:22px}
         <input id="findQ" type="text" placeholder="සින්දුවේ නම (English අකුරෙන්)" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
         <button class="sclear" id="findClear" onclick="clearSearch()" aria-label="Clear"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
-      <p class="muted" style="margin:8px 4px 12px;font-size:13px;display:flex;justify-content:space-between;gap:8px"><span id="searchHint">Save කරපු සින්දු මුලින් · ඊට පස්සේ internet එකෙන්</span><span class="status" id="netStatus"><i></i><span></span></span></p>
+      <p class="muted" style="margin:8px 4px 12px;font-size:13px;display:flex;justify-content:space-between;gap:8px"><span id="searchHint">Save කරපු සින්දු මුලින් · ඊට පස්සේ internet එකෙන්</span><span class="status" id="netStatus" onclick="if(!navigator.onLine){const o=$('offlineNote');o.style.display=o.style.display==='flex'?'none':'flex';}"><i></i><span></span></span></p>
       <div class="offline" id="offlineNote" style="display:none"><svg class="ic"><use href="#i-cloud"/></svg><span>No connection · Offline mode — save කරපු සින්දු විතරයි</span></div>
     </div>
     <div id="searchNet">
@@ -518,16 +566,31 @@ nav.tabs .ic{width:22px;height:22px}
   <section id="tuner" class="view">
     <div class="bar"><div class="brand" onclick="tab('about')"><svg class="logo"><use href="#i-logo"/></svg><span class="name">CHORD<b>BOOK</b></span></div><div class="hdr"></div></div>
     <h1>Tuner</h1>
-    <div class="tuner card gold-edge">
-      <div class="tnote" id="tNote">♪</div>
+    <div class="tun card gold-edge" id="tun">
+      <div class="tunings" id="tTunings"></div>
+      <div class="tdial">
+        <svg viewBox="0 0 300 175" class="tarc" aria-hidden="true">
+          <defs>
+            <linearGradient id="tArcG" x1="0" x2="1"><stop offset="0" stop-color="#F6465D"/><stop offset=".3" stop-color="#F0B90B"/><stop offset=".46" stop-color="#0ECB81"/><stop offset=".54" stop-color="#0ECB81"/><stop offset=".7" stop-color="#F0B90B"/><stop offset="1" stop-color="#F6465D"/></linearGradient>
+            <filter id="tGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <path d="M22 160A128 128 0 0 1 278 160" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="18" stroke-linecap="round"/>
+          <path d="M22 160A128 128 0 0 1 278 160" fill="none" stroke="url(#tArcG)" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+          <g id="tTicks"></g>
+          <g id="tNeedle" class="tneedle"><line x1="150" y1="160" x2="150" y2="44" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="44" r="6"/></g>
+          <circle cx="150" cy="160" r="11" fill="#1E2329" stroke="#F0B90B" stroke-width="2"/>
+        </svg>
+        <div class="tflat" id="tFlat">♭</div><div class="tsharp" id="tSharp">♯</div>
+      </div>
+      <div class="tcore" id="tCore"><div class="tnote" id="tNote">♪</div><div class="tcents" id="tCents">—</div></div>
       <div class="tfreq" id="tFreq">Start ඔබලා string එකක් ගහන්න</div>
-      <div class="gauge"><div class="scale"></div><div class="needle" id="tNeedle"></div><div class="zero"></div></div>
-      <div class="tcents"><span>♭ −50</span><b id="tCents">0 cents</b><span>+50 ♯</span></div>
       <div class="tstate" id="tState"></div>
-      <div class="tstrings" id="tStrings"></div>
-      <button class="btn wide" id="tBtn" onclick="toggleTuner()"><svg class="ic"><use href="#i-play"/></svg><span>Start</span></button>
+      <div class="thead" id="tStrings"></div>
+      <div class="trow"><button class="btn wide" id="tBtn" onclick="toggleTuner()"><svg class="ic"><use href="#i-play"/></svg><span>Start</span></button></div>
+      <div class="tref"><span>A4</span><button class="btn sec sm" onclick="setA4(-1)">−</button><b id="tA4">440 Hz</b><button class="btn sec sm" onclick="setA4(1)">+</button>
+        <button class="btn sec sm" id="tAuto" onclick="lockString(-1)">Auto</button></div>
     </div>
-    <p class="muted" style="margin:0 4px">Standard tuning: E A D G B E · A4 = 440 Hz · Internet නැතුවත් වැඩ කරනවා. Phone එක guitar එකට ළඟින් තියාගෙන එක string එක ගහන්න.</p>
+    <p class="muted" style="margin:0 4px;font-size:13px" id="tHelp"></p>
   </section>
 
   <!-- ABOUT -->
@@ -574,7 +637,7 @@ nav.tabs .ic{width:22px;height:22px}
   </section>
 </main>
 
-<nav class="tabs">
+<nav class="tabs"><i class="busyline" aria-hidden="true"></i>
   <button data-t="songs" class="on" onclick="tab('songs')"><svg class="ic"><use href="#i-songs"/></svg>Songs</button>
   <button data-t="tuner" onclick="tab('tuner')"><svg class="ic"><use href="#i-tuner"/></svg>Tuner</button>
   <button data-t="chords" onclick="tab('chords')"><svg class="ic"><use href="#i-pick"/></svg>Chords</button>
@@ -604,7 +667,8 @@ nav.tabs .ic{width:22px;height:22px}
 <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importBackup(this)">
 
 <script type="application/json" id="changelog">
-{"v19":{"si":["අලුත් version එකක් ආවම අලුත් දේවල් පෙන්නලා “Update now” බොත්තම එනවා — Home Screen app එකත් update වෙනවා","iPhone එකේ Home Screen icon එක අලුත් කරගන්න හැටි About එකේ"],"en":["When a new version arrives, a box lists what is new with an “Update now” button — Home Screen apps update too","How to get the new Home Screen icon on iPhone, in About"]},
+{"v20":{"si":["Tuner එක අලුතින්: ලස්සන dial එකක්, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, peg එක ඔබුවාම හරි සද්දේ, A4 වෙනස් කරන්න පුළුවන්, වඩා නිවැරදියි","උඩ Login බොත්තම (අයිතිකාරයාට විතරයි)","Load / save / update වෙද්දී tab bar එකට උඩින් රන් පාට ඉරක් දුවනවා","Update වෙද්දී loading screen එක","“සින්දුවක් / PDF” බොත්තම — link, PDF / screenshot, අතින් කියලා තෝරන්න","No connection ඔබුවොත් විතරක් offline විස්තරය","සින්දුවේ නම ළඟම site එක, පොඩි බොත්තම්, Scroll ON/OFF උඩට","Message වලට app එක ගැන ඉක්මන් උත්තර + ඒ තැනට යන බොත්තම"],"en":["New tuner: nicer dial, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, tap a peg to hear the note, adjustable A4, more accurate","Login button at the top (owner only)","A gold line runs above the tab bar while loading / saving / updating","Loading screen while updating","“Song / PDF” button — choose link, PDF / screenshot, or type","Offline details only when you tap No connection","Site name next to the song title, smaller buttons, Scroll ON/OFF at the top","Quick answers about the app in messages, with a button to go there"]},
+"v19":{"si":["අලුත් version එකක් ආවම අලුත් දේවල් පෙන්නලා “Update now” බොත්තම එනවා — Home Screen app එකත් update වෙනවා","iPhone එකේ Home Screen icon එක අලුත් කරගන්න හැටි About එකේ","ඕනම chords website link එකකින් සින්දුවක් ගන්න පුළුවන් — නම, Intro, chords, වචන විතරක් ගන්නවා","PDF / screenshot එකකින් ගද්දී අනවශ්‍ය දේවල් (website නම, link, page අංක) අයින් කරනවා","අලුත් Edit එක: chords අදින්න, එකතු කරන්න, නම වෙනස් කරන්න, මකන්න, වචන හදන්න, පේළි එකතු කරන්න / මකන්න, Undo"],"en":["When a new version arrives, a box lists what is new with an “Update now” button — Home Screen apps update too","How to get the new Home Screen icon on iPhone, in About","Get a song from any chords website link — only the name, intro, chords and words","PDF / screenshot import drops extra things (site name, links, page numbers)","New Edit: drag, add, rename and delete chords, fix words, add / delete lines, Undo"]},
 "v18":{"si":["අලුත් app icon එක (කළු pick + රන් note)","Powered by JS Sound & Lighting, Angunakolapelessa — logo එකත් එක්ක","Loading screen එකේ JS Sound & Lighting logo එක"],"en":["New app icon (black pick + gold note)","Powered by JS Sound & Lighting, Angunakolapelessa — with the logo","JS Sound & Lighting logo on the loading screen"]},
 "v17":{"si":["පරණ Android phones වලත් app එක open වෙනවා","සින්දුවක් බලද්දී වම් කෙළවරෙන් ඇද්දාම set list අංක පටියක් එනවා","Screenshot / PDF එකකින් සින්දුවක් හදන්න පුළුවන්","අයිතිකාරයාට ආරක්ෂක අනතුරු ඇඟවීම්","Set list එකේ සින්දු තියෙන අංක රන්වන් පාටින්","Scroll ON / OFF lock බොත්තම","Umesh ට message කරන්න පුළුවන්","Internet නැත්නම් “No connection” කියලා පේනවා","අලුත් loading screen එක සහ icon එක"],
 "en":["Opens on older Android phones too","While viewing a song, swipe from the left edge for a strip of set-list numbers","Make a song from a screenshot / PDF","Security alerts for the owner","Set-list numbers with a song are gold","Scroll ON / OFF lock button","Message Umesh from the app","Shows “No connection” when offline","New loading screen and icon"]}}
@@ -886,7 +950,10 @@ function noteGrid(el,cur,onPick){
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return (v===null||v===undefined)?d:v;}catch(e){return d;}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){alert('Save කරන්න බැරි වුණා: '+e.message);return false;}};
 let songs=load('cb_songs',[]),sites=load('cb_sites',['https://chordslankalk.com/search.php?q={q}']),fontSize=load('cb_font',15);
-const saveSongs=()=>save('cb_songs',songs);
+// gold line over the tab bar while something loads / saves / updates
+let busyN=0;function busy(on){busyN=Math.max(0,busyN+(on?1:-1));document.body.classList.toggle('busy',busyN>0);}
+function flashBusy(ms){busy(true);setTimeout(()=>busy(false),ms||700);}
+const saveSongs=()=>{flashBusy(650);return save('cb_songs',songs);};
 const $=id=>document.getElementById(id)||(typeof showList==='function'&&((showList.top&&showList.top.querySelector('#'+id))||(showList.net&&showList.net.querySelector('#'+id))))||null;
 function toast(msg){if(typeof lang!=='undefined'&&lang==='en'){const e=trText(String(msg));if(e!=null)msg=e;}const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast.h);const long=/බැරි|වැරදි|නැහැ|Failed|Could not|Wrong|not|No /i.test(msg);toast.h=setTimeout(()=>t.classList.remove('on'),long?6500:2600);}
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -904,7 +971,7 @@ let filter='';
 function showList(){
   $('songsBody').innerHTML=`
     <div class="bar">${BRAND}<div class="hdr">${hdrHTML()}</div></div>
-    <div class="bar" style="min-height:0"><h1 style="margin:4px 0 14px">${L('සින්දු','Songs')}</h1><div class="row"><button class="btn sec sm" onclick="openSets()">${ic('grid')}Set list</button><button class="btn sm" onclick="showEditor()">${ic('plus')}${L('එකතු කරන්න','Add')}</button></div></div>
+    <div class="bar" style="min-height:0"><h1 style="margin:4px 0 14px">${L('සින්දු','Songs')}</h1><div class="row"><button class="btn sec sm" onclick="openSets()">${ic('grid')}Set list</button><button class="btn sm" onclick="addChooser()">${ic('plus')}${L('සින්දුවක් / PDF','Song / PDF')}</button></div></div>
     <div id="slotTop"></div>
     <h3 id="savedHead" style="display:none">${L('SAVE කරපු සින්දු','SAVED SONGS')}</h3>
     <ul class="list" id="songItems"></ul>
@@ -928,22 +995,38 @@ function renderItems(){
     :`<li class="empty">${songs.length?ic('search')+'<div>හම්බුණේ නැහැ</div>':ic('songs')+'<div><b>තවම සින්දු නැහැ</b></div><div>උඩ search කොටුවේ සින්දුවේ නම type කරලා Save කරන්න.</div>'}</li>`;
   $('songItems').style.cssText=list.length?'':'background:transparent;border-color:transparent';
 }
-function showEditor(id){
+function showEditor(id,how){
   const s=songs.find(x=>x.id===id)||{title:'',url:'',text:''};
   $('songsBody').innerHTML=`
     <div class="bar"><button class="link" onclick="${id?`showSong('${id}')`:'showList()'}">${ic('back')}Back</button></div>
     <h2>${id?'Edit song':'New song'}</h2>
-    ${id?'':`<div class="card gold-edge imp"><b>${ic('file')} ${L('Screenshot / PDF එකකින් හදන්න','Make it from a screenshot / PDF')}</b>
-      <p class="muted" style="font-size:13px;margin:4px 0 8px">${L('Chords website එකක screenshot එකක් හරි PDF එකක් හරි තෝරන්න. Chords සහ වචන කියවලා, තිබුණු තැන්වලටම chords තියලා මෙතන පුරවනවා. ඊට පස්සේ බලලා Save කරන්න.','Pick a screenshot or PDF of a chord sheet. The chords and words are read and placed where they were. Check it, then Save.')}</p>
+    ${id?'':`<div class="card gold-edge imp"><b>${ic('link')} ${L('Website link එකකින් ගන්න','Get it from a website link')}</b>
+      <p class="muted" style="font-size:13px;margin:4px 0 8px">${L('ඕනම chords website එකක සින්දුවේ page link එක paste කරන්න. සින්දුවේ නම, Intro, chords සහ වචන විතරක් අරන් අනිත් දේවල් අයින් කරනවා.','Paste the song page link from any chords website. Only the name, intro, chords and words are kept.')}</p>
+      <div class="row"><input id="impUrl" type="url" inputmode="url" autocapitalize="off" placeholder="https://…" onkeydown="if(event.key==='Enter')importLink()"><button class="btn sec sm" onclick="pasteLink()">${ic('paste')}Paste</button></div>
+      <button class="btn wide" style="margin-top:8px" onclick="importLink()">${ic('down')}${L('Chords ගන්න','Get the chords')}</button></div>
+    <div class="card gold-edge imp"><b>${ic('file')} ${L('PDF / Screenshot එකකින් හදන්න','Make it from a PDF / screenshot')}</b>
+      <p class="muted" style="font-size:13px;margin:4px 0 8px">${L('PDF එකක් හරි screenshot එකක් හරි තෝරන්න. සින්දුව, Intro සහ chords හොයාගෙන, තිබුණු තැන්වලටම chords තියනවා. ඊට පස්සේ editor එකේ බලලා Save කරන්න.','Pick a PDF or screenshot. The song, intro and chords are found and put where they were. Then check it in the editor and Save.')}</p>
       <label class="chk"><input type="checkbox" id="impSi"> ${L('වචන සිංහල අකුරෙන්','Lyrics in Sinhala letters')}</label>
       <button class="btn wide" onclick="$('impFile').click()">${ic('up')}${L('Photo / PDF තෝරන්න','Choose photo / PDF')}</button>
       <input type="file" id="impFile" accept="image/*,application/pdf" style="display:none" onchange="importSheet(this)"></div>`}
     <label>සින්දුවේ නම</label><input id="eTitle" value="${esc(s.title)}">
-    <label>Page link (optional)</label><input id="eUrl" type="url" inputmode="url" autocapitalize="off" value="${esc(s.url||'')}">
+    <h3 style="margin:14px 2px 6px">${id?'':L('නැත්නම් අතින් දාන්න','Or type / paste it yourself')}</h3><label>Page link (optional)</label><input id="eUrl" type="url" inputmode="url" autocapitalize="off" value="${esc(s.url||'')}">
     <div class="bar" style="margin-top:8px"><label style="margin:0">Chords + lyrics</label><button class="btn sec sm" onclick="pasteIn()">${ic('paste')}Paste</button></div>
     <textarea id="eText" wrap="off" spellcheck="false" placeholder="Chords page එකෙන් copy කරපු එක මෙතන paste කරන්න">${esc(s.text)}</textarea>
     <button class="btn wide" onclick="saveSong('${id||''}')">${ic('check')}Save</button>`;
   scrollTo(0,0);
+  if(how==='link')setTimeout(()=>{const i=$('impUrl');if(i)i.focus();},150);
+  else if(how==='pdf'){const f=$('impFile');if(f)f.click();}
+  else if(how==='type')setTimeout(()=>{const i=$('eTitle');if(i){i.scrollIntoView({block:'center'});i.focus();}},150);
+}
+// what to add: a website link, a PDF / screenshot, or type it in
+function addChooser(){
+  openModal(`<div class="bar"><h2>${L('සින්දුවක් එකතු කරන්න','Add a song')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div>
+    <div class="lsheet">
+      <button class="btn wide" onclick="closeModal();showEditor('','link')">${ic('link')}${L('Website link එකකින් (chord sheet)','From a website link (chord sheet)')}</button>
+      <button class="btn sec wide" onclick="closeModal();showEditor('','pdf')">${ic('file')}${L('PDF / Screenshot එකකින්','From a PDF / screenshot')}</button>
+      <button class="btn sec wide" onclick="closeModal();showEditor('','type')">${ic('edit')}${L('අතින් type / paste කරන්න','Type / paste it yourself')}</button>
+    </div>`,true);
 }
 async function pasteIn(){
   try{
@@ -968,9 +1051,8 @@ function showSong(id){
   const flat=prefersFlat(s.text),tr=s.tr||0,isPrev=id==='preview';
   $('songsBody').innerHTML=`
     <div class="bar">${isPrev?`<button class="link" onclick="showList()">${ic('back')}${L('වෙනත් ප්‍රතිඵල','Other results')}</button><button class="btn sm" onclick="savePreview()">${ic('down')}Save</button>`
-      :`<button class="link" onclick="showList()">${ic('back')}Songs</button><button class="btn sec sm" onclick="showEditor('${id}')">${ic('text')}Text</button>`}</div>
-    <h2>${esc(s.title)}</h2>
-    ${s.url?`<p class="muted" style="margin:-6px 0 10px;font-size:13px">Source: <span class="src">${esc(host(s.url))}</span></p>`:''}
+      :`<button class="link" onclick="showList()">${ic('back')}Songs</button><div class="row" style="gap:6px"><button class="btn sec sm${autoOn?' on':''}" id="autoBtn" onclick="toggleAuto()">${ic(autoOn?'unlock':'lock')}Scroll ${autoOn?'ON':'OFF'}</button><button class="btn sec sm" onclick="showEditor('${id}')">${ic('text')}Text</button></div>`}</div>
+    <h2 class="stitle">${esc(s.title)}${s.url?` <span class="src">${esc(host(s.url))}</span>`:''}</h2>
     <div class="tools">
       <div class="grp"><button onclick="transpose('${id}',-1)" aria-label="Down">${ic('minus')}</button><span>${keyLabel(s.text,tr)}</span><button onclick="transpose('${id}',1)" aria-label="Up">${ic('plus')}</button></div>
       ${origKey(s.text)?`<button class="btn sec sm" onclick="transpose('${id}',-(getSong('${id}').tr||0))" title="Original key">${L('Original','Original')}: <b class="gold" style="margin-left:4px">${origKey(s.text)}</b></button>`:''}
@@ -981,7 +1063,6 @@ function showSong(id){
       <button class="btn sec sm${convOn?' on':''}" onclick="toggleConv('${id}')" title="Lyrics language">${ic('text')}${L('සිංහල අකුරු','English letters')}</button>
       <button class="btn sec sm" onclick="startDragEdit('${id}')">${ic('edit')}Edit</button>
       ${!isPrev&&/^https?:/.test(s.url||'')&&server?`<button class="btn sec sm" onclick="refreshSong('${id}')">${ic('down')}Update</button>`:''}
-      <button class="btn sec sm${autoOn?' on':''}" id="autoBtn" onclick="toggleAuto()">${ic(autoOn?'unlock':'lock')}Scroll ${autoOn?'ON':'OFF'}</button>
     </div>
     <p class="hint">${ic('info')}Chord එකක් ඔබුවාම ඇඟිලි තියන හැටි · නවත්තපු ගමන් page එක හිමීට පල්ලෙහාට යනවා</p>
     <pre class="song" id="songPre" style="font-size:${fontSize}px">${renderSheetConv(s.text,tr)}</pre>
@@ -1000,59 +1081,138 @@ function keyLabel(text,tr){
 function transpose(id,d){const s=getSong(id);s.tr=mod((s.tr||0)+d+6)-6;saveSongs();
   const y=scrollY;showSong(id);scrollTo(0,y);}
 /* ================= Drag chords into place ================= */
-let dragState=null,currentSong=null;
+let currentSong=null;
 function chordUnits(line){ // chords in a chord line with their column
   const out=[];
   for(const m of line.matchAll(/\S+/g)){const p=splitTok(m[0]);if(p)out.push({col:m.index,tok:m[0]});else out.push({col:m.index,tok:m[0],sep:true});}
   return out;
 }
-function startDragEdit(id){
-  const s=getSong(id);if(!s)return;stopAuto();
-  const tr=s.tr||0;
-  const lines=s.text.split('\n');
-  dragState={id,lines,units:{}};
-  let h='';
-  lines.forEach((l,i)=>{
-    if(isChordLine(l)){
-      const u=chordUnits(l);dragState.units[i]=u;
-      h+=`<div class="el" data-l="${i}">`+u.map((c,k)=>{const shown=c.sep?c.tok:renderSong(c.tok,tr,false).replace(/<[^>]+>/g,'');
-        return `<span class="mv" data-l="${i}" data-k="${k}" style="left:${c.col}ch">${esc(shown)}</span>`;}).join('')+'</div>';
-    }else h+=`<div class="ly">${esc(l)||' '}</div>`;
-  });
-  $('songsBody').innerHTML=`
-    <div class="edbar"><button class="btn sec sm" onclick="showSong('${id}')">${ic('x')}Cancel</button>
-      <span class="muted" style="font-size:13px">Chord එක ඇදලා වචනේ මුලට තියන්න</span>
-      <button class="btn sm" onclick="saveDragEdit()">${ic('check')}Save</button></div>
-    <h2>${esc(s.title)}</h2>
-    <div class="ed" id="ed" style="font-size:${fontSize}px">${h}</div>
-    <button class="btn wide" onclick="saveDragEdit()">${ic('check')}Save</button>`;
-  scrollTo(0,0);
-  $('ed').addEventListener('pointerdown',dragDown);
+/* ================= Full editor: move / add / change / delete chords, fix words, add / delete lines ================= */
+// A song is kept as blocks: a chord row (may be empty) + the words under it (or no words for lines like "Intro: C G").
+let ed=null;
+function toBlocks(text){
+  const L0=text.replace(/\r\n?/g,'\n').split('\n'),out=[];
+  for(let i=0;i<L0.length;i++){const l=L0[i];
+    if(isChordLine(l)){const nx=L0[i+1];
+      if(nx!=null&&nx.trim()&&!isChordLine(nx)){out.push({ch:chordUnits(l),ly:nx});i++;}else out.push({ch:chordUnits(l),ly:null});}
+    else out.push({ch:[],ly:l});}
+  return out;
 }
-function charW(){const ed=$('ed');const t=document.createElement('span');t.style.cssText='position:absolute;visibility:hidden;white-space:pre';t.textContent='0000000000';ed.appendChild(t);const w=t.getBoundingClientRect().width/10;t.remove();return w||8;}
+function fromBlocks(bl){
+  const out=[];
+  for(const b of bl){
+    if(b.ch.length){let t='';for(const u of b.ch.slice().sort((a,c)=>a.col-c.col)){let col=u.col;if(t.length&&col<=t.length)col=t.length+1;t+=' '.repeat(col-t.length)+u.tok;}out.push(t);}
+    if(b.ly!=null)out.push(b.ly.replace(/\s+$/,''));
+    else if(!b.ch.length)out.push('');
+  }
+  return out.join('\n').replace(/\n{3,}/g,'\n\n').replace(/^\n+|\s+$/g,'');
+}
+const shownTok=(tok,tr)=>splitTok(tok)?renderSong(tok,tr,false).replace(/<[^>]+>/g,''):tok;
+const storeTok=(t,tr)=>splitTok(t)?renderSong(t,-tr,false).replace(/<[^>]+>/g,''):t;
+// mode: 'edit' = a saved song, 'new' = not saved yet (from a link / PDF / photo)
+function startDragEdit(id,mode){
+  const s=getSong(id);if(!s)return;stopAuto();
+  ed={id,mode:mode||(id==='preview'?'new':'edit'),blocks:toBlocks(s.text),undo:[],tr:s.tr||0};
+  $('songsBody').innerHTML=`
+    <div class="edbar"><button class="btn sec sm" onclick="cancelEdit()">${ic('x')}${L('එපා','Cancel')}</button>
+      <button class="btn sec sm" id="edUndo" onclick="edUndo()" disabled>${ic('back')}Undo</button>
+      <button class="btn sm" onclick="saveDragEdit()">${ic('check')}Save</button></div>
+    <label>${L('සින්දුවේ නම','Song name')}</label><input id="edTitle" value="${esc(s.title||'')}">
+    <div class="card edhelp"><b>${ic('info')} ${L('හදන හැටි','How to edit')}</b>
+      <ul><li>${L('Chord එක <b>අදින්න</b> → තැන මාරු වෙනවා','<b>Drag</b> a chord to move it')}</li>
+      <li>${L('Chord එක <b>ඔබන්න</b> → නම වෙනස් කරන්න / මකන්න','<b>Tap</b> a chord to change or delete it')}</li>
+      <li>${L('Chord පේළියේ හිස් තැනක් ඔබන්න → අලුත් chord එකක්','Tap an empty spot on a chord row to add a chord')}</li>
+      <li>${L('වචන පේළිය ඔබන්න → වචන හදන්න, chord එකක් දාන්න, පේළි එකතු කරන්න / මකන්න','Tap the words to fix them, add a chord, or add / delete lines')}</li></ul></div>
+    <div class="ed" id="ed" style="font-size:${fontSize}px"></div>
+    <button class="btn sec wide" onclick="edAddLine(ed.blocks.length-1,'ly')">${ic('plus')}${L('අන්තිමට පේළියක් එකතු කරන්න','Add a line at the end')}</button>
+    <button class="btn wide" onclick="saveDragEdit()">${ic('check')}Save</button>`;
+  edRender();scrollTo(0,0);
+  $('ed').addEventListener('pointerdown',dragDown);
+  $('ed').addEventListener('click',edClick);
+}
+function edRender(){
+  const tr=ed.tr;
+  $('ed').innerHTML=ed.blocks.map((b,i)=>{
+    if(!b.ch.length&&b.ly!=null&&!b.ly.trim())return `<div class="blk gap" data-b="${i}"><div class="ly" data-b="${i}"> </div></div>`;
+    return `<div class="blk" data-b="${i}"><div class="el" data-b="${i}">${b.ch.map((c,k)=>`<span class="mv${splitTok(c.tok)?'':' lbl'}" data-b="${i}" data-k="${k}" style="left:${c.col}ch">${esc(shownTok(c.tok,tr))}</span>`).join('')}</div>`+
+      (b.ly!=null?`<div class="ly" data-b="${i}">${esc(b.ly)||' '}</div>`:'')+`</div>`;}).join('')||`<div class="ly" data-b="-1">${L('(හිස්) ඔබලා පේළියක් එකතු කරන්න','(empty) tap to add a line')}</div>`;
+  const u=$('edUndo');if(u)u.disabled=!ed.undo.length;
+}
+function edSnap(){ed.undo.push(JSON.stringify(ed.blocks));if(ed.undo.length>60)ed.undo.shift();}
+function edUndo(){if(!ed.undo.length)return;ed.blocks=JSON.parse(ed.undo.pop());edRender();}
+function colAt(row,x){return Math.max(0,Math.round((x-row.getBoundingClientRect().left)/charW()));}
+function charW(){const e=$('ed');const t=document.createElement('span');t.style.cssText='position:absolute;visibility:hidden;white-space:pre';t.textContent='0000000000';e.appendChild(t);const w=t.getBoundingClientRect().width/10;t.remove();return w||8;}
+let edMoved=false;
 function dragDown(e){
   const el=e.target.closest('.mv');if(!el)return;
-  e.preventDefault();el.setPointerCapture(e.pointerId);el.classList.add('drag');
-  const u=dragState.units[el.dataset.l][el.dataset.k];
-  const cw=charW(),x0=e.clientX,c0=u.col;
-  const move=ev=>{u.col=Math.max(0,Math.round(c0+(ev.clientX-x0)/cw));el.style.left=u.col+'ch';};
-  const up=()=>{el.classList.remove('drag');el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);};
+  e.preventDefault();el.setPointerCapture(e.pointerId);
+  const b=+el.dataset.b,k=+el.dataset.k,u=ed.blocks[b].ch[k];
+  const cw=charW(),x0=e.clientX,c0=u.col;let snapped=false;edMoved=false;
+  const move=ev=>{const c=Math.max(0,Math.round(c0+(ev.clientX-x0)/cw));if(Math.abs(ev.clientX-x0)>6){if(!snapped){edSnap();snapped=true;}edMoved=true;el.classList.add('drag');}if(edMoved){u.col=c;el.style.left=c+'ch';}};
+  const up=()=>{el.classList.remove('drag');el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);
+    if(!edMoved)edChordSheet(b,k);else{const u2=$('edUndo');if(u2)u2.disabled=false;}};
   el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 }
+function edClick(e){
+  if(e.target.closest('.mv'))return;
+  const row=e.target.closest('.el,.ly');if(!row)return;const b=+row.dataset.b;
+  if(b<0){edSnap();ed.blocks.push({ch:[],ly:''});edRender();edWords(0);return;}
+  const col=colAt(row,e.clientX);
+  if(row.classList.contains('el'))edChordSheet(b,-1,col);else edLineSheet(b,col);
+}
+// list of chords to tap quickly: the song's own chords first, then common ones
+function edQuick(){const seen=[];ed.blocks.forEach(b=>b.ch.forEach(c=>{if(splitTok(c.tok)){const t=shownTok(c.tok,ed.tr);if(!seen.includes(t))seen.push(t);}}));
+  ['C','D','E','F','G','A','B','Am','Dm','Em','Bm','F#m','C#m','G7','D7','A7','E7'].forEach(t=>{if(!seen.includes(t))seen.push(t);});return seen.slice(0,24);}
+function edChordSheet(b,k,col){
+  const isNew=k<0,cur=isNew?'':shownTok(ed.blocks[b].ch[k].tok,ed.tr);
+  openModal(`<div class="bar"><h2>${isNew?L('Chord එකක් එකතු කරන්න','Add a chord'):L('Chord එක','Chord')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div>
+    <input id="edCh" value="${esc(cur)}" placeholder="Am, G7, F#m, C/G…" autocapitalize="characters" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')edSetChord(${b},${k},${col||0})">
+    <div class="qch">${edQuick().map(t=>`<button class="btn sec sm" onclick="$('edCh').value='${esc(t)}';edSetChord(${b},${k},${col||0})">${esc(t)}</button>`).join('')}</div>
+    <div class="row" style="margin-top:12px">${isNew?'':`<button class="btn red sm" style="flex:1" onclick="edDelChord(${b},${k})">${ic('trash')}${L('මකන්න','Delete')}</button>`}
+      <button class="btn sm" style="flex:1.4" onclick="edSetChord(${b},${k},${col||0})">${ic('check')}${isNew?L('දාන්න','Add'):L('වෙනස් කරන්න','Change')}</button></div>
+    ${isNew?'':`<p class="muted" style="font-size:12px;margin:10px 2px 0">${L('තැන මාරු කරන්න chord එක අදින්න.','To move it, drag the chord.')}</p>`}`,true);
+  setTimeout(()=>{const i=$('edCh');if(i){i.focus();i.select();}},80);
+}
+function edSetChord(b,k,col){
+  const v=$('edCh').value.trim().replace(/\s+/g,'');if(!v){toast(L('Chord එක type කරන්න','Type a chord'));return;}
+  if(!splitTok(v)&&!SEP.test(v)&&!/:$/.test(v)){toast(L('Chord එක හරි නැහැ (උදා: Am, G7, F#m, C/G)','Not a chord (e.g. Am, G7, F#m, C/G)'));return;}
+  edSnap();const tok=storeTok(v,ed.tr),bl=ed.blocks[b];
+  if(k<0)bl.ch.push({col,tok});else bl.ch[k].tok=tok;
+  closeModal();edRender();
+}
+function edDelChord(b,k){edSnap();ed.blocks[b].ch.splice(k,1);if(!ed.blocks[b].ch.length&&ed.blocks[b].ly==null)ed.blocks.splice(b,1);closeModal();edRender();}
+function edLineSheet(b,col){
+  const bl=ed.blocks[b];
+  openModal(`<div class="bar"><h2>${L('පේළිය','Line')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div>
+    <div class="lsheet">
+      <button class="btn wide" onclick="closeModal();edChordSheet(${b},-1,${col})">${ic('plus')}${L('මේ තැනට chord එකක් දාන්න','Add a chord at this spot')}</button>
+      <button class="btn sec wide" onclick="edWords(${b})">${ic('edit')}${L('වචන හදන්න','Fix the words')}</button>
+      <button class="btn sec wide" onclick="closeModal();edAddLine(${b},'ly')">${ic('plus')}${L('යටින් වචන පේළියක්','New words line below')}</button>
+      <button class="btn sec wide" onclick="closeModal();edAddLine(${b},'ch')">${ic('plus')}${L('යටින් chords විතරක් පේළියක් (Intro වගේ)','New chords-only line below (like Intro)')}</button>
+      <button class="btn sec wide" onclick="closeModal();edAddLine(${b},'gap')">${ic('plus')}${L('යටින් හිස් පේළියක්','Empty line below')}</button>
+      <button class="btn red wide" onclick="edDelLine(${b})">${ic('trash')}${L('මේ පේළිය මකන්න','Delete this line')}${bl.ch.length?L(' (chords එක්කම)',' (with its chords)'):''}</button>
+    </div>`,true);
+}
+function edWords(b){
+  const bl=ed.blocks[b];
+  openModal(`<div class="bar"><h2>${L('වචන හදන්න','Fix the words')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div>
+    <textarea id="edWd" rows="2" style="min-height:70px;font-family:ui-monospace,Menlo,monospace" spellcheck="false">${esc(bl.ly||'')}</textarea>
+    <p class="muted" style="font-size:12px;margin:6px 2px 0">${L('Chords තියෙන තැන් වෙනස් වෙන්නේ නැහැ. ඕන නම් පස්සේ chords අදින්න.','Chord spots stay the same; drag them afterwards if needed.')}</p>
+    <button class="btn wide" style="margin-top:10px" onclick="edSetWords(${b})">${ic('check')}${L('හරි','Done')}</button>`,true);
+  setTimeout(()=>{const t=$('edWd');if(t)t.focus();},80);
+}
+function edSetWords(b){edSnap();const v=$('edWd').value.replace(/\n+/g,' ');ed.blocks[b].ly=v;closeModal();edRender();}
+function edAddLine(b,kind){edSnap();const nb=kind==='ch'?{ch:[],ly:null}:{ch:[],ly:''};ed.blocks.splice(b+1,0,nb);edRender();
+  if(kind==='ly')edWords(b+1);else if(kind==='ch')edChordSheet(b+1,-1,0);}
+function edDelLine(b){edSnap();ed.blocks.splice(b,1);closeModal();edRender();}
+function cancelEdit(){const e=ed;ed=null;if(!e)return showList();if(e.mode==='new'&&e.id==='preview'&&preview&&preview.fromImport)return showEditor();showSong(e.id);}
 function saveDragEdit(){
-  if(!dragState)return;const s=getSong(dragState.id);if(!s)return;
-  const lines=dragState.lines.slice();
-  for(const [i,units] of Object.entries(dragState.units)){
-    let out='';
-    for(const u of units.slice().sort((a,b)=>a.col-b.col)){
-      let col=u.col;if(out.length&&col<=out.length)col=out.length+1;
-      out+=' '.repeat(col-out.length)+u.tok;
-    }
-    lines[i]=out;
-  }
-  s.text=lines.join('\n');
-  if(dragState.id!=='preview')saveSongs();
-  const id=dragState.id;dragState=null;toast('Chords තැන save වුණා ✓');showSong(id);
+  if(!ed)return;const s=getSong(ed.id);if(!s)return;
+  const text=fromBlocks(ed.blocks);if(!text.trim()){toast(L('සින්දුව හිස්','The song is empty'));return;}
+  s.text=text;const t=($('edTitle')&&$('edTitle').value.trim())||s.title||'Song';s.title=t.slice(0,80);
+  const e=ed;ed=null;
+  if(e.id==='preview'){savePreview();return;}
+  saveSongs();toast(L('Save වුණා ✓','Saved ✓'));showSong(e.id);
 }
 
 /* ================= Slow auto-scroll ================= */
@@ -1232,8 +1392,8 @@ async function loadSong(id){
   }catch(e){toast('බැරි වුණා: '+e.message);}
   finally{hideOverlay();}
 }
-function showOverlay(t){$('overlayText').textContent=t;$('overlay').classList.add('on');}
-function hideOverlay(){$('overlay').classList.remove('on');}
+function showOverlay(t){$('overlayText').textContent=t;if(!$('overlay').classList.contains('on'))busy(true);$('overlay').classList.add('on');}
+function hideOverlay(){if($('overlay').classList.contains('on'))busy(false);$('overlay').classList.remove('on');}
 function chordLineCount(t){return t.split('\n').filter(isChordLine).length;}
 const NOISE=/transpose|capo|reset|original|similar songs|share|login|log in|sign ?in|download|copyright|all rights|contributed by|scroll down for chords|tap a chord|font size|sounds in/i;
 const STOP=/spotted a wrong chord|suggest a correction|visitors also played|content protection|^\s*comments\s*\(|your favorites/i;
@@ -1260,7 +1420,7 @@ function savePreview(){
   if(saveSongs()){toast('Saved ✓ — Songs ලැයිස්තුවේ තියෙනවා. PDF එකට PDF ඔබන්න.');showSong(id);}
 }
 /* ================= Settings that only the owner can change ================= */
-const APP_VERSION='v19';
+const APP_VERSION='v20';
 const OWNER_NAME_SI='උමේෂ් සමරවීර', OWNER_NAME_EN='Umesh Samaraweera';
 const DEFAULT_SERVER='https://cordsbook.elvenart-pvt.workers.dev';
 // Umesh's own Facebook page and WhatsApp link
@@ -1276,6 +1436,9 @@ function cleanServer(v){v=(v||'').trim();if(!v)return'';if(!/^https?:\/\//.test(
 const inPreview=/claude\.ai|claudeusercontent|anthropic/i.test(location.host);
 async function api(path,opt){
   if(inPreview)throw new Error(L('Preview එක ඇතුළේ server එකට සම්බන්ධ වෙන්න බැහැ — ඔයාගේ GitHub link එකෙන් open කරන්න','The preview cannot reach the server — open your GitHub link'));
+  busy(true);try{return await apiTry(path,opt);}finally{busy(false);}
+}
+async function apiTry(path,opt){
   let lastErr;
   for(let tryNo=0;tryNo<2;tryNo++){
     const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),15000);
@@ -1435,7 +1598,7 @@ function setupSearch(){
 }
 function openLink(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
 function netStatus(){const n=$('netStatus');if(!n)return;const on=navigator.onLine;n.classList.toggle('on',on);n.classList.toggle('off',!on);n.lastElementChild.textContent=on?'Online':'No connection';
-  const o=$('offlineNote');if(o)o.style.display=on?'none':'flex';}
+  const o=$('offlineNote');if(o&&on)o.style.display='none';}
 
 /* ================= Chords tab ================= */
 let chRoot=0,chId='';
@@ -1591,7 +1754,7 @@ new MutationObserver(ms=>{if(lang!=='en')return;for(const m of ms)for(const n of
   .observe(document.documentElement,{childList:true,subtree:true});
 
 /* header: language switch + About on every page */
-function hdrHTML(){return `<button class="lang" onclick="toggleLang()" aria-label="Language"><span class="${lang==='si'?'on':''}">සිං</span><span class="${lang==='en'?'on':''}">EN</span></button>`;}
+function hdrHTML(){return `<button class="lgn${ownerToken?' on':''}" onclick="loginTop()">${ic('key')}${ownerToken?'Owner':'Login'}</button><button class="lang" onclick="toggleLang()" aria-label="Language"><span class="${lang==='si'?'on':''}">සිං</span><span class="${lang==='en'?'on':''}">EN</span></button>`;}
 function setupHeaders(){
   document.querySelectorAll('.view .bar .hdr').forEach(h=>{const st=h.querySelector('.status');h.innerHTML='';if(st)h.appendChild(st);h.insertAdjacentHTML('beforeend',hdrHTML());});
   const tb={songs:['Songs','සින්දු'],find:['Find','හොයන්න'],tuner:['Tuner','Tuner'],chords:['Chords','Chords'],scales:['Scales','Scales'],family:['Family','Family'],about:['About','About']};
@@ -1622,7 +1785,8 @@ function renderAbout(){
   </div>
   <div class="row" style="margin:0 0 12px"><button class="btn sec" style="flex:1" onclick="checkUpdate()">${ic('down')}${L('අලුත් update තියෙනවද බලන්න','Check for updates')}</button></div>
   <div id="updBox"></div>
-  <details class="card srcs" id="newsBox"><summary>${L('මේ version එකේ අලුත් දේවල්','What is new in this version')} (${APP_VERSION})</summary>${changeList(CHANGES,APP_VERSION)}${iosIconNote()}</details>
+  ${iosIconNote()}
+  <details class="card srcs" id="newsBox"><summary>${L('මේ version එකේ අලුත් දේවල්','What is new in this version')} (${APP_VERSION})</summary>${changeList(CHANGES,APP_VERSION)}</details>
 
   <h3>${L('යාළුවෙක්ට SHARE කරන්න','SHARE WITH A FRIEND')}</h3>
   <div class="card"><p class="muted">${L('මේ link එකෙන් යාළුවන්ටත් ChordBook එක දාගන්න පුළුවන්.','Friends can install ChordBook from this link.')}</p>
@@ -1692,14 +1856,24 @@ async function loadReviews(){
     :`<p class="muted" style="margin:0 4px">${L('තවම reviews නැහැ.','No reviews yet.')}</p>`;}
   catch(e){box.innerHTML=`<p class="muted" style="margin:0 4px">${L('Reviews ගේන්න බැරි වුණා: ','Could not load reviews: ')}${esc(e.message)}</p>`;}
 }
+// Login button at the top (next to සිං / EN). Only the owner's password opens the owner parts.
+function loginTop(){
+  if(ownerToken){tab('about');return;}
+  openModal(`<div style="text-align:center"><div class="glogo">${LOGO}</div><h2 style="margin:4px 0 2px">Login</h2>
+    <p class="muted" style="font-size:13px;margin:0 0 10px">${L('අයිතිකාරයාට විතරයි. Password එක දාන්න.','Owner only. Enter the password.')}</p></div>
+    <input id="owPass" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')ownerLogin()">
+    <div class="row" style="margin-top:10px"><button class="btn sec sm" style="flex:1" onclick="closeModal()">${L('එපා','Cancel')}</button><button class="btn sm" style="flex:1.4" onclick="ownerLogin()">${ic('key')}Login</button></div>`,'glass');
+  setTimeout(()=>{const i=$('owPass');if(i)i.focus();},120);
+}
+function refreshHeaders(){document.querySelectorAll('.hdr').forEach(h=>{const st=h.querySelector('.status');h.innerHTML='';if(st)h.appendChild(st);h.insertAdjacentHTML('beforeend',hdrHTML());});}
 async function ownerLogin(){
   showOverlay(L('Check කරනවා…','Checking…'));
   try{const d=await post('/owner/login',{password:$('owPass').value});
-    ownerToken=d.token;save('cb_owner_token',d.token);setTimeout(()=>{ownerBadge();pullSites();},300);server=load('cb_server_owner','')||DEFAULT_SERVER;toast(L('Owner mode on ✓','Owner mode on ✓'));renderAbout();}
+    ownerToken=d.token;save('cb_owner_token',d.token);setTimeout(()=>{ownerBadge();pullSites();},300);server=load('cb_server_owner','')||DEFAULT_SERVER;toast(L('Owner mode on ✓','Owner mode on ✓'));if($('modal').classList.contains('on'))closeModal();refreshHeaders();renderAbout();}
   catch(e){toast(e.message);}
   finally{hideOverlay();}
 }
-function ownerLogout(){ownerToken='';save('cb_owner_token','');server=DEFAULT_SERVER;renderAbout();}
+function ownerLogout(){ownerToken='';save('cb_owner_token','');server=DEFAULT_SERVER;refreshHeaders();renderAbout();}
 async function loadInbox(){
   const box=$('inbox');if(!box)return;
   try{const d=await post('/owner/inbox',{token:ownerToken});ownerInbox=d;const al=d.alerts||[];
@@ -1731,18 +1905,35 @@ async function sendAccess(){
   catch(e){toast(e.message);}
 }
 /* ================= Message the owner (with quick automatic answers) ================= */
+// Each answer: words to look for (Sinhala, Singlish, English), the answer, and a button that opens the right place.
 const FAQ=[
- {k:/save|සේව්|offline|ඕෆ්ලයින්|internet නැ|net nathi/i,si:'සින්දුව open කරලා උඩ තියෙන Save ඔබන්න. Save කරපු සින්දු internet නැතුවත් සින්දු tab එකේ පේනවා.',en:'Open the song and tap Save. Saved songs show in the Songs tab even without internet.'},
- {k:/transpose|key|කී|ස්කේල්|capo/i,si:'Key − / + බොත්තම් වලින් key එක මාරු කරන්න. "Original" ඔබුවාම මුල් key එකට එනවා.',en:'Use the Key − / + buttons to transpose. Tap "Original" to go back to the original key.'},
- {k:/set ?list|folder|wedding|party|වෙඩින්|පාටි|ෆෝල්ඩර්/i,si:'සින්දුවක් ඔබාගෙන හිටියොත් Weddings / Party / Open folders වලට දාන්න පුළුවන්. Screen එකේ වම් කෙළවරෙන් දකුණට ඇද්දාම Set list එක open වෙනවා.',en:'Press and hold a song to put it in the Weddings / Party / Open folders. Swipe in from the left edge to open the Set list.'},
- {k:/install|home ?screen|update|icon|අප්ඩේට්|ඉන්ස්ටෝල්/i,si:'Browser menu එකේ "Add to Home Screen" ඔබන්න. අලුත් updates internet එක්ක open කළාම ඉබේම එනවා.',en:'Use "Add to Home Screen" in the browser menu. Updates arrive by themselves when you open the app online.'},
- {k:/tune|tuner|ටියුන්/i,si:'Tuner tab → Start → එක string එකක් ගහන්න. කොළ පාට වුණාම string එක tune වෙලා.',en:'Tuner tab → Start → play one string. Green means it is in tune.'},
- {k:/find|search|හොය|සර්ච්|song nathi|සින්දුව නැ/i,si:'සින්දුවේ නම English අකුරෙන් type කරන්න (උදා: Madu mala lesa). Internet තියෙන්න ඕනේ.',en:'Type the song name in English letters (e.g. Madu mala lesa). Needs internet.'},
- {k:/pdf|print/i,si:'සින්දුව open කරලා PDF ඔබන්න, ඊට පස්සේ "Save to Files".',en:'Open the song, tap PDF, then "Save to Files".'}
+ {k:[/save|සේව්|සුරකි/i,/offline|ඕෆ්ලයින්|internet\s*(na|නැ)|net\s*(na|නැ)|දත්ත\s*නැ/i],si:'සින්දුව open කරලා Save ඔබන්න. Save කරපු සින්දු internet නැතුවත් සින්දු tab එකේ පේනවා.',en:'Open the song and tap Save. Saved songs show in the Songs tab even without internet.',go:['සින්දු','Songs',"tab('songs')"]},
+ {k:[/transpose|ට්‍රාන්ස්|key|කී එක|scale\s*change|capo|කැපෝ|original|ඔරිජිනල්|පහත්|උස්|low|high/i],si:'සින්දුව open කරලා Key − / + වලින් key එක මාරු කරන්න. "Original" ඔබුවාම මුල් key එකට එනවා. "Key" බොත්තමෙන් ඕන key එකක් කෙළින්ම තෝරන්නත් පුළුවන්.',en:'Open the song and use Key − / + to transpose. "Original" goes back to the original key; "Key" picks any key directly.'},
+ {k:[/set\s*list|සෙට්|folder|ෆෝල්ඩර්|wedding|වෙඩින්|party|පාටි|list\s*eka|ලිස්ට්/i],si:'සින්දුවක් ඔබාගෙන ඉන්න → Weddings / Party / Open folders වලට දාන්න. වම් කෙළවරෙන් දකුණට ඇද්දාම Set list එක ඇරෙනවා.',en:'Press and hold a song to add it to Weddings / Party / Open folders. Swipe in from the left edge to open the Set list.',go:['Set list','Set list','tab(\'songs\');openSets()']},
+ {k:[/install|ඉන්ස්ටෝල්|home\s*screen|හෝම්|app\s*eka\s*dana|දාගන්න|add\s*to/i],si:'Safari (iPhone) හරි Chrome (Android) හරි menu එකේ "Add to Home Screen" ඔබන්න. එතකොට app එකක් වගේ open වෙනවා.',en:'In Safari (iPhone) or Chrome (Android), choose "Add to Home Screen" from the menu. It then opens like an app.'},
+ {k:[/update|අප්ඩේට්|අලුත්\s*version|new\s*version|වර්ෂන්/i],si:'අලුත් version එකක් ආවම app එක open කරද්දී "Update now" box එක එනවා. ඒක ඔබන්න. අලුත් දේවල් About → "මේ version එකේ අලුත් දේවල්" එකේ තියෙනවා.',en:'When a new version is out, an "Update now" box shows when you open the app. What is new is in About → "What is new".',go:['අලුත් දේවල්','What is new','showNews()']},
+ {k:[/icon|අයිකන්|logo|ලෝගෝ/i],si:'iPhone එකේ Home Screen icon එක මාරු කරන්න නම්: Backup ගන්න → app එක Delete කරන්න → Safari එකෙන් ආයේ Add to Home Screen → Restore. Android වල icon එක ඉබේම මාරු වෙනවා.',en:'For the new icon on iPhone: Backup → delete the app → Add to Home Screen again from Safari → Restore. On Android it changes by itself.',go:['Backup','Backup','exportBackup()']},
+ {k:[/tun(e|er|ing)|ටියුන්|ටියුනර්|string\s*eka|ස්ට්‍රින්ග්/i],si:'Tuner tab → Start → එක string එකක් ගහන්න. ඉඳිකටුව මැදට ආවම (කොළ පාට) string එක හරි. Mic එකට ඉඩ දෙන්න.',en:'Tuner tab → Start → play one string. When the needle is in the middle (green) it is in tune. Allow the microphone.',go:['Tuner','Tuner',"tab('tuner')"]},
+ {k:[/find|search|සර්ච්|හොය|hoya|song\s*(na|නැ)|සින්දුව\s*නැ|හම්බ\s*වෙන්නෑ|hambu/i],si:'සින්දුවේ නම English අකුරෙන් type කරන්න (උදා: Madu mala lesa). Internet තියෙන්න ඕනේ. නැත්නම් link එකකින් හරි PDF එකකින් හරි එකතු කරන්න.',en:'Type the song name in English letters (e.g. Madu mala lesa). Needs internet. Or add it from a link or PDF.',go:['හොයන්න','Search',"tab('songs')"]},
+ {k:[/add|එකතු|අලුත්\s*සින්දු|new\s*song|link|ලින්ක්|pdf|පීඩීඑෆ්|screenshot|ස්ක්‍රීන්|photo|ෆොටෝ/i],si:'සින්දු tab → "සින්දුවක් / PDF" ඔබන්න → Website link එකකින්, PDF / Screenshot එකකින්, නැත්නම් අතින් type කරලා එකතු කරන්න.',en:'Songs tab → "Song / PDF" → add it from a website link, a PDF / screenshot, or type it yourself.',go:['එකතු කරන්න','Add a song',"tab('songs');addChooser()"]},
+ {k:[/edit|එඩිට්|වෙනස්\s*කර|හදන්න|wrong|වැරදි|move|තැන\s*මාරු|delete\s*chord|chord\s*eka\s*dana/i],si:'සින්දුව open කරලා Edit ඔබන්න. Chord අදින්න = තැන මාරු, chord ඔබන්න = නම වෙනස් / මකන්න, හිස් තැනක් ඔබන්න = අලුත් chord, වචන ඔබන්න = වචන හදන්න / පේළි එකතු කරන්න.',en:'Open the song and tap Edit. Drag a chord to move it, tap it to change or delete, tap an empty spot to add one, tap the words to fix them or add lines.'},
+ {k:[/backup|බැකප්|restore|රීස්ටෝර්|phone\s*eka\s*maru|අලුත්\s*phone|නැති\s*වුණා|මැකුණා|lost/i],si:'About → Backup ගන්න. අලුත් phone එකේ About → Restore එකෙන් ඒ file එක දාන්න. App එක මකන්න කලින් අනිවාර්යයෙන් Backup ගන්න.',en:'About → Backup. On the new phone, About → Restore that file. Always back up before deleting the app.',go:['Backup','Backup','exportBackup()']},
+ {k:[/share|ෂෙයා|යාළු|friend|යවන්න\s*app|app\s*eka\s*yawanna/i],si:'About → "යාළුවෙක්ට SHARE කරන්න". "Backup එකත් එක්ක" දුන්නොත් ඔයාගේ සින්දු ටිකත් යනවා.',en:'About → "Share with a friend". "With backup" also sends your songs.',go:['Share','Share',"tab('about')"]},
+ {k:[/scroll|ස්ක්‍රෝල්|auto|ඔටෝ|පහළට\s*යන|yanne\s*na/i],si:'සින්දුවේ උඩ තියෙන "Scroll ON / OFF" බොත්තමෙන් auto-scroll එක on / off කරන්න. ON නම් ඔයා නවත්තපු ගමන් හිමීට පල්ලෙහාට යනවා.',en:'Use the "Scroll ON / OFF" button at the top of the song. When ON it glides down after you stop scrolling.'},
+ {k:[/font|අකුරු\s*(ලොකු|පොඩි)|size|ලොකු\s*කර|පොඩි\s*කර|බලන්න\s*අමාරු/i],si:'සින්දුවේ "A A" බොත්තම් වලින් අකුරු ලොකු / පොඩි කරන්න.',en:'Use the "A A" buttons on the song to make the letters bigger or smaller.'},
+ {k:[/sinhala|සිංහල|english|ඉංග්‍රීසි|language|භාෂාව|lang/i],si:'උඩ "සිං / EN" බොත්තමෙන් app එකේ භාෂාව මාරු කරන්න. සින්දුවේ "සිංහල අකුරු" බොත්තමෙන් වචන සිංහල අකුරෙන් පෙන්නනවා.',en:'Use "සිං / EN" at the top to change the app language. On a song, "සිංහල අකුරු" shows the words in Sinhala letters.'},
+ {k:[/finger|ඇඟිලි|diagram|chord\s*eka\s*allana|අල්ලන|shape|chart/i],si:'සින්දුවේ chord එකක් ඔබුවාම ඇඟිලි තියන හැටි පේනවා. Chords tab එකේ ඕනම chord එකක් බලන්නත් පුළුවන්.',en:'Tap a chord in a song to see the finger chart. The Chords tab shows any chord.',go:['Chords','Chords',"tab('chords')"]},
+ {k:[/scale|ස්කේල්|family|ෆැමිලි|key\s*eke\s*chords/i],si:'Scales tab එකේ scale, Family tab එකේ key එකකට අයිති chords බලන්න පුළුවන්.',en:'The Scales tab shows scales; the Family tab shows the chords that belong to a key.',go:['Family','Family',"tab('family')"]},
+ {k:[/delete|මකන්න|අයින්\s*කර|remove/i],si:'සින්දුව open කරලා යටම තියෙන Delete ඔබන්න.',en:'Open the song and tap Delete at the bottom.'},
+ {k:[/review|රිවීව්|star|තරු|rating/i],si:'About → Reviews එකේ තරු තෝරලා review එකක් ලියන්න. Umesh බලලා approve කළාම හැමෝටම පේනවා.',en:'About → Reviews: pick the stars and write a review. It shows to everyone after Umesh approves it.',go:['Reviews','Reviews',"tab('about')"]},
+ {k:[/no\s*connection|internet|ඉන්ටර්නෙට්|wifi|data|connect/i],si:'"No connection" කියලා පේනවා නම් internet නැහැ. එතකොට save කරපු සින්දු විතරයි බලන්න පුළුවන්. Internet ආවම search කරන්න පුළුවන්.',en:'"No connection" means no internet; only saved songs work then. Search works again when you are back online.'}
 ];
+// best answers for a message (most matching words first)
+function faqFind(text){return FAQ.map(f=>({f,n:f.k.filter(r=>r.test(text)).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,2).map(x=>x.f);}
+function faqGo(i){const f=FAQ[i];if(!f||!f.go)return;closeModal();setTimeout(()=>{try{new Function(f.go[2])();}catch(e){}},250);}
 function openChat(){
   openModal(`<div class="bar"><h2>${ic('chat')} ${L('Umesh ට message','Message Umesh')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div>
-    <div class="chat" id="chatBox"><div class="bub them">${L('ආයුබෝවන්! 👋 App එකේ වෙනස්කම් අවශ්‍ය නම් මෙතනින් එවන්න. දැනගන්න දේවල් තියෙනවා නම් message කරන්න.','Hello! 👋 Need a change in the app? Send it here. Questions are welcome too.')}</div></div>
+    <div class="chat" id="chatBox"><div class="bub them">${L('ආයුබෝවන්! 👋 App එකේ වෙනස්කම් අවශ්‍ය නම් මෙතනින් එවන්න. App එක පාවිච්චි කරන හැටි ගැන ඇහුවොත් මම ඉක්මනින් උත්තර දෙන්නම්.','Hello! 👋 Need a change in the app? Send it here. Ask how to use the app and I will answer right away.')}</div></div>
     <input id="chName" placeholder="${L('නම','Name')}" style="margin:8px 0 6px"><input id="chContact" placeholder="${L('Phone / email (optional)','Phone / email (optional)')}" style="margin:0 0 6px">
     <div class="row"><textarea id="chText" style="min-height:52px;height:52px;white-space:pre-wrap;font-family:inherit;font-size:16px" placeholder="${L('Message එක…','Your message…')}"></textarea>
       <button class="btn" style="height:52px" onclick="sendChat()" aria-label="Send">${ic('chev')}</button></div>`);
@@ -1752,14 +1943,59 @@ async function sendChat(){
   const box=$('chatBox');box.insertAdjacentHTML('beforeend',`<div class="bub me">${esc(text)}</div>`);$('chText').value='';
   const typing=()=>{box.insertAdjacentHTML('beforeend','<div class="bub them typing">…</div>');box.scrollTop=box.scrollHeight;};
   const say=t=>{const ty=box.querySelector('.typing');if(ty)ty.remove();box.insertAdjacentHTML('beforeend',`<div class="bub them">${t}</div>`);box.scrollTop=box.scrollHeight;};
+  const hits=faqFind(text);
   typing();
-  try{await post('/message',{type:'message',name:$('chName').value,contact:$('chContact').value,text});
-    setTimeout(()=>{say(L('ස්තූතියි! ✅ ඔයාගේ message එක Umesh ට ලැබුණා. ඉක්මනින්ම සම්බන්ධ කරගන්නම්.','Thanks! ✅ Umesh got your message and will get back to you soon.'));
-      const hits=FAQ.filter(f=>f.k.test(text)).slice(0,2);
-      hits.forEach((f,i)=>setTimeout(()=>{typing();setTimeout(()=>say('💡 '+esc(L(f.si,f.en))),600);},700+i*1300));
-    },500);}
-  catch(e){say(L('යවන්න බැරි වුණා: ','Could not send: ')+esc(e.message));}
+  let sent=true;try{await post('/message',{type:'message',name:$('chName').value,contact:$('chContact').value,text});}catch(e){sent=false;}
+  setTimeout(()=>{
+    // first the app answers (works offline too), then the note that Umesh got it
+    hits.forEach((f,i)=>setTimeout(()=>{if(i)typing();setTimeout(()=>say('💡 '+esc(L(f.si,f.en))+(f.go?`<br><button class="btn sm" style="margin-top:8px" onclick="faqGo(${FAQ.indexOf(f)})">${ic('chev')}${esc(L(f.go[0],f.go[1]))}</button>`:'')),i?600:0);},i*1300));
+    setTimeout(()=>{typing();setTimeout(()=>say(sent?(hits.length?L('ඔයාගේ message එක Umesh ටත් ලැබුණා ✅ තව උදව් ඕන නම් ඉක්මනින් සම්බන්ධ කරගන්නම්.','Umesh got your message too ✅ He will get back to you if you need more help.'):L('ස්තූතියි! ✅ ඔයාගේ message එක Umesh ට ලැබුණා. ඉක්මනින්ම සම්බන්ධ කරගන්නම්.','Thanks! ✅ Umesh got your message and will get back to you soon.')):L('Message එක යවන්න බැරි වුණා (internet නැහැ වගේ). Internet ආවම ආයේ යවන්න.','Could not send the message (no internet?). Send it again when you are online.')),600);},hits.length*1300+300);
+  },500);
 }
+
+/* ================= Clean an imported sheet: keep only the song (title, intro, chords, words) ================= */
+const JUNK=/https?:\/\/|www\.|\.(com|lk|net|org|in)\b|@\w+\.|page\s*\d+\s*(of|\/)\s*\d+|^\s*\d+\s*(\/\s*\d+)?\s*$|©|\(c\)\s*\d{4}|copyright|all rights|printed (from|by)|chordslanka|ultimate[- ]?guitar|e-?chords|tabs?\s*by|transcribed by|submitted by|whatsapp|facebook|youtube|subscribe|follow us|download|advert|click here|tel\s*[:.]|\b0\d{2}[\s-]?\d{3}[\s-]?\d{4}\b/i;
+const SECTION=/^\s*[\[(]?\s*(intro|interlude|outro|ending|end|solo|music|instrumental|riff|chorus|verse\s*\d*|bridge|pre[- ]?chorus|refrain|coda|tag|හැඳින්වීම|සංගීතය|අන්තර් වාදනය)\s*[\])]?\s*[:.\-–=]*\s*/i;
+function cleanSheet(text,title){
+  let lines=text.replace(/\r\n?/g,'\n').split('\n').map(l=>l.replace(/\s+$/,''));
+  const tl=(title||'').trim().toLowerCase();
+  lines=lines.filter(l=>!(l.trim()&&JUNK.test(l)&&!isChordLine(l))&&!(tl&&l.trim().toLowerCase()===tl));
+  // "Intro C G Am" / "[Intro] C G" / "Music - C G" → "Intro: C G Am" so it shows as a chords line
+  lines=lines.map(l=>{const m=l.match(SECTION);if(!m)return l;const rest=l.slice(m[0].length);
+    if(rest.trim()&&isChordLine(rest)){const name=m[1].trim();return name[0].toUpperCase()+name.slice(1).toLowerCase()+': '+rest.trim().replace(/\s{2,}/g,m=>m);}
+    if(!rest.trim())return m[1][0].toUpperCase()+m[1].slice(1).toLowerCase()+':';return l;});
+  const ci=lines.map((l,i)=>isChordLine(l)?i:-1).filter(i=>i>=0);
+  if(!ci.length)return lines.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  // start: first chord line (or the section name just above it); drop header lines (artist, key, capo…) above
+  let start=ci[0];if(start>0&&/:$/.test(lines[start-1].trim()))start--;
+  // end: last chord line + the words under it (+ a few short lines of words that follow)
+  let end=ci[ci.length-1];if(end+1<lines.length&&lines[end+1].trim())end++;
+  let extra=0;while(end+1<lines.length&&lines[end+1].trim()&&lines[end+1].trim().length<90&&extra<4){end++;extra++;}
+  return lines.slice(start,end+1).join('\n').replace(/\n{3,}/g,'\n\n').replace(/^\n+|\s+$/g,'');
+}
+// guess the song name: a big line at the top (PDF) or the first short line that is not chords
+function guessTitle(text){const l=text.split('\n').map(x=>x.trim()).find(x=>x&&!isChordLine(x)&&!JUNK.test(x)&&!SECTION.test(x)&&x.length<60);return l||'';}
+// after a link / PDF / photo is read: open it in the editor, ready to fix and Save
+function openImported(title,text,url){
+  if(!text.trim()){toast(L('Chords හොයාගන්න බැරි වුණා','No chords found'));return;}
+  preview={id:'preview',title:(title||'Song').slice(0,80),url:url||'',text,tr:0,fromImport:true};
+  startDragEdit('preview','new');
+  toast(L('කියෙව්වා ✓ — බලලා හදන්න ඕන දේ හදලා Save කරන්න','Read ✓ — check it, fix anything, then Save'));
+}
+async function importLink(){
+  let u=($('impUrl').value||'').trim();if(!u){toast(L('Link එක paste කරන්න','Paste the link'));$('impUrl').focus();return;}
+  if(!/^https?:\/\//i.test(u))u='https://'+u;
+  showOverlay(L('Page එකෙන් chords හොයනවා…','Finding the chords on the page…'));
+  try{
+    const m=u.match(/song_id=(\d+)/);
+    const d=m&&isCL(u)?await api('/song?id='+m[1]):await api('/gsong?url='+encodeURIComponent(u));
+    const raw=extractSheet(d);
+    const title=(d.title||'').replace(/\s*[-|–]\s*[^-|–]*$/,'').replace(/\s+chords?\s*$/i,'').trim()||guessTitle(raw);
+    openImported(title,cleanSheet(raw,title),u);
+  }catch(e){toast(L('බැරි වුණා: ','Failed: ')+e.message);}
+  finally{hideOverlay();}
+}
+async function pasteLink(){try{const t=await navigator.clipboard.readText();if(t){$('impUrl').value=t.trim();importLink();}}catch(e){$('impUrl').focus();toast(L('Box එක ඔබාගෙන ඉඳලා Paste කරන්න','Hold the box and choose Paste'));}}
 
 /* ================= Read a chord sheet from a screenshot or PDF ================= */
 function loadLib(src){return new Promise((ok,bad)=>{if(document.querySelector(`script[src="${src}"]`)){ok();return;}const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=()=>bad(new Error(L('Internet එක්ක ආයේ try කරන්න','Try again with internet')));document.head.appendChild(sc);});}
@@ -1775,6 +2011,10 @@ function rebuildSheet(words){
   for(const w of words){const ln=lines[lines.length-1];if(ln&&Math.abs(w.yc-ln.y)<hMed*.55){ln.w.push(w);ln.y=(ln.y*(ln.w.length-1)+w.yc)/ln.w.length;}else lines.push({y:w.yc,w:[w]});}
   const gaps=[];for(let i=1;i<lines.length;i++)gaps.push(lines[i].y-lines[i-1].y);
   const gs=gaps.slice().sort((a,b)=>a-b),gMed=gs[gs.length>>1]||hMed*1.5;
+  // song name: clearly bigger letters in the first lines
+  rebuildSheet.title='';
+  for(const ln of lines.slice(0,6)){const lh=ln.w.map(w=>w.h).sort((a,b)=>a-b)[ln.w.length>>1],t=ln.w.sort((a,b)=>a.x0-b.x0).map(w=>w.text).join(' ');
+    if(lh>hMed*1.25&&!isChordLine(t)&&t.length<70){rebuildSheet.title=t.trim();break;}}
   const out=[];
   lines.forEach((ln,i)=>{
     if(i&&lines[i].y-lines[i-1].y>gMed*1.7)out.push('');
@@ -1814,10 +2054,9 @@ async function importSheet(inp){
       words=(data.words||[]).filter(w=>w.confidence>20).map(w=>({text:w.text,x0:w.bbox.x0,x1:w.bbox.x1,y0:w.bbox.y0,y1:w.bbox.y1}));
       if(!words.length)throw new Error(L('අකුරු කියවන්න බැරි වුණා. පැහැදිලි screenshot එකක් දාන්න.','Could not read any text. Use a clearer screenshot.'));
     }
-    const text=rebuildSheet(words);
-    $('eText').value=text;
-    if(!$('eTitle').value.trim())$('eTitle').value=(f.name||'').replace(/\.[a-z0-9]+$/i,'').replace(/[_-]+/g,' ').slice(0,60);
-    toast(L('කියෙව්වා ✓ — chords තැන් බලලා Save කරන්න. පස්සේ Edit එකෙන් හදන්නත් පුළුවන්.','Done ✓ — check the chords, then Save. You can fix positions later with Edit.'));
+    const raw=rebuildSheet(words);
+    const title=($('eTitle')&&$('eTitle').value.trim())||rebuildSheet.title||guessTitle(raw)||(f.name||'').replace(/\.[a-z0-9]+$/i,'').replace(/[_-]+/g,' ').slice(0,60);
+    hideOverlay();openImported(title,cleanSheet(raw,title),'');
   }catch(e){toast(L('බැරි වුණා: ','Failed: ')+e.message);}
   finally{hideOverlay();}
 }
@@ -2015,81 +2254,142 @@ async function checkUpdate(){
     else box.innerHTML=`<p class="muted" style="margin:0 4px 12px">${L('ඔයා ළඟ තියෙන්නේ අලුත්ම version එක ✓','You have the latest version ✓')} (${APP_VERSION})</p>`;}
   catch(e){box.innerHTML=`<p class="muted" style="margin:0 4px 12px">${L('Internet නැහැ — පස්සේ බලන්න','No internet — try later')}</p>`;}
 }
+// the opening loading screen, shown again while the app updates
+const SPLASH_HTML=(()=>{const e=document.getElementById('splash');return e?e.outerHTML:'';})();
+function showSplash(text){if(!SPLASH_HTML||document.getElementById('splash'))return;document.body.insertAdjacentHTML('beforeend',SPLASH_HTML);const t=document.querySelector('#splash .tag');if(t)t.textContent=text||'';}
 async function doUpdate(){
+  try{closeModal();}catch(e){}showSplash(L('Update වෙනවා…','Updating…'));busy(true);
   try{const r=navigator.serviceWorker?await navigator.serviceWorker.getRegistration():null;if(r)await r.update();const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}catch(e){}
   location.replace(location.pathname+'?v='+Date.now());
 }
 
 /* ================= Guitar tuner (works offline) ================= */
-const STRINGS=[['E2',82.41],['A2',110.00],['D3',146.83],['G3',196.00],['B3',246.94],['E4',329.63]];
-let tn={on:false,ctx:null,stream:null,an:null,buf:null,raf:null,hist:[],last:0};
-function buildTuner(){$('tStrings').innerHTML=STRINGS.map(([n],i)=>`<div data-i="${i}"><b>${n[0]}</b><small>${6-i}</small></div>`).join('');}
+// Equal temperament, A4 = 440 Hz (can be changed). Notes as MIDI numbers, string 6 (low) → string 1 (high).
+// Standard: E2 82.41 · A2 110.00 · D3 146.83 · G3 196.00 · B3 246.94 · E4 329.63 Hz
+const TUNINGS=[
+ {id:'std',si:'Standard',en:'Standard',m:[40,45,50,55,59,64]},
+ {id:'half',si:'½ Step down',en:'½ Step down',m:[39,44,49,54,58,63]},
+ {id:'dropd',si:'Drop D',en:'Drop D',m:[38,45,50,55,59,64]},
+ {id:'openg',si:'Open G',en:'Open G',m:[38,43,50,55,59,62]},
+ {id:'dadgad',si:'DADGAD',en:'DADGAD',m:[38,45,50,55,57,62]}
+];
+let tn={on:false,ctx:null,stream:null,an:null,buf:null,raf:null,hist:[],last:0,hold:0,cs:0,lock:-1,tuning:load('cb_tuning','std'),a4:load('cb_a4',440),okSince:0};
+const tFreq=m=>tn.a4*Math.pow(2,(m-69)/12);
+const tName=m=>{const n=SH[((m%12)+12)%12];return n.replace('#','♯');};
+const curTuning=()=>TUNINGS.find(t=>t.id===tn.tuning)||TUNINGS[0];
+function buildTuner(){
+  $('tTunings').innerHTML=TUNINGS.map(t=>`<button class="${t.id===tn.tuning?'on':''}" onclick="setTuning('${t.id}')">${L(t.si,t.en)}</button>`).join('');
+  const T=curTuning().m;
+  // headstock 3 + 3: left D A E (strings 4 5 6), right G B E (strings 3 2 1), top to bottom
+  const peg=i=>`<button class="peg" data-i="${i}" onclick="lockString(${i})"><b>${tName(T[i])}</b><small>${6-i}</small></button>`;
+  $('tStrings').innerHTML=`<div class="pcol">${peg(2)}${peg(1)}${peg(0)}</div>
+    <svg class="hs" viewBox="0 0 120 190" aria-hidden="true">
+      <defs><linearGradient id="hsW" x1="0" x2="1"><stop offset="0" stop-color="#2a2016"/><stop offset=".5" stop-color="#3a2c1c"/><stop offset="1" stop-color="#2a2016"/></linearGradient></defs>
+      <path d="M22 8Q60 -4 98 8L104 150Q60 158 16 150Z" fill="url(#hsW)" stroke="rgba(240,185,11,.5)" stroke-width="1.5"/>
+      <rect x="30" y="150" width="60" height="7" rx="2" fill="#E9E2CF"/><rect x="34" y="157" width="52" height="33" fill="#120f0a"/>
+      ${[0,1,2,3,4,5].map(i=>{const left=i<3,row=left?2-i:i-3,py=40+row*42,px=left?30:90,sx=37+i*9.2;
+        return `<line class="hstr" data-i="${i}" x1="${sx}" y1="190" x2="${sx}" y2="152"/><line class="hstr" data-i="${i}" x1="${sx}" y1="152" x2="${px}" y2="${py}"/><circle cx="${px}" cy="${py}" r="6" fill="#C9A227" stroke="#5a4510"/>`;}).join('')}
+      <text x="60" y="26" text-anchor="middle" font-size="9" font-weight="800" fill="#F0B90B" letter-spacing="1">CHORDBOOK</text>
+    </svg>
+    <div class="pcol">${peg(3)}${peg(4)}${peg(5)}</div>`;
+  // dial ticks every 5 cents, numbers every 25
+  let g='';for(let c=-50;c<=50;c+=5){const a=(c*1.8-90)*Math.PI/180,big=c%25===0,r1=big?104:110,r2=120;
+    g+=`<line x1="${150+r1*Math.cos(a)}" y1="${160+r1*Math.sin(a)}" x2="${150+r2*Math.cos(a)}" y2="${160+r2*Math.sin(a)}" stroke="${c===0?'#0ECB81':'rgba(255,255,255,'+(big?.55:.25)+')'}" stroke-width="${c===0?3:big?2:1.2}"/>`;
+    if(big)g+=`<text x="${150+90*Math.cos(a)}" y="${160+90*Math.sin(a)+4}" text-anchor="middle" font-size="10" fill="#848E9C">${c>0?'+'+c:c}</text>`;}
+  $('tTicks').innerHTML=g;
+  $('tA4').textContent=tn.a4+' Hz';$('tAuto').classList.toggle('on',tn.lock<0);
+  document.querySelectorAll('#tStrings .peg').forEach(d=>d.classList.toggle('lock',+d.dataset.i===tn.lock));
+  $('tHelp').textContent=L('Phone එක guitar එකට ළඟින් තියාගෙන එක string එකක් ගහන්න. Peg එකක් ඔබුවාම ඒ string එකට lock වෙලා හරි සද්දේ ඇහෙනවා. Internet නැතුවත් වැඩ.','Hold the phone near the guitar and play one string. Tap a peg to lock to that string and hear its note. Works offline.');
+}
+function setTuning(id){tn.tuning=id;save('cb_tuning',id);tn.lock=-1;buildTuner();}
+function setA4(d){tn.a4=Math.max(430,Math.min(450,tn.a4+d));save('cb_a4',tn.a4);buildTuner();}
+function lockString(i){tn.lock=(i===tn.lock||i<0)?-1:i;buildTuner();if(tn.lock>=0)playRef(tn.lock);}
+// reference note: a short plucked-string sound
+function playRef(i){
+  try{const ctx=tn.ctx&&tn.ctx.state!=='closed'?tn.ctx:(tn.refCtx||(tn.refCtx=new (window.AudioContext||window.webkitAudioContext)()));ctx.resume&&ctx.resume();
+    const f=tFreq(curTuning().m[i]),t=ctx.currentTime,out=ctx.createGain();out.gain.setValueAtTime(0.0001,t);out.gain.exponentialRampToValueAtTime(0.35,t+0.01);out.gain.exponentialRampToValueAtTime(0.0001,t+2.2);
+    const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(f*8,t);lp.frequency.exponentialRampToValueAtTime(f*2,t+1.5);
+    [[1,'triangle',1],[2,'sine',.35],[3,'sine',.15]].forEach(([h,type,v])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f*h;g.gain.value=v;o.connect(g);g.connect(lp);o.start(t);o.stop(t+2.3);});
+    lp.connect(out);if(!tn.on)out.connect(ctx.destination);else{const d=ctx.destination;out.connect(d);}
+  }catch(e){}
+}
 async function toggleTuner(){tn.on?stopTuner():startTuner();}
 async function startTuner(){
-  try{
-    tn.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-  }catch(e){toast(L('Microphone එකට අවසර දෙන්න (Settings → Safari → Microphone)','Allow the microphone (Settings → Safari → Microphone)'));return;}
+  try{tn.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});}
+  catch(e){toast(L('Microphone එකට අවසර දෙන්න (Settings → Safari → Microphone)','Allow the microphone (Settings → Safari → Microphone)'));return;}
   tn.ctx=new (window.AudioContext||window.webkitAudioContext)();await tn.ctx.resume();
   const src=tn.ctx.createMediaStreamSource(tn.stream);
-  tn.an=tn.ctx.createAnalyser();tn.an.fftSize=4096;tn.an.smoothingTimeConstant=0;
+  // keep only the guitar range: cut rumble below 60 Hz and hiss above 1.4 kHz
+  const hp=tn.ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=60;hp.Q.value=.7;
+  const lp=tn.ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;lp.Q.value=.7;
   const boost=tn.ctx.createGain();boost.gain.value=3; // quiet phone mics
-  src.connect(boost);boost.connect(tn.an);
-  tn.buf=new Float32Array(tn.an.fftSize);tn.on=true;tn.hist=[];
-  $('tBtn').innerHTML=ic('pause')+'<span>'+L('Stop','Stop')+'</span>';$('tBtn').classList.add('sec');
+  tn.an=tn.ctx.createAnalyser();tn.an.fftSize=4096;tn.an.smoothingTimeConstant=0;
+  src.connect(hp);hp.connect(lp);lp.connect(boost);boost.connect(tn.an);
+  tn.buf=new Float32Array(tn.an.fftSize);tn.on=true;tn.hist=[];tn.cs=0;
+  $('tBtn').innerHTML=ic('pause')+'<span>'+L('Stop','Stop')+'</span>';$('tBtn').classList.add('sec');$('tun').classList.add('live');
   $('tFreq').textContent=L('String එකක් ගහන්න…','Play a string…');
   tunerLoop();
 }
 function stopTuner(){
   tn.on=false;cancelAnimationFrame(tn.raf);
   try{tn.stream&&tn.stream.getTracks().forEach(t=>t.stop());tn.ctx&&tn.ctx.close();}catch(e){}
-  if($('tBtn')){$('tBtn').innerHTML=ic('play')+'<span>Start</span>';$('tBtn').classList.remove('sec');}
+  if($('tBtn')){$('tBtn').innerHTML=ic('play')+'<span>Start</span>';$('tBtn').classList.remove('sec');$('tun').classList.remove('live','ok');}
 }
-// YIN pitch detection: accurate for guitar strings (60–1000 Hz)
+// YIN pitch detection (de Cheveigné & Kawahara 2002) — accurate for guitar strings (60–1000 Hz)
 function yin(buf,sr){
   const W=Math.min(2048,buf.length>>1),tMin=Math.floor(sr/1000),tMax=Math.min(W-1,Math.ceil(sr/60));
   let rms=0;for(let i=0;i<W*2&&i<buf.length;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/Math.min(buf.length,W*2));
-  if(rms<0.0035)return{f:0,rms};
+  if(rms<0.003)return{f:0,rms};
   const d=new Float32Array(tMax+1);
   for(let t=1;t<=tMax;t++){let s=0;for(let i=0;i<W;i++){const x=buf[i]-buf[i+t];s+=x*x;}d[t]=s;}
   let run=0;const c=new Float32Array(tMax+1);c[0]=1;
   for(let t=1;t<=tMax;t++){run+=d[t];c[t]=run?d[t]*t/run:1;}
   let tau=-1;
-  for(let t=Math.max(2,tMin);t<tMax;t++){if(c[t]<0.15){while(t+1<tMax&&c[t+1]<c[t])t++;tau=t;break;}}
+  for(let t=Math.max(2,tMin);t<tMax;t++){if(c[t]<0.12){while(t+1<tMax&&c[t+1]<c[t])t++;tau=t;break;}}
   if(tau<0){let mn=1,mt=-1;for(let t=Math.max(2,tMin);t<tMax;t++)if(c[t]<mn){mn=c[t];mt=t;}if(mn<0.3)tau=mt;else return{f:0,rms};}
   const a=c[tau-1],b=c[tau],e=c[tau+1]||b,den=a+e-2*b;
   const better=den?tau+(a-e)/(2*den):tau;
-  return{f:sr/better,rms};
+  return{f:sr/better,rms,q:1-b};
 }
 function tunerLoop(){
   if(!tn.on)return;
   tn.raf=requestAnimationFrame(tunerLoop);
-  const now=performance.now();if(now-tn.last<28)return;tn.last=now;
+  const now=performance.now();if(now-tn.last<30)return;tn.last=now;
   tn.an.getFloatTimeDomainData(tn.buf);
   const {f}=yin(tn.buf,tn.ctx.sampleRate);
-  if(!f||f<60||f>1000){if(tn.hist.length&&now-tn.hold>1500){tn.hist=[];$('tState').textContent='';}return;}
+  if(!f||f<55||f>1100){if(tn.hist.length&&now-tn.hold>1600){tn.hist=[];$('tState').textContent='';$('tun').classList.remove('ok');}return;}
   // a new pluck far from the last note: start fresh so it shows at once
-  if(tn.hist.length&&Math.abs(1200*Math.log2(f/tn.hist[tn.hist.length-1]))>80)tn.hist=[];
+  if(tn.hist.length&&Math.abs(1200*Math.log2(f/tn.hist[tn.hist.length-1]))>80){tn.hist=[];tn.cs=null;}
   tn.hold=now;
-  tn.hist.push(f);if(tn.hist.length>5)tn.hist.shift();
+  tn.hist.push(f);if(tn.hist.length>7)tn.hist.shift();
   const sorted=[...tn.hist].sort((a,b)=>a-b),fm=sorted[sorted.length>>1];
-  showPitch(fm);
+  showPitch(fm,now);
 }
-function showPitch(f){
-  const midi=69+12*Math.log2(f/440),n=Math.round(midi),cents=Math.round((midi-n)*100);
-  const name=SH[mod(n)],oct=Math.floor(n/12)-1;
-  // nearest guitar string
-  let si=0,best=1e9;STRINGS.forEach(([_,sf],i)=>{const d=Math.abs(1200*Math.log2(f/sf));if(d<best){best=d;si=i;}});
-  const sc=Math.round(1200*Math.log2(f/STRINGS[si][1]));
-  $('tNote').innerHTML=`${name}<small>${oct}</small>`;
-  $('tFreq').textContent=f.toFixed(1)+' Hz · '+L('String ','String ')+(6-si)+' ('+STRINGS[si][0]+')';
-  const c=Math.max(-50,Math.min(50,best<60?sc:cents));
-  $('tNeedle').style.transform=`translateX(-50%) rotate(${c*0.9}deg)`;
-  $('tCents').textContent=(c>0?'+':'')+c+' cents';
-  const ok=Math.abs(c)<=4;
-  $('tNote').classList.toggle('ok',ok);$('tNeedle').classList.toggle('ok',ok);
-  $('tState').textContent=ok?L('✓ හරි — tune වෙලා','✓ In tune'):c<0?L('↑ ටිකක් tight කරන්න (low)','↑ Tighten a little (flat)'):L('↓ ටිකක් loose කරන්න (high)','↓ Loosen a little (sharp)');
-  $('tState').className='tstate '+(ok?'ok':'warn');
-  document.querySelectorAll('#tStrings div').forEach(d=>d.classList.toggle('on',+d.dataset.i===si));
+function showPitch(f,now){
+  const T=curTuning().m;
+  const midi=69+12*Math.log2(f/tn.a4),n=Math.round(midi);
+  // which string: the locked one, or the nearest in this tuning
+  let si=tn.lock,best=1e9;
+  if(si<0){T.forEach((m,i)=>{const d=Math.abs(1200*Math.log2(f/tFreq(m)));if(d<best){best=d;si=i;}});}
+  else best=Math.abs(1200*Math.log2(f/tFreq(T[si])));
+  // far from every string (e.g. a fretted note): show the plain note and its cents
+  const useStr=best<150,target=useStr?T[si]:n;
+  const raw=1200*Math.log2(f/tFreq(target));
+  tn.cs=tn.cs==null?raw:tn.cs*0.55+raw*0.45; // steady needle
+  const c=Math.max(-50,Math.min(50,tn.cs)),cr=Math.round(tn.cs);
+  $('tNote').innerHTML=`${tName(target)}<small>${Math.floor(target/12)-1}</small>`;
+  $('tFreq').textContent=f.toFixed(1)+' Hz'+(useStr?' · '+L('String ','String ')+(6-si)+' → '+tFreq(T[si]).toFixed(2)+' Hz':'');
+  $('tNeedle').style.transform=`rotate(${c*1.8}deg)`;
+  $('tCents').textContent=(cr>0?'+':'')+cr+' cents';
+  const ok=Math.abs(tn.cs)<=3,near=Math.abs(tn.cs)<=10;
+  $('tun').classList.toggle('ok',ok);
+  $('tFlat').classList.toggle('on',!ok&&tn.cs<0);$('tSharp').classList.toggle('on',!ok&&tn.cs>0);
+  const far=Math.abs(raw)>50;
+  $('tState').textContent=ok?L('✓ හරි — tune වෙලා','✓ In tune'):tn.cs<0?(far?L('↑ ගොඩක් low — tight කරන්න','↑ Very flat — tighten'):near?L('↑ ටිකක් විතරක් tight කරන්න','↑ Tighten a tiny bit'):L('↑ Tight කරන්න (low)','↑ Tighten (flat)')):(far?L('↓ ගොඩක් high — loose කරන්න','↓ Very sharp — loosen'):near?L('↓ ටිකක් විතරක් loose කරන්න','↓ Loosen a tiny bit'):L('↓ Loose කරන්න (high)','↓ Loosen (sharp)'));
+  $('tState').className='tstate '+(ok?'ok':near?'near':'warn');
+  document.querySelectorAll('#tStrings .peg').forEach(d=>{const on=useStr&&+d.dataset.i===si;d.classList.toggle('on',on);d.classList.toggle('good',on&&ok);});
+  document.querySelectorAll('#tStrings .hstr').forEach(d=>d.classList.toggle('on',useStr&&+d.dataset.i===si));
+  if(ok&&useStr){if(!tn.okSince)tn.okSince=now;else if(now-tn.okSince>700&&tn.okBuzz!==si){tn.okBuzz=si;try{navigator.vibrate&&navigator.vibrate(40);}catch(e){}}}else{tn.okSince=0;if(!ok)tn.okBuzz=-1;}
 }
 
 /* ================= Set list: 6 folders x 50 buttons ================= */
@@ -2184,9 +2484,8 @@ const changeList=(log,v)=>{const c=log[v];if(!c)return'';const items=(lang==='en
 // after an update: tell people once what changed
 function whatsNew(){
   const seen=load('cb_seen_ver','');
-  const oldUser=!seen&&(songs.length||load('cb_use',0)>0);
   save('cb_seen_ver',APP_VERSION);
-  if(seen===APP_VERSION||(!seen&&!oldUser))return false;
+  if(!seen||seen===APP_VERSION)return false; // new install or already seen: nothing to say
   openModal(`<div style="text-align:center"><div class="glogo">${LOGO}</div>
       <h2 style="margin:4px 0 4px">${L('Update වුණා!','Updated!')} <span class="src" style="font-size:12px;vertical-align:middle">${APP_VERSION}</span></h2>
       <p class="muted" style="margin:0;font-size:14px">${L('අලුත් දේවල් කීපයක් එකතු වුණා.','A few new things were added.')}</p></div>
@@ -2215,7 +2514,7 @@ function showNews(){tab('about');setTimeout(()=>{const d=$('newsBox');if(d){d.op
 // a glass box lists what is new, with "Update now". After the update the "Update වුණා!" box shows.
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
 // iPhone only: the Home Screen picture cannot change by itself (Apple), so say how to get the new one
-const iosIconNote=()=>isIOS?`<div class="card" style="margin:10px 0 0;padding:10px 12px;font-size:13px;text-align:left">
+const iosIconNote=()=>isIOS?`<div class="card gold-edge" style="margin:0 0 12px;padding:12px 14px;font-size:13px;text-align:left">
   <b>${ic('info')} ${L('iPhone එකේ Home Screen icon එක','iPhone Home Screen icon')}</b>
   <p class="muted" style="margin:4px 0 8px">${L('App එක ඇතුළේ ඔක්කොම update වෙනවා. Home Screen icon එක විතරක් Apple මාරු කරන්න දෙන්නේ නැහැ. අලුත් icon එක ඕන නම්: 1) Backup ගන්න 2) Home Screen එකෙන් app එක Delete කරන්න 3) Safari එකෙන් link එක open කරලා Share → Add to Home Screen 4) Backup එක Restore කරන්න.','Everything inside the app updates. Only the Home Screen icon cannot change (Apple). For the new icon: 1) Take a backup 2) Delete the app from the Home Screen 3) Open the link in Safari → Share → Add to Home Screen 4) Restore the backup.')}</p>
   <button class="btn sec sm" onclick="exportBackup()">${ic('up')}${L('Backup ගන්න','Take a backup')}</button></div>`:'';
@@ -2233,14 +2532,12 @@ async function autoUpdateCheck(){
     openModal(`<div style="text-align:center"><div class="glogo">${LOGO}</div>
         <h2 style="margin:4px 0 2px">${L('අලුත් version එකක් ආවා','A new version is here')} <span class="src" style="font-size:12px;vertical-align:middle">${esc(v)}</span></h2></div>
       <details class="updd" open><summary>${L('අලුත් දේවල් (විස්තර)','What is new (details)')}</summary>${changeList(log,v)||`<p class="muted">${L('පොඩි හදාගැනීම් කීපයක්.','A few small fixes.')}</p>`}</details>
-      ${isIOS?`<details class="updd"><summary>${ic('info')} ${L('iPhone Home Screen icon එක ගැන','About the iPhone Home Screen icon')}</summary>${iosIconNote()}</details>`:''}
+      
       <div class="row" style="margin-top:12px"><button class="btn sec sm" style="flex:1" onclick="save('cb_upd_later',{v:'${esc(v)}',at:Date.now()});closeModal()">${L('පස්සේ','Later')}</button>
         <button class="btn sm" style="flex:1.4" onclick="startUpdate('${esc(v)}')">${ic('down')}${L('Update now','Update now')}</button></div>${POWERED('sm')}`,'glass');
   }catch(e){}
 }
-function startUpdate(v){updBusy=true;
-  openModal(`<div style="text-align:center"><h2 style="margin:4px 0">${L('Update වෙනවා…','Updating…')} <span class="src" style="font-size:12px;vertical-align:middle">${esc(v)}</span></h2>${loaderHTML('')}</div>${POWERED('sm')}`,'glass');
-  setTimeout(doUpdate,700);}
+function startUpdate(v){updBusy=true;closeModal();showSplash(L('Update වෙනවා… ','Updating… ')+v);busy(true);setTimeout(doUpdate,1200);}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')autoUpdateCheck();});
 window.addEventListener('online',()=>autoUpdateCheck());
 setInterval(()=>{if(document.visibilityState==='visible')autoUpdateCheck();},30*60e3);
@@ -2390,7 +2687,7 @@ function init(){
   setupSearch();setupHeaders();buildTuner();
   renderChord();renderScale();renderKF();showList();netStatus();renderAbout();
   checkImportLink();
-  setTimeout(()=>{if(!$('modal').classList.contains('on')&&!whatsNew()&&!iconTip())welcomeReviews();},1700);
+  setTimeout(()=>{if(!$('modal').classList.contains('on')&&!whatsNew())welcomeReviews();},1700);
   if(navigator.onLine){pullSites();ownerBadge();setTimeout(autoUpdateCheck,1500);setTimeout(()=>pingServer(false),4000);}
   if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
