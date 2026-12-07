@@ -323,6 +323,7 @@ nav.tabs .ic{width:22px;height:22px}
 .modal.glass .sheet{max-width:300px;padding:18px 18px 16px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 45%,rgba(240,185,11,.06));-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);
   border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}
 .modal.glass h2{font-size:19px}
+.updd{margin-top:10px;max-height:38vh;overflow:auto;text-align:left}.updd summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:14px}.updd .news{margin:8px 0 0;font-size:13.5px}
 .glogo{width:46px;height:46px;margin:0 auto 6px}.glogo .logo{width:46px;height:46px;filter:drop-shadow(0 0 10px rgba(240,185,11,.5))}
 .imp{margin-bottom:14px}.chk{display:flex;align-items:center;gap:8px;color:var(--text);font-size:14px;margin:0 0 8px}.chk input{width:20px;height:20px;accent-color:#F0B90B}
 .btn.wa{background:linear-gradient(180deg,#2ee07a,#1fb35e);color:#06210f;box-shadow:0 6px 18px -8px rgba(37,211,102,.7);margin-top:12px}
@@ -603,7 +604,7 @@ nav.tabs .ic{width:22px;height:22px}
 <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importBackup(this)">
 
 <script type="application/json" id="changelog">
-{"v19":{"si":["Home Screen එකේ app එක (iPhone / Android) අලුත් version එකට තනියම update වෙනවා","Update වෙද්දී “Update වෙනවා…” box එක, ඊට පස්සේ “Update වුණා!” box එක"],"en":["Home Screen apps (iPhone / Android) update to the new version by themselves","Shows “Updating…” then “Updated!” when a new version arrives"]},
+{"v19":{"si":["අලුත් version එකක් ආවම අලුත් දේවල් පෙන්නලා “Update now” බොත්තම එනවා — Home Screen app එකත් update වෙනවා","iPhone එකේ Home Screen icon එක අලුත් කරගන්න හැටි About එකේ"],"en":["When a new version arrives, a box lists what is new with an “Update now” button — Home Screen apps update too","How to get the new Home Screen icon on iPhone, in About"]},
 "v18":{"si":["අලුත් app icon එක (කළු pick + රන් note)","Powered by JS Sound & Lighting, Angunakolapelessa — logo එකත් එක්ක","Loading screen එකේ JS Sound & Lighting logo එක"],"en":["New app icon (black pick + gold note)","Powered by JS Sound & Lighting, Angunakolapelessa — with the logo","JS Sound & Lighting logo on the loading screen"]},
 "v17":{"si":["පරණ Android phones වලත් app එක open වෙනවා","සින්දුවක් බලද්දී වම් කෙළවරෙන් ඇද්දාම set list අංක පටියක් එනවා","Screenshot / PDF එකකින් සින්දුවක් හදන්න පුළුවන්","අයිතිකාරයාට ආරක්ෂක අනතුරු ඇඟවීම්","Set list එකේ සින්දු තියෙන අංක රන්වන් පාටින්","Scroll ON / OFF lock බොත්තම","Umesh ට message කරන්න පුළුවන්","Internet නැත්නම් “No connection” කියලා පේනවා","අලුත් loading screen එක සහ icon එක"],
 "en":["Opens on older Android phones too","While viewing a song, swipe from the left edge for a strip of set-list numbers","Make a song from a screenshot / PDF","Security alerts for the owner","Set-list numbers with a song are gold","Scroll ON / OFF lock button","Message Umesh from the app","Shows “No connection” when offline","New loading screen and icon"]}}
@@ -1621,7 +1622,7 @@ function renderAbout(){
   </div>
   <div class="row" style="margin:0 0 12px"><button class="btn sec" style="flex:1" onclick="checkUpdate()">${ic('down')}${L('අලුත් update තියෙනවද බලන්න','Check for updates')}</button></div>
   <div id="updBox"></div>
-  <details class="card srcs" id="newsBox"><summary>${L('මේ version එකේ අලුත් දේවල්','What is new in this version')} (${APP_VERSION})</summary>${changeList(CHANGES,APP_VERSION)}</details>
+  <details class="card srcs" id="newsBox"><summary>${L('මේ version එකේ අලුත් දේවල්','What is new in this version')} (${APP_VERSION})</summary>${changeList(CHANGES,APP_VERSION)}${iosIconNote()}</details>
 
   <h3>${L('යාළුවෙක්ට SHARE කරන්න','SHARE WITH A FRIEND')}</h3>
   <div class="card"><p class="muted">${L('මේ link එකෙන් යාළුවන්ටත් ChordBook එක දාගන්න පුළුවන්.','Friends can install ChordBook from this link.')}</p>
@@ -2210,8 +2211,14 @@ function iconTip(){
 function showNews(){tab('about');setTimeout(()=>{const d=$('newsBox');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});}},250);}
 // quietly look for a newer version and offer it
 // Home Screen apps (iPhone & Android) keep running in the background and do not reload by themselves.
-// So every time the app opens or comes back to the screen we look for a newer version and switch to it at once.
-// After the reload the "Update වුණා!" glass box tells the person what changed.
+// So every time the app opens or comes back to the screen we look for a newer version and offer it:
+// a glass box lists what is new, with "Update now". After the update the "Update වුණා!" box shows.
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+// iPhone only: the Home Screen picture cannot change by itself (Apple), so say how to get the new one
+const iosIconNote=()=>isIOS?`<div class="card" style="margin:10px 0 0;padding:10px 12px;font-size:13px;text-align:left">
+  <b>${ic('info')} ${L('iPhone එකේ Home Screen icon එක','iPhone Home Screen icon')}</b>
+  <p class="muted" style="margin:4px 0 8px">${L('App එක ඇතුළේ ඔක්කොම update වෙනවා. Home Screen icon එක විතරක් Apple මාරු කරන්න දෙන්නේ නැහැ. අලුත් icon එක ඕන නම්: 1) Backup ගන්න 2) Home Screen එකෙන් app එක Delete කරන්න 3) Safari එකෙන් link එක open කරලා Share → Add to Home Screen 4) Backup එක Restore කරන්න.','Everything inside the app updates. Only the Home Screen icon cannot change (Apple). For the new icon: 1) Take a backup 2) Delete the app from the Home Screen 3) Open the link in Safari → Share → Add to Home Screen 4) Restore the backup.')}</p>
+  <button class="btn sec sm" onclick="exportBackup()">${ic('up')}${L('Backup ගන්න','Take a backup')}</button></div>`:'';
 let updBusy=false,updLast=0;
 async function autoUpdateCheck(){
   if(updBusy||!navigator.onLine||Date.now()-updLast<20000)return;updLast=Date.now();
@@ -2220,18 +2227,23 @@ async function autoUpdateCheck(){
     const t=await (await fetch('./index.html?u='+Date.now(),{cache:'no-store'})).text();const v=(t.match(/APP_VERSION='([^']+)'/)||[])[1];
     const num=x=>parseFloat(String(x).replace(/[^0-9.]/g,''))||0;
     if(!v||num(v)<=num(APP_VERSION))return; // only move forward, never back to an older copy
-    const tr=load('cb_upd_try',{});if(tr.v===v&&Date.now()-tr.at<3*60e3)return; // tried a moment ago: don't loop
-    save('cb_upd_try',{v,at:Date.now()});
-    // don't jump away while a song is auto-scrolling on stage; try again next time the app opens
-    if(autoRun){toast(L('අලුත් update එකක් ආවා ('+v+') — ඊළඟ පාර app එක open කරද්දී දාගන්නවා','Update '+v+' is ready — it installs next time you open the app'));return;}
-    updBusy=true;
-    openModal(`<div style="text-align:center"><h2 style="margin:4px 0">${L('Update වෙනවා…','Updating…')} <span class="src" style="font-size:12px;vertical-align:middle">${esc(v)}</span></h2>${loaderHTML('')}</div>${POWERED('sm')}`,'glass');
-    setTimeout(doUpdate,900);
+    if(autoRun||$('modal').classList.contains('on'))return; // not while a song auto-scrolls or a box is open; asks again next time
+    const later=load('cb_upd_later',{});if(later.v===v&&Date.now()-later.at<3*3600e3)return; // "Later" = ask again in 3 hours
+    let log={};try{log=JSON.parse((t.match(/<script type="application\/json" id="changelog">([\s\S]*?)<\/script>/)||[])[1]);}catch(e){}
+    openModal(`<div style="text-align:center"><div class="glogo">${LOGO}</div>
+        <h2 style="margin:4px 0 2px">${L('අලුත් version එකක් ආවා','A new version is here')} <span class="src" style="font-size:12px;vertical-align:middle">${esc(v)}</span></h2></div>
+      <details class="updd" open><summary>${L('අලුත් දේවල් (විස්තර)','What is new (details)')}</summary>${changeList(log,v)||`<p class="muted">${L('පොඩි හදාගැනීම් කීපයක්.','A few small fixes.')}</p>`}</details>
+      ${isIOS?`<details class="updd"><summary>${ic('info')} ${L('iPhone Home Screen icon එක ගැන','About the iPhone Home Screen icon')}</summary>${iosIconNote()}</details>`:''}
+      <div class="row" style="margin-top:12px"><button class="btn sec sm" style="flex:1" onclick="save('cb_upd_later',{v:'${esc(v)}',at:Date.now()});closeModal()">${L('පස්සේ','Later')}</button>
+        <button class="btn sm" style="flex:1.4" onclick="startUpdate('${esc(v)}')">${ic('down')}${L('Update now','Update now')}</button></div>${POWERED('sm')}`,'glass');
   }catch(e){}
 }
+function startUpdate(v){updBusy=true;
+  openModal(`<div style="text-align:center"><h2 style="margin:4px 0">${L('Update වෙනවා…','Updating…')} <span class="src" style="font-size:12px;vertical-align:middle">${esc(v)}</span></h2>${loaderHTML('')}</div>${POWERED('sm')}`,'glass');
+  setTimeout(doUpdate,700);}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')autoUpdateCheck();});
 window.addEventListener('online',()=>autoUpdateCheck());
-setInterval(()=>{if(document.visibilityState==='visible'&&!autoRun&&!$('modal').classList.contains('on'))autoUpdateCheck();},30*60e3);
+setInterval(()=>{if(document.visibilityState==='visible')autoUpdateCheck();},30*60e3);
 
 /* ================= Ask for a review after ~3 minutes ================= */
 let useSec=load('cb_use',0);
