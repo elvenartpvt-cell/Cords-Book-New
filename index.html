@@ -177,7 +177,8 @@ h2.stitle{margin:2px 0 8px;line-height:1.3}h2.stitle .src{font-size:12px;font-we
 .hint .ic{width:16px;height:16px;color:var(--gold)}
 
 /* dialogs */
-.modal{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20!important;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;z-index:10}
+html,body,*{touch-action:manipulation}
+.modal{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20!important;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:none;align-items:flex-end;justify-content:center;z-index:10}
 .modal.on{display:flex}
 .modal.center{align-items:center;padding:16px}
 .modal.center .sheet{border-radius:22px;border-bottom:1px solid var(--line);max-width:440px;animation:popIn .3s cubic-bezier(.2,.8,.2,1)}
@@ -230,10 +231,56 @@ body.busy.immersive nav.tabs{transform:none}
 body.immersive nav.tabs{transform:translateY(110%)}
 body.immersive #songsBody .tools{transform:translateY(calc(-100% - env(safe-area-inset-top,0px) - 4px));opacity:0;pointer-events:none}
 body.immersive .hint{opacity:.0;transition:opacity .4s}
+.playb{gap:5px}.playb small{font-size:11px;font-weight:800;background:rgba(0,0,0,.18);border-radius:6px;padding:0 5px;margin-left:2px}
+.playb.on{background:linear-gradient(180deg,#2B3139,#1E2329);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(240,185,11,.6)}
+.autofab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:6;width:58px;height:58px;border-radius:50%;border:0;display:grid;place-items:center;
+  background:linear-gradient(180deg,#FCD535,#F0B90B);color:#181A20;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 20px -4px var(--glow);opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .25s,transform .25s,bottom .35s}
+.autofab .ic{width:24px;height:24px}.autofab small{position:absolute;top:-4px;right:-4px;background:#181A20;color:var(--gold);font-size:11px;font-weight:800;border-radius:10px;padding:1px 6px;border:1px solid var(--gold)}
+.autofab.show{opacity:1;transform:none;pointer-events:auto}.autofab.on{background:#1E2329;color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 10px 26px rgba(0,0,0,.45)}
+body.immersive .autofab{bottom:calc(20px + env(safe-area-inset-bottom))}
+.speedpop{position:fixed;left:12px;right:12px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:15;max-width:420px;margin:0 auto;padding:12px 14px;border-radius:18px;
+  background:rgba(22,26,31,.97);border:1px solid rgba(240,185,11,.35);box-shadow:0 18px 50px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .25s,transform .25s}
+.speedpop.on{opacity:1;transform:none;pointer-events:auto}.speedpop input[type=range]{flex:1;accent-color:var(--gold);height:30px}
+.reg{position:relative;text-align:center}.reg h2{margin:2px 0 4px;font-size:22px;background:linear-gradient(90deg,#FFF6C8,#FCD535,#F0B90B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.reg label{text-align:left;display:block}.reg input{text-align:left}
+.regglow{position:absolute;left:50%;top:-40px;width:220px;height:160px;margin-left:-110px;background:radial-gradient(closest-side,rgba(240,185,11,.35),transparent);pointer-events:none;animation:breathe 3.2s ease-in-out infinite}
+.regperks{list-style:none;padding:0;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.regperks li{display:flex;align-items:center;gap:4px;font-size:12px;background:rgba(240,185,11,.1);border:1px solid rgba(240,185,11,.3);color:#FFE7A0;border-radius:20px;padding:4px 10px}.regperks .ic{width:13px;height:13px}
+.regerr{color:#ff8a9a;font-size:13px;min-height:18px;margin:6px 0 4px}
+.regnudge{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:16;max-width:440px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;border-radius:16px;
+  background:rgba(24,27,32,.97);border:1px solid rgba(240,185,11,.45);box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 24px -8px var(--glow);transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,.9,.2,1.2)}
+.regnudge.on{transform:none}.regnudge span{flex:1;display:flex;flex-direction:column;font-size:14px}.regnudge small{color:var(--muted);font-size:12px}.regnudge .x{background:none;border:0;color:var(--muted);width:30px;height:30px}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
+.paywall{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,6,8,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:auto}
+.paywall.on{display:flex}
+.paybox{position:relative;width:100%;max-width:400px;text-align:center;padding:22px 18px 18px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02) 45%,rgba(240,185,11,.08)),rgba(18,21,26,.98);border:1px solid rgba(240,185,11,.45);box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+.paybox h2{margin:2px 0 4px;font-size:22px}.ptag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#181A20;background:linear-gradient(180deg,#FCD535,#F0B90B);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.pprice{font-size:34px;font-weight:800;color:var(--gold);margin:4px 0 12px;display:flex;flex-direction:column;line-height:1.1}.pprice small{font-size:12px;color:var(--muted);font-weight:600}
+.psteps{display:flex;align-items:center;gap:8px;text-align:left;font-weight:700;font-size:14px;margin:12px 0 6px}.psteps b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#181A20;font-size:13px;flex:none}
+.pbank{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:4px 10px;text-align:left}
+.prow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.prow:last-child{border:0}.prow span{font-size:12px;color:var(--muted);min-width:80px}.prow b{flex:1;font-size:14px;word-break:break-all}
+.pcopy{background:none;border:0;color:var(--gold);width:30px;height:30px;display:grid;place-items:center;cursor:pointer}.pcopy .ic{width:16px;height:16px}
+.pcode{margin:10px 0 0;font-size:13px;color:var(--muted)}.pcode b{font-size:18px;letter-spacing:2px;color:#fff;background:#0F1216;border:1px dashed rgba(240,185,11,.5);border-radius:8px;padding:2px 10px;margin-left:4px}
+.pychk{display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:14px}.pychk label{display:flex;align-items:center;gap:8px;margin:0}.pychk input{width:20px;height:20px;accent-color:var(--gold)}
+.grant{font:inherit;font-size:12px;font-weight:700;border-radius:8px;padding:3px 9px;cursor:pointer;background:rgba(240,185,11,.12);border:1px solid rgba(240,185,11,.5);color:var(--gold)}.grant.paid{background:rgba(14,203,129,.14);border-color:rgba(14,203,129,.6);color:#0ECB81}
+.livecard{padding:14px}.lnum{font-size:30px;color:#0ECB81}.lpulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:#0ECB81;margin-right:8px;box-shadow:0 0 0 0 rgba(14,203,129,.7);animation:lpulse 1.6s infinite}
+@keyframes lpulse{0%{box-shadow:0 0 0 0 rgba(14,203,129,.7)}70%{box-shadow:0 0 0 12px rgba(14,203,129,0)}100%{box-shadow:0 0 0 0 rgba(14,203,129,0)}}
+.livemap{height:320px;border-radius:14px;overflow:hidden;margin:10px 0;background:#0F1216;border:1px solid var(--line)}
+.livemap .leaflet-container,.livemap{font:inherit}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#1E2329;color:#fff}.leaflet-control-attribution{background:rgba(0,0,0,.5)!important;color:#aaa!important}.leaflet-control-attribution a{color:#ddd!important}
+.lpin{position:relative;width:34px;height:34px;display:grid;place-items:center}.lpin i{position:absolute;inset:0;border-radius:50%;background:rgba(240,185,11,.35);animation:lping 1.8s ease-out infinite}
+.lpin b{position:relative;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF1B8,#F0B90B);color:#181A20;font-size:11px;display:grid;place-items:center;box-shadow:0 0 12px rgba(240,185,11,.9);border:2px solid #181A20}
+@keyframes lping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.8);opacity:0}}
+.livelist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}.livelist li{display:flex;align-items:center;gap:8px;background:var(--panel2);border-radius:10px;padding:7px 10px;font-size:13.5px}
+.livelist small{color:var(--muted);flex:1}.livelist i{font-style:normal;font-weight:800;color:var(--gold)}.ldot{width:8px;height:8px;border-radius:50%;background:#F0B90B;box-shadow:0 0 8px #F0B90B}
+.speedpop .x{background:none;border:0;color:var(--muted);width:30px;height:30px}
 main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 @media (orientation:landscape) and (max-height:500px){main{max-width:none}h2{font-size:19px;margin:4px 0 8px}.song{padding:12px 16px}}
 .hdr{display:flex;align-items:center;gap:8px}
 .brand{cursor:pointer}
+.thm{width:34px;height:34px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--gold);cursor:pointer;padding:0}.thm .ic{width:18px;height:18px}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.themes button{font:inherit;cursor:pointer;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff}
+.themes i{width:46px;height:46px;border-radius:50%;box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.35)}.themes button.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.tuhead h1{font-size:30px}
 .lgn{display:inline-flex;align-items:center;gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;color:var(--text);cursor:pointer}
 .lgn .ic{width:15px;height:15px;color:var(--gold)}.lgn.on{color:var(--gold);border-color:rgba(240,185,11,.5)}
 .lang{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:2px}
@@ -273,6 +320,42 @@ details.srcs summary{cursor:pointer;color:var(--gold);font-weight:600;padding:8p
 .tun .tcents{font-size:13px;font-weight:700;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums;display:block;max-width:none}
 .tun .tfreq{color:var(--muted);margin:4px 0 4px;font-size:13px;font-variant-numeric:tabular-nums}
 .tun .tstate{min-height:24px;margin:2px 0 10px;font-weight:800;font-size:15px}.tstate.ok{color:#0ECB81}.tstate.near{color:#FCD535}.tstate.warn{color:#F0B90B}
+.mt{text-align:center;padding:6px 4px 10px}
+.mbpm{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:6px}.mbpm b{display:block;font-size:66px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;color:#fff;letter-spacing:-1px}
+.mbpm span{font-size:15px;color:#e6e8eb}
+.mround{width:50px;height:50px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;display:grid;place-items:center;cursor:pointer}.mround .ic{width:22px;height:22px}.mround:active{border-color:var(--gold);color:var(--gold)}
+.mdial{position:relative;max-width:330px;margin:16px auto 0}.mdial svg{display:block;width:100%;height:auto;touch-action:none}
+.mticks line{stroke:rgba(255,255,255,.32);stroke-width:1.4}
+.mlab text{fill:#9aa3ad;font-size:13px}.mline{stroke:rgba(255,255,255,.18);stroke-width:2}
+.mknob{fill:rgba(11,14,17,.6);stroke:#FCD535;stroke-width:3;filter:drop-shadow(0 0 6px rgba(240,185,11,.6));cursor:grab}
+.mplay{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:76px;height:76px;border:0;background:none;color:#F0B90B;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.mplay .ic{width:58px;height:58px;filter:drop-shadow(0 0 10px rgba(240,185,11,.45))}.mplay.on{color:#FCD535}
+.mplay.beat{animation:mBeat .16s ease-out}
+@keyframes mBeat{0%{transform:translate(-50%,-50%) scale(1.12)}100%{transform:translate(-50%,-50%) scale(1)}}
+.mtap{position:absolute;left:50%;top:63%;transform:translate(-50%,-50%);background:none;border:0;color:#F0B90B;display:grid;place-items:center;cursor:pointer;width:56px;height:56px;border-radius:50%}
+.mtap .ic{width:34px;height:34px;stroke-width:1.6}.mtap:active{background:rgba(240,185,11,.15)}
+.mdots{display:flex;justify-content:center;gap:20px;margin:8px 0 26px;min-height:30px;align-items:center;flex-wrap:wrap}
+.mdots i{width:20px;height:20px;border-radius:50%;background:#8A93A0;transition:background .08s,transform .08s,box-shadow .08s}.mdots i.acc{width:27px;height:27px;background:#9AA3B0}.mdots i.acc2{width:23px;height:23px}
+.mdots i.hit{background:#FCD535;transform:scale(1.15);box-shadow:0 0 14px rgba(240,185,11,.9)}
+.msig{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:17px;color:#e6e8eb}
+.mpill{min-width:118px;height:48px;border-radius:26px;border:2px solid #fff;background:none;color:#fff;font:inherit;font-size:21px;font-weight:700;cursor:pointer}.mpill:active{border-color:var(--gold)}
+.bintro p{margin:0 0 8px;line-height:1.55}.bsteps{margin:0;padding-left:20px;line-height:1.55;font-size:14px}.bsteps li{margin:4px 0}
+.bchords{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.bch{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;transition:border-color .1s,box-shadow .1s}
+.bch b{font-size:22px;color:var(--gold)}.bch span{font-size:12.5px;color:#d7dce2}.bch i{font-style:normal;font-weight:800;color:#fff}.bch small{font-size:11.5px;color:var(--muted)}
+.bch.on,.bln.on{border-color:var(--gold);box-shadow:0 0 16px -4px var(--glow)}
+.bboard{padding:10px 10px 6px;margin-bottom:6px}.bboard svg{display:block;width:100%;height:auto;background:linear-gradient(180deg,#2a1a10,#3b2616);border-radius:8px}
+.bdot.r{fill:#FCD535}.bdot.f{fill:#e9ecef}.bdot.t{fill:#3aa0ff}.bdt{fill:#181A20}.bdt.t{fill:#fff}
+.bpats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.bpats button{font:inherit;text-align:left;cursor:pointer;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:#fff;display:flex;flex-direction:column;gap:2px}
+.bpats button small{color:var(--muted);font-size:11.5px}.bpats button.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(240,185,11,.18),rgba(240,185,11,.05))}.bpats button.on b{color:var(--gold)}
+.bplay{position:static;transform:none;width:58px;height:58px;flex:none}.bplay .ic{width:26px;height:26px}.bplay.beat{animation:none}
+.bgrid{display:flex;flex-direction:column;gap:6px}.bbar{display:flex;gap:4px}
+.bcell{flex:1;min-width:0;background:#14171C;border:1px solid var(--line);border-radius:10px;padding:6px 0;text-align:center;transition:background .06s,transform .06s}
+.bcell small{display:block;font-size:10px;color:var(--muted)}.bcell b{font-size:18px;color:var(--gold)}.bcell.rest b{color:#4a515b}
+.bcell.hit{background:rgba(240,185,11,.28);transform:scale(1.06);border-color:var(--gold)}
+.bnotes{display:flex;flex-direction:column;gap:5px}.bln{display:flex;gap:3px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:5px 8px;overflow-x:auto}
+.bln b{min-width:42px;color:var(--gold)}.bln span{flex:1;min-width:24px;text-align:center;font-size:13px;font-weight:700}
 .thead{display:grid;grid-template-columns:1fr 118px 1fr;align-items:center;gap:6px;max-width:330px;margin:0 auto 12px}
 .thead .hs{width:118px;height:auto;display:block}
 .hstr{stroke:#C8C2B0;stroke-width:1;opacity:.55;transition:stroke .15s,opacity .15s}.hstr.on{stroke:#FCD535;stroke-width:1.8;opacity:1;filter:drop-shadow(0 0 3px #FCD535)}
@@ -282,6 +365,21 @@ details.srcs summary{cursor:pointer;color:var(--gold);font-weight:600;padding:8p
 .peg.on{border-color:#F0B90B;color:#FCD535;box-shadow:0 0 18px -4px rgba(240,185,11,.8)}
 .peg.good{border-color:#0ECB81;color:#0ECB81;box-shadow:0 0 18px -4px rgba(14,203,129,.9)}
 .peg.lock{background:linear-gradient(180deg,rgba(240,185,11,.25),rgba(240,185,11,.08))}
+.trowtop{display:flex;align-items:center;gap:8px;margin-bottom:6px}.trowtop .tunings{flex:1;margin-bottom:0}
+.tunings.inst{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tunings.inst button{font-size:13px;padding:8px 6px;display:flex;align-items:center;justify-content:center;gap:4px}.tunings.inst .ic{width:15px;height:15px}
+.autosw{flex:none;display:flex;align-items:center;gap:6px;background:none;border:0;font:inherit;font-size:12px;font-weight:800;color:var(--muted);cursor:pointer;padding:0}
+.autosw i{width:40px;height:24px;border-radius:14px;background:#2B3139;position:relative;transition:background .2s}.autosw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.autosw.on{color:#fff}.autosw.on i{background:#0ECB81}.autosw.on i::after{transform:translateX(16px)}
+.seg.big button{padding:10px;font-size:14.5px;font-weight:700}.seg.big button.on{background:linear-gradient(180deg,#FCD535,#F0B90B);color:#181A20}
+.tuhead{display:flex;align-items:center;gap:8px;margin:2px 0 12px}.tuhead h1{margin:0}
+.jsb{position:relative;width:40px;flex:none;margin-left:4px;animation:jsBreathe 3.4s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(0,255,64,.45));transform-style:preserve-3d}
+.jsb img{display:block;width:100%;height:auto;border-radius:6px;transform:perspective(200px) rotateY(-14deg) rotateX(6deg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.jsb::after{content:"";position:absolute;inset:0;border-radius:9px;background:linear-gradient(135deg,rgba(255,255,255,.45),transparent 45%);transform:perspective(200px) rotateY(-14deg) rotateX(6deg);pointer-events:none}
+.jsn{position:absolute;right:-8px;top:-8px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:900;color:#0b0e11;background:linear-gradient(180deg,#7dff9b,#00e640);box-shadow:0 3px 8px rgba(0,0,0,.5),0 0 10px rgba(0,255,64,.7);animation:jsNote 1.6s ease-in-out infinite;transform-origin:50% 90%}
+.jsbt{display:flex;flex-direction:column;line-height:1.15;margin-left:8px}.jsbt small{font-size:8.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}.jsbt b{font-size:10.5px;color:#b7bdc6;font-weight:600}
+@keyframes jsBreathe{0%,100%{transform:scale(1);filter:drop-shadow(0 6px 10px rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(0,255,64,.3))}50%{transform:scale(1.07);filter:drop-shadow(0 8px 12px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(0,255,64,.75))}}
+@keyframes jsNote{0%,100%{transform:rotate(-12deg)}25%{transform:rotate(10deg) translateY(-1px)}50%{transform:rotate(-8deg)}75%{transform:rotate(8deg) translateY(-1px)}}
+@media (prefers-reduced-motion:reduce){.jsb,.jsn{animation:none}}
 .trow{margin:0 0 10px}
 .tref{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--muted)}.tref b{color:#fff;min-width:62px}
 .tref .btn.sm{min-height:30px;padding:2px 10px}#tAuto.on{color:#181A20;background:linear-gradient(180deg,#FCD535,#F0B90B);border-color:transparent}
@@ -360,11 +458,12 @@ nav.tabs .ic{width:22px;height:22px}
 .ustats div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
 .ustats b{display:block;font-size:26px;color:var(--gold)}.ustats span{font-size:12px;color:var(--muted)}
 /* small glass pop-up */
-.modal.glass{background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.modal.center:not(.glass) .sheet{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(240,185,11,.05)),rgba(20,24,30,.72);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,.14)}
-.modal.glass .sheet{max-width:320px;padding:18px 18px 16px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%,rgba(240,185,11,.06)),rgba(18,21,26,.92);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);
+.modal.glass{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.modal.center:not(.glass) .sheet{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(240,185,11,.05)),rgba(20,24,30,.95);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,.14)}
+.modal.glass .sheet{max-width:320px;padding:18px 18px 16px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%,rgba(240,185,11,.06)),rgba(18,21,26,.97);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);
   border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}
 .modal.glass h2{font-size:19px}
+.modal.glass .sheet{max-height:calc(100vh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto}
 .updd{margin-top:10px;max-height:38vh;overflow:auto;text-align:left}.updd summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:14px}.updd .news{margin:8px 0 0;font-size:13.5px}
 .glogo{width:46px;height:46px;margin:0 auto 6px}.glogo .logo{width:46px;height:46px;filter:drop-shadow(0 0 10px rgba(240,185,11,.5))}
 .imp{margin-bottom:14px}
@@ -502,6 +601,11 @@ nav.tabs .ic{width:22px;height:22px}
   <symbol id="i-shift" viewBox="0 0 24 24"><path d="M7 20V4M3 8l4-4 4 4M17 4v16M13 16l4 4 4-4"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></symbol>
   <symbol id="i-move" viewBox="0 0 24 24"><path d="M5 9l-3 3 3 3M19 9l3 3-3 3M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.8-.5-1.2-.3-.4-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6h1.9A4.8 4.8 0 0 0 21 10.6C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10" cy="7" r="1.3" fill="currentColor"/><circle cx="14.5" cy="7" r="1.3" fill="currentColor"/><circle cx="17.2" cy="10.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-bass" viewBox="0 0 24 24"><path d="M15.5 3.5l3-1.5 1.5 1.5-1.5 3-1.2.2-4.8 4.8"/><path d="M12.5 11.5c-1.5-1.3-3.6-1.1-4.6.4-.5.8-1.6 1-2.6 1.2-2.2.5-3 3.2-1.5 5.1 1.6 2 4.6 2.6 6.6 1.1 1.2-.9 1.3-2.1 1.6-3.3.2-.9.8-1.4 1.6-1.9 1.4-1 1.1-2.6-1.1-2.6z"/><path d="M7.5 15.5l1.8 1.8"/></symbol>
+  <symbol id="i-metro" viewBox="0 0 24 24"><path d="M9 3h6l4 18H5z"/><path d="M12 16l5-9"/><path d="M7.5 16h9"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-family" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></symbol>
@@ -565,7 +669,9 @@ nav.tabs .ic{width:22px;height:22px}
   <!-- TUNER -->
   <section id="tuner" class="view">
     <div class="bar"><div class="brand" onclick="tab('about')"><svg class="logo"><use href="#i-logo"/></svg><span class="name">CHORD<b>BOOK</b></span></div><div class="hdr"></div></div>
-    <h1>Tuner</h1>
+    <div class="tuhead"><h1 id="tuTitle">Tuner</h1><div class="jsb" title="Powered by JS Sound &amp; Lighting"><img src="js-badge.png?v=21" alt="JS"><span class="jsn">♪</span></div><div class="jsbt"><small>Powered by</small><b>JS Sound &amp; Lighting</b></div></div>
+    <div class="seg big"><button id="segTu" class="on" onclick="tuMode(0)">Tuner</button><button id="segMe" onclick="tuMode(1)">Metronome</button></div>
+    <div id="metro" style="display:none"></div>
     <div class="tun card gold-edge" id="tun">
       <div class="tunings" id="tTunings"></div>
       <div class="tdial">
@@ -604,9 +710,26 @@ nav.tabs .ic{width:22px;height:22px}
   <section id="chords" class="view">
     <div class="bar"><div class="brand" onclick="tab('about')"><svg class="logo"><use href="#i-logo"/></svg><span class="name">CHORD<b>BOOK</b></span></div><div class="hdr"></div></div>
     <h1>Chords</h1>
+    <div class="seg big"><button id="segCh" class="on" onclick="chMode(0)">Chords</button><button id="segFam" onclick="chMode(1)">Family Chords</button></div>
+    <div id="chPane">
+    <p class="muted" style="margin:0 2px 10px;font-size:13px" id="chIntro"></p>
     <div class="notes" id="chRoot"></div>
     <select id="chType"></select>
     <div id="chOut"></div>
+    </div>
+    <div id="famPane" style="display:none">
+    <p class="muted" style="margin:0 2px 10px;font-size:13px" id="famIntro"></p>
+    <div class="seg"><button id="famMaj" class="on" onclick="famMode(false)">Major key</button><button id="famMin" onclick="famMode(true)">Minor key</button></div>
+    <div class="notes" id="famRoot"></div>
+    <div id="famOut"></div>
+    </div>
+  </section>
+
+  <!-- BASS -->
+  <section id="bass" class="view">
+    <div class="bar"><div class="brand" onclick="tab('about')"><svg class="logo"><use href="#i-logo"/></svg><span class="name">CHORD<b>BOOK</b></span></div><div class="hdr"></div></div>
+    <h1>Bass</h1>
+    <div id="bassBody"></div>
   </section>
 
   <!-- SCALES -->
@@ -628,21 +751,15 @@ nav.tabs .ic{width:22px;height:22px}
     </div>
   </section>
   <!-- FAMILY CHORDS -->
-  <section id="family" class="view">
-    <div class="bar"><div class="brand" onclick="tab('about')"><svg class="logo"><use href="#i-logo"/></svg><span class="name">CHORD<b>BOOK</b></span></div><div class="hdr"></div></div>
-    <h1>Family Chords</h1>
-    <div class="seg"><button id="famMaj" class="on" onclick="famMode(false)">Major key</button><button id="famMin" onclick="famMode(true)">Minor key</button></div>
-    <div class="notes" id="famRoot"></div>
-    <div id="famOut"></div>
-  </section>
+
 </main>
 
 <nav class="tabs"><i class="busyline" aria-hidden="true"></i>
   <button data-t="songs" class="on" onclick="tab('songs')"><svg class="ic"><use href="#i-songs"/></svg>Songs</button>
   <button data-t="tuner" onclick="tab('tuner')"><svg class="ic"><use href="#i-tuner"/></svg>Tuner</button>
   <button data-t="chords" onclick="tab('chords')"><svg class="ic"><use href="#i-pick"/></svg>Chords</button>
+  <button data-t="bass" onclick="tab('bass')"><svg class="ic"><use href="#i-bass"/></svg>Bass</button>
   <button data-t="scales" onclick="tab('scales')"><svg class="ic"><use href="#i-piano"/></svg>Scales</button>
-  <button data-t="family" onclick="tab('family')"><svg class="ic"><use href="#i-family"/></svg>Family</button>
   <button data-t="about" onclick="tab('about')"><svg class="ic"><use href="#i-info"/></svg>About</button>
 </nav>
 
@@ -667,7 +784,8 @@ nav.tabs .ic{width:22px;height:22px}
 <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importBackup(this)">
 
 <script type="application/json" id="changelog">
-{"v20":{"si":["Tuner එක අලුතින්: ලස්සන dial එකක්, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, peg එක ඔබුවාම හරි සද්දේ, A4 වෙනස් කරන්න පුළුවන්, වඩා නිවැරදියි","උඩ Login බොත්තම (අයිතිකාරයාට විතරයි)","Load / save / update වෙද්දී tab bar එකට උඩින් රන් පාට ඉරක් දුවනවා","Update වෙද්දී loading screen එක","“සින්දුවක් / PDF” බොත්තම — link, PDF / screenshot, අතින් කියලා තෝරන්න","No connection ඔබුවොත් විතරක් offline විස්තරය","සින්දුවේ නම ළඟම site එක, පොඩි බොත්තම්, Scroll ON/OFF උඩට","Message වලට app එක ගැන ඉක්මන් උත්තර + ඒ තැනට යන බොත්තම"],"en":["New tuner: nicer dial, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, tap a peg to hear the note, adjustable A4, more accurate","Login button at the top (owner only)","A gold line runs above the tab bar while loading / saving / updating","Loading screen while updating","“Song / PDF” button — choose link, PDF / screenshot, or type","Offline details only when you tap No connection","Site name next to the song title, smaller buttons, Scroll ON/OFF at the top","Quick answers about the app in messages, with a button to go there"]},
+{"v21":{"si":["සින්දුවට ▶ Play බොත්තම — ඔබුවොත් විතරයි scroll වෙන්නේ; ඔබාගෙන හිටියොත් වේගය", "අලුත් Metronome එකක් (Tuner tab එකේ)", "Tuner එකේ Acoustic / Electric / Bass — ඇත්ත වගේ headstocks", "අලුත් Bass tab: bass ගහන හැටි සහ ලංකාවේ patterns (Baila, Cha cha, Waltz…) අහලා බලන්න", "Chords සහ Family Chords දැන් එක tab එකක", "පාට තේමා 6ක් (🎨 බොත්තම)", "Register වෙන්න පුළුවන් (නම + phone / email)", "Double-tap කළාම zoom වෙන්නේ නැහැ (ඇඟිලි දෙකෙන් zoom කරන්න පුළුවන්)", "Search ප්‍රතිඵල තත්පර 20ක් තියෙනවා", "Box වල පිටිපස්ස blur, අකුරු පැහැදිලියි", "About පිටුව අලුත් පිළිවෙළට"],"en":["▶ Play button on songs — it scrolls only when you press it; hold it for speed", "New metronome (in the Tuner tab)", "Tuner: Acoustic / Electric / Bass with realistic headstocks", "New Bass tab: how to play bass and Sri Lankan patterns (Baila, Cha-cha, Waltz…) you can hear", "Chords and Family Chords are now one tab", "6 colour themes (🎨 button)", "Register (name + phone / email)", "No zoom on double-tap (pinch to zoom still works)", "Search results stay 20 seconds", "Boxes blur the background; clearer text", "About page in a new order"]},
+"v20":{"si":["Tuner එක අලුතින්: ලස්සන dial එකක්, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, peg එක ඔබුවාම හරි සද්දේ, A4 වෙනස් කරන්න පුළුවන්, වඩා නිවැරදියි","උඩ Login බොත්තම (අයිතිකාරයාට විතරයි)","Load / save / update වෙද්දී tab bar එකට උඩින් රන් පාට ඉරක් දුවනවා","Update වෙද්දී loading screen එක","“සින්දුවක් / PDF” බොත්තම — link, PDF / screenshot, අතින් කියලා තෝරන්න","No connection ඔබුවොත් විතරක් offline විස්තරය","සින්දුවේ නම ළඟම site එක, පොඩි බොත්තම්, Scroll ON/OFF උඩට","Message වලට app එක ගැන ඉක්මන් උත්තර + ඒ තැනට යන බොත්තම"],"en":["New tuner: nicer dial, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, tap a peg to hear the note, adjustable A4, more accurate","Login button at the top (owner only)","A gold line runs above the tab bar while loading / saving / updating","Loading screen while updating","“Song / PDF” button — choose link, PDF / screenshot, or type","Offline details only when you tap No connection","Site name next to the song title, smaller buttons, Scroll ON/OFF at the top","Quick answers about the app in messages, with a button to go there"]},
 "v19":{"si":["අලුත් version එකක් ආවම අලුත් දේවල් පෙන්නලා “Update now” බොත්තම එනවා — Home Screen app එකත් update වෙනවා","iPhone එකේ Home Screen icon එක අලුත් කරගන්න හැටි About එකේ","ඕනම chords website link එකකින් සින්දුවක් ගන්න පුළුවන් — නම, Intro, chords, වචන විතරක් ගන්නවා","PDF / screenshot එකකින් ගද්දී අනවශ්‍ය දේවල් (website නම, link, page අංක) අයින් කරනවා","අලුත් Edit එක: chords අදින්න, එකතු කරන්න, නම වෙනස් කරන්න, මකන්න, වචන හදන්න, පේළි එකතු කරන්න / මකන්න, Undo"],"en":["When a new version arrives, a box lists what is new with an “Update now” button — Home Screen apps update too","How to get the new Home Screen icon on iPhone, in About","Get a song from any chords website link — only the name, intro, chords and words","PDF / screenshot import drops extra things (site name, links, page numbers)","New Edit: drag, add, rename and delete chords, fix words, add / delete lines, Undo"]},
 "v18":{"si":["අලුත් app icon එක (කළු pick + රන් note)","Powered by JS Sound & Lighting, Angunakolapelessa — logo එකත් එක්ක","Loading screen එකේ JS Sound & Lighting logo එක"],"en":["New app icon (black pick + gold note)","Powered by JS Sound & Lighting, Angunakolapelessa — with the logo","JS Sound & Lighting logo on the loading screen"]},
 "v17":{"si":["පරණ Android phones වලත් app එක open වෙනවා","සින්දුවක් බලද්දී වම් කෙළවරෙන් ඇද්දාම set list අංක පටියක් එනවා","Screenshot / PDF එකකින් සින්දුවක් හදන්න පුළුවන්","අයිතිකාරයාට ආරක්ෂක අනතුරු ඇඟවීම්","Set list එකේ සින්දු තියෙන අංක රන්වන් පාටින්","Scroll ON / OFF lock බොත්තම","Umesh ට message කරන්න පුළුවන්","Internet නැත්නම් “No connection” කියලා පේනවා","අලුත් loading screen එක සහ icon එක"],
@@ -950,6 +1068,35 @@ function noteGrid(el,cur,onPick){
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return (v===null||v===undefined)?d:v;}catch(e){return d;}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){alert('Save කරන්න බැරි වුණා: '+e.message);return false;}};
 let songs=load('cb_songs',[]),sites=load('cb_sites',['https://chordslankalk.com/search.php?q={q}']),fontSize=load('cb_font',15);
+/* ================= Colour themes (6) ================= */
+// Swaps the app's gold for another colour everywhere it is used (styles, icons, charts). Remembered on this phone.
+const THEMES=[
+ {id:'gold',si:'රන්',en:'Gold',c:['#F0B90B','#FCD535','#C99400','240,185,11','#FFE58A']},
+ {id:'emerald',si:'කොළ',en:'Emerald',c:['#10B981','#34D399','#047857','16,185,129','#A7F3D0']},
+ {id:'blue',si:'නිල්',en:'Blue',c:['#3B82F6','#60A5FA','#1D4ED8','59,130,246','#BFDBFE']},
+ {id:'red',si:'රතු',en:'Ruby',c:['#EF4444','#F87171','#B91C1C','239,68,68','#FECACA']},
+ {id:'purple',si:'දම්',en:'Purple',c:['#A855F7','#C084FC','#7E22CE','168,85,247','#E9D5FF']},
+ {id:'orange',si:'තැඹිලි',en:'Orange',c:['#F97316','#FB923C','#C2410C','249,115,22','#FED7AA']}];
+let themeId=load('cb_theme','gold');
+function themeText(t,th){
+  const [m,l,d,rgb,pale]=th.c;
+  return t.replace(/#F0B90B/gi,m).replace(/#FCD535/gi,l).replace(/#C99400|#B8860B|#B88600/gi,d).replace(/240,\s*185,\s*11/g,rgb)
+    .replace(/#FFD84D|#FFE27A|#FFE58A/gi,l).replace(/#FFF6C8|#FFE7A0|#FFF1B8/gi,pale);
+}
+function applyTheme(id){
+  const th=THEMES.find(t=>t.id===id)||THEMES[0];themeId=th.id;save('cb_theme',th.id);
+  const st=document.querySelector('style');if(!st)return;if(st._orig==null)st._orig=st.textContent;
+  st.textContent=th.id==='gold'?st._orig:themeText(st._orig,th);
+  const g=document.getElementById('gGold');if(g){const s=g.querySelectorAll('stop');if(s.length===3){s[0].setAttribute('stop-color',th.c[4]);s[1].setAttribute('stop-color',th.c[0]);s[2].setAttribute('stop-color',th.c[2]);}}
+  document.documentElement.dataset.theme=th.id;
+}
+function openThemes(){
+  openModal(`<div class="bar"><h2>${ic('palette')} ${L('පාට තේමාව','Colour theme')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div>
+    <div class="themes">${THEMES.map(t=>`<button class="${t.id===themeId?'on':''}" onclick="applyTheme('${t.id}');openThemes()"><i style="background:linear-gradient(135deg,${t.c[1]},${t.c[0]} 55%,${t.c[2]})"></i><span>${L(t.si,t.en)}</span></button>`).join('')}</div>
+    <p class="muted" style="font-size:12.5px;margin:10px 2px 0">${L('තෝරපු පාට මේ phone එකේ මතක තියාගන්නවා.','Your choice is remembered on this phone.')}</p>`,true);
+}
+applyTheme(themeId);
+
 // gold line over the tab bar while something loads / saves / updates
 let busyN=0;function busy(on){busyN=Math.max(0,busyN+(on?1:-1));document.body.classList.toggle('busy',busyN>0);}
 function flashBusy(ms){busy(true);setTimeout(()=>busy(false),ms||700);}
@@ -960,11 +1107,23 @@ const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ================= Tabs ================= */
 function tab(name){
+  if(name==='family'){name='chords';setTimeout(()=>chMode(1),0);}
+  if(name==='metronome'){name='tuner';setTimeout(()=>tuMode(1),0);}
+  if(name!=='tuner'&&typeof mt!=='undefined'&&mt.on)metroStop();
+  if(name!=='bass'&&typeof bs!=='undefined'&&bs.on)bassStop();
+  if(name==='bass'&&typeof buildBass==='function'&&!$('bassBody').innerHTML)buildBass();
   stopAuto();if(name!=='tuner'&&tn.on)stopTuner();if(name==='about'&&$('aboutBody')&&!$('aboutBody').innerHTML)renderAbout();
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===name));
   document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===name));
   scrollTo(0,0);
 }
+
+// Chords tab: Chords / Family Chords
+function chMode(m){$('chPane').style.display=m?'none':'';$('famPane').style.display=m?'':'none';$('segCh').classList.toggle('on',!m);$('segFam').classList.toggle('on',!!m);}
+// Tuner tab: Tuner / Metronome
+function tuMode(m){if(m&&tn.on)stopTuner();if(!m&&typeof mt!=='undefined'&&mt.on)metroStop();
+  $('tun').style.display=m?'none':'';$('tHelp').style.display=m?'none':'';$('metro').style.display=m?'':'none';
+  $('segTu').classList.toggle('on',!m);$('segMe').classList.toggle('on',!!m);$('tuTitle').textContent=m?'Metronome':'Tuner';if(m&&typeof buildMetro==='function'&&!$('metro').innerHTML)buildMetro();}
 
 /* ================= Songs ================= */
 let filter='';
@@ -1050,8 +1209,8 @@ function showSong(id){
   const s=getSong(id);if(!s){showList();return;}
   const flat=prefersFlat(s.text),tr=s.tr||0,isPrev=id==='preview';
   $('songsBody').innerHTML=`
-    <div class="bar">${isPrev?`<button class="link" onclick="showList()">${ic('back')}${L('වෙනත් ප්‍රතිඵල','Other results')}</button><button class="btn sm" onclick="savePreview()">${ic('down')}Save</button>`
-      :`<button class="link" onclick="showList()">${ic('back')}Songs</button><div class="row" style="gap:6px"><button class="btn sec sm${autoOn?' on':''}" id="autoBtn" onclick="toggleAuto()">${ic(autoOn?'unlock':'lock')}Scroll ${autoOn?'ON':'OFF'}</button><button class="btn sec sm" onclick="showEditor('${id}')">${ic('text')}Text</button></div>`}</div>
+    <div class="bar">${isPrev?`<button class="link" onclick="showList()">${ic('back')}${L('වෙනත් ප්‍රතිඵල','Other results')}</button><div class="row" style="gap:6px">${playBtnHTML()}<button class="btn sm" onclick="savePreview()">${ic('down')}Save</button></div>`
+      :`<button class="link" onclick="showList()">${ic('back')}Songs</button><div class="row" style="gap:6px">${playBtnHTML()}<button class="btn sec sm" onclick="showEditor('${id}')">${ic('text')}Text</button></div>`}</div>
     <h2 class="stitle">${esc(s.title)}${s.url?` <span class="src">${esc(host(s.url))}</span>`:''}</h2>
     <div class="tools">
       <div class="grp"><button onclick="transpose('${id}',-1)" aria-label="Down">${ic('minus')}</button><span>${keyLabel(s.text,tr)}</span><button onclick="transpose('${id}',1)" aria-label="Up">${ic('plus')}</button></div>
@@ -1064,11 +1223,13 @@ function showSong(id){
       <button class="btn sec sm" onclick="startDragEdit('${id}')">${ic('edit')}Edit</button>
       ${!isPrev&&/^https?:/.test(s.url||'')&&server?`<button class="btn sec sm" onclick="refreshSong('${id}')">${ic('down')}Update</button>`:''}
     </div>
-    <p class="hint">${ic('info')}Chord එකක් ඔබුවාම ඇඟිලි තියන හැටි · නවත්තපු ගමන් page එක හිමීට පල්ලෙහාට යනවා</p>
+    <p class="hint">${ic('info')}${L('Chord එකක් ඔබුවාම ඇඟිලි තියන හැටි · ▶ Play ඔබුවාම හිමීට පල්ලෙහාට යනවා (ඔබාගෙන හිටියොත් වේගය)','Tap a chord for the finger chart · ▶ Play scrolls slowly (hold it for speed)')}</p>
     <pre class="song" id="songPre" style="font-size:${fontSize}px">${renderSheetConv(s.text,tr)}</pre>
     ${isPrev?`<button class="btn wide" onclick="savePreview()">${ic('down')}${L('Save — offline බලන්න','Save — view offline')}</button>`:`<button class="btn red sm" onclick="delSong('${id}')">${ic('trash')}Delete</button>`}`;
   scrollTo(0,0);
-  currentSong=id;armAuto();
+  currentSong=id;stopAuto();
+  if(!$('autoFab'))document.body.insertAdjacentHTML('beforeend',`<button class="autofab" id="autoFab" aria-label="Play / Pause">${ic('play')}<small>${autoLevel}</small></button>`);
+  bindPlay($('autoBtn'));bindPlay($('autoFab'));paintPlay();
 }
 function origKey(text){const r=rankKeys(songChords(text).map(parseChord).filter(Boolean))[0];return r?(r.minor?nm(r.k+9,true)+'m':nm(r.k)):'';}
 function keyLabel(text,tr){
@@ -1215,55 +1376,79 @@ function saveDragEdit(){
   saveSongs();toast(L('Save වුණා ✓','Saved ✓'));showSong(e.id);
 }
 
-/* ================= Slow auto-scroll ================= */
-// After you stop scrolling, the sheet glides down and reaches the end in about 2 minutes.
-const AUTO_SECONDS=130; // a little slower
-let autoOn=load('cb_auto',true),autoRun=false,autoTimer=null,autoRAF=null,autoPos=0,autoLast=0,autoSpeed=0,autoArmed=false;
+/* ================= Auto-scroll: ▶ Play button ================= */
+// Tap ▶ = start / pause. The very first time it also opens the speed bar so you can set it while it plays.
+// Hold the button = speed bar. Your finger always wins: touching holds it, letting go carries on.
+const SPEEDS=[8,12,16,21,27,34,42,52,64,80]; // px per second, level 1–10
+let autoRun=false,autoHold=false,autoRAF=null,autoPos=0,autoLast=0,autoLevel=load('cb_speed',4),autoResume=null;
 function onSongScreen(){return $('songs').classList.contains('on')&&!!$('songPre')&&!$('modal').classList.contains('on');}
-function stopAuto(){autoRun=false;cancelAnimationFrame(autoRAF);clearTimeout(autoTimer);document.body.classList.remove('immersive');}
-function scheduleAuto(ms){clearTimeout(autoTimer);if(autoOn&&autoArmed)autoTimer=setTimeout(beginAuto,ms);}
-function armAuto(){autoArmed=false;stopAuto();} // starts only after you scroll yourself
-function beginAuto(){
-  if(!autoOn||!onSongScreen())return;
+function playBtnHTML(){return `<button class="btn sm playb${autoRun?' on':''}" id="autoBtn" aria-label="Auto scroll">${ic(autoRun?'pause':'play')}<span>${autoRun?L('Pause','Pause'):'Play'}</span><small>${autoLevel}</small></button>`;}
+function paintPlay(){document.querySelectorAll('#autoBtn,#autoFab').forEach(b=>{b.classList.toggle('on',autoRun);
+  const u=b.querySelector('use');if(u)u.setAttribute('href','#i-'+(autoRun?'pause':'play'));const sp=b.querySelector('span');if(sp)sp.textContent=autoRun?L('Pause','Pause'):'Play';const sm=b.querySelector('small');if(sm)sm.textContent=autoLevel;});
+  const f=$('autoFab');if(f)f.classList.toggle('show',onSongScreen()&&(autoRun||scrollY>120));}
+function stopAuto(){autoRun=false;autoHold=false;cancelAnimationFrame(autoRAF);clearTimeout(autoResume);document.body.classList.remove('immersive');paintPlay();}
+function startAuto(){
+  if(!onSongScreen())return;
   const max=document.documentElement.scrollHeight-innerHeight;
-  if(max<=4||scrollY>=max-2)return;
-  autoSpeed=Math.max(12,max/AUTO_SECONDS); // px per second: whole sheet in ~2 minutes
-  autoPos=scrollY;autoLast=performance.now();autoRun=true;
-  document.body.classList.add('immersive'); // full screen: only the chords while it glides
+  if(max<=4){toast(L('සින්දුව screen එකට ඇති — scroll කරන්න දෙයක් නැහැ','The whole song fits — nothing to scroll'));return;}
+  if(scrollY>=max-2)scrollTo(0,0);
+  autoPos=scrollY;autoLast=performance.now();autoRun=true;autoHold=false;
+  document.body.classList.add('immersive');paintPlay();
   const step=t=>{
     if(!autoRun)return;
     if(!onSongScreen()){stopAuto();return;}
     const dt=Math.min(.1,(t-autoLast)/1000);autoLast=t;
-    autoPos+=autoSpeed*dt;
-    const lim=document.documentElement.scrollHeight-innerHeight;
-    if(autoPos>=lim){scrollTo(0,lim);stopAuto();return;}
-    const dpr=devicePixelRatio||1;scrollTo(0,Math.round(autoPos*dpr)/dpr);autoRAF=requestAnimationFrame(step);
+    if(!autoHold){autoPos+=SPEEDS[autoLevel-1]*dt;
+      const lim=document.documentElement.scrollHeight-innerHeight;
+      if(autoPos>=lim){scrollTo(0,lim);stopAuto();toast(L('සින්දුව ඉවරයි','End of the song'));return;}
+      const dpr=devicePixelRatio||1;scrollTo(0,Math.round(autoPos*dpr)/dpr);}
+    autoRAF=requestAnimationFrame(step);
   };
   autoRAF=requestAnimationFrame(step);
 }
 function toggleAuto(){
-  autoOn=!autoOn;save('cb_auto',autoOn);
-  const b=$('autoBtn');if(b){b.classList.toggle('on',autoOn);b.innerHTML=ic(autoOn?'unlock':'lock')+'Scroll '+(autoOn?'ON':'OFF');}
-  if(autoOn){autoArmed=true;scheduleAuto(600);toast(L('Scroll ON — නවත්තපු ගමන් හිමීට පල්ලෙහාට යනවා','Scroll ON — glides down when you stop'));}else{stopAuto();toast(L('Scroll OFF — lock කළා','Scroll OFF — locked'));}
+  if(autoRun){stopAuto();return;}
+  startAuto();
+  if(!load('cb_speed_set',false)){save('cb_speed_set',true);openSpeed();}
 }
-// your finger always wins: touching pauses, letting go restarts after a short rest
-['touchstart','wheel','mousedown','keydown'].forEach(ev=>addEventListener(ev,()=>{if(autoRun)stopAuto();if(onSongScreen())autoArmed=true;},{passive:true}));
+// speed bar: floats at the bottom, the song keeps moving while you change it
+function openSpeed(){
+  let p=$('speedPop');
+  if(!p){document.body.insertAdjacentHTML('beforeend',`<div id="speedPop" class="speedpop"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>${ic('play')} ${L('Scroll වේගය','Scroll speed')}</b><button class="x" onclick="closeSpeed()" aria-label="Close">${ic('x')}</button></div>
+    <div class="row"><button class="btn sec sm" onclick="setSpeed(autoLevel-1)">${ic('minus')}</button><input type="range" id="speedRange" min="1" max="10" step="1" oninput="setSpeed(+this.value)"><button class="btn sec sm" onclick="setSpeed(autoLevel+1)">${ic('plus')}</button></div>
+    <div class="row" style="justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px"><span>${L('හිමින්','Slow')}</span><b id="speedVal" class="gold" style="font-size:15px"></b><span>${L('ඉක්මනින්','Fast')}</span></div>
+    <button class="btn wide sm" style="margin-top:8px" onclick="closeSpeed()">${ic('check')}${L('හරි','Done')}</button></div>`);p=$('speedPop');}
+  $('speedRange').value=autoLevel;$('speedVal').textContent=autoLevel;
+  requestAnimationFrame(()=>p.classList.add('on'));
+}
+function closeSpeed(){const p=$('speedPop');if(p)p.classList.remove('on');}
+function setSpeed(v){autoLevel=Math.max(1,Math.min(10,v));save('cb_speed',autoLevel);if($('speedRange'))$('speedRange').value=autoLevel;if($('speedVal'))$('speedVal').textContent=autoLevel;paintPlay();}
+// tap = play / pause, hold half a second = speed bar
+function bindPlay(el){
+  if(!el||el._bound)return;el._bound=1;let t=null,long=false;
+  el.addEventListener('pointerdown',e=>{long=false;clearTimeout(t);t=setTimeout(()=>{long=true;try{navigator.vibrate&&navigator.vibrate(15);}catch(_){}openSpeed();},500);});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>clearTimeout(t)));
+  el.addEventListener('click',e=>{e.preventDefault();if(long){long=false;return;}toggleAuto();});
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+}
+// finger on the sheet: hold still; let go: carry on from there
+addEventListener('touchstart',e=>{if(autoRun&&!e.target.closest('#autoFab,#speedPop,#autoBtn')){autoHold=true;clearTimeout(autoResume);}},{passive:true});
+addEventListener('touchend',()=>{if(autoRun){clearTimeout(autoResume);autoResume=setTimeout(()=>{autoPos=scrollY;autoLast=performance.now();autoHold=false;},900);}},{passive:true});
+addEventListener('wheel',()=>{if(autoRun){autoHold=true;clearTimeout(autoResume);autoResume=setTimeout(()=>{autoPos=scrollY;autoLast=performance.now();autoHold=false;},900);}},{passive:true});
 // Toolbar (Key, PDF, Edit…) slides up 2 seconds after you stop scrolling, and comes back when you scroll again
 let toolsTimer=null;
 function toolsShow(){const t=document.querySelector('#songsBody .tools');if(t)t.classList.remove('hide');}
 function toolsHideSoon(){clearTimeout(toolsTimer);toolsTimer=setTimeout(()=>{const t=document.querySelector('#songsBody .tools');
   if(t&&onSongScreen()&&scrollY>40)t.classList.add('hide');},2000);}
 addEventListener('touchstart',e=>{if(onSongScreen()&&!e.target.closest('.tools'))toolsShow();},{passive:true});
-let scrollRest=null;
 addEventListener('scroll',()=>{
+  paintPlay();
   if(!onSongScreen())return;
   if(scrollY<=40)toolsShow();
   if(autoRun)return; // our own movement
   toolsShow();toolsHideSoon();
-  clearTimeout(scrollRest);scrollRest=setTimeout(()=>scheduleAuto(0),1200);
 },{passive:true});
-addEventListener('resize',()=>{if(autoRun){const max=document.documentElement.scrollHeight-innerHeight;autoSpeed=Math.max(12,max/AUTO_SECONDS);}});
-addEventListener('touchend',()=>{if(onSongScreen())scheduleAuto(1500);},{passive:true});
+
 
 function setFont(d){fontSize=Math.max(10,Math.min(32,fontSize+d));save('cb_font',fontSize);const p=$('songPre');if(p)p.style.fontSize=fontSize+'px';}
 function delSong(id){if(!confirm(L('මේ සින්දුව මකන්නද?','Delete this song?')))return;songs=songs.filter(x=>x.id!==id);saveSongs();showList();}
@@ -1420,7 +1605,7 @@ function savePreview(){
   if(saveSongs()){toast('Saved ✓ — Songs ලැයිස්තුවේ තියෙනවා. PDF එකට PDF ඔබන්න.');showSong(id);}
 }
 /* ================= Settings that only the owner can change ================= */
-const APP_VERSION='v20';
+const APP_VERSION='v21';
 const OWNER_NAME_SI='උමේෂ් සමරවීර', OWNER_NAME_EN='Umesh Samaraweera';
 const DEFAULT_SERVER='https://cordsbook.elvenart-pvt.workers.dev';
 // Umesh's own Facebook page and WhatsApp link
@@ -1430,6 +1615,7 @@ const CONTACT={biz:'JS Sound & Lighting',citySi:'අඟුණකොළපැල�
   fb:'https://www.facebook.com/Jayasandasounds'};
 // The server is built in. Only the owner (logged in) can change it.
 let ownerToken=load('cb_owner_token','');
+if(ownerToken&&Date.now()-load('cb_owner_at',Date.now())>30*864e5){ownerToken='';save('cb_owner_token','');} // 30 days → log out
 let server=(ownerToken&&load('cb_server_owner',''))||DEFAULT_SERVER;
 const isOwnerMode=()=>!!ownerToken;
 function cleanServer(v){v=(v||'').trim();if(!v)return'';if(!/^https?:\/\//.test(v))v='https://'+v;try{return new URL(v).origin;}catch(e){return v.replace(/\/+$/,'');}}
@@ -1483,7 +1669,7 @@ async function ownerBadge(){if(!isOwnerMode()||!navigator.onLine)return;try{cons
   dot.textContent=n;dot.style.display=n?'':'none';}catch(e){}}
 // first time someone opens the app: show what other people said, then let them in
 async function welcomeReviews(){
-  if(load('cb_welcome',false))return;
+  if(load('cb_welcome',false)){startRegister();return;}
   save('cb_welcome',true);
   let list=[];try{if(navigator.onLine)list=await api('/reviews');}catch(e){}
   const avg=list.length?(list.reduce((a,r)=>a+(r.stars||5),0)/list.length).toFixed(1):0;
@@ -1491,10 +1677,125 @@ async function welcomeReviews(){
       <h2 style="margin:6px 0 2px">${L('ChordBook එකට සාදරයෙන් පිළිගන්නවා!','Welcome to ChordBook!')}</h2>
       ${list.length?`<p class="muted" style="margin:2px 0">${L('අනිත් අය කියන දේ','What people say')} · <span class="gold">★ ${avg}</span> (${list.length})</p>`:''}</div>
     ${list.length?`<div style="max-height:34vh;overflow:auto;margin:10px 0">${list.slice(0,15).map(r=>reviewHTML(r)).join('')}</div>`:''}
-    <input id="wName" placeholder="${L('ඔයාගේ නම (optional)','Your name (optional)')}" style="margin:10px 0 4px">
-    <p class="muted" style="font-size:12px;margin:0 2px 10px">${L('නම දැම්මොත් Umesh ට ඔයා app එක පාවිච්චි කරනවා කියලා පේනවා.','If you add your name, Umesh can see that you use the app.')}</p>
-    <button class="btn wide" onclick="const n=$('wName').value.trim();if(n){save('cb_user_name',n);}closeModal();pingServer(true);">${L('App එක පාවිච්චි කරන්න','Start using the app')} ${ic('chev')}</button>`,true);
+    <button class="btn wide" style="margin-top:12px" onclick="closeModal();pingServer(true);startRegister();">${L('App එක පාවිච්චි කරන්න','Start using the app')} ${ic('chev')}</button>`,true);
 }
+/* ================= Paid access (switched on / off by the owner) ================= */
+// The owner sets everything in About (only after Login). While it is OFF nobody sees anything.
+// When ON: the phone can use the app for a few minutes, then a box asks for a one-time payment for lifetime use.
+// The person pays to the account, sends the receipt on WhatsApp, and the owner gives access from the user list.
+let pay=load('cb_pay',{on:false}),payShown=false;
+const myCode=()=>String(deviceId||'').slice(-6).toUpperCase(); // random part of the phone id
+async function payRefresh(){
+  if(!navigator.onLine||inPreview)return;
+  try{const r=await fetch(server+'/paycfg?id='+encodeURIComponent(deviceId),{cache:'no-store'});if(!r.ok)return;pay=await r.json();save('cb_pay',pay);
+    if(pay.paid){save('cb_paid',true);hidePaywall();}payCheck();}catch(e){}
+}
+const payNeeded=()=>!!(pay&&pay.on&&pay.need&&!pay.paid&&!load('cb_paid',false)&&!ownerToken);
+// count minutes of use while the app is on screen
+setInterval(()=>{if(document.visibilityState==='visible'&&payNeeded()){save('cb_trial',load('cb_trial',0)+5);payCheck();}},5000);
+function payCheck(){if(payNeeded()&&load('cb_trial',0)>=(pay.trialMin||0)*60)showPaywall();}
+function paywallHTML(p,preview){
+  const price=(p.cur||'LKR')+' '+Number(p.price||0).toLocaleString('en-US');
+  const wa=(p.wa||'').replace(/[^\d]/g,''),msg=encodeURIComponent(`ChordBook payment receipt\nCode: ${myCode()}\nName: ${load('cb_user_name','')}\nContact: ${load('cb_contact','')}`);
+  const row=(k,v)=>v?`<div class="prow"><span>${k}</span><b>${esc(v)}</b><button class="pcopy" onclick="copyText('${esc(v).replace(/'/g,"\\'")}')" aria-label="Copy">${ic('copy')}</button></div>`:'';
+  return `<div class="paybox"><div class="regglow"></div>
+    <div class="pulse" style="width:60px;height:60px;margin:0 auto 6px">${LOGO}</div>
+    <div class="ptag">${preview?L('PREVIEW — අනිත් අයට පේන විදිය','PREVIEW — what others will see'):L('නොමිලේ කාලය ඉවරයි','Free time is over')}</div>
+    <h2>${L('ජීවිත කාලෙටම ChordBook','ChordBook for life')}</h2>
+    <p class="muted" style="margin:0 0 10px">${esc(L(p.msgSi||'දිගටම පාවිච්චි කරන්න එක පාරක් විතරක් ගෙවන්න. ආයේ කවදාවත් ගෙවන්න ඕනේ නැහැ.',p.msgEn||'Pay once to keep using it. You never pay again.'))}</p>
+    <div class="pprice">${price}<small>${L('එක පාරයි · ජීවිත කාලෙටම','one time · lifetime')}</small></div>
+    <div class="psteps"><b>1</b>${L('මේ account එකට සල්ලි දාන්න','Pay to this account')}</div>
+    <div class="pbank">${row(L('Bank','Bank'),p.bank)}${row(L('නම','Name'),p.accName)}${row(L('Account no.','Account no.'),p.accNo)}${row(L('Branch','Branch'),p.branch)}</div>
+    <div class="psteps"><b>2</b>${L('Receipt එක WhatsApp එකෙන් එවන්න','Send the receipt on WhatsApp')}</div>
+    <a class="btn wide wa" href="https://wa.me/${wa}?text=${msg}" target="_blank" rel="noopener">${ic('wa')}WhatsApp ${L('එකෙන් එවන්න','receipt')}</a>
+    <div class="pcode">${L('ඔයාගේ code එක','Your code')}: <b>${myCode()}</b></div>
+    <div class="psteps"><b>3</b>${L('Umesh access දුන්නාම මෙතන ඔබන්න','When Umesh gives access, tap here')}</div>
+    <button class="btn sec wide" onclick="${preview?'hidePaywall()':'payRecheck()'}">${ic('check')}${preview?L('Preview එක වහන්න','Close preview'):L('මම ගෙව්වා — check කරන්න','I have paid — check')}</button>
+    <a class="link" style="display:block;margin-top:10px;font-size:13px" href="${esc(WHATSAPP)}" target="_blank" rel="noopener">${L('ප්‍රශ්නයක්ද? Umesh ට කතා කරන්න','A question? Contact Umesh')}</a></div>`;
+}
+function showPaywall(preview,cfg){
+  if(!preview&&(payShown||!payNeeded()))return;
+  if(!preview){payShown=true;try{stopAuto();}catch(e){}}
+  let w=$('paywall');if(!w){document.body.insertAdjacentHTML('beforeend','<div id="paywall" class="paywall"></div>');w=$('paywall');}
+  w.innerHTML=paywallHTML(cfg||pay,preview);w.classList.add('on');
+  if(!preview){clearInterval(showPaywall.t);showPaywall.t=setInterval(payRefresh,30000);}
+}
+function hidePaywall(){const w=$('paywall');if(w)w.classList.remove('on');payShown=false;clearInterval(showPaywall.t);}
+async function payRecheck(){showOverlay(L('Check කරනවා…','Checking…'));await payRefresh();hideOverlay();
+  if(load('cb_paid',false)||(pay&&pay.paid)){hidePaywall();toast(L('ස්තූතියි! ❤️ ජීවිත කාලෙටම unlock වුණා','Thank you! ❤️ Unlocked for life'));}
+  else toast(L('තවම access දීලා නැහැ. Umesh ට receipt එක එව්වද?','Not yet. Did you send the receipt to Umesh?'));}
+function copyText(t){try{navigator.clipboard.writeText(t);toast(L('Copy කළා ✓','Copied ✓'));}catch(e){}}
+
+/* ---- owner: payment settings (About, only after Login) ---- */
+async function ownerPayLoad(){
+  const box=$('payAdmin');if(!box)return;
+  let c={on:false,price:1500,cur:'LKR',trialMin:2,old:true,new:true};
+  try{const d=await post('/owner/live',{token:ownerToken});c=Object.assign(c,d.pay||{});}catch(e){}
+  const f=(id,lab,v,type,ph)=>`<label>${lab}</label><input id="${id}" ${type?`type="${type}"`:''} value="${esc(v==null?'':v)}" placeholder="${ph||''}">`;
+  box.innerHTML=`<div class="row" style="justify-content:space-between"><b>${ic('key')} ${L('සල්ලි දීලා ගන්න විදිය','Paid access')}</b>
+      <button class="autosw${c.on?' on':''}" id="pyOn" onclick="this.classList.toggle('on')"><span>${L('ON / OFF','ON / OFF')}</span><i></i></button></div>
+    <p class="muted" style="font-size:12.5px;margin:6px 0 4px">${L('OFF නම් කාටවත් කිසිම දෙයක් පේන්නේ නැහැ. ON කළාම තෝරපු අයට විනාඩි කීපයක් පාවිච්චි කරලා ගෙවන්න කියලා box එක එනවා.','While OFF nobody sees anything. When ON, the chosen people get a few free minutes, then the payment box.')}</p>
+    <div class="row" style="gap:8px"><div style="flex:2">${f('pyPrice',L('ගාන','Price'),c.price,'number')}</div><div style="flex:1">${f('pyCur',L('මුදල් වර්ගය','Currency'),c.cur)}</div><div style="flex:1.2">${f('pyTrial',L('නොමිලේ විනාඩි','Free minutes'),c.trialMin,'number')}</div></div>
+    ${f('pyBank','Bank',c.bank,'','Bank of Ceylon')}${f('pyAccName',L('Account නම','Account name'),c.accName)}${f('pyAccNo','Account no.',c.accNo)}${f('pyBranch','Branch',c.branch)}
+    ${f('pyWa',L('Receipt එවන WhatsApp අංකය','WhatsApp number for receipts'),c.wa,'tel','9477XXXXXXX')}
+    <label>${L('Message (සිංහල)','Message (Sinhala)')}</label><textarea id="pyMsgSi" style="min-height:56px">${esc(c.msgSi||'')}</textarea>
+    <label>${L('Message (English)','Message (English)')}</label><textarea id="pyMsgEn" style="min-height:56px">${esc(c.msgEn||'')}</textarea>
+    <div class="pychk"><label><input type="checkbox" id="pyOld" ${c.old!==false?'checked':''}> ${L('දැනටමත් app එක තියෙන අයට','People who already have the app')}</label>
+      <label><input type="checkbox" id="pyNew" ${c.new!==false?'checked':''}> ${L('අලුතින් ගන්න අයට','New people')}</label></div>
+    <div class="row" style="gap:8px;margin-top:8px"><button class="btn sec" style="flex:1" onclick="payPreview()">${ic('eye')}Preview</button><button class="btn" style="flex:1.4" onclick="ownerPaySave()">${ic('check')}Save</button></div>
+    <label style="margin-top:12px">${L('Code එකෙන් access දෙන්න','Give access by code')}</label>
+    <div class="row"><input id="pyCode" placeholder="${L('උදා: A1B2C3','e.g. A1B2C3')}" autocapitalize="characters"><button class="btn sec" onclick="ownerGrantCode()">${ic('check')}${L('දෙන්න','Give')}</button></div>
+    <p class="muted" style="font-size:12px;margin-top:6px">${L('Receipt එකේ තියෙන code එක මෙතන දාන්න. නැත්නම් "දැනට පාවිච්චි කරන අය" ලැයිස්තුවෙන් කෙනාට access දෙන්න.','Type the code from the receipt message, or give access from the “People using the app” list.')}</p>`;
+}
+function payForm(){const v=id=>$(id).value;return{on:$('pyOn').classList.contains('on'),price:+v('pyPrice'),cur:v('pyCur'),trialMin:+v('pyTrial'),bank:v('pyBank'),accName:v('pyAccName'),accNo:v('pyAccNo'),branch:v('pyBranch'),wa:v('pyWa'),msgSi:v('pyMsgSi'),msgEn:v('pyMsgEn'),old:$('pyOld').checked,new:$('pyNew').checked};}
+async function ownerPaySave(){showOverlay(L('Save කරනවා…','Saving…'));try{await post('/owner/paycfg',{token:ownerToken,cfg:payForm()});toast(L('Save වුණා ✓','Saved ✓'));}catch(e){toast(e.message);}finally{hideOverlay();}}
+function payPreview(){showPaywall(true,payForm());}
+async function ownerGrantCode(){const c=$('pyCode').value.trim();if(!c)return;showOverlay('…');try{const d=await post('/owner/grant',{token:ownerToken,code:c,paid:true});toast(L('Access දුන්නා ✓ ','Access given ✓ ')+(d.n||''));$('pyCode').value='';}catch(e){toast(e.message);}finally{hideOverlay();}}
+async function ownerGrant(id,paid,btn){try{await post('/owner/grant',{token:ownerToken,id,paid});if(btn){btn.classList.toggle('paid',paid);btn.textContent=paid?L('✓ Access තියෙනවා','✓ Has access'):L('Access දෙන්න','Give access');btn.onclick=()=>ownerGrant(id,!paid,btn);}toast(paid?L('Access දුන්නා ✓','Access given ✓'):L('Access අයින් කළා','Access removed'));}catch(e){toast(e.message);}}
+
+/* ================= Register (name + phone or email) ================= */
+// Shown 3 s after the welcome box (or after opening, for people who already had it). The app works without it,
+// but a small "Please register" card slides in every 10 s until the phone is registered. Once is enough on a phone.
+const isReg=()=>!!load('cb_reg',false)||!!ownerToken; // the owner is never asked
+let regNudgeT=null,regStarted=false;
+function regPrompt(){
+  if(isReg())return;
+  if($('modal').classList.contains('on')||autoRun){setTimeout(regPrompt,3000);return;} // wait for the other box to close
+  openModal(`<div class="reg"><div class="regglow"></div>
+      <div class="pulse" style="width:50px;height:50px;margin:0 auto 4px">${LOGO}</div>
+      <h2>${L('Please register 🙏','Please register 🙏')}</h2>
+      <p class="muted" style="margin:0 0 12px">${L('තත්පර 10යි. නොමිලේ. ඔයාට අලුත් දේවල් ඉක්මනින්, උදව් ඕන වුණොත් Umesh ට ඔයාව හොයාගන්නත් පුළුවන්.','Takes 10 seconds, free. You get new things first, and Umesh can reach you if you need help.')}</p>
+      <ul class="regperks"><li>${ic('check')}${L('අලුත් updates මුලින්ම','New updates first')}</li><li>${ic('check')}${L('Umesh ගෙන් ඉක්මන් උදව්','Quick help from Umesh')}</li><li>${ic('check')}${L('ඔයාගේ සින්දු ආරක්ෂිතව','Your songs stay safe')}</li></ul>
+      <label>${L('නම','Name')}</label><input id="rgName" autocomplete="name" placeholder="${L('ඔයාගේ නම','Your name')}" value="${esc(load('cb_user_name',''))}">
+      <label>${L('Phone number හෝ Email','Phone number or email')}</label><input id="rgContact" autocomplete="email" inputmode="email" placeholder="07X XXX XXXX / name@gmail.com" onkeydown="if(event.key==='Enter')doRegister()">
+      <p class="regerr" id="rgErr"></p>
+      <button class="btn wide" onclick="doRegister()">${ic('check')}${L('Register වෙන්න','Register')}</button>
+      <button class="link" style="margin:8px auto 0;display:block;font-size:13px;color:var(--muted)" onclick="closeModal();regNudges()">${L('පස්සේ','Later')}</button></div>`,'glass');
+  setTimeout(()=>{const i=$('rgName');if(i&&!i.value)i.focus();},200);
+}
+function doRegister(){
+  const n=$('rgName').value.trim(),c=$('rgContact').value.trim().replace(/\s+/g,' ');
+  const digits=c.replace(/[^\d]/g,''),isMail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c),isPhone=/^\+?[\d\s-]{9,16}$/.test(c)&&digits.length>=9;
+  const err=t=>{$('rgErr').textContent=t;};
+  if(n.length<2)return err(L('නම දාන්න','Please type your name'));
+  if(!isMail&&!isPhone)return err(L('හරි phone number එකක් හෝ email එකක් දාන්න','Please type a valid phone number or email'));
+  save('cb_user_name',n.slice(0,40));save('cb_contact',c.slice(0,60));save('cb_reg',true);
+  clearInterval(regNudgeT);hideNudge();closeModal();pingServer(true);
+  toast(L('ස්තූතියි '+n+'! ❤️ Register වුණා','Thank you '+n+'! ❤️ You are registered'));
+}
+// gentle reminder card (does not block the app)
+function hideNudge(){const e=$('regNudge');if(e)e.classList.remove('on');}
+function regNudges(){
+  if(isReg()||regNudgeT)return;
+  regNudgeT=setInterval(()=>{
+    if(isReg()){clearInterval(regNudgeT);return;}
+    if($('modal').classList.contains('on')||autoRun||(typeof ed!=='undefined'&&ed)||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))||document.visibilityState!=='visible')return;
+    let e=$('regNudge');
+    if(!e){document.body.insertAdjacentHTML('beforeend',`<div class="regnudge" id="regNudge"><span>🙏 <b>${L('Please register','Please register')}</b><small>${L('තත්පර 10යි — නොමිලේ','10 seconds — free')}</small></span><button class="btn sm" onclick="hideNudge();regPrompt()">${L('Register','Register')}</button><button class="x" onclick="hideNudge()" aria-label="Close">${ic('x')}</button></div>`);e=$('regNudge');}
+    e.classList.add('on');setTimeout(hideNudge,5000);
+  },10000);
+}
+function startRegister(){if(regStarted||isReg())return;regStarted=true;setTimeout(regPrompt,3000);}
 async function saveServerOwner(){
   if(!isOwnerMode())return;
   const v=cleanServer($('serverUrl').value)||DEFAULT_SERVER;
@@ -1583,7 +1884,7 @@ function showResults(open,empty){
   w.classList.toggle('closed',!open);
   tg.style.display=open||!lastResults.length?'none':'flex';
   $('resToggleText').textContent=L('ප්‍රතිඵල '+lastResults.length+' පෙන්නන්න','Show '+lastResults.length+' results');
-  if(open)resTimer=setTimeout(()=>{if(document.activeElement!==$('findQ'))showResults(false);},3500);
+  if(open)resTimer=setTimeout(()=>{if(document.activeElement!==$('findQ'))showResults(false);},20000);
 }
 function clearSearch(){$('findQ').value='';filter='';renderItems();searchSeq++;lastResults=[];$('results').innerHTML='';showResults(false,true);$('findClear').style.visibility='hidden';$('findQ').focus();}
 function setupSearch(){
@@ -1676,7 +1977,7 @@ function renderFamily(){
 }
 
 /* ================= Language: සිංහල / English ================= */
-let lang=load('cb_lang','si');
+let lang=load('cb_lang','en');
 const L=(si,en)=>lang==='en'?en:si;
 function Lx(si,en){return lang==='en'?en:si;} // same as L, for places that use a local variable named L
 function toggleLang(){setLang(lang==='si'?'en':'si');}
@@ -1754,16 +2055,18 @@ new MutationObserver(ms=>{if(lang!=='en')return;for(const m of ms)for(const n of
   .observe(document.documentElement,{childList:true,subtree:true});
 
 /* header: language switch + About on every page */
-function hdrHTML(){return `<button class="lgn${ownerToken?' on':''}" onclick="loginTop()">${ic('key')}${ownerToken?'Owner':'Login'}</button><button class="lang" onclick="toggleLang()" aria-label="Language"><span class="${lang==='si'?'on':''}">සිං</span><span class="${lang==='en'?'on':''}">EN</span></button>`;}
+function hdrHTML(){return `<button class="thm" onclick="openThemes()" aria-label="Colour theme">${ic('palette')}</button>${ownerToken||!load('cb_guest',false)?`<button class="lgn${ownerToken?' on':''}" onclick="loginTop()">${ic('key')}${ownerToken?'Owner':'Login'}</button>`:''}<button class="lang" onclick="toggleLang()" aria-label="Language"><span class="${lang==='si'?'on':''}">සිං</span><span class="${lang==='en'?'on':''}">EN</span></button>`;}
 function setupHeaders(){
   document.querySelectorAll('.view .bar .hdr').forEach(h=>{const st=h.querySelector('.status');h.innerHTML='';if(st)h.appendChild(st);h.insertAdjacentHTML('beforeend',hdrHTML());});
-  const tb={songs:['Songs','සින්දු'],find:['Find','හොයන්න'],tuner:['Tuner','Tuner'],chords:['Chords','Chords'],scales:['Scales','Scales'],family:['Family','Family'],about:['About','About']};
+  const tb={songs:['Songs','සින්දු'],find:['Find','හොයන්න'],tuner:['Tuner','Tuner'],chords:['Chords','Chords'],scales:['Scales','Scales'],bass:['Bass','Bass'],about:['About','About']};
+  if($('chIntro'))$('chIntro').textContent=L('Root note එකයි chord වර්ගයයි තෝරන්න — ඇඟිලි තියන හැටි, notes සහ හැඩ පේනවා. Chord එක ඔබුවාම සද්දෙත් ඇහෙනවා.','Pick a root note and chord type to see the finger chart, notes and shapes.');
+  if($('famIntro'))$('famIntro').textContent=L('Key එකක් තෝරන්න — ඒ key එකේ සින්දුවක එන chords (I ii iii IV V vi vii°) සහ බහුලවම යන chord පිළිවෙළවල් පේනවා.','Pick a key to see the chords that belong to it (I ii iii IV V vi vii°) and common progressions.');
   document.querySelectorAll('nav.tabs button').forEach(b=>{const t=tb[b.dataset.t];if(t)b.lastChild.nodeValue=lang==='en'?t[0]:t[1];});
 }
 
 /* ================= About ================= */
 let ownerInbox=null,showLogin=load('cb_owner_device',false),tapN=0,tapT=0;
-(function(){const q=new URLSearchParams(location.search);if(q.get('owner')==='1'||location.hash==='#owner'){save('cb_owner_device',true);showLogin=true;history.replaceState(null,'',location.pathname);}})();
+(function(){const q=new URLSearchParams(location.search);if(q.get('app')||q.get('import'))save('cb_guest',true);if(q.get('owner')==='1'||location.hash==='#owner'){save('cb_owner_device',true);showLogin=true;history.replaceState(null,'',location.pathname);}})();
 function secretTap(){const n=Date.now();tapN=n-tapT<700?tapN+1:1;tapT=n;if(tapN>=5&&!showLogin){showLogin=true;renderAbout();setTimeout(()=>$('owPass')&&$('owPass').focus(),100);}}
 function renderAbout(){
   const name=L(OWNER_NAME_SI,OWNER_NAME_EN);
@@ -1773,6 +2076,7 @@ function renderAbout(){
       <button class="btn wide" onclick="openStats()">${ic('chart')}Analytics</button>
       <button class="btn sec wide" onclick="showUsers()">${ic('songs')}${L('දැනට පාවිච්චි කරන අය','People using the app')} <span id="userCount" class="ucount">…</span></button>
       <button class="btn sec wide" onclick="pushSites()">${ic('globe')}${L('මගේ websites හැමෝටම යවන්න','Send my websites to everyone')} (${sites.length})</button></div>
+    <div class="card gold-edge" id="payAdmin">${loaderHTML('')}</div>
     <div id="inbox">${loaderHTML(L('Messages ගේනවා…','Loading messages…'))}</div>`
    :showLogin?`<div class="card gold-edge owner-top"><b>${ic('key')} Login</b><p class="muted" style="font-size:13px;margin:4px 0 8px">${L('අයිතිකාරයා විතරයි. Password එක දාන්න.','Owner only. Enter the password.')}</p>
       <div class="row"><input id="owPass" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')ownerLogin()"><button class="btn" onclick="ownerLogin()">${L('Login','Login')}</button></div></div>`:''}
@@ -1783,19 +2087,6 @@ function renderAbout(){
       <div class="muted" style="font-size:13px">Powered by <span class="gold">JS Sound &amp; Lighting</span> · Angunakolapelessa</div>
       <div class="muted" style="font-size:13px" onclick="secretTap()">${L('Version','Version')} ${APP_VERSION}</div></div>
   </div>
-  <div class="row" style="margin:0 0 12px"><button class="btn sec" style="flex:1" onclick="checkUpdate()">${ic('down')}${L('අලුත් update තියෙනවද බලන්න','Check for updates')}</button></div>
-  <div id="updBox"></div>
-  ${iosIconNote()}
-  <details class="card srcs" id="newsBox"><summary>${L('මේ version එකේ අලුත් දේවල්','What is new in this version')} (${APP_VERSION})</summary>${changeList(CHANGES,APP_VERSION)}</details>
-
-  <h3>${L('යාළුවෙක්ට SHARE කරන්න','SHARE WITH A FRIEND')}</h3>
-  <div class="card"><p class="muted">${L('මේ link එකෙන් යාළුවන්ටත් ChordBook එක දාගන්න පුළුවන්.','Friends can install ChordBook from this link.')}</p>
-    <div class="row" style="margin-top:10px;flex-wrap:wrap">
-      <button class="btn sec" style="flex:1 1 150px;white-space:normal" onclick="shareApp(false)">${ic('link')}${L('Backup නැතුව','Without backup')}</button>
-      <button class="btn" style="flex:1 1 150px;white-space:normal" onclick="shareApp(true)">${ic('up')}${L('Backup එකත් එක්ක','With backup')}</button></div>
-    <p class="muted" style="font-size:12px;margin-top:8px">${L('“Backup එකත් එක්ක” දුන්නොත් ඔයා save කරපු සින්දු ටිකත් ඒ link එකෙන්ම යාළුවාගේ app එකට එනවා.','“With backup” also sends your saved songs; they load into your friend’s app from the link.')}</p>
-</div>
-
   <h3>MADE BY</h3>
   <div class="card">
     <div class="row" style="justify-content:space-between;flex-wrap:wrap">
@@ -1822,6 +2113,19 @@ function renderAbout(){
   </div>
   <div id="rvList">${loaderHTML(L('Reviews ගේනවා…','Loading reviews…'))}</div>
 
+  <h3>${L('යාළුවෙක්ට SHARE කරන්න','SHARE WITH A FRIEND')}</h3>
+  <div class="card"><p class="muted">${L('මේ link එකෙන් යාළුවන්ටත් ChordBook එක දාගන්න පුළුවන්.','Friends can install ChordBook from this link.')}</p>
+    <div class="row" style="margin-top:10px;flex-wrap:wrap">
+      <button class="btn sec" style="flex:1 1 150px;white-space:normal" onclick="shareApp(false)">${ic('link')}${L('Backup නැතුව','Without backup')}</button>
+      <button class="btn" style="flex:1 1 150px;white-space:normal" onclick="shareApp(true)">${ic('up')}${L('Backup එකත් එක්ක','With backup')}</button></div>
+    <p class="muted" style="font-size:12px;margin-top:8px">${L('“Backup එකත් එක්ක” දුන්නොත් ඔයා save කරපු සින්දු ටිකත් ඒ link එකෙන්ම යාළුවාගේ app එකට එනවා.','“With backup” also sends your saved songs; they load into your friend’s app from the link.')}</p>
+</div>
+
+  <div class="row" style="margin:0 0 12px"><button class="btn sec" style="flex:1" onclick="checkUpdate()">${ic('down')}${L('අලුත් update තියෙනවද බලන්න','Check for updates')}</button></div>
+  <div id="updBox"></div>
+  ${iosIconNote()}
+  <details class="card srcs" id="newsBox"><summary>${L('මේ version එකේ අලුත් දේවල්','What is new in this version')} (${APP_VERSION})</summary>${changeList(CHANGES,APP_VERSION)}</details>
+
   <h3>${L('SERVER සහ CHORD WEBSITES','SERVER & CHORD WEBSITES')}</h3>
   <div class="card">
     <div class="muted" style="font-size:13px">Server</div>
@@ -1836,7 +2140,7 @@ function renderAbout(){
   </div>
 
   <p class="muted" style="text-align:center;font-size:12px;margin:18px 0 6px">© ${new Date().getFullYear()} ${esc(name)} · ChordBook ${APP_VERSION}</p>`;
-  setStars(stars);loadReviews();if(own){loadInbox();loadUserCount();}
+  setStars(stars);loadReviews();if(own){loadInbox();loadUserCount();ownerPayLoad();}
 }
 let stars=5;
 function setStars(n){stars=n;document.querySelectorAll('#rvStars button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=n));}
@@ -1869,7 +2173,7 @@ function refreshHeaders(){document.querySelectorAll('.hdr').forEach(h=>{const st
 async function ownerLogin(){
   showOverlay(L('Check කරනවා…','Checking…'));
   try{const d=await post('/owner/login',{password:$('owPass').value});
-    ownerToken=d.token;save('cb_owner_token',d.token);setTimeout(()=>{ownerBadge();pullSites();},300);server=load('cb_server_owner','')||DEFAULT_SERVER;toast(L('Owner mode on ✓','Owner mode on ✓'));if($('modal').classList.contains('on'))closeModal();refreshHeaders();renderAbout();}
+    ownerToken=d.token;save('cb_owner_token',d.token);save('cb_owner_at',Date.now());setTimeout(()=>{ownerBadge();pullSites();},300);server=load('cb_server_owner','')||DEFAULT_SERVER;toast(L('Owner mode on ✓','Owner mode on ✓'));if($('modal').classList.contains('on'))closeModal();refreshHeaders();renderAbout();}
   catch(e){toast(e.message);}
   finally{hideOverlay();}
 }
@@ -1919,11 +2223,11 @@ const FAQ=[
  {k:[/edit|එඩිට්|වෙනස්\s*කර|හදන්න|wrong|වැරදි|move|තැන\s*මාරු|delete\s*chord|chord\s*eka\s*dana/i],si:'සින්දුව open කරලා Edit ඔබන්න. Chord අදින්න = තැන මාරු, chord ඔබන්න = නම වෙනස් / මකන්න, හිස් තැනක් ඔබන්න = අලුත් chord, වචන ඔබන්න = වචන හදන්න / පේළි එකතු කරන්න.',en:'Open the song and tap Edit. Drag a chord to move it, tap it to change or delete, tap an empty spot to add one, tap the words to fix them or add lines.'},
  {k:[/backup|බැකප්|restore|රීස්ටෝර්|phone\s*eka\s*maru|අලුත්\s*phone|නැති\s*වුණා|මැකුණා|lost/i],si:'About → Backup ගන්න. අලුත් phone එකේ About → Restore එකෙන් ඒ file එක දාන්න. App එක මකන්න කලින් අනිවාර්යයෙන් Backup ගන්න.',en:'About → Backup. On the new phone, About → Restore that file. Always back up before deleting the app.',go:['Backup','Backup','exportBackup()']},
  {k:[/share|ෂෙයා|යාළු|friend|යවන්න\s*app|app\s*eka\s*yawanna/i],si:'About → "යාළුවෙක්ට SHARE කරන්න". "Backup එකත් එක්ක" දුන්නොත් ඔයාගේ සින්දු ටිකත් යනවා.',en:'About → "Share with a friend". "With backup" also sends your songs.',go:['Share','Share',"tab('about')"]},
- {k:[/scroll|ස්ක්‍රෝල්|auto|ඔටෝ|පහළට\s*යන|yanne\s*na/i],si:'සින්දුවේ උඩ තියෙන "Scroll ON / OFF" බොත්තමෙන් auto-scroll එක on / off කරන්න. ON නම් ඔයා නවත්තපු ගමන් හිමීට පල්ලෙහාට යනවා.',en:'Use the "Scroll ON / OFF" button at the top of the song. When ON it glides down after you stop scrolling.'},
+ {k:[/scroll|ස්ක්‍රෝල්|auto|ඔටෝ|play|ප්ලේ|speed|වේගය|පහළට\s*යන|yanne\s*na/i],si:'සින්දුවේ උඩ තියෙන ▶ Play බොත්තම ඔබන්න — හිමීට පල්ලෙහාට යනවා. ආයේ ඔබුවාම නවතිනවා. වේගය වෙනස් කරන්න Play බොත්තම ඔබාගෙන ඉන්න.',en:'Tap ▶ Play at the top of the song to scroll slowly; tap again to pause. Hold the Play button to change the speed.'},
  {k:[/font|අකුරු\s*(ලොකු|පොඩි)|size|ලොකු\s*කර|පොඩි\s*කර|බලන්න\s*අමාරු/i],si:'සින්දුවේ "A A" බොත්තම් වලින් අකුරු ලොකු / පොඩි කරන්න.',en:'Use the "A A" buttons on the song to make the letters bigger or smaller.'},
  {k:[/sinhala|සිංහල|english|ඉංග්‍රීසි|language|භාෂාව|lang/i],si:'උඩ "සිං / EN" බොත්තමෙන් app එකේ භාෂාව මාරු කරන්න. සින්දුවේ "සිංහල අකුරු" බොත්තමෙන් වචන සිංහල අකුරෙන් පෙන්නනවා.',en:'Use "සිං / EN" at the top to change the app language. On a song, "සිංහල අකුරු" shows the words in Sinhala letters.'},
  {k:[/finger|ඇඟිලි|diagram|chord\s*eka\s*allana|අල්ලන|shape|chart/i],si:'සින්දුවේ chord එකක් ඔබුවාම ඇඟිලි තියන හැටි පේනවා. Chords tab එකේ ඕනම chord එකක් බලන්නත් පුළුවන්.',en:'Tap a chord in a song to see the finger chart. The Chords tab shows any chord.',go:['Chords','Chords',"tab('chords')"]},
- {k:[/scale|ස්කේල්|family|ෆැමිලි|key\s*eke\s*chords/i],si:'Scales tab එකේ scale, Family tab එකේ key එකකට අයිති chords බලන්න පුළුවන්.',en:'The Scales tab shows scales; the Family tab shows the chords that belong to a key.',go:['Family','Family',"tab('family')"]},
+ {k:[/scale|ස්කේල්|family|ෆැමිලි|key\s*eke\s*chords/i],si:'Scales tab එකේ scale, Chords tab → Family Chords එකේ key එකකට අයිති chords බලන්න පුළුවන්.',en:'The Scales tab shows scales; Chords tab → Family Chords shows the chords that belong to a key.',go:['Family','Family',"tab('family')"]},
  {k:[/delete|මකන්න|අයින්\s*කර|remove/i],si:'සින්දුව open කරලා යටම තියෙන Delete ඔබන්න.',en:'Open the song and tap Delete at the bottom.'},
  {k:[/review|රිවීව්|star|තරු|rating/i],si:'About → Reviews එකේ තරු තෝරලා review එකක් ලියන්න. Umesh බලලා approve කළාම හැමෝටම පේනවා.',en:'About → Reviews: pick the stars and write a review. It shows to everyone after Umesh approves it.',go:['Reviews','Reviews',"tab('about')"]},
  {k:[/no\s*connection|internet|ඉන්ටර්නෙට්|wifi|data|connect/i],si:'"No connection" කියලා පේනවා නම් internet නැහැ. එතකොට save කරපු සින්දු විතරයි බලන්න පුළුවන්. Internet ආවම search කරන්න පුළුවන්.',en:'"No connection" means no internet; only saved songs work then. Search works again when you are back online.'}
@@ -2063,11 +2367,43 @@ async function importSheet(inp){
 
 /* ================= Analytics (owner only) ================= */
 let statsData=null;
+/* ================= Live: who is using the app right now ================= */
+// While the app is on screen it says "I'm here" once a minute. The server keeps it for 2 minutes with an
+// approximate city from the network (no GPS, nothing to allow). The owner sees the dots in Analytics.
+function liveBeat(){if(document.visibilityState!=='visible'||!navigator.onLine||inPreview||!navigator.sendBeacon)return;
+  try{navigator.sendBeacon(server+'/live',new Blob([JSON.stringify({id:deviceId})],{type:'text/plain'}));}catch(e){}}
+setInterval(liveBeat,60000);setTimeout(liveBeat,4000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')liveBeat();});
+let liveMap=null,liveLayer=null,liveT=null;
+function loadLeaflet(){return new Promise((ok,no)=>{if(window.L&&window.L.map)return ok();
+  const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
+  const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=()=>ok();s.onerror=()=>no(new Error('map'));document.head.appendChild(s);});}
+async function liveLoad(){
+  const box=$('liveBox');if(!box)return;
+  let list=[];
+  try{list=(await post('/owner/live',{token:ownerToken})).live||[];}catch(e){if(inPreview&&window.__liveDemo)list=window.__liveDemo;else{$('liveCount').textContent='–';return;}}
+  $('liveCount').textContent=list.length;
+  const byCity={};list.forEach(x=>{const k=x.city||L('නොදන්නා තැනක්','Unknown place');(byCity[k]=byCity[k]||[]).push(x);});
+  $('liveList').innerHTML=Object.entries(byCity).sort((a,b)=>b[1].length-a[1].length).map(([c,a])=>`<li><span class="ldot"></span><b>${esc(c)}</b><small>${esc(a[0].reg||'')}</small><i>${a.length}</i></li>`).join('')||`<li class="muted">${L('මේ වෙලාවේ කවුරුත් open කරලා නැහැ','Nobody has it open right now')}</li>`;
+  try{await loadLeaflet();}catch(e){$('liveMap').innerHTML=`<p class="muted" style="padding:20px;text-align:center">${L('Map එකට internet ඕනේ','The map needs internet')}</p>`;return;}
+  if(!liveMap||!document.body.contains(liveMap.getContainer())){
+    liveMap=window.L.map('liveMap',{zoomControl:true,attributionControl:true}).setView([7.85,80.7],7);
+    window.L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:18,subdomains:'abcd',attribution:'© OpenStreetMap · © CARTO'}).addTo(liveMap);
+    liveLayer=window.L.layerGroup().addTo(liveMap);
+  }
+  liveLayer.clearLayers();
+  Object.values(byCity).forEach(a=>{const x=a.find(y=>y.lat&&y.lon);if(!x)return;
+    const icon=window.L.divIcon({className:'',html:`<div class="lpin"><i></i><b>${a.length}</b></div>`,iconSize:[34,34],iconAnchor:[17,17]});
+    window.L.marker([x.lat,x.lon],{icon}).addTo(liveLayer).bindPopup(`<b>${esc(x.city||'')}</b><br>${a.map(y=>esc(y.n||L('නම නැති','No name'))+' · '+esc(y.p||'')).join('<br>')}`);});
+  setTimeout(()=>liveMap.invalidateSize(),60);
+}
+function liveStart(){clearInterval(liveT);liveLoad();liveT=setInterval(()=>{if($('stats').classList.contains('on'))liveLoad();else clearInterval(liveT);},30000);}
+
 function openStats(){if(!isOwnerMode())return;$('stats').classList.remove('mini');$('stats').classList.add('on');$('stats').setAttribute('aria-hidden','false');$('statsBody').innerHTML=loaderHTML(L('ගේනවා…','Loading…'));loadStats();}
 function closeStats(){$('stats').classList.remove('on');$('stats').setAttribute('aria-hidden','true');}
 const dkey=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${dd}`;};
 async function loadStats(){
-  try{statsData=await post('/owner/stats',{token:ownerToken});renderStats();}
+  try{statsData=await post('/owner/stats',{token:ownerToken});renderStats();liveStart();}
   catch(e){$('statsBody').innerHTML=`<p class="muted">${esc(e.message)}</p>`;}
 }
 function renderStats(){
@@ -2101,7 +2437,10 @@ function renderStats(){
   const hb=list=>{const mx=Math.max(1,...list.map(x=>x[1]));return `<div class="hbars">${list.map(([k,v])=>`<div class="r"><span>${esc(k)}</span><i style="width:${Math.max(2,v/mx*70)}%"></i><em>${v}</em></div>`).join('')}</div>`;};
   $('statsBody').innerHTML=`
     <h1 style="margin:4px 0 10px">Analytics</h1>
-    <div class="kpis">
+    <div class="card gold-edge livecard"><div class="row" style="justify-content:space-between"><div><span class="lpulse"></span><b>${L('මේ වෙලාවේ online','Online right now')}</b></div><b class="lnum" id="liveCount">…</b></div>
+      <div id="liveMap" class="livemap"></div><ul class="livelist" id="liveList"></ul>
+      <p class="muted" style="font-size:11.5px;margin:6px 2px 0">${L('තැන ආසන්න නගරය විතරයි (internet සම්බන්ධතාවයෙන්) — GPS නැහැ. තත්පර 30න් 30ට අලුත් වෙනවා.','Places are the approximate town from the internet connection — no GPS. Refreshes every 30 seconds.')}</p></div>
+    <div class="kpis" id="liveBox">
       <div class="kpi hero"><span>${L('මුළු පාවිච්චි කරන අය','Total users')}</span><b>${users.length}</b><small>${L('අද open කළේ','Opened today')}: ${activeSince(t0)} · ${L('දවස් 7','7 days')}: ${activeSince(new Date(t0.getTime()-6*864e5))}</small></div>
       <div class="kpi"><span>${L('අද අලුතින්','New today')}</span><b>${since(t0)}</b></div>
       <div class="kpi"><span>${L('මේ සතියේ අලුතින්','New this week')}</span><b>${since(wk)}</b></div>
@@ -2173,7 +2512,7 @@ const platName=()=>{const u=navigator.userAgent;return /iPhone/.test(u)?'iPhone'
 async function pingServer(force){
   if(!navigator.onLine)return;
   const last=load('cb_ping_at',0);if(!force&&Date.now()-last<20*3600e3)return;
-  try{await post('/ping',{id:deviceId,name:load('cb_user_name',''),ver:APP_VERSION,plat:platName()});save('cb_ping_at',Date.now());}catch(e){}
+  try{await post('/ping',{id:deviceId,name:load('cb_user_name',''),contact:load('cb_contact',''),ver:APP_VERSION,plat:platName()});save('cb_ping_at',Date.now());}catch(e){}
 }
 /* ===== how long the app is used — sent quietly, the owner sees it in Analytics ===== */
 let useStart=document.visibilityState==='visible'?Date.now():0;
@@ -2193,19 +2532,23 @@ async function showUsers(){
     $('usersBox').innerHTML=`<div class="ustats"><div><b>${u.length}</b><span>${L('මුළු','Total')}</span></div><div><b>${active7}</b><span>${L('දවස් 7','Last 7 days')}</span></div><div><b>${today}</b><span>${L('අද','Today')}</span></div></div>
       <p class="muted" style="font-size:12px;margin:6px 2px 10px">${Object.entries(plats).map(([k,v])=>esc(k)+' '+v).join(' · ')}</p>
       <ul class="list">${u.map((x,i)=>`<li><span class="av">${i+1}</span><div class="t">${x.n?esc(x.n):`<span class="muted">${L('නම නැහැ','No name')}</span>`}
+        ${x.c?`<div style="font-size:12.5px"><a class="gold" href="${/@/.test(x.c)?'mailto:'+esc(x.c):'tel:'+esc(x.c.replace(/[^\d+]/g,''))}">${esc(x.c)}</a></div>`:''}
+        <div class="row" style="gap:6px;margin:4px 0 2px;flex-wrap:wrap"><span class="src">Code ${esc(String(x.id||'').slice(-6).toUpperCase())}</span><button class="grant${x.pd?' paid':''}" onclick="ownerGrant('${esc(x.id)}',${!x.pd},this)">${x.pd?L('✓ Access තියෙනවා','✓ Has access'):L('Access දෙන්න','Give access')}</button></div>
         <div class="muted" style="font-size:11.5px">${esc(x.p||'')} · ${esc(x.v||'')} · ${L('අන්තිමට','last')} ${dateStr(x.l)} · ${L('පළමු','first')} ${dateStr(x.f)} · ${x.o||1}×</div></div></li>`).join('')||`<li class="muted">${L('තවම කවුරුත් නැහැ','Nobody yet')}</li>`}</ul>
-      <p class="muted" style="font-size:12px;margin-top:8px">${L('නම පේන්නේ app එක open කරද්දී නම දාපු අයගේ විතරයි. Email එකතු කරන්නේ නැහැ.','Names show only for people who typed one. Emails are not collected.')}</p>`;}
+      <p class="muted" style="font-size:12px;margin-top:8px">${L('නම සහ phone / email පේන්නේ register වුණු අයගේ විතරයි.','Name and phone / email show for people who registered.')}</p>`;}
   catch(e){$('usersBox').innerHTML=`<p class="muted">${esc(e.message)}</p>`;}
 }
 
 /* share link (with or without your saved songs) */
 function appLink(){return location.origin+location.pathname.replace(/index\.html$/,'');}
+// the link friends get: a little different (?app=1) — phones that open it never show the Login button
+function shareLink(){return appLink()+'?app=1';}
 async function shareApp(withBackup){
-  let url=appLink(),file=null,note='';
+  let url=shareLink(),file=null,note='';
   if(withBackup){
     if(!songs.length){toast(L('Save කරපු සින්දු නැහැ','No saved songs'));return;}
     showOverlay(L('Backup එක හදනවා…','Preparing backup…'));
-    try{const d=await post('/share',{songs});url+='?import='+d.id;note=L(' (සින්දු '+songs.length+'ක් එක්ක)',' (with '+songs.length+' songs)');}
+    try{const d=await post('/share',{songs});url+='&import='+d.id;note=L(' (සින්දු '+songs.length+'ක් එක්ක)',' (with '+songs.length+' songs)');}
     catch(e){ // no backup link on the server yet: send the backup as a file with the link
       file=new File([JSON.stringify({app:'ChordBook',v:1,songs},null,1)],'ChordBook-backup.json',{type:'application/json'});
       note=L(' (backup file එකත් එක්ක)',' (backup file attached)');
@@ -2263,6 +2606,194 @@ async function doUpdate(){
   location.replace(location.pathname+'?v='+Date.now());
 }
 
+/* ================= Bass tab: how the bass plays with the rhythm guitar ================= */
+// Degrees: R = root, 3 = third (major or minor, follows the chord), 5 = fifth, 8 = octave, 6 = sixth, b7, A = approach (one fret below the next chord's root), _ = rest
+const BASS_PATTERNS=[
+ {id:'baila',si:'Baila',en:'Baila',sig:'2/4',bpm:140,spb:2,bars:[['R','_','5','_'],['R','_','5','_']],
+  dsi:'ලංකාවේ වැඩිපුරම ගහන rhythm එක. Beat එකට root එක, ඊළඟ beat එකට 5th එක — "ඔම්-පා ඔම්-පා". වේගෙන්, පැනපැන ගහන්න. Chord එක මාරු වෙද්දී අලුත් root එකෙන් පටන් ගන්න.',
+  den:'The most played rhythm in Sri Lanka. Root on the beat, fifth on the next — "oom-pa oom-pa". Fast and bouncy. Start each new chord on its root.'},
+ {id:'kaffirinna',si:'Kaffirinna (6/8)',en:'Kaffirinha (6/8)',sig:'6/8',bpm:110,spb:3,bars:[['R','_','5','8','_','5']],
+  dsi:'Portuguese ආභාෂය තියෙන 6/8 නැටුම් rhythm එක. ගණන් කරන්නේ 1-2-3-4-5-6. 1 ට root, 3 ට 5th, 4 ට octave එක.',
+  den:'A 6/8 dance rhythm with Portuguese roots. Count 1-2-3-4-5-6: root on 1, fifth on 3, octave on 4.'},
+ {id:'chacha',si:'Cha cha',en:'Cha-cha',sig:'4/4',bpm:118,spb:2,bars:[['R','_','5','_','R','R','5','_']],
+  dsi:'"1, 2, 3-ච 4" — තුන්වෙනි beat එකේ ඉක්මන් note දෙකක්. Sinhala පරණ සින්දු ගොඩක මේ rhythm එක.',
+  den:'"1, 2, 3-and 4" — two quick notes on beat three. Common in older Sinhala songs.'},
+ {id:'waltz',si:'Waltz (3/4)',en:'Waltz (3/4)',sig:'3/4',bpm:96,spb:1,bars:[['R','_','_'],['5','_','_']],
+  dsi:'ඔම්-පා-පා. Bass එක ගහන්නේ හැම bar එකකම 1 ට විතරයි; එක bar එකකට root, ඊළඟ එකට 5th. Guitar එක 2 සහ 3 ට.',
+  den:'Oom-pa-pa. Bass plays only on beat 1 of each bar: root one bar, fifth the next. The guitar plays on 2 and 3.'},
+ {id:'slow68',si:'Slow 6/8 (ආදර සින්දු)',en:'Slow 6/8 ballad',sig:'6/8',bpm:60,spb:3,bars:[['R','_','_','5','_','8']],
+  dsi:'හිමින් යන ආදර සින්දු වලට. 1 ට root එක දිගට තියලා, 4 ට 5th, 6 ට octave. ලස්සනට, දිගට ඇහෙන්න ගහන්න.',
+  den:'For slow love songs. Hold the root on 1, fifth on 4, octave on 6. Let the notes ring.'},
+ {id:'calypso',si:'Calypso',en:'Calypso',sig:'4/4',bpm:120,spb:2,bars:[['R','_','_','R','5','_','5','_']],
+  dsi:'Caribbean ආභාෂය. 1 ට root, "2-ච" ට ආයේ root (off-beat), 3 ට සහ 4 ට 5th. සතුටු, නටන සින්දු වලට.',
+  den:'Caribbean feel. Root on 1, root again on the "and" of 2, fifth on 3 and 4. For happy dance songs.'},
+ {id:'pop',si:'Pop / Beat (8ths)',en:'Pop / Beat (8ths)',sig:'4/4',bpm:110,spb:2,bars:[['R','R','R','R','R','R','R','R']],
+  dsi:'අලුත් pop සහ rock සින්දු. Root එක 8th notes වලින් එක දිගට. ලේසියි, ශක්තිමත්. Bar එක අන්තිමට 5th එකක් දාන්නත් පුළුවන්.',
+  den:'Modern pop and rock. Steady eighth notes on the root. Easy and strong; add a fifth at the end of the bar if you like.'},
+ {id:'bossa',si:'Bossa nova',en:'Bossa nova',sig:'4/4',bpm:130,spb:2,bars:[['R','_','_','5','R','_','_','5']],
+  dsi:'"root ... 5th" — 1 ට root, 2-ච ට 5th, 3 ට root, 4-ච ට 5th. හිමින්, smooth.',
+  den:'Root on 1, fifth on the "and" of 2, root on 3, fifth on the "and" of 4. Soft and smooth.'},
+ {id:'disco',si:'Disco (octaves)',en:'Disco (octaves)',sig:'4/4',bpm:118,spb:2,bars:[['R','8','R','8','R','8','R','8']],
+  dsi:'පහළ root, උඩ octave — පැන පැන. Party / dance සින්දු වලට.',
+  den:'Low root, high octave, jumping back and forth. For party and dance songs.'},
+ {id:'walking',si:'Walking bass',en:'Walking bass',sig:'4/4',bpm:100,spb:1,bars:[['R','3','5','A']],
+  dsi:'හැම beat එකකටම note එකක්: root, 3rd, 5th, ඊට පස්සේ ඊළඟ chord එකේ root එකට එක fret එකක් පහළින් (approach). Jazz, country, පරණ සින්දු.',
+  den:'One note per beat: root, third, fifth, then one fret below the next chord’s root (approach). Jazz, country and old songs.'}
+];
+const BASS_PROGS=[{n:'I – V – vi – IV',d:[[0,0],[7,0],[9,1],[5,0]]},{n:'I – IV – V – I',d:[[0,0],[5,0],[7,0],[0,0]]},{n:'I – vi – IV – V',d:[[0,0],[9,1],[5,0],[7,0]]},{n:'vi – IV – I – V',d:[[9,1],[5,0],[0,0],[7,0]]}];
+let bs={key:load('cb_bkey',0),prog:0,pat:'baila',bpm:null,on:false,ctx:null,timer:null,next:0,step:0,bar:0,chord:0,q:[],raf:null};
+const bPos=pc=>{const e=mod(pc-4),a=mod(pc-9);return e<=4?L('E string · fret ','E string · fret ')+e:L('A string · fret ','A string · fret ')+a;};
+function degNote(deg,root,minor,nextRoot){return deg==='R'?root:deg==='3'?root+(minor?3:4):deg==='5'?root+7:deg==='8'?root+12:deg==='6'?root+9:deg==='b7'?root+10:deg==='A'?nextRoot-1:null;}
+function buildBass(){
+  const P=BASS_PATTERNS.find(p=>p.id===bs.pat)||BASS_PATTERNS[0];if(bs.bpm==null)bs.bpm=P.bpm;
+  const prog=BASS_PROGS[bs.prog].d.map(([iv,mi])=>({r:mod(bs.key+iv),mi}));
+  const chName=c=>nm(c.r,c.mi)+(c.mi?'m':'');
+  $('bassBody').innerHTML=`
+  <div class="card gold-edge bintro"><h3 style="margin:0 0 6px">${ic('bass')} ${L('Bass එක කරන්නේ මොකක්ද?','What does the bass do?')}</h3>
+    <p>${L('Rhythm guitar එක chord එක ගහද්දී, bass එක ගහන්නේ ඒ chord එකේ <b>root note</b> එක (chord එකේ නමේ තියෙන note එක) — drums වල kick එකත් එක්ක එකට. Guitar එක "පාට", bass එක "අත්තිවාරම".','While the rhythm guitar strums the chord, the bass plays that chord’s <b>root note</b> (the letter in the chord name), together with the kick drum. The guitar is the colour, the bass is the foundation.')}</p>
+    <ol class="bsteps"><li>${L('<b>Root එක:</b> chord එක මාරු වෙන හැම තැනකම පළවෙනි beat එකට root එක. (C chord → C note)','<b>Root:</b> on the first beat of every chord change, play the root. (C chord → C note)')}</li>
+      <li>${L('<b>5th සහ octave:</b> root එකට fret 2ක් උඩින්, ඊළඟ string එකේ = 5th. String දෙකක් උඩින්, fret 2ක් ඉස්සරහට = octave.','<b>Fifth and octave:</b> two frets up on the next string = fifth. Two strings up and two frets along = octave.')}</li>
+      <li>${L('<b>Rhythm එක:</b> පහළ තියෙන pattern එකෙන් සින්දුවේ style එකට ගැලපෙන එක තෝරන්න. ▶ ඔබලා අහලා බලන්න.','<b>Rhythm:</b> pick the pattern below that matches the song’s style. Tap ▶ to hear it.')}</li>
+      <li>${L('<b>සරලව තියන්න:</b> drummer ගේ kick එක අහගෙන ඒකට ගහන්න. අඩුවෙන් ගැහුවට කමක් නැහැ — හරි තැනට ගහන එක වැදගත්.','<b>Keep it simple:</b> listen to the kick drum and lock with it. Fewer notes in the right place beat many notes.')}</li></ol></div>
+
+  <h3>${L('Key එක සහ chords','Key and chords')}</h3>
+  <div class="notes" id="bKeys">${SH.map((n,i)=>`<button class="${i===bs.key?'on':''}" onclick="bs.key=${i};save('cb_bkey',${i});buildBass()">${nm(i)}</button>`).join('')}</div>
+  <div class="tunings" style="margin:8px 0 10px">${BASS_PROGS.map((p,i)=>`<button class="${i===bs.prog?'on':''}" onclick="bs.prog=${i};buildBass()">${p.n}</button>`).join('')}</div>
+  <div class="bchords">${prog.map((c,i)=>`<div class="bch" data-c="${i}"><b>${chName(c)}</b><span>Root: <i>${nm(c.r)}</i> · 5th: <i>${nm(c.r+7)}</i></span><small>${bPos(c.r)}</small></div>`).join('')}</div>
+  ${bassBoard(prog[0])}
+
+  <h3>${L('ලංකාවේ ගහන bass patterns','Bass patterns played in Sri Lanka')}</h3>
+  <div class="bpats">${BASS_PATTERNS.map(p=>`<button class="${p.id===P.id?'on':''}" onclick="bs.pat='${p.id}';bs.bpm=null;bassStop();buildBass()"><b>${L(p.si,p.en)}</b><small>${p.sig} · ${p.bpm} bpm</small></button>`).join('')}</div>
+  <div class="card gold-edge bpat">
+    <div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3 style="margin:0">${L(P.si,P.en)}</h3><div class="muted" style="font-size:13px">${P.sig} · ${L('ගණන් කරන්න','Count')}: ${countText(P)}</div></div>
+      <button class="mplay bplay${bs.on?' on':''}" id="bPlay" onclick="bassToggle()" aria-label="Play">${ic(bs.on?'pause':'play')}</button></div>
+    <p style="margin:8px 0 10px">${L(P.dsi,P.den)}</p>
+    <div class="bgrid">${P.bars.map((bar,bi)=>`<div class="bbar">${bar.map((d,si)=>`<div class="bcell${d==='_'?' rest':''}" data-b="${bi}" data-s="${si}"><small>${countLabel(P,si)}</small><b>${d==='_'?'·':d}</b></div>`).join('')}</div>`).join('')}</div>
+    <p class="muted" style="font-size:12px;margin:6px 0 10px">${L('R = root · 3 = third · 5 = fifth · 8 = octave · A = ඊළඟ chord එකට එන note එක · · = නිශ්ශබ්ද','R = root · 3 = third · 5 = fifth · 8 = octave · A = approach to the next chord · · = rest')}</p>
+    <div class="bnotes">${prog.map((c,ci)=>{const nx=prog[(ci+1)%prog.length].r;return `<div class="bln" data-c="${ci}"><b>${chName(c)}</b>${P.bars.flat().map(d=>{const n=degNote(d,c.r,c.mi,nx);return `<span>${n==null?'·':nm(n)}</span>`;}).join('')}</div>`;}).join('')}</div>
+    <div class="row" style="margin-top:12px;gap:8px"><span class="muted" style="font-size:13px">${L('වේගය','Speed')}</span><input type="range" min="50" max="180" value="${bs.bpm}" style="flex:1;accent-color:var(--gold)" oninput="bs.bpm=+this.value;$('bBpm').textContent=this.value"><b id="bBpm" style="min-width:34px">${bs.bpm}</b><small class="muted">bpm</small></div>
+  </div>
+  <p class="muted" style="font-size:12.5px;margin:4px 4px 0">${L('ඔක්කොම offline වැඩ. ▶ ඔබුවාම තෝරපු key එකේ chords හතර loop එකක් විදියට bass එකෙන් සහ click එකකින් වාදනය වෙනවා.','Everything works offline. ▶ plays the four chords of the chosen key in a loop on a bass sound with a click.')}</p>`;
+}
+function countText(P){const n=P.bars[0].length;return P.spb===1?Array.from({length:n},(_,i)=>i+1).join(' '):P.sig.endsWith('/8')?Array.from({length:n},(_,i)=>i+1).join(' '):Array.from({length:n},(_,i)=>i%P.spb?'&':(i/P.spb+1)).join(' ');}
+function countLabel(P,i){return P.spb===1||P.sig.endsWith('/8')?i+1:(i%P.spb?'&':i/P.spb+1);}
+// 4-string bass neck, frets 0–12, root / third / fifth / octave of a chord
+function bassBoard(c){
+  const strs=[7,2,9,4],names=['G','D','A','E'],third=c.r+(c.mi?3:4);
+  let g='';for(let f=0;f<=12;f++){const x=30+f*26;g+=`<line x1="${x}" y1="12" x2="${x}" y2="98" stroke="${f?'#8a8f96':'#f1ead6'}" stroke-width="${f?1.5:5}"/>`;if([3,5,7,9].includes(f))g+=`<circle cx="${x-13}" cy="55" r="3.5" fill="#6b5a3e"/>`;if(f===12)g+=`<circle cx="${x-13}" cy="40" r="3.5" fill="#6b5a3e"/><circle cx="${x-13}" cy="70" r="3.5" fill="#6b5a3e"/>`;}
+  strs.forEach((o,si)=>{const y=20+si*24;g+=`<line x1="30" y1="${y}" x2="342" y2="${y}" stroke="#cfc9b8" stroke-width="${1.5+si*.7}"/><text x="14" y="${y+4}" fill="#9aa3ad" font-size="11" text-anchor="middle">${names[si]}</text>`;
+    for(let f=0;f<=12;f++){const pc=mod(o+f),x=f?30+f*26-13:22;let lab=null,cls='';
+      if(pc===mod(c.r)){lab='R';cls='r';}else if(pc===mod(c.r+7)){lab='5';cls='f';}else if(pc===mod(third)){lab='3';cls='t';}
+      if(lab)g+=`<circle cx="${x}" cy="${y}" r="9" class="bdot ${cls}"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="10" font-weight="800" class="bdt ${cls}">${lab}</text>`;}});
+  for(const f of [3,5,7,9,12])g+=`<text x="${30+f*26-13}" y="112" fill="#6c7480" font-size="9" text-anchor="middle">${f}</text>`;
+  return `<div class="bboard card"><div class="muted" style="font-size:12.5px;margin-bottom:4px">${L('Bass neck එකේ','On the bass neck')}: <b class="gold">${nm(c.r)}${c.mi?'m':''}</b> — R ${L('root','root')}, 3 ${L('third','third')}, 5 ${L('fifth','fifth')}</div><svg viewBox="0 0 350 118">${g}</svg></div>`;
+}
+function bassNote(t,midi,dur){
+  const c=bs.ctx,f=440*Math.pow(2,(midi-69)/12),o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();
+  o.type='triangle';o2.type='sawtooth';o.frequency.value=f;o2.frequency.value=f;lp.type='lowpass';lp.frequency.setValueAtTime(900,t);lp.frequency.exponentialRampToValueAtTime(220,t+dur);
+  const g2=c.createGain();g2.gain.value=.25;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.7,t+.01);g.gain.exponentialRampToValueAtTime(0.0001,t+Math.max(.12,dur*.95));
+  o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(c.destination);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);
+}
+function bassClick(t,acc){const c=bs.ctx,o=c.createOscillator(),g=c.createGain();o.frequency.value=acc?1500:1000;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(acc?.35:.18,t+.002);g.gain.exponentialRampToValueAtTime(0.0001,t+.04);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.05);}
+function bassSchedule(){
+  const P=BASS_PATTERNS.find(p=>p.id===bs.pat),prog=BASS_PROGS[bs.prog].d.map(([iv,mi])=>({r:mod(bs.key+iv),mi}));
+  const beatDur=60/bs.bpm,stepDur=P.sig.endsWith('/8')?beatDur/P.spb:beatDur/P.spb;
+  while(bs.next<bs.ctx.currentTime+.15){
+    const bar=P.bars[bs.bar%P.bars.length],d=bar[bs.step],c=prog[bs.chord],nx=prog[(bs.chord+1)%prog.length];
+    if(bs.step%P.spb===0)bassClick(bs.next,bs.step===0);
+    const n=degNote(d,c.r,c.mi,nx.r);
+    if(n!=null){let len=1;while(bar[bs.step+len]==='_')len++;bassNote(bs.next,28+mod(n-4)+(n-c.r>=12?12:0),stepDur*len);}
+    bs.q.push({t:bs.next,b:bs.bar%P.bars.length,s:bs.step,c:bs.chord});
+    bs.next+=stepDur;bs.step++;
+    if(bs.step>=bar.length){bs.step=0;bs.bar++;if(bs.bar%P.bars.length===0||P.bars.length===1)bs.chord=(bs.chord+1)%prog.length;}
+  }
+}
+function bassDraw(){if(!bs.on)return;while(bs.q.length&&bs.q[0].t<=bs.ctx.currentTime){const e=bs.q.shift();
+  document.querySelectorAll('.bcell').forEach(x=>x.classList.toggle('hit',+x.dataset.b===e.b&&+x.dataset.s===e.s));
+  document.querySelectorAll('.bch,.bln').forEach(x=>x.classList.toggle('on',+x.dataset.c===e.c));}
+  bs.raf=requestAnimationFrame(bassDraw);}
+async function bassToggle(){
+  if(bs.on){bassStop();return;}
+  if(!bs.ctx||bs.ctx.state==='closed')bs.ctx=new (window.AudioContext||window.webkitAudioContext)();
+  await bs.ctx.resume();bs.on=true;bs.step=0;bs.bar=0;bs.chord=0;bs.q=[];bs.next=bs.ctx.currentTime+.08;
+  bassSchedule();bs.timer=setInterval(bassSchedule,25);bassDraw();
+  const b=$('bPlay');if(b){b.classList.add('on');b.innerHTML=ic('pause');}
+}
+function bassStop(){bs.on=false;clearInterval(bs.timer);cancelAnimationFrame(bs.raf);document.querySelectorAll('.bcell.hit,.bch.on,.bln.on').forEach(x=>x.classList.remove('hit','on'));const b=$('bPlay');if(b){b.classList.remove('on');b.innerHTML=ic('play');}}
+
+/* ================= Metronome (works offline) ================= */
+// Web Audio look-ahead scheduling, so the beat stays steady even if the screen is busy.
+const SIGS=[[2,4],[3,4],[4,4],[5,4],[6,8],[7,8],[12,8]];
+let mt={on:false,bpm:load('cb_bpm',120),sig:load('cb_sig',2),ctx:null,next:0,beat:0,timer:null,q:[],raf:null,taps:[]};
+const tempoName=b=>b<60?'Largo':b<76?'Adagio':b<108?'Andante':b<120?'Moderato':b<156?'Allegro':b<176?'Vivace':'Presto';
+const mAng=b=>135+(b-30)/210*270;
+const mPt=(a,r)=>[150+r*Math.cos(a*Math.PI/180),150+r*Math.sin(a*Math.PI/180)];
+function buildMetro(){
+  // like the reference: thin ticks all round, ring knob, play in the middle, 75 —— 195 line, tap hand, beat dots, 4/4 pill
+  let ticks='';for(let k=0;k<=180;k++){const a=135+k*270/180,[x1,y1]=mPt(a,116),[x2,y2]=mPt(a,140);ticks+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;}
+  const lab=(v,x,y)=>`<text x="${x}" y="${y}" text-anchor="middle">${v}</text>`;
+  const [x30,y30]=mPt(mAng(30),96),[x240,y240]=mPt(mAng(240),96);
+  $('metro').innerHTML=`<div class="mt">
+    <div class="mbpm"><button class="mround" onclick="metroSet(mt.bpm-1)" aria-label="Slower">${ic('minus')}</button>
+      <div><b id="mBpm">${mt.bpm}</b><span>Beats per min</span></div>
+      <button class="mround" onclick="metroSet(mt.bpm+1)" aria-label="Faster">${ic('plus')}</button></div>
+    <div class="mdial"><svg viewBox="0 0 300 300" id="mSvg"><g class="mticks" id="mTicks">${ticks}</g>
+      <g class="mlab">${lab(135,150,62)}${lab(75,48,155)}${lab(195,252,155)}${lab(30,x30+6,y30+4)}${lab(240,x240-6,y240+4)}</g>
+      <line x1="72" y1="150" x2="228" y2="150" class="mline"/>
+      <circle id="mKnob" r="15" class="mknob"/></svg>
+      <button class="mplay" id="mPlay" onclick="metroToggle()" aria-label="Play">${ic('play')}</button>
+      <button class="mtap" onclick="metroTap()" aria-label="Tap tempo"><svg viewBox="0 0 24 24" class="ic"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.6-2.2L4 15.5a1.6 1.6 0 0 1 2.4-2.1L9 15"/><path d="M10.5 1.5v1.5M6.8 3l.9 1.2M14.2 3l-.9 1.2"/></svg></button></div>
+    <div class="mdots" id="mDots"></div>
+    <div class="msig"><button class="mpill" onclick="metroSig()"><b id="mSig"></b></button><span>Time signature</span></div>
+  </div>`;
+  metroPaint();
+  const svg=$('mSvg');let drag=false;
+  const fromEv=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*300-150,y=(e.clientY-r.top)/r.height*300-150;let a=Math.atan2(y,x)*180/Math.PI;if(a<0)a+=360;if(a<135)a+=360;
+    if(a>405){a=a>450?135:405;}metroSet(Math.round(30+(a-135)/270*210));};
+  svg.addEventListener('pointerdown',e=>{const t=e.target;if(t.id==='mKnob'||t.closest('#mTicks')){drag=true;svg.setPointerCapture(e.pointerId);fromEv(e);}});
+  svg.addEventListener('pointermove',e=>{if(drag)fromEv(e);});
+  ['pointerup','pointercancel'].forEach(ev=>svg.addEventListener(ev,()=>drag=false));
+}
+function metroPaint(){
+  if(!$('mBpm'))return;
+  $('mBpm').textContent=mt.bpm;
+  const [x,y]=mPt(mAng(mt.bpm),128);const k=$('mKnob');k.setAttribute('cx',x);k.setAttribute('cy',y);
+  const [n,d]=SIGS[mt.sig];$('mSig').textContent=n+'/'+d;
+  $('mDots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i===0?'acc':(d===8&&i%3===0)?'acc2':''}"></i>`).join('');
+  const pb=$('mPlay');pb.innerHTML=ic(mt.on?'pause':'play');pb.classList.toggle('on',mt.on);
+}
+function metroSet(b){mt.bpm=Math.max(30,Math.min(240,Math.round(b)));save('cb_bpm',mt.bpm);metroPaint();}
+function metroSig(){mt.sig=(mt.sig+1)%SIGS.length;save('cb_sig',mt.sig);mt.beat=0;metroPaint();}
+function metroTap(){const n=performance.now();mt.taps=mt.taps.filter(t=>n-t<2500);mt.taps.push(n);
+  if(mt.taps.length>=2){const d=(mt.taps[mt.taps.length-1]-mt.taps[0])/(mt.taps.length-1);metroSet(60000/d);}
+  else toast(L('තව පාරක් ඔබන්න…','Keep tapping…'));}
+function metroClick(t,level){
+  const c=mt.ctx,o=c.createOscillator(),g=c.createGain(),f=level===2?1760:level===1?1320:980;
+  o.type='sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(level===2?.9:.55,t+.002);g.gain.exponentialRampToValueAtTime(0.0001,t+.06);
+  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.08);
+}
+function metroSchedule(){
+  const c=mt.ctx,[n,d]=SIGS[mt.sig],step=60/mt.bpm*(d===8?.5:1); // in x/8 each dot is an eighth note
+  while(mt.next<c.currentTime+.12){
+    const lvl=mt.beat===0?2:(d===8&&mt.beat%3===0)?1:0;metroClick(mt.next,lvl);mt.q.push({t:mt.next,b:mt.beat});
+    mt.next+=step;mt.beat=(mt.beat+1)%n;
+  }
+}
+function metroDraw(){
+  if(!mt.on)return;const c=mt.ctx;
+  while(mt.q.length&&mt.q[0].t<=c.currentTime){const {b}=mt.q.shift();
+    document.querySelectorAll('#mDots i').forEach((e,i)=>e.classList.toggle('hit',i===b));const p=$('mPlay');if(p){p.classList.remove('beat');void p.offsetWidth;p.classList.add('beat');}}
+  mt.raf=requestAnimationFrame(metroDraw);
+}
+async function metroToggle(){
+  if(mt.on){metroStop();return;}
+  if(!mt.ctx||mt.ctx.state==='closed')mt.ctx=new (window.AudioContext||window.webkitAudioContext)();
+  await mt.ctx.resume();mt.on=true;mt.beat=0;mt.q=[];mt.next=mt.ctx.currentTime+.06;
+  metroSchedule();mt.timer=setInterval(metroSchedule,25);metroDraw();metroPaint();
+}
+function metroStop(){mt.on=false;clearInterval(mt.timer);cancelAnimationFrame(mt.raf);document.querySelectorAll('#mDots i').forEach(e=>e.classList.remove('hit'));metroPaint();}
+
 /* ================= Guitar tuner (works offline) ================= */
 // Equal temperament, A4 = 440 Hz (can be changed). Notes as MIDI numbers, string 6 (low) → string 1 (high).
 // Standard: E2 82.41 · A2 110.00 · D3 146.83 · G3 196.00 · B3 246.94 · E4 329.63 Hz
@@ -2271,27 +2802,30 @@ const TUNINGS=[
  {id:'half',si:'½ Step down',en:'½ Step down',m:[39,44,49,54,58,63]},
  {id:'dropd',si:'Drop D',en:'Drop D',m:[38,45,50,55,59,64]},
  {id:'openg',si:'Open G',en:'Open G',m:[38,43,50,55,59,62]},
- {id:'dadgad',si:'DADGAD',en:'DADGAD',m:[38,45,50,55,57,62]}
+ {id:'dadgad',si:'DADGAD',en:'DADGAD',m:[38,45,50,55,57,62]},
+ {id:'bass',si:'Bass (E A D G)',en:'Bass (E A D G)',m:[28,33,38,43]} // 4-string bass: E1 41.20 · A1 55 · D2 73.42 · G2 98 Hz
 ];
 let tn={on:false,ctx:null,stream:null,an:null,buf:null,raf:null,hist:[],last:0,hold:0,cs:0,lock:-1,tuning:load('cb_tuning','std'),a4:load('cb_a4',440),okSince:0};
 const tFreq=m=>tn.a4*Math.pow(2,(m-69)/12);
 const tName=m=>{const n=SH[((m%12)+12)%12];return n.replace('#','♯');};
 const curTuning=()=>TUNINGS.find(t=>t.id===tn.tuning)||TUNINGS[0];
+const isBass=()=>tn.tuning==='bass';
 function buildTuner(){
   $('tTunings').innerHTML=TUNINGS.map(t=>`<button class="${t.id===tn.tuning?'on':''}" onclick="setTuning('${t.id}')">${L(t.si,t.en)}</button>`).join('');
   const T=curTuning().m;
   // headstock 3 + 3: left D A E (strings 4 5 6), right G B E (strings 3 2 1), top to bottom
-  const peg=i=>`<button class="peg" data-i="${i}" onclick="lockString(${i})"><b>${tName(T[i])}</b><small>${6-i}</small></button>`;
-  $('tStrings').innerHTML=`<div class="pcol">${peg(2)}${peg(1)}${peg(0)}</div>
+  const N=T.length,peg=i=>`<button class="peg" data-i="${i}" onclick="lockString(${i})"><b>${tName(T[i])}</b><small>${N-i}</small></button>`;
+  const left=N===4?peg(1)+peg(0):peg(2)+peg(1)+peg(0),right=N===4?peg(2)+peg(3):peg(3)+peg(4)+peg(5);
+  $('tStrings').innerHTML=`<div class="pcol">${left}</div>
     <svg class="hs" viewBox="0 0 120 190" aria-hidden="true">
       <defs><linearGradient id="hsW" x1="0" x2="1"><stop offset="0" stop-color="#2a2016"/><stop offset=".5" stop-color="#3a2c1c"/><stop offset="1" stop-color="#2a2016"/></linearGradient></defs>
       <path d="M22 8Q60 -4 98 8L104 150Q60 158 16 150Z" fill="url(#hsW)" stroke="rgba(240,185,11,.5)" stroke-width="1.5"/>
       <rect x="30" y="150" width="60" height="7" rx="2" fill="#E9E2CF"/><rect x="34" y="157" width="52" height="33" fill="#120f0a"/>
-      ${[0,1,2,3,4,5].map(i=>{const left=i<3,row=left?2-i:i-3,py=40+row*42,px=left?30:90,sx=37+i*9.2;
+      ${T.map((_,i)=>{const h=N/2,left=i<h,row=left?h-1-i:i-h,py=40+row*(N===4?63:42),px=left?30:90,sx=(N===4?42:37)+i*(N===4?12:9.2);
         return `<line class="hstr" data-i="${i}" x1="${sx}" y1="190" x2="${sx}" y2="152"/><line class="hstr" data-i="${i}" x1="${sx}" y1="152" x2="${px}" y2="${py}"/><circle cx="${px}" cy="${py}" r="6" fill="#C9A227" stroke="#5a4510"/>`;}).join('')}
       <text x="60" y="26" text-anchor="middle" font-size="9" font-weight="800" fill="#F0B90B" letter-spacing="1">CHORDBOOK</text>
     </svg>
-    <div class="pcol">${peg(3)}${peg(4)}${peg(5)}</div>`;
+    <div class="pcol">${right}</div>`;
   // dial ticks every 5 cents, numbers every 25
   let g='';for(let c=-50;c<=50;c+=5){const a=(c*1.8-90)*Math.PI/180,big=c%25===0,r1=big?104:110,r2=120;
     g+=`<line x1="${150+r1*Math.cos(a)}" y1="${160+r1*Math.sin(a)}" x2="${150+r2*Math.cos(a)}" y2="${160+r2*Math.sin(a)}" stroke="${c===0?'#0ECB81':'rgba(255,255,255,'+(big?.55:.25)+')'}" stroke-width="${c===0?3:big?2:1.2}"/>`;
@@ -2301,7 +2835,7 @@ function buildTuner(){
   document.querySelectorAll('#tStrings .peg').forEach(d=>d.classList.toggle('lock',+d.dataset.i===tn.lock));
   $('tHelp').textContent=L('Phone එක guitar එකට ළඟින් තියාගෙන එක string එකක් ගහන්න. Peg එකක් ඔබුවාම ඒ string එකට lock වෙලා හරි සද්දේ ඇහෙනවා. Internet නැතුවත් වැඩ.','Hold the phone near the guitar and play one string. Tap a peg to lock to that string and hear its note. Works offline.');
 }
-function setTuning(id){tn.tuning=id;save('cb_tuning',id);tn.lock=-1;buildTuner();}
+function setTuning(id){const was=isBass();tn.tuning=id;save('cb_tuning',id);tn.lock=-1;tn.hist=[];buildTuner();if(tn.on&&was!==isBass()){stopTuner();startTuner();}}
 function setA4(d){tn.a4=Math.max(430,Math.min(450,tn.a4+d));save('cb_a4',tn.a4);buildTuner();}
 function lockString(i){tn.lock=(i===tn.lock||i<0)?-1:i;buildTuner();if(tn.lock>=0)playRef(tn.lock);}
 // reference note: a short plucked-string sound
@@ -2320,10 +2854,10 @@ async function startTuner(){
   tn.ctx=new (window.AudioContext||window.webkitAudioContext)();await tn.ctx.resume();
   const src=tn.ctx.createMediaStreamSource(tn.stream);
   // keep only the guitar range: cut rumble below 60 Hz and hiss above 1.4 kHz
-  const hp=tn.ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=60;hp.Q.value=.7;
-  const lp=tn.ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;lp.Q.value=.7;
+  const hp=tn.ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=isBass()?28:60;hp.Q.value=.7;
+  const lp=tn.ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=isBass()?700:1400;lp.Q.value=.7;
   const boost=tn.ctx.createGain();boost.gain.value=3; // quiet phone mics
-  tn.an=tn.ctx.createAnalyser();tn.an.fftSize=4096;tn.an.smoothingTimeConstant=0;
+  tn.an=tn.ctx.createAnalyser();tn.an.fftSize=isBass()?8192:4096;tn.an.smoothingTimeConstant=0;
   src.connect(hp);hp.connect(lp);lp.connect(boost);boost.connect(tn.an);
   tn.buf=new Float32Array(tn.an.fftSize);tn.on=true;tn.hist=[];tn.cs=0;
   $('tBtn').innerHTML=ic('pause')+'<span>'+L('Stop','Stop')+'</span>';$('tBtn').classList.add('sec');$('tun').classList.add('live');
@@ -2335,9 +2869,10 @@ function stopTuner(){
   try{tn.stream&&tn.stream.getTracks().forEach(t=>t.stop());tn.ctx&&tn.ctx.close();}catch(e){}
   if($('tBtn')){$('tBtn').innerHTML=ic('play')+'<span>Start</span>';$('tBtn').classList.remove('sec');$('tun').classList.remove('live','ok');}
 }
-// YIN pitch detection (de Cheveigné & Kawahara 2002) — accurate for guitar strings (60–1000 Hz)
-function yin(buf,sr){
-  const W=Math.min(2048,buf.length>>1),tMin=Math.floor(sr/1000),tMax=Math.min(W-1,Math.ceil(sr/60));
+// YIN pitch detection (de Cheveigné & Kawahara 2002) — guitar 60–1000 Hz, bass down to 35 Hz
+function yin(buf,sr,fmin){
+  fmin=fmin||60;
+  const W=Math.min(fmin<50?4096:2048,buf.length>>1),tMin=Math.floor(sr/1000),tMax=Math.min(W-1,Math.ceil(sr/fmin));
   let rms=0;for(let i=0;i<W*2&&i<buf.length;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/Math.min(buf.length,W*2));
   if(rms<0.003)return{f:0,rms};
   const d=new Float32Array(tMax+1);
@@ -2356,8 +2891,8 @@ function tunerLoop(){
   tn.raf=requestAnimationFrame(tunerLoop);
   const now=performance.now();if(now-tn.last<30)return;tn.last=now;
   tn.an.getFloatTimeDomainData(tn.buf);
-  const {f}=yin(tn.buf,tn.ctx.sampleRate);
-  if(!f||f<55||f>1100){if(tn.hist.length&&now-tn.hold>1600){tn.hist=[];$('tState').textContent='';$('tun').classList.remove('ok');}return;}
+  const {f}=yin(tn.buf,tn.ctx.sampleRate,isBass()?35:60);
+  if(!f||f<(isBass()?35:55)||f>(isBass()?450:1100)){if(tn.hist.length&&now-tn.hold>1600){tn.hist=[];$('tState').textContent='';$('tun').classList.remove('ok');}return;}
   // a new pluck far from the last note: start fresh so it shows at once
   if(tn.hist.length&&Math.abs(1200*Math.log2(f/tn.hist[tn.hist.length-1]))>80){tn.hist=[];tn.cs=null;}
   tn.hold=now;
@@ -2378,7 +2913,7 @@ function showPitch(f,now){
   tn.cs=tn.cs==null?raw:tn.cs*0.55+raw*0.45; // steady needle
   const c=Math.max(-50,Math.min(50,tn.cs)),cr=Math.round(tn.cs);
   $('tNote').innerHTML=`${tName(target)}<small>${Math.floor(target/12)-1}</small>`;
-  $('tFreq').textContent=f.toFixed(1)+' Hz'+(useStr?' · '+L('String ','String ')+(6-si)+' → '+tFreq(T[si]).toFixed(2)+' Hz':'');
+  $('tFreq').textContent=f.toFixed(1)+' Hz'+(useStr?' · '+L('String ','String ')+(T.length-si)+' → '+tFreq(T[si]).toFixed(2)+' Hz':'');
   $('tNeedle').style.transform=`rotate(${c*1.8}deg)`;
   $('tCents').textContent=(cr>0?'+':'')+cr+' cents';
   const ok=Math.abs(tn.cs)<=3,near=Math.abs(tn.cs)<=10;
@@ -2538,7 +3073,7 @@ async function autoUpdateCheck(){
   }catch(e){}
 }
 function startUpdate(v){updBusy=true;closeModal();showSplash(L('Update වෙනවා… ','Updating… ')+v);busy(true);setTimeout(doUpdate,1200);}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')autoUpdateCheck();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){autoUpdateCheck();if(Date.now()-(payRefresh.at||0)>60000){payRefresh.at=Date.now();payRefresh();}}});
 window.addEventListener('online',()=>autoUpdateCheck());
 setInterval(()=>{if(document.visibilityState==='visible')autoUpdateCheck();},30*60e3);
 
@@ -2688,6 +3223,8 @@ function init(){
   renderChord();renderScale();renderKF();showList();netStatus();renderAbout();
   checkImportLink();
   setTimeout(()=>{if(!$('modal').classList.contains('on')&&!whatsNew())welcomeReviews();},1700);
+  setTimeout(startRegister,1800);
+  setTimeout(()=>{payCheck();payRefresh();},2500);
   if(navigator.onLine){pullSites();ownerBadge();setTimeout(autoUpdateCheck,1500);setTimeout(()=>pingServer(false),4000);}
   if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
