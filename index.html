@@ -215,6 +215,8 @@ ol li::marker{color:var(--gold);font-weight:700}
 .fam-scale .on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#181A20;border-color:var(--gold);box-shadow:0 0 12px -2px var(--glow)}
 .fam-scale .on small{color:#3a2f00}
 .fcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 10px}
+.hidecode{-webkit-text-security:disc;text-security:disc;font-family:text-security-disc,inherit;letter-spacing:2px}.refbox{background:rgba(240,185,11,.08);border:1px solid rgba(240,185,11,.35);border-radius:14px;padding:10px 12px;margin:0 0 12px;text-align:left}.refbox input{flex:1;margin:0}.refbox label{margin-top:6px}
+.ftab td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}.ftab tr:last-child td{border-bottom:0}
 .fcard .top{display:flex;align-items:center;gap:12px}
 .fcard .rn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(240,185,11,.1);border:1px solid rgba(240,185,11,.3);color:var(--gold);font-weight:800;font-size:15px;flex:none}
 .fcard .nm{font-size:22px;font-weight:800;color:#fff;border:0;background:none;padding:0;text-align:left}
@@ -254,7 +256,7 @@ body.immersive .autofab{bottom:calc(20px + env(safe-area-inset-bottom))}
 .freebadge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;color:#0b0e11;background:linear-gradient(180deg,#5af0a8,#0ECB81);border-radius:20px;padding:4px 12px;margin:0 0 8px;box-shadow:0 0 16px -4px rgba(14,203,129,.8)}.regnudge span{flex:1;display:flex;flex-direction:column;font-size:14px}.regnudge small{color:var(--muted);font-size:12px}.regnudge .x{background:none;border:0;color:var(--muted);width:30px;height:30px}
 @keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
 .paywall{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,6,8,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:auto}
-.paywall.on{display:flex}
+.paywall.on{display:flex}#banwall{z-index:45}
 .paybox{position:relative;width:100%;max-width:400px;text-align:center;padding:22px 18px 18px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02) 45%,rgba(240,185,11,.08)),rgba(18,21,26,.98);border:1px solid rgba(240,185,11,.45);box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
 .paybox h2{margin:2px 0 4px;font-size:22px}.ptag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#181A20;background:linear-gradient(180deg,#FCD535,#F0B90B);border-radius:20px;padding:3px 10px;margin-bottom:8px}
 .pprice{font-size:34px;font-weight:800;color:var(--gold);margin:4px 0 12px;display:flex;flex-direction:column;line-height:1.1}.pprice small{font-size:12px;color:var(--muted);font-weight:600}
@@ -284,6 +286,19 @@ pre.song.tabv{color:#e6e8eb;line-height:1.35}
 .credits{text-align:center;margin:18px 0 6px;font-size:12.5px;color:var(--muted)}.credits b{color:#e6e8eb}.credits .pw.sm{border-top:0;margin-top:8px;padding-top:0}
 .prevver{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.prevver summary{font-size:13px;color:var(--muted);cursor:pointer}
 .frename{display:inline-flex;align-items:center;gap:6px;margin:2px 2px 6px;background:none;border:0;color:var(--gold);font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:4px 2px}.frename .ic{width:15px;height:15px}
+.pad{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(6,8,12,.55);-webkit-backdrop-filter:blur(28px) saturate(1.6);backdrop-filter:blur(28px) saturate(1.6)}
+.pad.on{display:flex;animation:padIn .25s ease}@keyframes padIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.padin{display:flex;flex-direction:column;align-items:center;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+.padlock{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);margin-bottom:12px}.padlock .ic{width:20px;height:20px}
+.padt{color:#fff;font-size:20px;font-weight:500;letter-spacing:.2px;margin-bottom:18px}
+.paddots{display:flex;gap:18px;margin-bottom:34px}.paddots i{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);transition:background .12s}.paddots i.on{background:#fff}
+.paddots.shake{animation:padShake .35s}@keyframes padShake{0%,100%{transform:none}20%{transform:translateX(-14px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(5px)}}
+.padkeys{display:grid;grid-template-columns:repeat(3,78px);gap:16px 24px}
+.pk{width:78px;height:78px;border-radius:50%;font:inherit;font-size:34px;font-weight:300;color:#fff;cursor:pointer;
+  background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.08) 55%,rgba(255,255,255,.14));border:1px solid rgba(255,255,255,.28);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -6px 14px rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);transition:background .1s,transform .1s}
+.pk:active{background:rgba(255,255,255,.55);transform:scale(.96)}
+.padbar{display:flex;justify-content:space-between;width:282px;margin-top:22px}.padbar button{background:none;border:0;color:#fff;font:inherit;font-size:16px;padding:8px 6px;cursor:pointer}
 .grant{font:inherit;font-size:12px;font-weight:700;border-radius:8px;padding:3px 9px;cursor:pointer;background:rgba(240,185,11,.12);border:1px solid rgba(240,185,11,.5);color:var(--gold)}.grant.paid{background:rgba(14,203,129,.14);border-color:rgba(14,203,129,.6);color:#0ECB81}
 .livecard{padding:14px}.lnum{font-size:30px;color:#0ECB81}.lpulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:#0ECB81;margin-right:8px;box-shadow:0 0 0 0 rgba(14,203,129,.7);animation:lpulse 1.6s infinite}
 @keyframes lpulse{0%{box-shadow:0 0 0 0 rgba(14,203,129,.7)}70%{box-shadow:0 0 0 12px rgba(14,203,129,0)}100%{box-shadow:0 0 0 0 rgba(14,203,129,0)}}
@@ -816,7 +831,7 @@ nav.tabs .ic{width:22px;height:22px}
 <div class="toast" id="toast" onclick="this.classList.remove('on')"></div>
 <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importBackup(this)">
 
-<script type="application/json" id="changelog">{"v22": {"si": ["Guitar Tabs වෙනම — search කරලා බලන්න, වෙනම save කරන්න", "සිංහලෙන් search කරන්න පුළුවන්, අකුරු වැරදුණත් ගැලපෙන සින්දු පේනවා", "Search එකේ \"Intro සමඟ\" සහ key එක පේනවා", "Save කරපු සින්දු ළඟ key එක", "Screenshot / PDF එකෙන් සින්දු කියවන එක වඩා නිවැරදියි", "Bass tab එකේ Major / Minor සහ ලංකාවේ 6/8", "Tuner එක කෙටි කළා — Start උඩින්ම", "අලුත් app icon පාට"], "en": ["Guitar Tabs on their own — search, view and save them separately", "Search in Sinhala too; spelling mistakes still find the song", "Search shows \"With intro\" and the key", "Saved songs show their key", "Reading songs from a screenshot / PDF is more accurate", "Bass tab: Major / Minor and the Sri Lankan 6/8", "Shorter tuner — Start is near the top", "Brighter app icon"]}, "v21": {"si": ["▶ Play බොත්තමෙන් සින්දුව හිමීට scroll වෙනවා (ඔබාගෙන හිටියොත් වේගය)", "Tuner එකට Metronome එකක්", "අලුත් Bass tab එක — bass ගහන හැටි සහ ලංකාවේ patterns", "Chords සහ Family Chords එක tab එකක", "පාට තේමා 6ක්", "Register වෙන්න පුළුවන්"], "en": ["▶ Play scrolls the song slowly (hold it for speed)", "A metronome in the Tuner tab", "New Bass tab — how to play bass, with Sri Lankan patterns", "Chords and Family Chords in one tab", "6 colour themes", "You can register"]}, "v20": {"si": ["Tuner එක අලුතින්: ලස්සන dial එකක්, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, peg එක ඔබුවාම හරි සද්දේ, A4 වෙනස් කරන්න පුළුවන්, වඩා නිවැරදියි", "උඩ Login බොත්තම (අයිතිකාරයාට විතරයි)", "Load / save / update වෙද්දී tab bar එකට උඩින් රන් පාට ඉරක් දුවනවා", "Update වෙද්දී loading screen එක", "“සින්දුවක් / PDF” බොත්තම — link, PDF / screenshot, අතින් කියලා තෝරන්න", "No connection ඔබුවොත් විතරක් offline විස්තරය", "සින්දුවේ නම ළඟම site එක, පොඩි බොත්තම්, Scroll ON/OFF උඩට", "Message වලට app එක ගැන ඉක්මන් උත්තර + ඒ තැනට යන බොත්තම"], "en": ["New tuner: nicer dial, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, tap a peg to hear the note, adjustable A4, more accurate", "Login button at the top (owner only)", "A gold line runs above the tab bar while loading / saving / updating", "Loading screen while updating", "“Song / PDF” button — choose link, PDF / screenshot, or type", "Offline details only when you tap No connection", "Site name next to the song title, smaller buttons, Scroll ON/OFF at the top", "Quick answers about the app in messages, with a button to go there"]}, "v19": {"si": ["අලුත් version එකක් ආවම අලුත් දේවල් පෙන්නලා “Update now” බොත්තම එනවා — Home Screen app එකත් update වෙනවා", "iPhone එකේ Home Screen icon එක අලුත් කරගන්න හැටි About එකේ", "ඕනම chords website link එකකින් සින්දුවක් ගන්න පුළුවන් — නම, Intro, chords, වචන විතරක් ගන්නවා", "PDF / screenshot එකකින් ගද්දී අනවශ්‍ය දේවල් (website නම, link, page අංක) අයින් කරනවා", "අලුත් Edit එක: chords අදින්න, එකතු කරන්න, නම වෙනස් කරන්න, මකන්න, වචන හදන්න, පේළි එකතු කරන්න / මකන්න, Undo"], "en": ["When a new version arrives, a box lists what is new with an “Update now” button — Home Screen apps update too", "How to get the new Home Screen icon on iPhone, in About", "Get a song from any chords website link — only the name, intro, chords and words", "PDF / screenshot import drops extra things (site name, links, page numbers)", "New Edit: drag, add, rename and delete chords, fix words, add / delete lines, Undo"]}, "v18": {"si": ["අලුත් app icon එක (කළු pick + රන් note)", "Powered by JS Sound & Lighting, Angunakolapelessa — logo එකත් එක්ක", "Loading screen එකේ JS Sound & Lighting logo එක"], "en": ["New app icon (black pick + gold note)", "Powered by JS Sound & Lighting, Angunakolapelessa — with the logo", "JS Sound & Lighting logo on the loading screen"]}, "v17": {"si": ["පරණ Android phones වලත් app එක open වෙනවා", "සින්දුවක් බලද්දී වම් කෙළවරෙන් ඇද්දාම set list අංක පටියක් එනවා", "Screenshot / PDF එකකින් සින්දුවක් හදන්න පුළුවන්", "අයිතිකාරයාට ආරක්ෂක අනතුරු ඇඟවීම්", "Set list එකේ සින්දු තියෙන අංක රන්වන් පාටින්", "Scroll ON / OFF lock බොත්තම", "Umesh ට message කරන්න පුළුවන්", "Internet නැත්නම් “No connection” කියලා පේනවා", "අලුත් loading screen එක සහ icon එක"], "en": ["Opens on older Android phones too", "While viewing a song, swipe from the left edge for a strip of set-list numbers", "Make a song from a screenshot / PDF", "Security alerts for the owner", "Set-list numbers with a song are gold", "Scroll ON / OFF lock button", "Message Umesh from the app", "Shows “No connection” when offline", "New loading screen and icon"]}}</script>
+<script type="application/json" id="changelog">{"v24": {"si": ["Referral code එක ගහද්දිත් ගැහුවට පස්සෙත් කොහෙවත් පේන්නේ නැහැ"], "en": ["The referral code is hidden while typing and never shown again"]}, "v23": {"si": ["Referral code එකෙන් free Premium ඉල්ලන්න පුළුවන් (Umesh අනුමත කරනවා)", "Family Chords: chord formula එක සහ diminished chords (dim / m7♭5 / dim7) fretboard එකේ", "Security සහ පොඩි අඩුපාඩු හැදුවා"], "en": ["Ask for free Premium with a referral code (Umesh approves)", "Family Chords: chord formulas and diminished chords (dim / m7♭5 / dim7) on the fretboard", "Security and small fixes"]}, "v22": {"si": ["Guitar Tabs වෙනම — search කරලා බලන්න, වෙනම save කරන්න", "සිංහලෙන් search කරන්න පුළුවන්, අකුරු වැරදුණත් ගැලපෙන සින්දු පේනවා", "Search එකේ \"Intro සමඟ\" සහ key එක පේනවා", "Save කරපු සින්දු ළඟ key එක", "Screenshot / PDF එකෙන් සින්දු කියවන එක වඩා නිවැරදියි", "Bass tab එකේ Major / Minor සහ ලංකාවේ 6/8", "Tuner එක කෙටි කළා — Start උඩින්ම", "අලුත් app icon පාට"], "en": ["Guitar Tabs on their own — search, view and save them separately", "Search in Sinhala too; spelling mistakes still find the song", "Search shows \"With intro\" and the key", "Saved songs show their key", "Reading songs from a screenshot / PDF is more accurate", "Bass tab: Major / Minor and the Sri Lankan 6/8", "Shorter tuner — Start is near the top", "Brighter app icon"]}, "v21": {"si": ["▶ Play බොත්තමෙන් සින්දුව හිමීට scroll වෙනවා (ඔබාගෙන හිටියොත් වේගය)", "Tuner එකට Metronome එකක්", "අලුත් Bass tab එක — bass ගහන හැටි සහ ලංකාවේ patterns", "Chords සහ Family Chords එක tab එකක", "පාට තේමා 6ක්", "Register වෙන්න පුළුවන්"], "en": ["▶ Play scrolls the song slowly (hold it for speed)", "A metronome in the Tuner tab", "New Bass tab — how to play bass, with Sri Lankan patterns", "Chords and Family Chords in one tab", "6 colour themes", "You can register"]}, "v20": {"si": ["Tuner එක අලුතින්: ලස්සන dial එකක්, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, peg එක ඔබුවාම හරි සද්දේ, A4 වෙනස් කරන්න පුළුවන්, වඩා නිවැරදියි", "උඩ Login බොත්තම (අයිතිකාරයාට විතරයි)", "Load / save / update වෙද්දී tab bar එකට උඩින් රන් පාට ඉරක් දුවනවා", "Update වෙද්දී loading screen එක", "“සින්දුවක් / PDF” බොත්තම — link, PDF / screenshot, අතින් කියලා තෝරන්න", "No connection ඔබුවොත් විතරක් offline විස්තරය", "සින්දුවේ නම ළඟම site එක, පොඩි බොත්තම්, Scroll ON/OFF උඩට", "Message වලට app එක ගැන ඉක්මන් උත්තර + ඒ තැනට යන බොත්තම"], "en": ["New tuner: nicer dial, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, tap a peg to hear the note, adjustable A4, more accurate", "Login button at the top (owner only)", "A gold line runs above the tab bar while loading / saving / updating", "Loading screen while updating", "“Song / PDF” button — choose link, PDF / screenshot, or type", "Offline details only when you tap No connection", "Site name next to the song title, smaller buttons, Scroll ON/OFF at the top", "Quick answers about the app in messages, with a button to go there"]}, "v19": {"si": ["අලුත් version එකක් ආවම අලුත් දේවල් පෙන්නලා “Update now” බොත්තම එනවා — Home Screen app එකත් update වෙනවා", "iPhone එකේ Home Screen icon එක අලුත් කරගන්න හැටි About එකේ", "ඕනම chords website link එකකින් සින්දුවක් ගන්න පුළුවන් — නම, Intro, chords, වචන විතරක් ගන්නවා", "PDF / screenshot එකකින් ගද්දී අනවශ්‍ය දේවල් (website නම, link, page අංක) අයින් කරනවා", "අලුත් Edit එක: chords අදින්න, එකතු කරන්න, නම වෙනස් කරන්න, මකන්න, වචන හදන්න, පේළි එකතු කරන්න / මකන්න, Undo"], "en": ["When a new version arrives, a box lists what is new with an “Update now” button — Home Screen apps update too", "How to get the new Home Screen icon on iPhone, in About", "Get a song from any chords website link — only the name, intro, chords and words", "PDF / screenshot import drops extra things (site name, links, page numbers)", "New Edit: drag, add, rename and delete chords, fix words, add / delete lines, Undo"]}, "v18": {"si": ["අලුත් app icon එක (කළු pick + රන් note)", "Powered by JS Sound & Lighting, Angunakolapelessa — logo එකත් එක්ක", "Loading screen එකේ JS Sound & Lighting logo එක"], "en": ["New app icon (black pick + gold note)", "Powered by JS Sound & Lighting, Angunakolapelessa — with the logo", "JS Sound & Lighting logo on the loading screen"]}, "v17": {"si": ["පරණ Android phones වලත් app එක open වෙනවා", "සින්දුවක් බලද්දී වම් කෙළවරෙන් ඇද්දාම set list අංක පටියක් එනවා", "Screenshot / PDF එකකින් සින්දුවක් හදන්න පුළුවන්", "අයිතිකාරයාට ආරක්ෂක අනතුරු ඇඟවීම්", "Set list එකේ සින්දු තියෙන අංක රන්වන් පාටින්", "Scroll ON / OFF lock බොත්තම", "Umesh ට message කරන්න පුළුවන්", "Internet නැත්නම් “No connection” කියලා පේනවා", "අලුත් loading screen එක සහ icon එක"], "en": ["Opens on older Android phones too", "While viewing a song, swipe from the left edge for a strip of set-list numbers", "Make a song from a screenshot / PDF", "Security alerts for the owner", "Set-list numbers with a song are gold", "Scroll ON / OFF lock button", "Message Umesh from the app", "Shows “No connection” when offline", "New loading screen and icon"]}}</script>
 <script>
 // Polyfills for older phones (old Android Chrome / old iPhones)
 if(!Promise.allSettled)Promise.allSettled=function(ps){return Promise.all(Array.from(ps).map(function(p){return Promise.resolve(p).then(function(v){return{status:'fulfilled',value:v};},function(e){return{status:'rejected',reason:e};});}));};
@@ -1649,7 +1664,7 @@ function savePreview(){
   if(saveSongs()){toast('Saved ✓ — Songs ලැයිස්තුවේ තියෙනවා. PDF එකට PDF ඔබන්න.');showSong(id);}
 }
 /* ================= Settings that only the owner can change ================= */
-const APP_VERSION='v22';
+const APP_VERSION='v24';
 const OWNER_NAME_SI='Umesh Samaraweera', OWNER_NAME_EN='Umesh Samaraweera'; // always in English
 const DEFAULT_SERVER='https://cordsbook.elvenart-pvt.workers.dev';
 // Umesh's own Facebook page and WhatsApp link
@@ -1707,7 +1722,7 @@ async function pullSites(){try{const d=await api('/sites');if(!Array.isArray(d.s
   if(isOwnerMode()&&d.sites.length===1&&sites.length>1){await post('/owner/sites',{token:ownerToken,sites}).catch(()=>{});return;}
   sites=d.sites;save('cb_sites',sites);if($('aboutBody'))renderAbout();}catch(e){}}
 // owner: number of reviews/messages waiting, shown on the About tab
-async function ownerBadge(){if(!isOwnerMode()||!navigator.onLine)return;try{const d=await post('/owner/inbox',{token:ownerToken});const n=d.pending.length+d.messages.length+(d.alerts||[]).length;
+async function ownerBadge(){if(!isOwnerMode()||!navigator.onLine)return;try{const d=await post('/owner/inbox',{token:ownerToken});d.alerts=(d.alerts||[]).filter(a=>a.type!=='Owner login');const n=d.pending.length+d.messages.length+(d.alerts||[]).length;
   if((d.alerts||[]).length&&(d.alerts[0].date>load('cb_alert_seen',0))){save('cb_alert_seen',d.alerts[0].date);toast('⚠️ '+L('ආරක්ෂක අනතුරු ඇඟවීමක් තියෙනවා — About බලන්න','Security alert — check About'));}
   const b=document.querySelector('nav.tabs button[data-t=about]');let dot=b.querySelector('.badge');if(!dot){dot=document.createElement('span');dot.className='badge';b.appendChild(dot);}
   dot.textContent=n;dot.style.display=n?'':'none';}catch(e){}}
@@ -1732,6 +1747,7 @@ const myCode=()=>String(deviceId||'').slice(-6).toUpperCase(); // random part of
 async function payRefresh(){
   if(!navigator.onLine||inPreview)return;
   try{const r=await fetch(server+'/paycfg?id='+encodeURIComponent(deviceId),{cache:'no-store'});if(!r.ok)return;pay=await r.json();save('cb_pay',pay);
+    if(pay.banned)showBanScreen();else if(load('cb_banned',false))hideBanScreen();
     if(pay.paid){save('cb_paid',true);hidePaywall();}
     if(pay.theme&&!load('cb_theme_chosen',false)&&pay.theme!==themeId)applyTheme(pay.theme);
     payCheck();}catch(e){}
@@ -1749,6 +1765,7 @@ function paywallHTML(p,preview,prem){
     ${prem?`<button class="x pclose" onclick="hidePaywall()" aria-label="Close">${ic('x')}</button>`:''}
     <div class="ptag">${preview?L('PREVIEW — අනිත් අයට පේන විදිය','PREVIEW — what others will see'):prem?'⭐ PREMIUM':L('නොමිලේ කාලය ඉවරයි','Free time is over')}</div>
     <h2>${prem?L('ChordBook Premium','ChordBook Premium'):L('ජීවිත කාලෙටම ChordBook','ChordBook for life')}</h2>
+    ${refBoxHTML(preview)}
     ${prem?`<p style="margin:0 0 8px;font-weight:700;color:#FFE7A0">${esc(L(prem.si,prem.en))}</p><ul class="pperks">${prem.perks.map(x=>`<li>${ic('check')}${esc(x)}</li>`).join('')}</ul>`:''}
     <p class="muted" style="margin:0 0 10px">${esc(L(p.msgSi||'දිගටම පාවිච්චි කරන්න එක පාරක් විතරක් ගෙවන්න. ආයේ කවදාවත් ගෙවන්න ඕනේ නැහැ.',p.msgEn||'Pay once to keep using it. You never pay again.'))}</p>
     <div class="pprice">${price}<small>${L('එක පාරයි · ජීවිත කාලෙටම','one time · lifetime')}</small></div>
@@ -1823,6 +1840,11 @@ async function ownerPayLoad(){
   <div class="row"><input id="pyCode" placeholder="${L('උදා: A1B2C3','e.g. A1B2C3')}" autocapitalize="characters"><button class="btn sec" onclick="ownerGrantCode()">${ic('check')}${L('දෙන්න','Give')}</button></div>
   <p class="muted" style="font-size:12px;margin-top:6px">${L('Receipt එකේ තියෙන code එක මෙතන දාන්න. නැත්නම් "දැනට පාවිච්චි කරන අය" ලැයිස්තුවෙන් කෙනාට access දෙන්න.','Type the code from the receipt message, or give access from the “People using the app” list.')}</p>`;
 }
+async function ownerRefSave(off){const c=off?'':$('pyRef').value.trim();
+  if(!off&&c.length<4)return toast(L('Code එක අකුරු 4කට වඩා දිග වෙන්න ඕන','The code must be at least 4 characters'));
+  showOverlay(L('Save කරනවා…','Saving…'));
+  try{await post('/owner/refcode',{token:ownerToken,code:c});toast(c?L('Referral code එක වෙනස් වුණා ✓','Referral code changed ✓'):L('Referral off කළා','Referral switched off'));loadRefs();}catch(e){toast(e.message);}finally{hideOverlay();}}
+function ownerRefOff(){ownerRefSave(true);}
 function payForm(){const v=id=>$(id).value,ck=id=>$(id).checked;
   const prem={on:$('prOn').classList.contains('on'),old:ck('prOld'),new:ck('prNew')};
   PREM_FEATS_F().forEach(([k,,kind,nk])=>{prem[k]=ck('pf_'+k);if(kind==='num')prem[nk]=+v('pfn_'+k);});
@@ -1854,6 +1876,115 @@ function upgrade(reasonSi,reasonEn){
   let w=$('paywall');if(!w){document.body.insertAdjacentHTML('beforeend','<div id="paywall" class="paywall"></div>');w=$('paywall');}
   w.innerHTML=paywallHTML(c,false,{si:reasonSi,en:reasonEn,perks:perks.map(x=>x[0])});w.classList.add('on');
 }
+
+/* ================= Referral code → free Premium (owner approves) ================= */
+// Box at the top of the payment screen. Only the owner's exact code works; anything else does nothing.
+let refCodeMem=''; // the referral code is never saved or shown
+function refBoxHTML(preview){
+  if(load('cb_paid',false)||(pay&&pay.paid))return '';
+  const sent=load('cb_ref_req',0);
+  if(sent&&!preview)return `<div class="refbox"><b>🎟️ ${L('Free access ඉල්ලීම යැව්වා','Free access request sent')}</b>
+    <p class="muted" style="margin:4px 0 8px;font-size:13px">${L('Umesh access දුන්නම Premium unlock වෙනවා. පහළ "check කරන්න" ඔබන්න.','Premium unlocks when Umesh gives access. Tap “check” below.')}</p>
+    <button class="btn sec sm" onclick="payRecheck()">${ic('check')}${L('Access දුන්නද බලන්න','Check access')}</button></div>`;
+  return `<div class="refbox" id="refBox1"><b>🎟️ ${L('Referral code එකක් තියෙනවද?','Have a referral code?')}</b>
+    <div class="row" style="margin-top:6px"><input id="refCode" class="hidecode" type="text" placeholder="${L('Referral code එක','Referral code')}" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore oncopy="return false" oncut="return false" oncontextmenu="return false" onkeydown="if(event.key==='Enter')refApply(${preview?1:0})">
+    <button class="btn sm" onclick="refApply(${preview?1:0})">${L('දාන්න','Apply')}</button></div><p class="regerr" id="refErr"></p></div>`;
+}
+async function refApply(preview){
+  const code=($('refCode').value||'').trim(),err=t=>{$('refErr').textContent=t;};
+  $('refCode').value=''; // never left on screen; kept only in memory until the request is sent
+  refCodeMem=code;
+  if(!code)return err(L('Code එක දාන්න','Type the code'));
+  if(preview)return err(L('Preview එකේ code check කරන්නේ නැහැ','Codes are not checked in the preview'));
+  showOverlay(L('Check කරනවා…','Checking…'));
+  let d;try{d=await post('/refcheck',{id:deviceId,code});}catch(e){hideOverlay();return err(e.message);}hideOverlay();
+  if(!d.code)return err(L('මේ code එක වැඩ කරන්නේ නැහැ. පහළ විදියට ගෙවන්න පුළුවන්.','This code is not valid. You can pay below as usual.'));
+  if(d.paid){payRecheck();return;}
+  if(d.register||!isReg()){err(L('මුලින්ම සම්පූර්ණයෙන් register වෙන්න (නම + phone number). ඊට පස්සේ ආයේ code එක දාන්න.','Please register fully first (name + phone number), then enter the code again.'));
+    setTimeout(()=>{hidePaywall();regPrompt();},1800);return;}
+  $('refBox1').innerHTML=`<b>✅ ${L('Code එක හරි! Free access ඉල්ලන්න','Code accepted! Ask for free access')}</b>
+    <div style="text-align:left"><label>${L('නම','Name')}</label><input id="rfName" value="${esc(load('cb_user_name',''))}">
+    <label>${L('Phone number','Phone number')}</label><input id="rfPhone" inputmode="tel" value="${esc(load('cb_contact',''))}">
+    <label>${L('Message එක','Message')}</label><input id="rfText" value="Please give access 🙏"></div>
+    <p class="regerr" id="refErr"></p>
+    <button class="btn wide" onclick="refSend()">${ic('chev')}${L('Access ඉල්ලන්න','Ask for access')}</button>`;
+}
+async function refSend(){const code=refCodeMem;
+  const n=$('rfName').value.trim(),c=$('rfPhone').value.trim(),t=$('rfText').value.trim();
+  if(n.length<2||c.replace(/[^\d]/g,'').length<9){$('refErr').textContent=L('නම සහ phone number එක දාන්න','Please add your name and phone number');return;}
+  showOverlay(L('යවනවා…','Sending…'));
+  try{const d=await post('/refreq',{id:deviceId,code,name:n,contact:c,text:t});
+    if(d.paid){hideOverlay();payRecheck();return;}
+    if(!d.sent)throw new Error(d.register?L('මුලින්ම register වෙන්න','Please register first'):L('Code එක වැඩ කරන්නේ නැහැ','Code not valid'));
+    refCodeMem='';save('cb_ref_req',Date.now());toast(L('ඉල්ලීම යැව්වා ✓ Umesh access දෙයි','Request sent ✓ Umesh will give access'));
+    const w=$('paywall');if(w&&w.classList.contains('on')){const b=$('refBox1');if(b)b.outerHTML=refBoxHTML(false);}}
+  catch(e){$('refErr').textContent=e.message;}finally{hideOverlay();}
+}
+// owner: referral requests with "give free access"
+async function loadRefs(){
+  const box=$('refBox');if(!box)return;
+  try{const d=await post('/owner/refs',{token:ownerToken});const r=d.reqs||[];
+    const cur=d.builtin?`<b>JS••••••</b> <span class="muted">(${L('ඔයා දුන්න code එක','the code you gave')})</span>`:d.code?`<b>${esc(d.code)}</b>`:`<b style="color:var(--red)">OFF</b>`;
+    const card=`<h3>🎟️ ${L('Referral code','REFERRAL CODE')}</h3><div class="card" id="refEdit">
+      <div class="row" style="justify-content:space-between;align-items:center"><span>${L('දැන් තියෙන code එක','Current code')}: ${cur}</span>
+      <button class="btn sec sm" onclick="$('refEditF').style.display='block';$('pyRef').focus()">${ic('edit')}${L('වෙනස් කරන්න','Edit')}</button></div>
+      <div id="refEditF" style="display:none;margin-top:8px"><input id="pyRef" placeholder="${L('අලුත් code එක','New code')}" autocapitalize="characters" autocomplete="off" value="${esc(d.code||'')}">
+        <div class="row" style="gap:8px;margin-top:8px"><button class="btn" style="flex:1" onclick="ownerRefSave()">${ic('check')}Save</button>
+        <button class="btn sec" onclick="ownerRefOff()">${L('Off කරන්න','Turn off')}</button></div></div>
+      <p class="muted" style="font-size:12px;margin:8px 0 0">${L('Register වුණු කෙනෙක් payment screen එකේ මේ code එකම ගැහුවොත් විතරයි free access ඉල්ලන්න පුළුවන්. Code එක වෙනස් කළාම පරණ code එක වැඩ කරන්නේ නැහැ.','Only a registered person who types this exact code on the payment screen can ask for free access. After a change the old code stops working.')}</p></div>`;
+    box.innerHTML=card+(r.length?`<h3 style="color:var(--gold)">🎟️ ${L('Referral ඉල්ලීම්','REFERRAL REQUESTS')} · ${r.length}</h3>`:'')+r.map(x=>`<div class="res alert" style="border-color:var(--gold)">
+      <div class="row" style="justify-content:space-between"><b>${esc(x.n||x.rn||'-')}</b><span class="src">Code ${esc(String(x.id).slice(-6).toUpperCase())}</span></div>
+      <div style="font-size:13px;margin-top:4px"><a class="gold" href="tel:${esc(x.c||x.rc||'')}">${esc(x.c||x.rc||'')}</a>${x.rn&&x.rn!==x.n?` <span class="muted">(${L('Register වුණේ','registered as')} ${esc(x.rn)} · ${esc(x.rc||'')})</span>`:''}</div>
+      ${x.txt?`<p style="margin:6px 0">${esc(x.txt)}</p>`:''}
+      <div class="muted" style="font-size:12px">${dateStr(x.t)}</div>
+      <div class="row" style="gap:8px;margin-top:8px"><button class="btn sm" onclick="ownerRef('${esc(x.id)}',1)">${ic('check')}${L('Free access දෙන්න','Give free access')}</button>
+      <button class="btn sec sm" onclick="ownerRef('${esc(x.id)}',0)">${L('එපා','Decline')}</button></div></div>`).join('');}
+  catch(e){box.innerHTML='';}
+}
+async function ownerRef(id,ok){try{await post('/owner/refok',{token:ownerToken,id,ok:!!ok});toast(ok?L('Free Premium දුන්නා ✓','Free Premium given ✓'):L('ඉල්ලීම අයින් කළා','Request removed'));loadRefs();}catch(e){toast(e.message);}}
+
+/* ================= Blocked phone (5 wrong owner passcodes) ================= */
+// The whole app stops on that phone. The person sends their details; the owner gives access back from Security alerts.
+function showBanScreen(){
+  save('cb_banned',true);closePad&&closePad();
+  let w=$('banwall');if(!w){document.body.insertAdjacentHTML('beforeend','<div id="banwall" class="paywall"></div>');w=$('banwall');}
+  const sent=load('cb_ban_req',0);
+  w.innerHTML=`<div class="paybox"><div style="font-size:42px;line-height:1">🔒</div>
+    <h2>${L('මේ phone එකට app එක වහලා','This phone is blocked')}</h2>
+    <p class="muted" style="margin:0 0 12px">${L('අයිතිකාරයාගේ passcode එක 5 පාරක් වැරදියට ගැහුවා. ආයේ app එක පාවිච්චි කරන්න නම් ඔයාගේ විස්තර එවන්න. Umesh බලලා access දුන්නොත් විතරයි ආයේ වැඩ කරන්නේ.','The owner’s passcode was typed wrong 5 times. To use the app again, send your details. It works again only after Umesh gives access.')}</p>
+    ${sent?`<div class="freebadge" style="background:linear-gradient(180deg,#FCD535,#F0B90B)">${L('ඉල්ලීම යැව්වා — Umesh ගේ උත්තරය එනකල් ඉන්න','Request sent — waiting for Umesh')}</div>`:''}
+    <div style="text-align:left"><label>${L('නම','Name')}</label><input id="bnName" value="${esc(load('cb_user_name',''))}">
+    <label>${L('Phone number හෝ Email','Phone number or email')}</label><input id="bnContact" value="${esc(load('cb_contact',''))}" placeholder="07X XXX XXXX / name@gmail.com">
+    <label>${L('Message එක','Message')}</label><textarea id="bnText" style="min-height:60px" placeholder="${L('මොකද වුණේ?','What happened?')}"></textarea></div>
+    <p class="regerr" id="bnErr"></p>
+    <button class="btn wide" onclick="sendBanRequest()">${ic('chev')}${L('Access ඉල්ලන්න','Ask for access')}</button>
+    <button class="btn sec wide" style="margin-top:8px" onclick="banRecheck()">${ic('check')}${L('Access දුන්නද බලන්න','Check if access was given')}</button>
+    <a class="link" style="display:block;margin-top:10px;font-size:13px" href="${esc(WHATSAPP)}" target="_blank" rel="noopener">${L('Umesh ට WhatsApp කරන්න','WhatsApp Umesh')}</a></div>`;
+  w.classList.add('on');
+}
+function hideBanScreen(){save('cb_banned',false);save('cb_ban_req',0);const w=$('banwall');if(w)w.classList.remove('on');}
+async function sendBanRequest(){
+  const n=$('bnName').value.trim(),c=$('bnContact').value.trim(),t=$('bnText').value.trim();
+  if(n.length<2||c.length<6){$('bnErr').textContent=L('නම සහ phone / email දාන්න','Please add your name and phone / email');return;}
+  showOverlay(L('යවනවා…','Sending…'));
+  try{const d=await post('/unban-request',{id:deviceId,name:n,contact:c,text:t});if(d.banned===false){hideBanScreen();toast(L('Access තියෙනවා ✓','You have access ✓'));return;}
+    save('cb_user_name',n);save('cb_contact',c);save('cb_ban_req',Date.now());showBanScreen();toast(L('ඉල්ලීම යැව්වා ✓','Request sent ✓'));}
+  catch(e){toast(e.message);}finally{hideOverlay();}
+}
+async function banRecheck(){showOverlay(L('Check කරනවා…','Checking…'));await payRefresh();hideOverlay();if(load('cb_banned',false))toast(L('තවම access දීලා නැහැ','Access not given yet'));}
+// owner: blocked phones with their details, and "give access back"
+async function loadBans(){
+  const box=$('banBox');if(!box)return;
+  try{const d=await post('/owner/bans',{token:ownerToken});const b=d.bans||[];
+    box.innerHTML=b.length?`<h3 style="color:var(--red)">🔒 ${L('Block වුණු phones','BLOCKED PHONES')} · ${b.length}</h3>`+b.map(x=>`<div class="res alert">
+      <div class="row" style="justify-content:space-between"><b>${esc(x.rn||x.n||L('නම නැහැ','No name'))}</b><span class="src">Code ${esc(String(x.id).slice(-6).toUpperCase())}</span></div>
+      ${x.rc||x.c?`<div style="font-size:13px;margin-top:4px"><a class="gold" href="${/@/.test(x.rc||x.c)?'mailto:':'tel:'}${esc(x.rc||x.c)}">${esc(x.rc||x.c)}</a></div>`:''}
+      ${x.rt?`<p style="white-space:pre-wrap;margin:6px 0">${esc(x.rt)}</p>`:''}
+      <div class="muted" style="font-size:12px">${L('Block වුණේ','Blocked')} ${dateStr(x.t)}${x.rq?' · '+L('ඉල්ලීම','request')+' '+dateStr(x.rq):' · '+L('තවම ඉල්ලීමක් නැහැ','no request yet')}</div>
+      <button class="btn sm" style="margin-top:8px" onclick="ownerUnban('${esc(x.id)}')">${ic('check')}${L('ආයේ access දෙන්න','Give access back')}</button></div>`).join(''):'';}
+  catch(e){box.innerHTML='';}
+}
+async function ownerUnban(id){try{await post('/owner/unban',{token:ownerToken,id});toast(L('Access දුන්නා ✓','Access given ✓'));loadBans();}catch(e){toast(e.message);}}
 
 /* ================= Register (name + phone or email) ================= */
 // Shown 3 s after the welcome box (or after opening, for people who already had it). The app works without it,
@@ -2107,6 +2238,55 @@ function renderKF(){
 /* ================= Family chords ================= */
 let famRoot=0,famMinor=false;
 function famMode(m){famMinor=m;$('famMaj').classList.toggle('on',!m);$('famMin').classList.toggle('on',m);renderFamily();}
+// Chord formulas + diminished explained (dim vs dim7 vs m7b5), with fretboard diagrams
+function famFormula(root,minor,notes,chords){
+  const ci=chords.findIndex(c=>c.id==='dim');if(ci<0)return '';
+  const d=chords[ci],r=d.root,N=x=>nm(mod(x),minor);
+  const inScale=x=>notes.includes(mod(x));
+  const t3=N(r+3),t5=N(r+6),b7=N(r+9),m7=N(r+10);
+  const keyN=nm(root,minor)+(minor?' minor':' major');
+  const strings=['E','A','D','G','B','e'],OPENN=[4,9,2,7,11,4];
+  const where=f=>f.map((v,i)=>v<0?'':`${strings[i]} ${v}→${N(OPENN[i]+v)}`).filter(Boolean).join(' · ');
+  const dg=(id,lab)=>{const f=fingerings(r,id);const x=f.find(a=>/5th|Open/.test(a[0]))||f[0];
+    return x?`<div style="text-align:center">${diagram(x[1],N(r)+lab)}<div class="muted" style="font-size:11px;max-width:150px">${where(x[1])}</div></div>`:'';};
+  const row=(n,g,ex,si)=>`<tr><td><b>${n}</b></td><td>${g}</td><td>${ex}</td><td class="muted">${si}</td></tr>`;
+  const C=nm(root,minor);
+  // proper spelling by letter (3rd = 2 letters up, 5th = 4, 7th = 6): C Eb Gb, C E G#, Cdim7 = C Eb Gb Bbb
+  const LET='CDEFGAB',LPC=[0,2,4,5,7,9,11];
+  const spell=(rn,semi,steps)=>{const li=(LET.indexOf(rn[0])+steps)%7,base=mod(LPC[LET.indexOf(rn[0])]+(rn[1]==='#'?1:rn[1]==='b'?-1:0)+semi);
+    let d=mod(base-LPC[li]);if(d>6)d-=12;return LET[li]+(d>0?'#'.repeat(d):d<0?'b'.repeat(-d):'');};
+  const ex=(iv)=>{const rn=C;return iv.map((x,k)=>{const w=k?spell(rn,x,[0,2,4,6][k]):rn;return /bb|##/.test(w)?w+' (= '+N(root+x)+')':w;}).join(' ').replace(/bb/g,'𝄫').replace(/(\w)b/g,'$1♭').replace(/#/g,'♯');};
+  return `<h3>${L('Chord formula — chord එකක් හැදෙන හැටි','Chord formulas — how chords are built')}</h3>
+  <div class="card"><p class="muted">${L('Semitone 1 = fret එකක් (ඊළඟ කොටුව). Root එකේ ඉඳන් fret කීයක් ගිහින්ද ඊළඟ note එක තියෙන්නේ කියන එක තමයි formula එක.',
+    'One semitone = one fret. The formula is how many frets you move up from the root to reach each note.')}</p>
+  <table class="ftab" style="width:100%;font-size:13px;border-collapse:collapse">
+   <tr class="muted"><td>Chord</td><td>${L('දුර','Gaps')}</td><td>${C} ${L('උදාහරණය','example')}</td><td>${L('ලකුණ','Symbol')}</td></tr>
+   ${row('Major','4 + 3',ex([0,4,7]),C)}
+   ${row('Minor','3 + 4',ex([0,3,7]),C+'m')}
+   ${row('Diminished','3 + 3',ex([0,3,6]),C+'dim / '+C+'°')}
+   ${row('Augmented','4 + 4',ex([0,4,8]),C+'aug / '+C+'+')}
+   ${row('Dominant 7','4 + 3 + 3',ex([0,4,7,10]),C+'7')}
+   ${row('Major 7','4 + 3 + 4',ex([0,4,7,11]),C+'maj7')}
+   ${row('Minor 7','3 + 4 + 3',ex([0,3,7,10]),C+'m7')}
+   ${row('Half-dim (m7♭5)','3 + 3 + 4',ex([0,3,6,10]),C+'m7♭5 / '+C+'ø')}
+   ${row('Diminished 7','3 + 3 + 3',ex([0,3,6,9]),C+'dim7 / '+C+'°7')}
+  </table></div>
+  <h3>${L(`${d.roman} chord එක — ${N(r)}dim ගැන`,`The ${d.roman} chord — about ${N(r)}dim`)}</h3>
+  <div class="card">
+   <p>${L(`<b>${keyN}</b> එකේ ${d.roman} chord එක <b>${N(r)} diminished = ${N(r)} – ${t3} – ${t5}</b> (notes 3යි, දුර 3 + 3). මේ notes තුනම ${keyN} scale එකේම තියෙනවා.`,
+     `In <b>${keyN}</b> the ${d.roman} chord is <b>${N(r)} diminished = ${N(r)} – ${t3} – ${t5}</b> (3 notes, gaps 3 + 3). All three notes are in the ${keyN} scale.`)}</p>
+   <p class="muted">${L(`<b>${b7}</b> එන්නේ 4 වෙනි note එකක් එකතු කරපු <b>${N(r)}dim7</b> (${N(r)} ${t3} ${t5} ${b7}, දුර 3+3+3) එකේ විතරයි. ${b7} ${inScale(r+9)?'මේ scale එකේ තියෙනවා.':`${keyN} scale එකේ නෑ — ඒක ගන්නේ ${nm(root,true)} harmonic minor එකෙන්. ඒ නිසා ${N(r)}dim එකේ ${b7} නෑ; ඒක වැරදි නෙවෙයි.`}
+     ${keyN} scale එකේම notes වලින් 7th chord එකක් හැදුවොත් ලැබෙන්නේ <b>${N(r)}m7♭5</b> (${N(r)} ${t3} ${t5} ${m7}).`,
+     `<b>${b7}</b> only appears in <b>${N(r)}dim7</b>, which adds a 4th note (${N(r)} ${t3} ${t5} ${b7}, gaps 3+3+3). ${inScale(r+9)?`${b7} is in this scale.`:`${b7} is not in the ${keyN} scale — it is borrowed from ${nm(root,true)} harmonic minor. So ${N(r)}dim has no ${b7}; that is correct.`}
+     A 7th chord built only from ${keyN} notes is <b>${N(r)}m7♭5</b> (${N(r)} ${t3} ${t5} ${m7}).`)}</p>
+   <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px">
+    ${dg('dim','dim')}${dg('m7b5','m7♭5')}${dg('dim7','dim7')}
+   </div>
+   <p class="muted" style="font-size:12px">${L('x = ඒ string එක වාදනය කරන්න එපා. අංකය = fret එක. "A 2→B" කියන්නේ A string එකේ 2 වෙනි fret එක = B note එක.',
+     'x = don’t play that string. Number = fret. “A 2→B” means A string, fret 2 = the note B.')}</p>
+   <p class="muted" style="font-size:12px">${L(`${keyN} 7th chords: `,`${keyN} 7th chords: `)}${(minor?[['',3,7,10,'m7'],['',3,6,10,'m7♭5'],['',4,7,11,'maj7'],['',3,7,10,'m7'],['',3,7,10,'m7'],['',4,7,11,'maj7'],['',4,7,10,'7']]:[['',4,7,11,'maj7'],['',3,7,10,'m7'],['',3,7,10,'m7'],['',4,7,11,'maj7'],['',4,7,10,'7'],['',3,7,10,'m7'],['',3,6,10,'m7♭5']]).map((q,i)=>`<b>${N(chords[i].root)}${q[4]}</b>`).join(' · ')}</p>
+  </div>`;
+}
 function renderFamily(){
   const sc=famMinor?SCALES[1]:SCALES[0];
   const notes=sc.iv.map(i=>mod(famRoot+i)),chords=diatonic(famRoot,sc.iv);
@@ -2136,6 +2316,7 @@ function renderFamily(){
       ${scaleRow(null)}
       <p class="muted">${L('Chord එකේ පළමු note එකයි දෙවෙනි note එකයි අතර දුර 4 නම් Major, 3 නම් minor (m). රන්වන් කොටු = ඒ chord එකට ගන්න notes.','If the gap from the 1st to the 2nd note is 4 semitones the chord is Major; if it is 3, minor (m). Gold boxes = the notes that make that chord.')}</p></div>
     <h3>CHORDS 7</h3>${cards}
+    ${famFormula(famRoot,famMinor,notes,chords)}
     <h3>${L('බහුලව එන chord පිළිවෙළවල්','Common progressions')}</h3>
     <div class="card">${progs.map(p=>`<div class="prog"><span class="muted" style="width:92px;font-size:12px">${p.join(' – ')}</span>${p.map(r=>{const n=byRoman(r);return `<button class="chip ch" data-c="${n}">${n}</button>`;}).join('')}</div>`).join('')}</div>`;
 }
@@ -2222,7 +2403,7 @@ new MutationObserver(ms=>{if(lang!=='en')return;for(const m of ms)for(const n of
 
 /* header: language switch + About on every page */
 const isOwnerPhone=()=>!!load('cb_owner_device',false);
-function hdrHTML(){return `<button class="thm" onclick="openThemes()" aria-label="Colour theme">${ic('palette')}</button>${ownerToken||isOwnerPhone()?`<button class="lgn${ownerToken?' on':''}" onclick="loginTop()">${ic('key')}${ownerToken?'Owner':'Login'}</button>`:''}<button class="lang" onclick="toggleLang()" aria-label="Language"><span class="${lang==='si'?'on':''}">සිං</span><span class="${lang==='en'?'on':''}">EN</span></button>`;}
+function hdrHTML(){return `<button class="thm" onclick="openThemes()" aria-label="Colour theme">${ic('palette')}</button>${ownerToken?`<button class="lgn on" onclick="tab('about')">${ic('key')}Owner</button>`:''}<button class="lang" onclick="toggleLang()" aria-label="Language"><span class="${lang==='si'?'on':''}">සිං</span><span class="${lang==='en'?'on':''}">EN</span></button>`;}
 function setupHeaders(){
   document.querySelectorAll('.view .bar .hdr').forEach(h=>{const st=h.querySelector('.status');h.innerHTML='';if(st)h.appendChild(st);h.insertAdjacentHTML('beforeend',hdrHTML());});
   const tb={songs:['Songs','සින්දු'],find:['Find','හොයන්න'],tuner:['Tuner','Tuner'],chords:['Chords','Chords'],scales:['Scales','Scales'],bass:['Bass','Bass'],about:['About','About']};
@@ -2234,7 +2415,7 @@ function setupHeaders(){
 /* ================= About ================= */
 let ownerInbox=null,showLogin=load('cb_owner_device',false),tapN=0,tapT=0;
 (function(){const q=new URLSearchParams(location.search);if(q.get('app')||q.get('import'))save('cb_guest',true);if(q.get('owner')==='1'||location.hash==='#owner'){save('cb_owner_device',true);showLogin=true;history.replaceState(null,'',location.pathname);setTimeout(()=>{try{refreshHeaders();}catch(e){}},500);}})();
-function secretTap(){const n=Date.now();tapN=n-tapT<700?tapN+1:1;tapT=n;if(tapN>=5){tapN=0;save('cb_owner_device',true);showLogin=true;try{clearInterval(regNudgeT);hideNudge();}catch(e){}refreshHeaders();renderAbout();toast(L('මේ phone එක අයිතිකාරයාගේ phone එක විදියට මතක තියාගත්තා ✓ උඩ Login බොත්තම තියෙනවා','This phone is now marked as the owner’s ✓ The Login button is at the top'));}}
+function secretTap(){const n=Date.now();tapN=n-tapT<700?tapN+1:1;tapT=n;if(tapN>=5){tapN=0;if(ownerToken){toast(L('දැනටමත් Owner mode','Already in owner mode'));return;}openPad();}}
 function renderAbout(){
   const name=L(OWNER_NAME_SI,OWNER_NAME_EN);
   const own=isOwnerMode();
@@ -2244,9 +2425,8 @@ function renderAbout(){
       <button class="btn sec wide" onclick="showUsers()">${ic('songs')}${L('දැනට පාවිච්චි කරන අය','People using the app')} <span id="userCount" class="ucount">…</span></button>
       <button class="btn sec wide" onclick="pushSites()">${ic('globe')}${L('මගේ websites හැමෝටම යවන්න','Send my websites to everyone')} (${sites.length})</button></div>
     <div class="card gold-edge" id="payAdmin">${loaderHTML('')}</div>
-    <div id="inbox">${loaderHTML(L('Messages ගේනවා…','Loading messages…'))}</div>`
-   :showLogin?`<div class="card gold-edge owner-top"><b>${ic('key')} Login</b><p class="muted" style="font-size:13px;margin:4px 0 8px">${L('අයිතිකාරයා විතරයි. Password එක දාන්න.','Owner only. Enter the password.')}</p>
-      <div class="row"><input id="owPass" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')ownerLogin()"><button class="btn" onclick="ownerLogin()">${L('Login','Login')}</button></div></div>`:''}
+    <div id="refBox"></div><div id="banBox"></div><div id="inbox">${loaderHTML(L('Messages ගේනවා…','Loading messages…'))}</div>`
+   :''}
   <div class="card gold-edge about-hero">
     <div class="pulse" style="width:72px;height:72px">${LOGO}</div>
     <div><div style="font-size:22px;font-weight:800">Chord<span class="gold">Book</span></div>
@@ -2310,7 +2490,7 @@ function renderAbout(){
   </div>
 
   <p class="muted" style="text-align:center;font-size:12px;margin:18px 0 6px">© ${new Date().getFullYear()} ${esc(name)} · ChordBook ${APP_VERSION}</p>`;
-  setStars(stars);loadReviews();if(own){loadInbox();loadUserCount();ownerPayLoad();}
+  setStars(stars);loadReviews();if(own){loadRefs();loadBans();loadInbox();loadUserCount();ownerPayLoad();}
 }
 let stars=5;
 function setStars(n){stars=n;document.querySelectorAll('#rvStars button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=n));}
@@ -2331,13 +2511,32 @@ async function loadReviews(){
   catch(e){box.innerHTML=`<p class="muted" style="margin:0 4px">${L('Reviews ගේන්න බැරි වුණා: ','Could not load reviews: ')}${esc(e.message)}</p>`;}
 }
 // Login button at the top (next to සිං / EN). Only the owner's password opens the owner parts.
-function loginTop(){
-  if(ownerToken){tab('about');return;}
-  openModal(`<div style="text-align:center"><div class="glogo">${LOGO}</div><h2 style="margin:4px 0 2px">Login</h2>
-    <p class="muted" style="font-size:13px;margin:0 0 10px">${L('අයිතිකාරයාට විතරයි. Password එක දාන්න.','Owner only. Enter the password.')}</p></div>
-    <input id="owPass" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')ownerLogin()">
-    <div class="row" style="margin-top:10px"><button class="btn sec sm" style="flex:1" onclick="closeModal()">${L('එපා','Cancel')}</button><button class="btn sm" style="flex:1.4" onclick="ownerLogin()">${ic('key')}Login</button></div>`,'glass');
-  setTimeout(()=>{const i=$('owPass');if(i)i.focus();},120);
+function loginTop(){if(ownerToken){tab('about');return;}openPad();}
+// Owner passcode pad — iPhone style glass keys, numbers only (opened by tapping the version 5 times in About)
+let padCode='';
+function openPad(){
+  padCode='';let w=$('pad');
+  if(!w){document.body.insertAdjacentHTML('beforeend',`<div id="pad" class="pad" aria-hidden="true"><div class="padin">
+    <div class="padlock">${ic('key')}</div><div class="padt" id="padT"></div>
+    <div class="paddots" id="padDots">${'<i></i>'.repeat(6)}</div>
+    <div class="padkeys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="pk" onclick="padKey(${n})">${n}</button>`).join('')}<span></span><button class="pk" onclick="padKey(0)">0</button><span></span></div>
+    <div class="padbar"><button onclick="closePad()" id="padCancel"></button><button onclick="padDel()" id="padDel"></button></div></div></div>`);w=$('pad');}
+  $('padT').textContent=L('Passcode එක ඇතුළත් කරන්න','Enter Passcode');$('padCancel').textContent=L('එපා','Cancel');$('padDel').textContent=L('මකන්න','Delete');
+  padPaint();w.classList.add('on');w.setAttribute('aria-hidden','false');
+}
+function closePad(){const w=$('pad');if(w){w.classList.remove('on');w.setAttribute('aria-hidden','true');}padCode='';}
+function padPaint(){document.querySelectorAll('#padDots i').forEach((d,i)=>d.classList.toggle('on',i<padCode.length));}
+function padDel(){padCode=padCode.slice(0,-1);padPaint();}
+async function padKey(n){
+  if(padCode.length>=6)return;padCode+=String(n);padPaint();try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}
+  if(padCode.length<6)return;
+  const code=padCode;
+  try{const d=await post('/owner/login',{password:code,id:deviceId,od:load('cb_owner_device',false)?1:0});
+    ownerToken=d.token;save('cb_owner_token',d.token);save('cb_owner_at',Date.now());save('cb_owner_device',true);
+    closePad();setTimeout(()=>{ownerBadge();pullSites();},300);server=load('cb_server_owner','')||DEFAULT_SERVER;
+    toast(L('Owner mode on ✓','Owner mode on ✓'));refreshHeaders();renderAbout();}
+  catch(e){if(e.message==='banned'){closePad();showBanScreen();return;}const dots=$('padDots');dots.classList.remove('shake');void dots.offsetWidth;dots.classList.add('shake');try{navigator.vibrate&&navigator.vibrate([60,40,60]);}catch(_){}
+    setTimeout(()=>{padCode='';padPaint();},350);if(!/not allowed|403/i.test(e.message))toast(e.message);}
 }
 function refreshHeaders(){document.querySelectorAll('.hdr').forEach(h=>{const st=h.querySelector('.status');h.innerHTML='';if(st)h.appendChild(st);h.insertAdjacentHTML('beforeend',hdrHTML());});}
 async function ownerLogin(){
@@ -2350,7 +2549,7 @@ async function ownerLogin(){
 function ownerLogout(){ownerToken='';save('cb_owner_token','');server=DEFAULT_SERVER;refreshHeaders();renderAbout();}
 async function loadInbox(){
   const box=$('inbox');if(!box)return;
-  try{const d=await post('/owner/inbox',{token:ownerToken});ownerInbox=d;const al=d.alerts||[];
+  try{const d=await post('/owner/inbox',{token:ownerToken});ownerInbox=d;const al=(d.alerts||[]).filter(a=>a.type!=='Owner login');
     box.innerHTML=(al.length?`<h3 style="color:var(--red)">⚠️ ${L('ආරක්ෂක අනතුරු ඇඟවීම්','SECURITY ALERTS')} · ${al.length}</h3>`+
       al.slice(0,30).map(a=>`<div class="res alert"><div class="row" style="justify-content:space-between"><b>${esc(a.type)}</b><span class="muted" style="font-size:12px">${dateStr(a.date)} ${new Date(a.date).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span></div>
         <p style="margin:6px 0">${esc(a.detail)}</p><div class="muted" style="font-size:12px">${esc(a.where||'')}${a.ip?' · IP '+esc(a.ip):''}</div><div class="muted" style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.device||'')}</div></div>`).join('')+
@@ -3513,6 +3712,7 @@ function init(){
   checkImportLink();
   setTimeout(()=>{if(!$('modal').classList.contains('on')&&!whatsNew())welcomeReviews();},1700);
   setTimeout(startRegister,1800);
+  if(load('cb_banned',false))showBanScreen();
   setTimeout(()=>{payCheck();payRefresh();},2500);
   if(navigator.onLine){pullSites();ownerBadge();setTimeout(autoUpdateCheck,1500);setTimeout(()=>pingServer(false),4000);}
   if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
