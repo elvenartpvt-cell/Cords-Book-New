@@ -215,7 +215,29 @@ ol li::marker{color:var(--gold);font-weight:700}
 .fam-scale .on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#181A20;border-color:var(--gold);box-shadow:0 0 12px -2px var(--glow)}
 .fam-scale .on small{color:#3a2f00}
 .fcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 10px}
-.hidecode{-webkit-text-security:disc;text-security:disc;font-family:text-security-disc,inherit;letter-spacing:2px}.refbox{background:rgba(240,185,11,.08);border:1px solid rgba(240,185,11,.35);border-radius:14px;padding:10px 12px;margin:0 0 12px;text-align:left}.refbox input{flex:1;margin:0}.refbox label{margin-top:6px}
+.hidecode{-webkit-text-security:disc;text-security:disc;font-family:text-security-disc,inherit;letter-spacing:2px}.sharebox{background:linear-gradient(135deg,rgba(240,185,11,.14),rgba(240,185,11,.03));border:1px solid rgba(240,185,11,.55);border-radius:16px;padding:10px 12px;margin:0 0 12px;box-shadow:0 0 18px rgba(240,185,11,.12)}
+.sbt{display:flex;align-items:center;gap:7px;font-size:14px;margin:0 2px 8px}.sbt svg{width:16px;height:16px;color:var(--gold)}
+.sbb{display:flex;gap:8px}.sbb button{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font:inherit;cursor:pointer;text-align:left}
+.sbb button svg{width:18px;height:18px;flex:none}.sbb span{display:flex;flex-direction:column;font-size:13px;font-weight:800;line-height:1.2;min-width:0}.sbb small{font-size:10.5px;font-weight:600;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbb button.g{background:linear-gradient(180deg,#FCD535,#F0B90B);color:#111;border-color:transparent}
+.rvdet{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:0 0 10px}
+.rvdet summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;font-weight:700}
+.rvdet summary::-webkit-details-marker{display:none}.rvdet summary span{flex:1}.rvdet summary svg{width:18px;height:18px}
+.rvdet summary svg:last-child{transition:transform .2s;transform:rotate(90deg)}.rvdet[open] summary svg:last-child{transform:rotate(-90deg)}
+.rvdet summary b{color:var(--gold)}.rvlist{border-top:1px solid var(--line);max-height:60vh;overflow:auto}
+.rvall{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px;border:0;border-top:1px solid var(--line);background:none;color:var(--gold);font:inherit;font-weight:800;font-size:13.5px;cursor:pointer}.rvall svg{width:16px;height:16px}
+.rvrow{padding:8px 14px;border-bottom:1px solid var(--line)}.rvrow:last-child{border-bottom:0}
+.rvtop{display:flex;align-items:center;gap:8px}.rvtop b{font-size:14px;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rvtop small{flex:1;font-size:11px}.rvtop .gold{font-size:12px;letter-spacing:1px}
+.rvrow p{margin:2px 0 0;font-size:13.5px;line-height:1.35;white-space:pre-wrap}
+.rvdel{flex:none;width:30px;height:30px;border-radius:9px;border:1px solid rgba(255,80,80,.35);background:rgba(255,80,80,.1);color:var(--red);display:grid;place-items:center;cursor:pointer;padding:0}.rvdel svg{width:15px;height:15px}
+.rfhead{font-size:12px;color:var(--muted);font-weight:700;margin:12px 0 4px}
+.rfrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.rfrow.off{opacity:.5}
+.rfrank{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(240,185,11,.15);color:var(--gold)}
+.rfmain{flex:1;min-width:0}.rfname{display:flex;align-items:baseline;gap:6px}.rfname b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rfname small{font-size:11px;color:var(--muted)}
+.rfbar{height:6px;border-radius:4px;background:var(--line);margin:4px 0 2px;overflow:hidden}.rfbar i{display:block;height:100%;border-radius:4px;background:var(--gold)}.rfmain>small{font-size:11px}
+.refseg{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden;margin:8px 0}.refseg i{display:block;min-width:4px}.reflegend div{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:3px 0}.reflegend i{width:10px;height:10px;border-radius:3px;flex:none}.reflegend span{flex:1}
+.kvbar{position:relative;height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:5px}.kvbar i{display:block;height:100%;border-radius:6px}.kvbar em{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.35)}
+.refbox{background:rgba(240,185,11,.08);border:1px solid rgba(240,185,11,.35);border-radius:14px;padding:10px 12px;margin:0 0 12px;text-align:left}.refbox input{flex:1;margin:0}.refbox label{margin-top:6px}
 .ftab td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}.ftab tr:last-child td{border-bottom:0}
 .fcard .top{display:flex;align-items:center;gap:12px}
 .fcard .rn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(240,185,11,.1);border:1px solid rgba(240,185,11,.3);color:var(--gold);font-weight:800;font-size:15px;flex:none}
@@ -831,7 +853,7 @@ nav.tabs .ic{width:22px;height:22px}
 <div class="toast" id="toast" onclick="this.classList.remove('on')"></div>
 <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importBackup(this)">
 
-<script type="application/json" id="changelog">{"v24": {"si": ["Referral code එක ගහද්දිත් ගැහුවට පස්සෙත් කොහෙවත් පේන්නේ නැහැ"], "en": ["The referral code is hidden while typing and never shown again"]}, "v23": {"si": ["Referral code එකෙන් free Premium ඉල්ලන්න පුළුවන් (Umesh අනුමත කරනවා)", "Family Chords: chord formula එක සහ diminished chords (dim / m7♭5 / dim7) fretboard එකේ", "Security සහ පොඩි අඩුපාඩු හැදුවා"], "en": ["Ask for free Premium with a referral code (Umesh approves)", "Family Chords: chord formulas and diminished chords (dim / m7♭5 / dim7) on the fretboard", "Security and small fixes"]}, "v22": {"si": ["Guitar Tabs වෙනම — search කරලා බලන්න, වෙනම save කරන්න", "සිංහලෙන් search කරන්න පුළුවන්, අකුරු වැරදුණත් ගැලපෙන සින්දු පේනවා", "Search එකේ \"Intro සමඟ\" සහ key එක පේනවා", "Save කරපු සින්දු ළඟ key එක", "Screenshot / PDF එකෙන් සින්දු කියවන එක වඩා නිවැරදියි", "Bass tab එකේ Major / Minor සහ ලංකාවේ 6/8", "Tuner එක කෙටි කළා — Start උඩින්ම", "අලුත් app icon පාට"], "en": ["Guitar Tabs on their own — search, view and save them separately", "Search in Sinhala too; spelling mistakes still find the song", "Search shows \"With intro\" and the key", "Saved songs show their key", "Reading songs from a screenshot / PDF is more accurate", "Bass tab: Major / Minor and the Sri Lankan 6/8", "Shorter tuner — Start is near the top", "Brighter app icon"]}, "v21": {"si": ["▶ Play බොත්තමෙන් සින්දුව හිමීට scroll වෙනවා (ඔබාගෙන හිටියොත් වේගය)", "Tuner එකට Metronome එකක්", "අලුත් Bass tab එක — bass ගහන හැටි සහ ලංකාවේ patterns", "Chords සහ Family Chords එක tab එකක", "පාට තේමා 6ක්", "Register වෙන්න පුළුවන්"], "en": ["▶ Play scrolls the song slowly (hold it for speed)", "A metronome in the Tuner tab", "New Bass tab — how to play bass, with Sri Lankan patterns", "Chords and Family Chords in one tab", "6 colour themes", "You can register"]}, "v20": {"si": ["Tuner එක අලුතින්: ලස්සන dial එකක්, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, peg එක ඔබුවාම හරි සද්දේ, A4 වෙනස් කරන්න පුළුවන්, වඩා නිවැරදියි", "උඩ Login බොත්තම (අයිතිකාරයාට විතරයි)", "Load / save / update වෙද්දී tab bar එකට උඩින් රන් පාට ඉරක් දුවනවා", "Update වෙද්දී loading screen එක", "“සින්දුවක් / PDF” බොත්තම — link, PDF / screenshot, අතින් කියලා තෝරන්න", "No connection ඔබුවොත් විතරක් offline විස්තරය", "සින්දුවේ නම ළඟම site එක, පොඩි බොත්තම්, Scroll ON/OFF උඩට", "Message වලට app එක ගැන ඉක්මන් උත්තර + ඒ තැනට යන බොත්තම"], "en": ["New tuner: nicer dial, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, tap a peg to hear the note, adjustable A4, more accurate", "Login button at the top (owner only)", "A gold line runs above the tab bar while loading / saving / updating", "Loading screen while updating", "“Song / PDF” button — choose link, PDF / screenshot, or type", "Offline details only when you tap No connection", "Site name next to the song title, smaller buttons, Scroll ON/OFF at the top", "Quick answers about the app in messages, with a button to go there"]}, "v19": {"si": ["අලුත් version එකක් ආවම අලුත් දේවල් පෙන්නලා “Update now” බොත්තම එනවා — Home Screen app එකත් update වෙනවා", "iPhone එකේ Home Screen icon එක අලුත් කරගන්න හැටි About එකේ", "ඕනම chords website link එකකින් සින්දුවක් ගන්න පුළුවන් — නම, Intro, chords, වචන විතරක් ගන්නවා", "PDF / screenshot එකකින් ගද්දී අනවශ්‍ය දේවල් (website නම, link, page අංක) අයින් කරනවා", "අලුත් Edit එක: chords අදින්න, එකතු කරන්න, නම වෙනස් කරන්න, මකන්න, වචන හදන්න, පේළි එකතු කරන්න / මකන්න, Undo"], "en": ["When a new version arrives, a box lists what is new with an “Update now” button — Home Screen apps update too", "How to get the new Home Screen icon on iPhone, in About", "Get a song from any chords website link — only the name, intro, chords and words", "PDF / screenshot import drops extra things (site name, links, page numbers)", "New Edit: drag, add, rename and delete chords, fix words, add / delete lines, Undo"]}, "v18": {"si": ["අලුත් app icon එක (කළු pick + රන් note)", "Powered by JS Sound & Lighting, Angunakolapelessa — logo එකත් එක්ක", "Loading screen එකේ JS Sound & Lighting logo එක"], "en": ["New app icon (black pick + gold note)", "Powered by JS Sound & Lighting, Angunakolapelessa — with the logo", "JS Sound & Lighting logo on the loading screen"]}, "v17": {"si": ["පරණ Android phones වලත් app එක open වෙනවා", "සින්දුවක් බලද්දී වම් කෙළවරෙන් ඇද්දාම set list අංක පටියක් එනවා", "Screenshot / PDF එකකින් සින්දුවක් හදන්න පුළුවන්", "අයිතිකාරයාට ආරක්ෂක අනතුරු ඇඟවීම්", "Set list එකේ සින්දු තියෙන අංක රන්වන් පාටින්", "Scroll ON / OFF lock බොත්තම", "Umesh ට message කරන්න පුළුවන්", "Internet නැත්නම් “No connection” කියලා පේනවා", "අලුත් loading screen එක සහ icon එක"], "en": ["Opens on older Android phones too", "While viewing a song, swipe from the left edge for a strip of set-list numbers", "Make a song from a screenshot / PDF", "Security alerts for the owner", "Set-list numbers with a song are gold", "Scroll ON / OFF lock button", "Message Umesh from the app", "Shows “No connection” when offline", "New loading screen and icon"]}}</script>
+<script type="application/json" id="changelog">{"v25": {"si": ["Family Chords: chord හැදෙන හැටි (formula) සහ diminished chords (dim / m7♭5 / dim7) fretboard එකේ", "App එක background එකේ internet අඩුවෙන් පාවිච්චි කරනවා"], "en": ["Family Chords: how chords are built (formulas) and diminished chords (dim / m7♭5 / dim7) on the fretboard", "The app uses less internet in the background"]}, "v22": {"si": ["Guitar Tabs වෙනම — search කරලා බලන්න, වෙනම save කරන්න", "සිංහලෙන් search කරන්න පුළුවන්, අකුරු වැරදුණත් ගැලපෙන සින්දු පේනවා", "Search එකේ \"Intro සමඟ\" සහ key එක පේනවා", "Save කරපු සින්දු ළඟ key එක", "Screenshot / PDF එකෙන් සින්දු කියවන එක වඩා නිවැරදියි", "Bass tab එකේ Major / Minor සහ ලංකාවේ 6/8", "Tuner එක කෙටි කළා — Start උඩින්ම", "අලුත් app icon පාට"], "en": ["Guitar Tabs on their own — search, view and save them separately", "Search in Sinhala too; spelling mistakes still find the song", "Search shows \"With intro\" and the key", "Saved songs show their key", "Reading songs from a screenshot / PDF is more accurate", "Bass tab: Major / Minor and the Sri Lankan 6/8", "Shorter tuner — Start is near the top", "Brighter app icon"]}, "v21": {"si": ["▶ Play බොත්තමෙන් සින්දුව හිමීට scroll වෙනවා (ඔබාගෙන හිටියොත් වේගය)", "Tuner එකට Metronome එකක්", "අලුත් Bass tab එක — bass ගහන හැටි සහ ලංකාවේ patterns", "Chords සහ Family Chords එක tab එකක", "පාට තේමා 6ක්", "Register වෙන්න පුළුවන්"], "en": ["▶ Play scrolls the song slowly (hold it for speed)", "A metronome in the Tuner tab", "New Bass tab — how to play bass, with Sri Lankan patterns", "Chords and Family Chords in one tab", "6 colour themes", "You can register"]}, "v20": {"si": ["Tuner එක අලුතින්: ලස්සන dial එකක්, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, peg එක ඔබුවාම හරි සද්දේ, A4 වෙනස් කරන්න පුළුවන්, වඩා නිවැරදියි", "Load / save / update වෙද්දී tab bar එකට උඩින් රන් පාට ඉරක් දුවනවා", "Update වෙද්දී loading screen එක", "“සින්දුවක් / PDF” බොත්තම — link, PDF / screenshot, අතින් කියලා තෝරන්න", "No connection ඔබුවොත් විතරක් offline විස්තරය", "සින්දුවේ නම ළඟම site එක, පොඩි බොත්තම්, Scroll ON/OFF උඩට", "Message වලට app එක ගැන ඉක්මන් උත්තර + ඒ තැනට යන බොත්තම"], "en": ["New tuner: nicer dial, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, tap a peg to hear the note, adjustable A4, more accurate", "A gold line runs above the tab bar while loading / saving / updating", "Loading screen while updating", "“Song / PDF” button — choose link, PDF / screenshot, or type", "Offline details only when you tap No connection", "Site name next to the song title, smaller buttons, Scroll ON/OFF at the top", "Quick answers about the app in messages, with a button to go there"]}, "v19": {"si": ["අලුත් version එකක් ආවම අලුත් දේවල් පෙන්නලා “Update now” බොත්තම එනවා — Home Screen app එකත් update වෙනවා", "iPhone එකේ Home Screen icon එක අලුත් කරගන්න හැටි About එකේ", "ඕනම chords website link එකකින් සින්දුවක් ගන්න පුළුවන් — නම, Intro, chords, වචන විතරක් ගන්නවා", "PDF / screenshot එකකින් ගද්දී අනවශ්‍ය දේවල් (website නම, link, page අංක) අයින් කරනවා", "අලුත් Edit එක: chords අදින්න, එකතු කරන්න, නම වෙනස් කරන්න, මකන්න, වචන හදන්න, පේළි එකතු කරන්න / මකන්න, Undo"], "en": ["When a new version arrives, a box lists what is new with an “Update now” button — Home Screen apps update too", "How to get the new Home Screen icon on iPhone, in About", "Get a song from any chords website link — only the name, intro, chords and words", "PDF / screenshot import drops extra things (site name, links, page numbers)", "New Edit: drag, add, rename and delete chords, fix words, add / delete lines, Undo"]}, "v18": {"si": ["අලුත් app icon එක (කළු pick + රන් note)", "Powered by JS Sound & Lighting, Angunakolapelessa — logo එකත් එක්ක", "Loading screen එකේ JS Sound & Lighting logo එක"], "en": ["New app icon (black pick + gold note)", "Powered by JS Sound & Lighting, Angunakolapelessa — with the logo", "JS Sound & Lighting logo on the loading screen"]}, "v17": {"si": ["පරණ Android phones වලත් app එක open වෙනවා", "සින්දුවක් බලද්දී වම් කෙළවරෙන් ඇද්දාම set list අංක පටියක් එනවා", "Screenshot / PDF එකකින් සින්දුවක් හදන්න පුළුවන්", "Set list එකේ සින්දු තියෙන අංක රන්වන් පාටින්", "Scroll ON / OFF lock බොත්තම", "Umesh ට message කරන්න පුළුවන්", "Internet නැත්නම් “No connection” කියලා පේනවා", "අලුත් loading screen එක සහ icon එක"], "en": ["Opens on older Android phones too", "While viewing a song, swipe from the left edge for a strip of set-list numbers", "Make a song from a screenshot / PDF", "Set-list numbers with a song are gold", "Scroll ON / OFF lock button", "Message Umesh from the app", "Shows “No connection” when offline", "New loading screen and icon"]}}</script>
 <script>
 // Polyfills for older phones (old Android Chrome / old iPhones)
 if(!Promise.allSettled)Promise.allSettled=function(ps){return Promise.all(Array.from(ps).map(function(p){return Promise.resolve(p).then(function(v){return{status:'fulfilled',value:v};},function(e){return{status:'rejected',reason:e};});}));};
@@ -1664,7 +1686,7 @@ function savePreview(){
   if(saveSongs()){toast('Saved ✓ — Songs ලැයිස්තුවේ තියෙනවා. PDF එකට PDF ඔබන්න.');showSong(id);}
 }
 /* ================= Settings that only the owner can change ================= */
-const APP_VERSION='v24';
+const APP_VERSION='v25';
 const OWNER_NAME_SI='Umesh Samaraweera', OWNER_NAME_EN='Umesh Samaraweera'; // always in English
 const DEFAULT_SERVER='https://cordsbook.elvenart-pvt.workers.dev';
 // Umesh's own Facebook page and WhatsApp link
@@ -1749,6 +1771,7 @@ async function payRefresh(){
   try{const r=await fetch(server+'/paycfg?id='+encodeURIComponent(deviceId),{cache:'no-store'});if(!r.ok)return;pay=await r.json();save('cb_pay',pay);
     if(pay.banned)showBanScreen();else if(load('cb_banned',false))hideBanScreen();
     if(pay.paid){save('cb_paid',true);hidePaywall();}
+    else if(pay.refPaused){save('cb_paid',false);save('cb_ref_req',0);} // referral turned OFF by the owner: free access paused
     if(pay.theme&&!load('cb_theme_chosen',false)&&pay.theme!==themeId)applyTheme(pay.theme);
     payCheck();}catch(e){}
 }
@@ -1840,11 +1863,11 @@ async function ownerPayLoad(){
   <div class="row"><input id="pyCode" placeholder="${L('උදා: A1B2C3','e.g. A1B2C3')}" autocapitalize="characters"><button class="btn sec" onclick="ownerGrantCode()">${ic('check')}${L('දෙන්න','Give')}</button></div>
   <p class="muted" style="font-size:12px;margin-top:6px">${L('Receipt එකේ තියෙන code එක මෙතන දාන්න. නැත්නම් "දැනට පාවිච්චි කරන අය" ලැයිස්තුවෙන් කෙනාට access දෙන්න.','Type the code from the receipt message, or give access from the “People using the app” list.')}</p>`;
 }
-async function ownerRefSave(off){const c=off?'':$('pyRef').value.trim();
-  if(!off&&c.length<4)return toast(L('Code එක අකුරු 4කට වඩා දිග වෙන්න ඕන','The code must be at least 4 characters'));
+async function ownerRefSave(){const c=$('pyRef').value.trim();$('pyRef').value='';
+  if(c.length<4)return toast(L('Code එක අකුරු 4කට වඩා දිග වෙන්න ඕන','The code must be at least 4 characters'));
   showOverlay(L('Save කරනවා…','Saving…'));
-  try{await post('/owner/refcode',{token:ownerToken,code:c});toast(c?L('Referral code එක වෙනස් වුණා ✓','Referral code changed ✓'):L('Referral off කළා','Referral switched off'));loadRefs();}catch(e){toast(e.message);}finally{hideOverlay();}}
-function ownerRefOff(){ownerRefSave(true);}
+  try{await post('/owner/refcode',{token:ownerToken,code:c});toast(L('Referral code එක වෙනස් වුණා ✓','Referral code changed ✓'));loadRefs();}catch(e){toast(e.message);}finally{hideOverlay();}}
+async function ownerRefOn(on){try{await post('/owner/refon',{token:ownerToken,on:!!on});toast(on?L('Referral ON ✓','Referral ON ✓'):L('Referral OFF','Referral OFF'));loadRefs();}catch(e){toast(e.message);}}
 function payForm(){const v=id=>$(id).value,ck=id=>$(id).checked;
   const prem={on:$('prOn').classList.contains('on'),old:ck('prOld'),new:ck('prNew')};
   PREM_FEATS_F().forEach(([k,,kind,nk])=>{prem[k]=ck('pf_'+k);if(kind==='num')prem[nk]=+v('pfn_'+k);});
@@ -1924,14 +1947,15 @@ async function refSend(){const code=refCodeMem;
 async function loadRefs(){
   const box=$('refBox');if(!box)return;
   try{const d=await post('/owner/refs',{token:ownerToken});const r=d.reqs||[];
-    const cur=d.builtin?`<b>JS••••••</b> <span class="muted">(${L('ඔයා දුන්න code එක','the code you gave')})</span>`:d.code?`<b>${esc(d.code)}</b>`:`<b style="color:var(--red)">OFF</b>`;
+    const on=d.on!==false;
     const card=`<h3>🎟️ ${L('Referral code','REFERRAL CODE')}</h3><div class="card" id="refEdit">
-      <div class="row" style="justify-content:space-between;align-items:center"><span>${L('දැන් තියෙන code එක','Current code')}: ${cur}</span>
-      <button class="btn sec sm" onclick="$('refEditF').style.display='block';$('pyRef').focus()">${ic('edit')}${L('වෙනස් කරන්න','Edit')}</button></div>
-      <div id="refEditF" style="display:none;margin-top:8px"><input id="pyRef" placeholder="${L('අලුත් code එක','New code')}" autocapitalize="characters" autocomplete="off" value="${esc(d.code||'')}">
-        <div class="row" style="gap:8px;margin-top:8px"><button class="btn" style="flex:1" onclick="ownerRefSave()">${ic('check')}Save</button>
-        <button class="btn sec" onclick="ownerRefOff()">${L('Off කරන්න','Turn off')}</button></div></div>
-      <p class="muted" style="font-size:12px;margin:8px 0 0">${L('Register වුණු කෙනෙක් payment screen එකේ මේ code එකම ගැහුවොත් විතරයි free access ඉල්ලන්න පුළුවන්. Code එක වෙනස් කළාම පරණ code එක වැඩ කරන්නේ නැහැ.','Only a registered person who types this exact code on the payment screen can ask for free access. After a change the old code stops working.')}</p></div>`;
+      <div class="row" style="justify-content:space-between;align-items:center"><span>${L('Code එක','Code')}: <b style="letter-spacing:2px">••••••••</b></span>
+      <button class="autosw ${on?'on':''}" onclick="ownerRefOn(${on?0:1})" aria-label="Referral ON / OFF"><i></i></button></div>
+      <div class="muted" style="font-size:12px;margin-top:4px">${on?L('ON — register වුණු අයට code එක ගහලා free access ඉල්ලන්න පුළුවන්.','ON — registered people can ask for free access with the code.'):`<b style="color:var(--red)">OFF</b> — ${L('code එක ගැහුවත් වැඩ නැහැ. Referral එකෙන් free ගත්ත අයටත් ආයේ ගෙවන්න වෙනවා. ON කළාම ඒ code එකම ආයේ වැඩ, ඒ අයට free access තනියම ආයේ ලැබෙනවා.','the code does nothing, and people who got free access with it must pay like everyone. Turn ON and the same code works again and their free access comes back by itself.')}`}</div>
+      <button class="btn sec sm" style="margin-top:8px" onclick="$('refEditF').style.display='block';$('pyRef').focus()">${ic('edit')}${L('Code එක වෙනස් කරන්න','Change the code')}</button>
+      <div id="refEditF" style="display:none;margin-top:8px"><input id="pyRef" class="hidecode" placeholder="${L('අලුත් code එක','New code')}" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
+        <button class="btn wide" style="margin-top:8px" onclick="ownerRefSave()">${ic('check')}Save</button></div>
+      <p class="muted" style="font-size:12px;margin:8px 0 0">${L('Code එක කොහෙවත් පේන්නේ නැහැ (ඔයාටත්). Code එක වෙනස් කළාම පරණ code එක වැඩ නැහැ, ඒත් කලින් access දුන්න අයගේ access තියෙනවා (referral ON නම්). සල්ලි ගෙවපු අයට මේ switch එකෙන් කිසි බලපෑමක් නැහැ.','The code is never shown (not even to you). After a code change the old code stops working, but people already given access keep it (while referral is ON). People who paid are never affected by this switch.')}</p></div>`;
     box.innerHTML=card+(r.length?`<h3 style="color:var(--gold)">🎟️ ${L('Referral ඉල්ලීම්','REFERRAL REQUESTS')} · ${r.length}</h3>`:'')+r.map(x=>`<div class="res alert" style="border-color:var(--gold)">
       <div class="row" style="justify-content:space-between"><b>${esc(x.n||x.rn||'-')}</b><span class="src">Code ${esc(String(x.id).slice(-6).toUpperCase())}</span></div>
       <div style="font-size:13px;margin-top:4px"><a class="gold" href="tel:${esc(x.c||x.rc||'')}">${esc(x.c||x.rc||'')}</a>${x.rn&&x.rn!==x.n?` <span class="muted">(${L('Register වුණේ','registered as')} ${esc(x.rn)} · ${esc(x.rc||'')})</span>`:''}</div>
@@ -2419,6 +2443,20 @@ function secretTap(){const n=Date.now();tapN=n-tapT<700?tapN+1:1;tapT=n;if(tapN>
 function renderAbout(){
   const name=L(OWNER_NAME_SI,OWNER_NAME_EN);
   const own=isOwnerMode();
+  // reviews + location: for everyone they sit above "Made by"; the owner keeps them lower down as before
+  const revBlock=`  <h3>${L('REVIEWS','REVIEWS')}</h3>
+  <div class="card">
+    <div class="stars" id="rvStars">${[1,2,3,4,5].map(n=>`<button onclick="setStars(${n})" data-n="${n}">★</button>`).join('')}</div>
+    <input id="rvName" placeholder="${L('ඔයාගේ නම (optional)','Your name (optional)')}" style="margin:8px 0">
+    <textarea id="rvText" style="min-height:80px;white-space:pre-wrap;font-family:inherit;font-size:16px">Thank you Umesh ❤️</textarea>
+    <button class="btn wide" onclick="sendReview()">${ic('check')}${L('Review එක යවන්න','Send review')}</button>
+    <p class="muted" style="font-size:12px;margin-top:8px">${L('Review එක අයිතිකාරයා approve කළාට පස්සේ හැමෝටම පේනවා.','Your review shows for everyone after the owner approves it.')}</p>
+  </div>
+  <div id="rvList">${loaderHTML(L('Reviews ගේනවා…','Loading reviews…'))}</div>
+
+  ${own||!navigator.geolocation?'':`<div class="card row" style="justify-content:space-between;gap:10px"><div><b>📍 Location</b><div class="muted" style="font-size:12px">${L('ChordBook එකට location එක දෙන්න','Share location with ChordBook')}</div></div>
+    <button class="autosw${LOC_OK()?' on':''}" onclick="setLoc(!LOC_OK())"><i></i></button></div>`}
+`;
   $('aboutBody').innerHTML=`
   ${own?`<div class="card gold-edge owner-top"><div class="row" style="justify-content:space-between"><b>${ic('key')} ${L('Owner mode','Owner mode')} ✓</b><button class="btn sec sm" onclick="ownerLogout()">${L('Log out','Log out')}</button></div>
       <button class="btn wide" onclick="openStats()">${ic('chart')}Analytics</button>
@@ -2429,11 +2467,15 @@ function renderAbout(){
    :''}
   <div class="card gold-edge about-hero">
     <div class="pulse" style="width:72px;height:72px">${LOGO}</div>
-    <div><div style="font-size:22px;font-weight:800">Chord<span class="gold">Book</span></div>
+    <div style="min-width:0;flex:1"><div style="font-size:22px;font-weight:800">Chord<span class="gold">Book</span></div>
       <div class="muted">Made by <b>${esc(name)}</b></div>
       <div class="muted" style="font-size:13px">Powered by <span class="gold">JS Sound &amp; Lighting</span> · Angunakolapelessa</div>
       <div class="muted" style="font-size:13px" onclick="secretTap()">${L('Version','Version')} ${APP_VERSION}</div></div>
   </div>
+  <div class="sharebox"><div class="sbt">${ic('up')}<b>${L('යාළුවන්ටත් share කරන්න','Share with friends')}</b></div>
+    <div class="sbb"><button onclick="shareApp(false)">${ic('link')}<span>${L('App link එක','App link')}<small>${L('link එක විතරයි','link only')}</small></span></button>
+    <button class="g" onclick="shareApp(true)">${ic('songs')}<span>${L('සින්දුත් එක්ක','With my songs')}<small>${L('link + save කළ සින්දු','link + saved songs')}</small></span></button></div></div>
+${own?'':revBlock}
   <h3>MADE BY</h3>
   <div class="card">
     <div class="row" style="justify-content:space-between;flex-wrap:wrap">
@@ -2450,26 +2492,7 @@ function renderAbout(){
   <div class="card"><p class="muted">${L('App එකේ වෙනස්කම් ඕන නම්, නැත්නම් මොනවා හරි දැනගන්න ඕන නම් message කරන්න.','Want a change in the app, or need to know something? Send a message.')}</p>
     <button class="btn wide" onclick="openChat()">${ic('chat')}${L('Umesh ට message කරන්න','Message Umesh')}</button></div>
 
-  <h3>${L('REVIEWS','REVIEWS')}</h3>
-  <div class="card">
-    <div class="stars" id="rvStars">${[1,2,3,4,5].map(n=>`<button onclick="setStars(${n})" data-n="${n}">★</button>`).join('')}</div>
-    <input id="rvName" placeholder="${L('ඔයාගේ නම (optional)','Your name (optional)')}" style="margin:8px 0">
-    <textarea id="rvText" style="min-height:80px;white-space:pre-wrap;font-family:inherit;font-size:16px">Thank you Umesh ❤️</textarea>
-    <button class="btn wide" onclick="sendReview()">${ic('check')}${L('Review එක යවන්න','Send review')}</button>
-    <p class="muted" style="font-size:12px;margin-top:8px">${L('Review එක අයිතිකාරයා approve කළාට පස්සේ හැමෝටම පේනවා.','Your review shows for everyone after the owner approves it.')}</p>
-  </div>
-  <div id="rvList">${loaderHTML(L('Reviews ගේනවා…','Loading reviews…'))}</div>
-
-  ${own||!navigator.geolocation?'':`<div class="card row" style="justify-content:space-between;gap:10px"><div><b>📍 Location</b><div class="muted" style="font-size:12px">${L('ChordBook එකට location එක දෙන්න','Share location with ChordBook')}</div></div>
-    <button class="autosw${LOC_OK()?' on':''}" onclick="setLoc(!LOC_OK())"><i></i></button></div>`}
-  <h3>${L('යාළුවෙක්ට SHARE කරන්න','SHARE WITH A FRIEND')}</h3>
-  <div class="card"><p class="muted">${L('මේ link එකෙන් යාළුවන්ටත් ChordBook එක දාගන්න පුළුවන්.','Friends can install ChordBook from this link.')}</p>
-    <div class="row" style="margin-top:10px;flex-wrap:wrap">
-      <button class="btn sec" style="flex:1 1 150px;white-space:normal" onclick="shareApp(false)">${ic('link')}${L('Backup නැතුව','Without backup')}</button>
-      <button class="btn" style="flex:1 1 150px;white-space:normal" onclick="shareApp(true)">${ic('up')}${L('Backup එකත් එක්ක','With backup')}</button></div>
-    <p class="muted" style="font-size:12px;margin-top:8px">${L('“Backup එකත් එක්ක” දුන්නොත් ඔයා save කරපු සින්දු ටිකත් ඒ link එකෙන්ම යාළුවාගේ app එකට එනවා.','“With backup” also sends your saved songs; they load into your friend’s app from the link.')}</p>
-</div>
-
+${own?revBlock:''}
   <div class="row" style="margin:0 0 12px"><button class="btn sec" style="flex:1" onclick="checkUpdate()">${ic('down')}${L('අලුත් update තියෙනවද බලන්න','Check for updates')}</button></div>
   <div id="updBox"></div>
   ${iosIconNote()}
@@ -2504,9 +2527,20 @@ async function sendReview(){
 const dateStr=t=>new Date(t).toLocaleDateString(lang==='en'?'en-GB':'si-LK',{year:'numeric',month:'short',day:'numeric'});
 const reviewHTML=(r,ownBtns)=>`<div class="res"><div class="row" style="justify-content:space-between"><b>${esc(r.name)}</b><span class="gold">${'★'.repeat(r.stars||5)}</span></div>
   <p style="white-space:pre-wrap;margin:6px 0">${esc(r.text)}</p><div class="muted" style="font-size:12px">${dateStr(r.date)}</div>${ownBtns||''}</div>`;
+// compact review row for the "Reviews so far" list (owner: delete icon right next to the stars)
+const reviewRow=(r,own)=>`<div class="rvrow"><div class="rvtop"><b>${esc(r.name)}</b><small class="muted">${dateStr(r.date)}</small><span class="gold">${'★'.repeat(r.stars||5)}</span>${own?`<button class="rvdel" onclick="modReview('${esc(r.id)}','delete')" aria-label="Delete">${ic('trash')}</button>`:''}</div>
+  <p>${esc(r.text)}</p></div>`;
 async function loadReviews(){
   const box=$('rvList');if(!box)return;
-  try{const list=await api('/reviews');box.innerHTML=list.length?list.slice(0,50).map(r=>reviewHTML(r,isOwnerMode()?`<div class="row" style="margin-top:8px"><button class="btn red sm" onclick="modReview('${esc(r.id)}','delete')">${ic('trash')}Delete</button></div>`:'')).join('')
+  try{const list=await api('/reviews');const open=!!$('rvDet')&&$('rvDet').open;
+    if(list.length&&!isOwnerMode()){ // everyone else: the newest 3 shown, "All reviews" opens the rest
+      const more=list.slice(3,100);
+      box.innerHTML=`<div class="rvdet"><div class="rvlist" style="border-top:0">${list.slice(0,3).map(r=>reviewRow(r,false)).join('')}</div>
+        ${more.length?`<div class="rvlist" id="rvMore" style="display:none">${more.map(r=>reviewRow(r,false)).join('')}</div>
+        <button class="rvall" id="rvAllBtn" onclick="$('rvMore').style.display='';this.remove()">${ic('star')}${L('සියලුම reviews','All reviews')} (${list.length})${ic('down')}</button>`:''}</div>`;
+      return;}
+    box.innerHTML=list.length?`<details class="rvdet" id="rvDet" ${open?'open':''}><summary>${ic('star')}<span>${L('මෙතෙක් ලැබුණු reviews','Reviews so far')}</span><b>${list.length}</b>${ic('chev')}</summary>
+      <div class="rvlist">${list.slice(0,100).map(r=>reviewRow(r,isOwnerMode())).join('')}</div></details>`
     :`<p class="muted" style="margin:0 4px">${L('තවම reviews නැහැ.','No reviews yet.')}</p>`;}
   catch(e){box.innerHTML=`<p class="muted" style="margin:0 4px">${L('Reviews ගේන්න බැරි වුණා: ','Could not load reviews: ')}${esc(e.message)}</p>`;}
 }
@@ -2815,9 +2849,10 @@ function getLoc(){return new Promise(ok=>{if(!LOC_OK()||!navigator.geolocation)r
   if(locCache&&Date.now()-locCache.t<10*60e3)return ok(locCache);
   navigator.geolocation.getCurrentPosition(p=>{locCache={lat:Math.round(p.coords.latitude*100)/100,lon:Math.round(p.coords.longitude*100)/100,t:Date.now()};ok(locCache);},()=>ok(null),{enableHighAccuracy:false,maximumAge:10*60e3,timeout:8000});});}
 async function liveBeat(){if(document.visibilityState!=='visible'||!navigator.onLine||inPreview||!navigator.sendBeacon)return;
+  if(pay&&pay.live===false)return; // owner switched online / map off (or it switched itself off to save KV)
   const g=await getLoc();const body={id:deviceId};if(g){body.lat=g.lat;body.lon=g.lon;}
   try{navigator.sendBeacon(server+'/live',new Blob([JSON.stringify(body)],{type:'text/plain'}));}catch(e){}}
-setInterval(liveBeat,60000);setTimeout(liveBeat,4000);
+setInterval(liveBeat,120000);setTimeout(liveBeat,6000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')liveBeat();});
 function askLocation(){
   if(load('cb_loc','')||ownerToken||load('cb_owner_device',false)||!navigator.geolocation)return;
@@ -2843,18 +2878,71 @@ function lkMap(list){
   </svg>`;
 }
 let liveT=null;
+// KV = Cloudflare's free storage: 1,000 saves a day. Shows how much is used today.
+function kvMeterHTML(kv){if(!kv)return '';const used=Math.max(kv.w||0,kv.l||0),lim=kv.limit||1000,pc=Math.min(100,Math.round(used/lim*100)),left=100-pc;
+  const col=pc>=90?'var(--red)':pc>=50?'#F5A524':'var(--gold)';
+  return `<div class="row" style="justify-content:space-between;font-size:12px;margin-top:10px"><span class="muted">${L('අද KV (free) පාවිච්චිය','Today’s KV (free) use')}</span><b style="color:${col}">${used} / ${lim} · ${L('ඉතුරු','left')} ${left}%</b></div>
+    <div class="kvbar"><i style="width:${pc}%;background:${col}"></i><em style="left:50%"></em></div>
+    <div class="muted" style="font-size:11px;margin-top:3px">${L('50% පැන්නම online / map තනියම OFF වෙනවා, ඔයාට alert එකක් එනවා. ලංකාවේ වෙලාවෙන් උදේ 5:30ට ආයේ බිංදුවට.','At 50% online / map turns itself OFF and you get an alert. Resets 05:30 Sri Lanka time.')}</div>`;}
+function liveShow(st,kv){
+  const sw=$('liveSw');if(!sw||!st)return;sw.classList.toggle('on',!!st.on);
+  $('liveWrap').style.display=st.on?'':'none';$('livePulse').style.opacity=st.on?1:.25;
+  $('liveNote').innerHTML=st.on?'':st.auto?`⚠️ ${L('KV එකෙන් භාගයක් පාවිච්චි වුණ නිසා අදට තනියම OFF වුණා. ON කළොත් අදට ආයේ වැඩ.','Switched itself OFF for today because half the KV is used. Turn ON to use it again today.')}`:L('OFF — phones online යවන්නේ නැහැ, map එකත් නැහැ. KV ඉතුරු වෙනවා.','OFF — phones don’t send online status and there is no map. Saves KV.');
+  $('liveCount').style.color=st.on?'':'var(--muted)';if(!st.on)$('liveCount').textContent='OFF';
+  $('kvMeter').innerHTML=kvMeterHTML(kv);
+}
+async function liveToggle(){const on=!$('liveSw').classList.contains('on');
+  try{const d=await post('/owner/livecfg',{token:ownerToken,on});liveShow(d.state,d.kv);toast(on?L('Online / map ON ✓','Online / map ON ✓'):L('Online / map OFF','Online / map OFF'));if(on)liveLoad();}catch(e){toast(e.message);}}
 async function liveLoad(){
   const box=$('liveBox');if(!box)return;
-  let list=[];
-  try{list=(await post('/owner/live',{token:ownerToken})).live||[];}catch(e){$('liveCount').textContent='–';return;}
+  let list=[],d;
+  try{d=await post('/owner/live',{token:ownerToken});list=d.live||[];}catch(e){$('liveCount').textContent='–';return;}
+  liveShow(d.state||{on:true},d.kv);if(d.state&&!d.state.on)return;
   $('liveCount').textContent=list.length;
   const byCity={};list.forEach(x=>{const k=x.city||L('නොදන්නා තැනක්','Unknown place');(byCity[k]=byCity[k]||[]).push(x);});
   $('liveList').innerHTML=Object.entries(byCity).sort((a,b)=>b[1].length-a[1].length).map(([c,a])=>`<li><span class="ldot"></span><b>${esc(c)}</b><small>${esc(a[0].reg||'')}${a.some(y=>y.gps)?' · 📍':''}</small><i>${a.length}</i></li>`).join('')||`<li class="muted">${L('මේ වෙලාවේ කවුරුත් open කරලා නැහැ','Nobody has it open right now')}</li>`;
   const out=list.filter(x=>x.lat&&x.lon&&(x.lat<5.7||x.lat>10.1||x.lon<79.4||x.lon>82.1)).length;
   $('liveMap').innerHTML=lkMap(list)+(out?`<div class="lkout">${L('ලංකාවෙන් පිට: ','Outside Sri Lanka: ')+out}</div>`:'');
 }
-function liveStart(){clearInterval(liveT);liveLoad();liveT=setInterval(()=>{if($('stats').classList.contains('on'))liveLoad();else clearInterval(liveT);},30000);}
+function liveStart(){clearInterval(liveT);liveLoad();liveT=setInterval(()=>{if($('stats').classList.contains('on'))liveLoad();else clearInterval(liveT);},60000);}
 
+// people given free Premium with the referral code: how many still use the app, who uses it most, ON / OFF each
+const fmtDur=sec=>{sec=Math.round(sec||0);const h=Math.floor(sec/3600),m=Math.round(sec%3600/60);return h?L(`පැය ${h} මි. ${m}`,`${h}h ${m}m`):L(`මි. ${m}`,`${m} min`);};
+function refCard(users){
+  const r=users.filter(u=>u.rf);
+  if(!r.length)return `<div class="chartcard" id="refCardBox"><h4>🎟️ ${L('Referral එකෙන් free','Free with referral code')}</h4><p class="sub">${L('තවම කාටවත් referral එකෙන් access දීලා නැහැ.','No one has been given access with the referral code yet.')}</p></div>`;
+  const now=Date.now(),D=864e5,ago=u=>(now-(u.l||u.f||0))/D,use=(statsData&&statsData.rfUse)||{},sec=u=>use[u.id]||0;
+  const g=[
+    {si:'දැන් පාවිච්චි කරනවා (දවස් 7)',en:'Using it (last 7 days)',c:'var(--gold)',f:u=>u.pd&&ago(u)<=7},
+    {si:'වැඩිය නැහැ (දවස් 8–30)',en:'Now and then (8–30 days)',c:'#F5A524',f:u=>u.pd&&ago(u)>7&&ago(u)<=30},
+    {si:'පාවිච්චි කරන්නේ නැහැ / අයින් කරලා වගේ (දවස් 30+)',en:'Not using / probably removed (30+ days)',c:'var(--red)',f:u=>u.pd&&ago(u)>30},
+    {si:'ඔයා OFF කළා',en:'Switched OFF by you',c:'var(--muted)',f:u=>!u.pd}];
+  g.forEach(x=>x.list=r.filter(x.f));
+  const tot=r.length,act=g[0].list.length;
+  // most used in the last 30 days first; switched-off people at the bottom
+  const rows=r.slice().sort((a,b)=>(!!b.pd-!!a.pd)||(sec(b)-sec(a))||((b.l||0)-(a.l||0)));
+  const mx=Math.max(1,...rows.map(sec));
+  const last=u=>{const d=Math.floor(ago(u));return d<1?L('අද','today'):L(`දවස් ${d}කට කලින්`,`${d} days ago`);};
+  return `<div class="chartcard" id="refCardBox"><h4>🎟️ ${L('Referral එකෙන් free','Free with referral code')}</h4>
+    <p class="sub">${L(`මුළු ${tot} දෙනෙක්ට දීලා · දැන් පාවිච්චි කරන්නේ ${act} යි`,`Given to ${tot} · ${act} using it now`)}</p>
+    ${statsData&&statsData.refOn===false?`<p style="margin:4px 0;font-size:12.5px;color:var(--red)">⏸ ${L('Referral OFF — මේ අයට දැන් free නැහැ (ගෙවන්න වෙනවා). ON කළාම ආයේ ලැබෙනවා.','Referral is OFF — these people have no free access now (they must pay). Turn it ON to give it back.')}</p>`:''}
+    <div class="refseg">${g.filter(x=>x.list.length).map(x=>`<i title="${esc(L(x.si,x.en))}: ${x.list.length}" style="flex:${x.list.length};background:${x.c}"></i>`).join('')}</div>
+    <div class="reflegend">${g.map(x=>`<div><i style="background:${x.c}"></i><span>${L(x.si,x.en)}</span><b>${x.list.length}</b></div>`).join('')}</div>
+    <div class="rfhead"><span>${L('දවස් 30 ඇතුළත වැඩිපුරම පාවිච්චි කරපු අය උඩින්','Most used in the last 30 days first')}</span></div>
+    <div class="rflist">${rows.map((u,i)=>`<div class="rfrow${u.pd?'':' off'}">
+      <b class="rfrank">${u.pd?i+1:'–'}</b>
+      <div class="rfmain"><div class="rfname"><b>${esc(u.n||'-')}</b><small>${esc(u.c||'')}</small></div>
+        <div class="rfbar"><i style="width:${Math.max(2,sec(u)/mx*100)}%"></i></div>
+        <small class="muted">${fmtDur(sec(u))} · ${L('අන්තිමට','last')} ${last(u)}</small></div>
+      <button class="autosw${u.pd?' on':''}" onclick="ownerRefUser('${esc(u.id)}',${u.pd?0:1})" aria-label="ON / OFF"><i></i></button></div>`).join('')}</div>
+    <p class="muted" style="font-size:11px;margin:8px 0 0">${L('OFF කළොත් එයාට free නැහැ — ආයේ code එක දාලා access ඉල්ලුවම ඔයාට request එකක් එනවා. ON කළාම වෙනද වගේ වැඩ. "අයින් කරලා" කියන්නේ ආසන්න අදහසක් (දවස් 30+ open කරලා නැහැ).','OFF = no free access; if they ask again with the code you get a request. ON = works as before. “Removed” is a guess (not opened for 30+ days).')}</p></div>`;
+}
+async function ownerRefUser(id,on){
+  try{await post('/owner/refuser',{token:ownerToken,id,on:!!on});
+    const u=statsData&&statsData.users.find(x=>x.id===id);if(u){if(on)u.pd=Date.now();else delete u.pd;}
+    const box=$('refCardBox');if(box)box.outerHTML=refCard(statsData.users);
+    toast(on?L('Access ON ✓','Access ON ✓'):L('Access OFF — එයාට ආයේ ඉල්ලන්න වෙනවා','Access OFF — they must ask again'));}
+  catch(e){toast(e.message);}}
 // which colour theme people use (to choose the best default later)
 function themeCard(users){
   const cnt={};THEMES.forEach(t=>cnt[t.id]=0);users.forEach(u=>{const t=THEMES.find(x=>x.id===u.th)?u.th:'gold';cnt[t]++;});
@@ -2902,9 +2990,13 @@ function renderStats(){
   const hb=list=>{const mx=Math.max(1,...list.map(x=>x[1]));return `<div class="hbars">${list.map(([k,v])=>`<div class="r"><span>${esc(k)}</span><i style="width:${Math.max(2,v/mx*70)}%"></i><em>${v}</em></div>`).join('')}</div>`;};
   $('statsBody').innerHTML=`
     <h1 style="margin:4px 0 10px">Analytics</h1>
-    <div class="card gold-edge livecard"><div class="row" style="justify-content:space-between"><div><span class="lpulse"></span><b>${L('මේ වෙලාවේ online','Online right now')}</b></div><b class="lnum" id="liveCount">…</b></div>
-      <div id="liveMap" class="livemap"></div><ul class="livelist" id="liveList"></ul>
-      <p class="muted" style="font-size:11.5px;margin:6px 2px 0">${L('📍 = අවසර දුන්න අයගේ ප්‍රදේශය (කි.මී. 1ක් විතර). අනිත් අයගේ internet එකෙන් හොයාගත්ත ආසන්න නගරය. තත්පර 30න් 30ට අලුත් වෙනවා.','📍 = area of people who allowed it (about 1 km). Others: approximate town from their internet. Refreshes every 30 seconds.')}</p></div>
+    <div class="card gold-edge livecard"><div class="row" style="justify-content:space-between;align-items:center"><div><span class="lpulse" id="livePulse"></span><b>${L('මේ වෙලාවේ online','Online right now')}</b></div>
+      <div class="row" style="gap:10px;align-items:center"><b class="lnum" id="liveCount">…</b><button class="autosw" id="liveSw" onclick="liveToggle()" aria-label="Online ON / OFF"><i></i></button></div></div>
+      <div id="liveNote" class="muted" style="font-size:12px;margin:4px 2px 0"></div>
+      <div id="liveWrap"><div id="liveMap" class="livemap"></div><ul class="livelist" id="liveList"></ul></div>
+      <div class="kvmeter" id="kvMeter"></div>
+      <p class="muted" style="font-size:11.5px;margin:6px 2px 0">${L('📍 = අවසර දුන්න අයගේ ප්‍රදේශය (කි.මී. 1ක් විතර). අනිත් අයගේ internet එකෙන් හොයාගත්ත ආසන්න නගරය. විනාඩියෙන් විනාඩියට අලුත් වෙනවා.','📍 = area of people who allowed it (about 1 km). Others: approximate town from their internet. Refreshes every minute.')}</p></div>
+    ${refCard(users)}
     ${themeCard(users)}
     <div class="kpis" id="liveBox">
       <div class="kpi hero"><span>${L('මුළු පාවිච්චි කරන අය','Total users')}</span><b>${users.length}</b><small>${L('අද open කළේ','Opened today')}: ${activeSince(t0)} · ${L('දවස් 7','7 days')}: ${activeSince(new Date(t0.getTime()-6*864e5))}</small></div>
@@ -2982,13 +3074,22 @@ async function pingServer(force){
 }
 /* ===== how long the app is used — sent quietly, the owner sees it in Analytics ===== */
 let useStart=document.visibilityState==='visible'?Date.now():0;
-function sendUse(){const sec=load('cb_use_pend',0);if(sec<5||!navigator.onLine||!navigator.sendBeacon)return;
-  try{if(navigator.sendBeacon(server+'/usage',new Blob([JSON.stringify({id:deviceId,s:sec})],{type:'text/plain'})))save('cb_use_pend',0);}catch(e){}}
-function flushUse(){if(useStart){const sec=Math.round((Date.now()-useStart)/1000);if(sec>0&&sec<6*3600)save('cb_use_pend',load('cb_use_pend',0)+sec);}
+// Time is added up on the phone per day and sent about once every 4 hours (saves the free KV)
+const lkDay=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Colombo'});
+function sendUse(force){
+  const days=load('cb_use_days',{}),old=load('cb_use_pend',0);if(old){days[lkDay()]=(days[lkDay()]||0)+old;save('cb_use_pend',0);save('cb_use_days',days);}
+  if(!navigator.onLine||!navigator.sendBeacon||inPreview)return;
+  if(!force&&Date.now()-load('cb_use_sent',0)<4*3600e3)return;
+  const left={};let sent=false;
+  for(const [d,sec] of Object.entries(days)){if(sec<5){continue;}
+    try{if(navigator.sendBeacon(server+'/usage',new Blob([JSON.stringify({id:deviceId,s:sec,d})],{type:'text/plain'})))sent=true;else left[d]=sec;}catch(e){left[d]=sec;}}
+  save('cb_use_days',left);if(sent)save('cb_use_sent',Date.now());}
+function flushUse(){if(useStart){const sec=Math.round((Date.now()-useStart)/1000);
+    if(sec>0&&sec<6*3600){const days=load('cb_use_days',{});days[lkDay()]=(days[lkDay()]||0)+sec;save('cb_use_days',days);}}
   useStart=document.visibilityState==='visible'?Date.now():0;sendUse();}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){useStart=Date.now();sendUse();}else flushUse();});
 window.addEventListener('pagehide',flushUse);
-setInterval(()=>{if(document.visibilityState==='visible')flushUse();},5*60e3);
+setInterval(()=>{if(document.visibilityState==='visible')flushUse();},10*60e3);
 async function loadUserCount(){try{const d=await post('/owner/users',{token:ownerToken});const el=$('userCount');if(el)el.textContent=d.users.length;}catch(e){const el=$('userCount');if(el)el.textContent='?';}}
 async function showUsers(){
   openModal(`<div class="bar"><h2>${L('දැනට පාවිච්චි කරන අය','People using the app')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div><div id="usersBox">${loaderHTML(L('ගේනවා…','Loading…'))}</div>`);
