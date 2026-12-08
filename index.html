@@ -262,10 +262,16 @@ body.immersive .autofab{bottom:calc(20px + env(safe-area-inset-bottom))}
 .pcopy{background:none;border:0;color:var(--gold);width:30px;height:30px;display:grid;place-items:center;cursor:pointer}.pcopy .ic{width:16px;height:16px}
 .pcode{margin:10px 0 0;font-size:13px;color:var(--muted)}.pcode b{font-size:18px;letter-spacing:2px;color:#fff;background:#0F1216;border:1px dashed rgba(240,185,11,.5);border-radius:8px;padding:2px 10px;margin-left:4px}
 .pychk{display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:14px}.pychk label{display:flex;align-items:center;gap:8px;margin:0}.pychk input{width:20px;height:20px;accent-color:var(--gold)}
+.pclose{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.06);border:0;border-radius:50%;width:34px;height:34px;color:#fff;display:grid;place-items:center;z-index:2}
+.pperks{list-style:none;padding:0;margin:0 0 10px;text-align:left;display:flex;flex-direction:column;gap:5px}.pperks li{display:flex;gap:8px;align-items:center;font-size:14px}.pperks .ic{width:16px;height:16px;color:#0ECB81;flex:none}
+.thbars{display:flex;flex-direction:column;gap:7px}.thr{display:flex;align-items:center;gap:8px;font-size:13px}.thr i{width:18px;height:18px;border-radius:50%;flex:none}.thr span{width:62px}.thb{flex:1;height:10px;background:#0F1216;border-radius:6px;overflow:hidden}.thb b{display:block;height:100%;border-radius:6px}.thr em{font-style:normal;color:var(--muted);min-width:64px;text-align:right}
+.premadm{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(240,185,11,.35)}
 .grant{font:inherit;font-size:12px;font-weight:700;border-radius:8px;padding:3px 9px;cursor:pointer;background:rgba(240,185,11,.12);border:1px solid rgba(240,185,11,.5);color:var(--gold)}.grant.paid{background:rgba(14,203,129,.14);border-color:rgba(14,203,129,.6);color:#0ECB81}
 .livecard{padding:14px}.lnum{font-size:30px;color:#0ECB81}.lpulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:#0ECB81;margin-right:8px;box-shadow:0 0 0 0 rgba(14,203,129,.7);animation:lpulse 1.6s infinite}
 @keyframes lpulse{0%{box-shadow:0 0 0 0 rgba(14,203,129,.7)}70%{box-shadow:0 0 0 12px rgba(14,203,129,0)}100%{box-shadow:0 0 0 0 rgba(14,203,129,0)}}
-.livemap{height:320px;border-radius:14px;overflow:hidden;margin:10px 0;background:#0F1216;border:1px solid var(--line)}
+.livemap{position:relative;border-radius:14px;overflow:hidden;margin:10px auto;background:#0a0e14;border:1px solid var(--line);max-width:360px}
+.lksvg{display:block;width:100%;height:auto}.lkping{fill:rgba(240,185,11,.35);animation:lkping 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes lkping{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.6);opacity:0}}.lkout{position:absolute;right:8px;bottom:8px;font-size:11.5px;background:rgba(0,0,0,.6);border-radius:8px;padding:3px 8px;color:#d7dce2}
 .livemap .leaflet-container,.livemap{font:inherit}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#1E2329;color:#fff}.leaflet-control-attribution{background:rgba(0,0,0,.5)!important;color:#aaa!important}.leaflet-control-attribution a{color:#ddd!important}
 .lpin{position:relative;width:34px;height:34px;display:grid;place-items:center}.lpin i{position:absolute;inset:0;border-radius:50%;background:rgba(240,185,11,.35);animation:lping 1.8s ease-out infinite}
 .lpin b{position:relative;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF1B8,#F0B90B);color:#181A20;font-size:11px;display:grid;place-items:center;box-shadow:0 0 12px rgba(240,185,11,.9);border:2px solid #181A20}
@@ -371,7 +377,12 @@ details.srcs summary{cursor:pointer;color:var(--gold);font-weight:600;padding:8p
 .autosw i{width:40px;height:24px;border-radius:14px;background:#2B3139;position:relative;transition:background .2s}.autosw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
 .autosw.on{color:#fff}.autosw.on i{background:#0ECB81}.autosw.on i::after{transform:translateX(16px)}
 .seg.big button{padding:10px;font-size:14.5px;font-weight:700}.seg.big button.on{background:linear-gradient(180deg,#FCD535,#F0B90B);color:#181A20}
-.tuhead{display:flex;align-items:center;gap:8px;margin:2px 0 12px}.tuhead h1{margin:0}
+.tuhead{display:flex;align-items:center;gap:8px;margin:2px 0 12px}
+.tuhead h1{flex:none;white-space:nowrap}.jsb{flex:none}.jsbt{flex:1;min-width:0}.jsbt b{white-space:normal}
+@media (max-width:400px){.tuhead h1{font-size:25px}.jsb{width:34px}.jsbt b{display:none}.jsbt small{font-size:8px;line-height:1.2}.tuswap{padding:5px 7px;font-size:9.5px}}
+@media (max-width:380px){.bar .brand .name{display:none}}
+.tuswap{margin-left:auto;flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:10.5px;font-weight:800;color:var(--gold);background:var(--panel2);border:1px solid rgba(240,185,11,.45);border-radius:12px;padding:6px 9px;cursor:pointer;box-shadow:0 0 12px -6px var(--glow)}
+.tuswap .ic{width:20px;height:20px}.tuswap:active{transform:scale(.95)}.tuhead h1{margin:0}
 .jsb{position:relative;width:40px;flex:none;margin-left:4px;animation:jsBreathe 3.4s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(0,255,64,.45));transform-style:preserve-3d}
 .jsb img{display:block;width:100%;height:auto;border-radius:6px;transform:perspective(200px) rotateY(-14deg) rotateX(6deg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
 .jsb::after{content:"";position:absolute;inset:0;border-radius:9px;background:linear-gradient(135deg,rgba(255,255,255,.45),transparent 45%);transform:perspective(200px) rotateY(-14deg) rotateX(6deg);pointer-events:none}
@@ -669,8 +680,8 @@ nav.tabs .ic{width:22px;height:22px}
   <!-- TUNER -->
   <section id="tuner" class="view">
     <div class="bar"><div class="brand" onclick="tab('about')"><svg class="logo"><use href="#i-logo"/></svg><span class="name">CHORD<b>BOOK</b></span></div><div class="hdr"></div></div>
-    <div class="tuhead"><h1 id="tuTitle">Tuner</h1><div class="jsb" title="Powered by JS Sound &amp; Lighting"><img src="js-badge.png?v=21" alt="JS"><span class="jsn">♪</span></div><div class="jsbt"><small>Powered by</small><b>JS Sound &amp; Lighting</b></div></div>
-    <div class="seg big"><button id="segTu" class="on" onclick="tuMode(0)">Tuner</button><button id="segMe" onclick="tuMode(1)">Metronome</button></div>
+    <div class="tuhead"><h1 id="tuTitle">Tuner</h1><div class="jsb" title="Powered by JS Sound &amp; Lighting"><img src="js-badge.png?v=21" alt="JS"><span class="jsn">♪</span></div><div class="jsbt"><small>Powered by</small><b>JS Sound &amp; Lighting</b></div>
+      <button class="tuswap" id="tuSwap" onclick="tuMode(tuCur?0:1)"><svg class="ic"><use href="#i-metro"/></svg><span>Metronome</span></button></div>
     <div id="metro" style="display:none"></div>
     <div class="tun card gold-edge" id="tun">
       <div class="tunings" id="tTunings"></div>
@@ -1083,7 +1094,9 @@ function themeText(t,th){
   return t.replace(/#F0B90B/gi,m).replace(/#FCD535/gi,l).replace(/#C99400|#B8860B|#B88600/gi,d).replace(/240,\s*185,\s*11/g,rgb)
     .replace(/#FFD84D|#FFE27A|#FFE58A/gi,l).replace(/#FFF6C8|#FFE7A0|#FFF1B8/gi,pale);
 }
-function applyTheme(id){
+function applyTheme(id,byUser){
+  if(byUser&&id!=='gold'&&typeof premOK==='function'&&!premOK('themes'))return upgrade('පාට තේමා Premium එකේ.','Colour themes are Premium.');
+  if(byUser){save('cb_theme_chosen',true);setTimeout(()=>{try{pingServer(true);}catch(e){}},300);}
   const th=THEMES.find(t=>t.id===id)||THEMES[0];themeId=th.id;save('cb_theme',th.id);
   const st=document.querySelector('style');if(!st)return;if(st._orig==null)st._orig=st.textContent;
   st.textContent=th.id==='gold'?st._orig:themeText(st._orig,th);
@@ -1092,7 +1105,7 @@ function applyTheme(id){
 }
 function openThemes(){
   openModal(`<div class="bar"><h2>${ic('palette')} ${L('පාට තේමාව','Colour theme')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div>
-    <div class="themes">${THEMES.map(t=>`<button class="${t.id===themeId?'on':''}" onclick="applyTheme('${t.id}');openThemes()"><i style="background:linear-gradient(135deg,${t.c[1]},${t.c[0]} 55%,${t.c[2]})"></i><span>${L(t.si,t.en)}</span></button>`).join('')}</div>
+    <div class="themes">${THEMES.map(t=>`<button class="${t.id===themeId?'on':''}" onclick="applyTheme('${t.id}',true);if(!$('paywall')||!$('paywall').classList.contains('on'))openThemes();else closeModal();"><i style="background:linear-gradient(135deg,${t.c[1]},${t.c[0]} 55%,${t.c[2]})"></i><span>${L(t.si,t.en)}</span></button>`).join('')}</div>
     <p class="muted" style="font-size:12.5px;margin:10px 2px 0">${L('තෝරපු පාට මේ phone එකේ මතක තියාගන්නවා.','Your choice is remembered on this phone.')}</p>`,true);
 }
 applyTheme(themeId);
@@ -1109,6 +1122,7 @@ const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function tab(name){
   if(name==='family'){name='chords';setTimeout(()=>chMode(1),0);}
   if(name==='metronome'){name='tuner';setTimeout(()=>tuMode(1),0);}
+  else if(name==='tuner'&&typeof tuMode==='function'&&$('tuSwap'))tuMode(0); // the Tuner tab always opens the tuner
   if(name!=='tuner'&&typeof mt!=='undefined'&&mt.on)metroStop();
   if(name!=='bass'&&typeof bs!=='undefined'&&bs.on)bassStop();
   if(name==='bass'&&typeof buildBass==='function'&&!$('bassBody').innerHTML)buildBass();
@@ -1121,9 +1135,12 @@ function tab(name){
 // Chords tab: Chords / Family Chords
 function chMode(m){$('chPane').style.display=m?'none':'';$('famPane').style.display=m?'':'none';$('segCh').classList.toggle('on',!m);$('segFam').classList.toggle('on',!!m);}
 // Tuner tab: Tuner / Metronome
-function tuMode(m){if(m&&tn.on)stopTuner();if(!m&&typeof mt!=='undefined'&&mt.on)metroStop();
+let tuCur=0;
+function tuMode(m){tuCur=m?1:0;if(m&&tn.on)stopTuner();if(!m&&typeof mt!=='undefined'&&mt.on)metroStop();
   $('tun').style.display=m?'none':'';$('tHelp').style.display=m?'none':'';$('metro').style.display=m?'':'none';
-  $('segTu').classList.toggle('on',!m);$('segMe').classList.toggle('on',!!m);$('tuTitle').textContent=m?'Metronome':'Tuner';if(m&&typeof buildMetro==='function'&&!$('metro').innerHTML)buildMetro();}
+  // the small button always shows the other one
+  const b=$('tuSwap');if(b)b.innerHTML=`<svg class="ic"><use href="#i-${m?'tuner':'metro'}"/></svg><span>${m?'Tuner':'Metronome'}</span>`;
+  $('tuTitle').textContent=m?'Metronome':'Tuner';if(m&&typeof buildMetro==='function'&&!$('metro').innerHTML)buildMetro();}
 
 /* ================= Songs ================= */
 let filter='';
@@ -1182,8 +1199,8 @@ function showEditor(id,how){
 function addChooser(){
   openModal(`<div class="bar"><h2>${L('සින්දුවක් එකතු කරන්න','Add a song')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div>
     <div class="lsheet">
-      <button class="btn wide" onclick="closeModal();showEditor('','link')">${ic('link')}${L('Website link එකකින් (chord sheet)','From a website link (chord sheet)')}</button>
-      <button class="btn sec wide" onclick="closeModal();showEditor('','pdf')">${ic('file')}${L('PDF / Screenshot එකකින්','From a PDF / screenshot')}</button>
+      <button class="btn wide" onclick="closeModal();if(!premOK('import'))return upgrade('Link / PDF එකෙන් සින්දු ගන්න එක Premium එකේ.','Adding songs from a link / PDF is Premium.');showEditor('','link')">${ic('link')}${L('Website link එකකින් (chord sheet)','From a website link (chord sheet)')}</button>
+      <button class="btn sec wide" onclick="closeModal();if(!premOK('import'))return upgrade('Link / PDF එකෙන් සින්දු ගන්න එක Premium එකේ.','Adding songs from a link / PDF is Premium.');showEditor('','pdf')">${ic('file')}${L('PDF / Screenshot එකකින්','From a PDF / screenshot')}</button>
       <button class="btn sec wide" onclick="closeModal();showEditor('','type')">${ic('edit')}${L('අතින් type / paste කරන්න','Type / paste it yourself')}</button>
     </div>`,true);
 }
@@ -1202,7 +1219,7 @@ function saveSong(id){
   if(!title)title=(text.split('\n').find(x=>x.trim())||'Song').trim().slice(0,60);
   const url=$('eUrl').value.trim();
   if(id){const s=songs.find(x=>x.id===id);Object.assign(s,{title,url,text});}
-  else{id=newId();songs.push({id,title,url,text,tr:0,date:Date.now()});}
+  else{if(!premOK('save'))return upgrade('Free එකේ සින්දු '+PR().freeSaves+'ක් විතරයි save කරන්න පුළුවන්.','Free lets you save '+PR().freeSaves+' songs.');id=newId();songs.push({id,title,url,text,tr:0,date:Date.now()});}
   if(saveSongs()){toast('Saved ✓');showSong(id);}
 }
 function showSong(id){
@@ -1463,6 +1480,7 @@ function songKey(id){
 /* backup */
 /* ---- real PDF file (works offline, keeps Sinhala text) ---- */
 async function savePdf(id){
+  if(!premOK('pdf'))return upgrade('PDF හදන එක Premium එකේ.','Making PDFs is Premium.');
   const s=getSong(id);if(!s)return;
   showOverlay('PDF එක හදනවා…');
   try{
@@ -1600,6 +1618,7 @@ function extractSheet(d){
 }
 function savePreview(){
   if(!preview)return;
+  if(!premOK('save'))return upgrade('Free එකේ සින්දු '+PR().freeSaves+'ක් විතරයි save කරන්න පුළුවන්.','Free lets you save '+PR().freeSaves+' songs.');
   const id=newId();
   songs.push({id,title:preview.title,url:preview.url,text:preview.text,tr:preview.tr||0,date:Date.now()});
   if(saveSongs()){toast('Saved ✓ — Songs ලැයිස්තුවේ තියෙනවා. PDF එකට PDF ඔබන්න.');showSong(id);}
@@ -1688,20 +1707,24 @@ const myCode=()=>String(deviceId||'').slice(-6).toUpperCase(); // random part of
 async function payRefresh(){
   if(!navigator.onLine||inPreview)return;
   try{const r=await fetch(server+'/paycfg?id='+encodeURIComponent(deviceId),{cache:'no-store'});if(!r.ok)return;pay=await r.json();save('cb_pay',pay);
-    if(pay.paid){save('cb_paid',true);hidePaywall();}payCheck();}catch(e){}
+    if(pay.paid){save('cb_paid',true);hidePaywall();}
+    if(pay.theme&&!load('cb_theme_chosen',false)&&pay.theme!==themeId)applyTheme(pay.theme);
+    payCheck();}catch(e){}
 }
 const payNeeded=()=>!!(pay&&pay.on&&pay.need&&!pay.paid&&!load('cb_paid',false)&&!ownerToken);
 // count minutes of use while the app is on screen
 setInterval(()=>{if(document.visibilityState==='visible'&&payNeeded()){save('cb_trial',load('cb_trial',0)+5);payCheck();}},5000);
 function payCheck(){if(payNeeded()&&load('cb_trial',0)>=(pay.trialMin||0)*60)showPaywall();}
-function paywallHTML(p,preview){
+function paywallHTML(p,preview,prem){
   const price=(p.cur||'LKR')+' '+Number(p.price||0).toLocaleString('en-US');
   const wa=(p.wa||'').replace(/[^\d]/g,''),msg=encodeURIComponent(`ChordBook payment receipt\nCode: ${myCode()}\nName: ${load('cb_user_name','')}\nContact: ${load('cb_contact','')}`);
   const row=(k,v)=>v?`<div class="prow"><span>${k}</span><b>${esc(v)}</b><button class="pcopy" onclick="copyText('${esc(v).replace(/'/g,"\\'")}')" aria-label="Copy">${ic('copy')}</button></div>`:'';
   return `<div class="paybox"><div class="regglow"></div>
     <div class="pulse" style="width:60px;height:60px;margin:0 auto 6px">${LOGO}</div>
-    <div class="ptag">${preview?L('PREVIEW — අනිත් අයට පේන විදිය','PREVIEW — what others will see'):L('නොමිලේ කාලය ඉවරයි','Free time is over')}</div>
-    <h2>${L('ජීවිත කාලෙටම ChordBook','ChordBook for life')}</h2>
+    ${prem?`<button class="x pclose" onclick="hidePaywall()" aria-label="Close">${ic('x')}</button>`:''}
+    <div class="ptag">${preview?L('PREVIEW — අනිත් අයට පේන විදිය','PREVIEW — what others will see'):prem?'⭐ PREMIUM':L('නොමිලේ කාලය ඉවරයි','Free time is over')}</div>
+    <h2>${prem?L('ChordBook Premium','ChordBook Premium'):L('ජීවිත කාලෙටම ChordBook','ChordBook for life')}</h2>
+    ${prem?`<p style="margin:0 0 8px;font-weight:700;color:#FFE7A0">${esc(L(prem.si,prem.en))}</p><ul class="pperks">${prem.perks.map(x=>`<li>${ic('check')}${esc(x)}</li>`).join('')}</ul>`:''}
     <p class="muted" style="margin:0 0 10px">${esc(L(p.msgSi||'දිගටම පාවිච්චි කරන්න එක පාරක් විතරක් ගෙවන්න. ආයේ කවදාවත් ගෙවන්න ඕනේ නැහැ.',p.msgEn||'Pay once to keep using it. You never pay again.'))}</p>
     <div class="pprice">${price}<small>${L('එක පාරයි · ජීවිත කාලෙටම','one time · lifetime')}</small></div>
     <div class="psteps"><b>1</b>${L('මේ account එකට සල්ලි දාන්න','Pay to this account')}</div>
@@ -1711,6 +1734,7 @@ function paywallHTML(p,preview){
     <div class="pcode">${L('ඔයාගේ code එක','Your code')}: <b>${myCode()}</b></div>
     <div class="psteps"><b>3</b>${L('Umesh access දුන්නාම මෙතන ඔබන්න','When Umesh gives access, tap here')}</div>
     <button class="btn sec wide" onclick="${preview?'hidePaywall()':'payRecheck()'}">${ic('check')}${preview?L('Preview එක වහන්න','Close preview'):L('මම ගෙව්වා — check කරන්න','I have paid — check')}</button>
+    ${prem?`<button class="link" style="display:block;margin:10px auto 0;color:var(--muted)" onclick="hidePaywall()">${L('දැනට එපා','Not now')}</button>`:''}
     <a class="link" style="display:block;margin-top:10px;font-size:13px" href="${esc(WHATSAPP)}" target="_blank" rel="noopener">${L('ප්‍රශ්නයක්ද? Umesh ට කතා කරන්න','A question? Contact Umesh')}</a></div>`;
 }
 function showPaywall(preview,cfg){
@@ -1722,7 +1746,7 @@ function showPaywall(preview,cfg){
 }
 function hidePaywall(){const w=$('paywall');if(w)w.classList.remove('on');payShown=false;clearInterval(showPaywall.t);}
 async function payRecheck(){showOverlay(L('Check කරනවා…','Checking…'));await payRefresh();hideOverlay();
-  if(load('cb_paid',false)||(pay&&pay.paid)){hidePaywall();toast(L('ස්තූතියි! ❤️ ජීවිත කාලෙටම unlock වුණා','Thank you! ❤️ Unlocked for life'));}
+  if(load('cb_paid',false)||(pay&&pay.paid)){hidePaywall();toast(L('ස්තූතියි! ❤️ ජීවිත කාලෙටම unlock වුණා','Thank you! ❤️ Unlocked for life'));try{renderSets();}catch(e){}}
   else toast(L('තවම access දීලා නැහැ. Umesh ට receipt එක එව්වද?','Not yet. Did you send the receipt to Umesh?'));}
 function copyText(t){try{navigator.clipboard.writeText(t);toast(L('Copy කළා ✓','Copied ✓'));}catch(e){}}
 
@@ -1731,6 +1755,7 @@ async function ownerPayLoad(){
   const box=$('payAdmin');if(!box)return;
   let c={on:false,price:1500,cur:'LKR',trialMin:2,old:true,new:true};
   try{const d=await post('/owner/live',{token:ownerToken});c=Object.assign(c,d.pay||{});}catch(e){}
+  const pr=Object.assign({on:false,old:false,new:true,freeSaves:50,freeSets:1},c.prem||{});
   const f=(id,lab,v,type,ph)=>`<label>${lab}</label><input id="${id}" ${type?`type="${type}"`:''} value="${esc(v==null?'':v)}" placeholder="${ph||''}">`;
   box.innerHTML=`<div class="row" style="justify-content:space-between"><b>${ic('key')} ${L('සල්ලි දීලා ගන්න විදිය','Paid access')}</b>
       <button class="autosw${c.on?' on':''}" id="pyOn" onclick="this.classList.toggle('on')"><span>${L('ON / OFF','ON / OFF')}</span><i></i></button></div>
@@ -1742,16 +1767,57 @@ async function ownerPayLoad(){
     <label>${L('Message (English)','Message (English)')}</label><textarea id="pyMsgEn" style="min-height:56px">${esc(c.msgEn||'')}</textarea>
     <div class="pychk"><label><input type="checkbox" id="pyOld" ${c.old!==false?'checked':''}> ${L('දැනටමත් app එක තියෙන අයට','People who already have the app')}</label>
       <label><input type="checkbox" id="pyNew" ${c.new!==false?'checked':''}> ${L('අලුතින් ගන්න අයට','New people')}</label></div>
-    <div class="row" style="gap:8px;margin-top:8px"><button class="btn sec" style="flex:1" onclick="payPreview()">${ic('eye')}Preview</button><button class="btn" style="flex:1.4" onclick="ownerPaySave()">${ic('check')}Save</button></div>
+    <div class="premadm"><div class="row" style="justify-content:space-between"><b>⭐ ${L('Free / Premium','Free / Premium')}</b>
+        <button class="autosw${pr.on?' on':''}" id="prOn" onclick="this.classList.toggle('on')"><span>ON / OFF</span><i></i></button></div>
+      <p class="muted" style="font-size:12.5px;margin:6px 0 4px">${L('ON කළාම free අයට සීමා තියෙනවා. ගෙවපු අයට (ඔයා access දුන්න අයට) ඔක්කොම. ගාන, bank විස්තර සහ WhatsApp උඩ තියෙන ඒවාමයි.','When ON, free phones get limits; people you give access to get everything. Price, bank details and WhatsApp are the same as above.')}</p>
+      <div class="row" style="gap:8px"><div style="flex:1"><label>${L('Free එකේ save කරන්න පුළුවන් සින්දු','Songs free phones can save')}</label><input id="prSaves" type="number" value="${pr.freeSaves}"></div>
+        <div style="flex:1"><label>${L('Free set list folders (0–6)','Free set-list folders (0–6)')}</label><input id="prSets" type="number" min="0" max="6" value="${pr.freeSets}"></div></div>
+      <div class="pychk"><b style="font-size:13px">${L('Premium එකට විතරක්:','Premium only:')}</b>
+        <label><input type="checkbox" id="prImp" ${pr.import?'checked':''}> ${L('Link / PDF / Screenshot එකෙන් සින්දු ගන්න','Add songs from link / PDF / screenshot')}</label>
+        <label><input type="checkbox" id="prPdf" ${pr.pdf?'checked':''}> ${L('PDF හදන්න','Make PDFs')}</label>
+        <label><input type="checkbox" id="prThm" ${pr.themes?'checked':''}> ${L('පාට තේමා (රන් හැර)','Colour themes (except gold)')}</label>
+        <label><input type="checkbox" id="prBass" ${pr.bass?'checked':''}> ${L('Bass patterns වාදනය','Play bass patterns')}</label></div>
+      <div class="pychk"><b style="font-size:13px">${L('සීමා කාටද:','Limits for:')}</b>
+        <label><input type="checkbox" id="prOld" ${pr.old?'checked':''}> ${L('දැනටමත් app එක තියෙන අයට','People who already have the app')}</label>
+        <label><input type="checkbox" id="prNew" ${pr.new!==false?'checked':''}> ${L('අලුතින් link එකෙන් එන අයට','New people from links')}</label></div></div>
+    <label style="margin-top:10px">${L('අලුත් phones වල default පාට','Default colour for new phones')}</label>
+    <select id="pyTheme"><option value="">${L('රන් (default)','Gold (default)')}</option>${THEMES.slice(1).map(t=>`<option value="${t.id}" ${c.theme===t.id?'selected':''}>${L(t.si,t.en)}</option>`).join('')}</select>
+    <div class="row" style="gap:8px;margin-top:10px"><button class="btn sec" style="flex:1" onclick="payPreview()">${ic('eye')}Preview</button><button class="btn" style="flex:1.4" onclick="ownerPaySave()">${ic('check')}Save</button></div>
     <label style="margin-top:12px">${L('Code එකෙන් access දෙන්න','Give access by code')}</label>
     <div class="row"><input id="pyCode" placeholder="${L('උදා: A1B2C3','e.g. A1B2C3')}" autocapitalize="characters"><button class="btn sec" onclick="ownerGrantCode()">${ic('check')}${L('දෙන්න','Give')}</button></div>
     <p class="muted" style="font-size:12px;margin-top:6px">${L('Receipt එකේ තියෙන code එක මෙතන දාන්න. නැත්නම් "දැනට පාවිච්චි කරන අය" ලැයිස්තුවෙන් කෙනාට access දෙන්න.','Type the code from the receipt message, or give access from the “People using the app” list.')}</p>`;
 }
-function payForm(){const v=id=>$(id).value;return{on:$('pyOn').classList.contains('on'),price:+v('pyPrice'),cur:v('pyCur'),trialMin:+v('pyTrial'),bank:v('pyBank'),accName:v('pyAccName'),accNo:v('pyAccNo'),branch:v('pyBranch'),wa:v('pyWa'),msgSi:v('pyMsgSi'),msgEn:v('pyMsgEn'),old:$('pyOld').checked,new:$('pyNew').checked};}
+function payForm(){const v=id=>$(id).value;return{on:$('pyOn').classList.contains('on'),price:+v('pyPrice'),cur:v('pyCur'),trialMin:+v('pyTrial'),bank:v('pyBank'),accName:v('pyAccName'),accNo:v('pyAccNo'),branch:v('pyBranch'),wa:v('pyWa'),msgSi:v('pyMsgSi'),msgEn:v('pyMsgEn'),old:$('pyOld').checked,new:$('pyNew').checked,theme:v('pyTheme'),
+  prem:{on:$('prOn').classList.contains('on'),freeSaves:+v('prSaves'),freeSets:+v('prSets'),import:$('prImp').checked,pdf:$('prPdf').checked,themes:$('prThm').checked,bass:$('prBass').checked,old:$('prOld').checked,new:$('prNew').checked}};}
 async function ownerPaySave(){showOverlay(L('Save කරනවා…','Saving…'));try{await post('/owner/paycfg',{token:ownerToken,cfg:payForm()});toast(L('Save වුණා ✓','Saved ✓'));}catch(e){toast(e.message);}finally{hideOverlay();}}
 function payPreview(){showPaywall(true,payForm());}
 async function ownerGrantCode(){const c=$('pyCode').value.trim();if(!c)return;showOverlay('…');try{const d=await post('/owner/grant',{token:ownerToken,code:c,paid:true});toast(L('Access දුන්නා ✓ ','Access given ✓ ')+(d.n||''));$('pyCode').value='';}catch(e){toast(e.message);}finally{hideOverlay();}}
 async function ownerGrant(id,paid,btn){try{await post('/owner/grant',{token:ownerToken,id,paid});if(btn){btn.classList.toggle('paid',paid);btn.textContent=paid?L('✓ Access තියෙනවා','✓ Has access'):L('Access දෙන්න','Give access');btn.onclick=()=>ownerGrant(id,!paid,btn);}toast(paid?L('Access දුන්නා ✓','Access given ✓'):L('Access අයින් කළා','Access removed'));}catch(e){toast(e.message);}}
+
+/* ================= Free / Premium (switched on / off by the owner) ================= */
+// While OFF everybody has everything. When ON, free phones get limits (e.g. 50 saved songs, 1 set-list folder);
+// paying once (same bank details and WhatsApp receipt as above) gives Premium for life.
+const premLocked=()=>!!(pay&&pay.premNeed&&pay.prem&&pay.prem.on&&!pay.paid&&!load('cb_paid',false)&&!ownerToken);
+const PR=()=>Object.assign({freeSaves:50,freeSets:1},(pay&&pay.prem)||{});
+function premOK(what,extra){
+  if(!premLocked())return true;
+  const p=PR();
+  if(what==='save')return songs.length<p.freeSaves;
+  if(what==='folder')return extra<p.freeSets;
+  if(what==='import')return !p.import;
+  if(what==='themes')return !p.themes;
+  if(what==='bass')return !p.bass;
+  if(what==='pdf')return !p.pdf;
+  return true;
+}
+// "this needs Premium" box (can be closed)
+function upgrade(reasonSi,reasonEn){
+  const p=PR(),c=pay||{};
+  const perks=[[L('සින්දු '+p.freeSaves+'කට වඩා save කරන්න','Save more than '+p.freeSaves+' songs'),1],[L('Set list folders 6ම','All 6 set-list folders'),1],
+    [L('Link / PDF / Screenshot එකෙන් සින්දු ගන්න','Add songs from a link / PDF / screenshot'),p.import],[L('පාට තේමා 6ම','All 6 colour themes'),p.themes],[L('Bass patterns වාදනය','Play the bass patterns'),p.bass],[L('PDF එකක් හදන්න','Make PDFs'),p.pdf]].filter(x=>x[1]);
+  let w=$('paywall');if(!w){document.body.insertAdjacentHTML('beforeend','<div id="paywall" class="paywall"></div>');w=$('paywall');}
+  w.innerHTML=paywallHTML(c,false,{si:reasonSi,en:reasonEn,perks:perks.map(x=>x[0])});w.classList.add('on');
+}
 
 /* ================= Register (name + phone or email) ================= */
 // Shown 3 s after the welcome box (or after opening, for people who already had it). The app works without it,
@@ -1782,6 +1848,7 @@ function doRegister(){
   save('cb_user_name',n.slice(0,40));save('cb_contact',c.slice(0,60));save('cb_reg',true);
   clearInterval(regNudgeT);hideNudge();closeModal();pingServer(true);
   toast(L('ස්තූතියි '+n+'! ❤️ Register වුණා','Thank you '+n+'! ❤️ You are registered'));
+  setTimeout(askLocation,2500);
 }
 // gentle reminder card (does not block the app)
 function hideNudge(){const e=$('regNudge');if(e)e.classList.remove('on');}
@@ -1985,6 +2052,8 @@ function setLang(l){lang=l;save('cb_lang',l);document.documentElement.lang=l;
   // redraw everything in the new language
   const cur=document.querySelector('.view.on');const songOpen=$('songPre')&&currentSong;
   renderChord();renderScale();renderKF();renderFamily();renderAbout();setupHeaders();applyI18n(document.body);
+  if($('bassBody')&&$('bassBody').innerHTML){const was=bs.on;if(was)bassStop();buildBass();} // Bass tab in the new language
+  if($('tStrings'))buildTuner();
   if(songOpen)showSong(currentSong);else showList();
   if(lastResults.length&&$('findQ').value.trim())doSearch(false);
   if(cur)tab(cur.id);
@@ -2113,6 +2182,8 @@ function renderAbout(){
   </div>
   <div id="rvList">${loaderHTML(L('Reviews ගේනවා…','Loading reviews…'))}</div>
 
+  ${own||!navigator.geolocation?'':`<div class="card row" style="justify-content:space-between;gap:10px"><div><b>📍 ${L('මගේ ප්‍රදේශය පෙන්නන්න','Show my area')}</b><div class="muted" style="font-size:12px">${L('Umesh ට map එකේ, කි.මී. 1ක් විතර ආසන්නයට','To Umesh on the map, to about 1 km')}</div></div>
+    <button class="autosw${LOC_OK()?' on':''}" onclick="setLoc(!LOC_OK())"><i></i></button></div>`}
   <h3>${L('යාළුවෙක්ට SHARE කරන්න','SHARE WITH A FRIEND')}</h3>
   <div class="card"><p class="muted">${L('මේ link එකෙන් යාළුවන්ටත් ChordBook එක දාගන්න පුළුවන්.','Friends can install ChordBook from this link.')}</p>
     <div class="row" style="margin-top:10px;flex-wrap:wrap">
@@ -2287,6 +2358,7 @@ function openImported(title,text,url){
   toast(L('කියෙව්වා ✓ — බලලා හදන්න ඕන දේ හදලා Save කරන්න','Read ✓ — check it, fix anything, then Save'));
 }
 async function importLink(){
+  if(!premOK('import'))return upgrade('Link එකකින් සින්දු ගන්න එක Premium එකේ.','Adding songs from a link is Premium.');
   let u=($('impUrl').value||'').trim();if(!u){toast(L('Link එක paste කරන්න','Paste the link'));$('impUrl').focus();return;}
   if(!/^https?:\/\//i.test(u))u='https://'+u;
   showOverlay(L('Page එකෙන් chords හොයනවා…','Finding the chords on the page…'));
@@ -2331,6 +2403,7 @@ function rebuildSheet(words){
 }
 async function importSheet(inp){
   const f=inp.files[0];inp.value='';if(!f)return;
+  if(!premOK('import'))return upgrade('PDF / Screenshot එකෙන් සින්දු ගන්න එක Premium එකේ.','Adding songs from a PDF / screenshot is Premium.');
   const si=$('impSi')&&$('impSi').checked;
   try{
     let words=[];
@@ -2368,37 +2441,64 @@ async function importSheet(inp){
 /* ================= Analytics (owner only) ================= */
 let statsData=null;
 /* ================= Live: who is using the app right now ================= */
-// While the app is on screen it says "I'm here" once a minute. The server keeps it for 2 minutes with an
-// approximate city from the network (no GPS, nothing to allow). The owner sees the dots in Analytics.
-function liveBeat(){if(document.visibilityState!=='visible'||!navigator.onLine||inPreview||!navigator.sendBeacon)return;
-  try{navigator.sendBeacon(server+'/live',new Blob([JSON.stringify({id:deviceId})],{type:'text/plain'}));}catch(e){}}
+// While the app is on screen it says "I'm here" once a minute; the server keeps it for 2 minutes.
+// Place: by default the approximate town from the internet connection. If the person allows it (asked once,
+// can be turned off in About), the phone's location is sent rounded to about 1 km — never an exact address.
+const LOC_OK=()=>load('cb_loc','')==='yes';
+let locCache=null;
+function getLoc(){return new Promise(ok=>{if(!LOC_OK()||!navigator.geolocation)return ok(null);
+  if(locCache&&Date.now()-locCache.t<10*60e3)return ok(locCache);
+  navigator.geolocation.getCurrentPosition(p=>{locCache={lat:Math.round(p.coords.latitude*100)/100,lon:Math.round(p.coords.longitude*100)/100,t:Date.now()};ok(locCache);},()=>ok(null),{enableHighAccuracy:false,maximumAge:10*60e3,timeout:8000});});}
+async function liveBeat(){if(document.visibilityState!=='visible'||!navigator.onLine||inPreview||!navigator.sendBeacon)return;
+  const g=await getLoc();const body={id:deviceId};if(g){body.lat=g.lat;body.lon=g.lon;}
+  try{navigator.sendBeacon(server+'/live',new Blob([JSON.stringify(body)],{type:'text/plain'}));}catch(e){}}
 setInterval(liveBeat,60000);setTimeout(liveBeat,4000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')liveBeat();});
-let liveMap=null,liveLayer=null,liveT=null;
-function loadLeaflet(){return new Promise((ok,no)=>{if(window.L&&window.L.map)return ok();
-  const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
-  const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=()=>ok();s.onerror=()=>no(new Error('map'));document.head.appendChild(s);});}
+function askLocation(){
+  if(load('cb_loc','')||ownerToken||!navigator.geolocation)return;
+  openModal(`<div style="text-align:center"><div style="font-size:40px;line-height:1">📍</div><h2 style="margin:6px 0 4px">${L('ඔයා ඉන්න පැත්ත පෙන්නන්නද?','Show your area?')}</h2>
+    <p class="muted" style="margin:0 0 12px">${L('Umesh ට ChordBook පාවිච්චි කරන ප්‍රදේශ map එකේ පේනවා. ඔයාගේ ලිපිනය නෙවෙයි — කිලෝමීටරයක් විතර ආසන්න ප්‍රදේශය විතරයි. About එකෙන් ඕනෑම වෙලාවක නවත්තන්න පුළුවන්.','Umesh sees the areas where ChordBook is used on a map. Not your address — only the area, to about 1 km. You can turn it off any time in About.')}</p></div>
+    <div class="row"><button class="btn sec sm" style="flex:1" onclick="save('cb_loc','no');closeModal()">${L('එපා','No thanks')}</button><button class="btn sm" style="flex:1.4" onclick="setLoc(true)">📍 ${L('හරි','Allow')}</button></div>`,'glass');
+}
+function setLoc(on){save('cb_loc',on?'yes':'no');closeModal();locCache=null;if(on)getLoc().then(g=>{if(!g){save('cb_loc','no');toast(L('Location අවසර දුන්නේ නැහැ','Location was not allowed'));}else{toast(L('ස්තූතියි ✓','Thanks ✓'));liveBeat();}if($('aboutBody'))renderAbout();});else if($('aboutBody'))renderAbout();}
+
+/* ---- owner: our own Sri Lanka map (no map service needed, works everywhere) ---- */
+const LK=[[79.87,9.75],[80.05,9.82],[80.25,9.83],[80.42,9.62],[80.6,9.45],[80.82,9.27],[81.0,8.95],[81.23,8.57],[81.38,8.2],[81.55,7.95],[81.7,7.72],[81.83,7.4],[81.87,7.05],[81.83,6.85],[81.68,6.5],[81.4,6.25],[81.12,6.12],[80.8,6.02],[80.59,5.92],[80.38,5.98],[80.22,6.03],[80.05,6.25],[79.99,6.42],[79.9,6.7],[79.85,6.93],[79.84,7.21],[79.81,7.5],[79.79,7.7],[79.78,7.95],[79.74,8.18],[79.86,8.35],[79.9,8.6],[79.92,8.85],[79.93,9.05],[80.05,9.25],[80.1,9.45],[80.0,9.6]];
+const LKCITY=[['Jaffna',80.01,9.66],['Trincomalee',81.23,8.58],['Anuradhapura',80.4,8.31],['Batticaloa',81.69,7.72],['Kandy',80.63,7.29],['Colombo',79.86,6.93],['Ratnapura',80.4,6.68],['Galle',80.22,6.05],['Hambantota',81.12,6.13]];
+const lkX=lon=>(lon-79.55)*118,lkY=lat=>(10.0-lat)*118;
+function lkMap(list){
+  const path='M'+LK.map(([x,y])=>lkX(x).toFixed(1)+' '+lkY(y).toFixed(1)).join('L')+'Z';
+  const pts={};list.forEach(x=>{if(!(x.lat&&x.lon)||x.lat<5.7||x.lat>10.1||x.lon<79.4||x.lon>82.1)return;const k=x.lat.toFixed(2)+','+x.lon.toFixed(2);(pts[k]=pts[k]||{lat:x.lat,lon:x.lon,a:[]}).a.push(x);});
+  return `<svg viewBox="0 0 310 520" class="lksvg"><defs><linearGradient id="lkLand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3038"/><stop offset="1" stop-color="#1c2027"/></linearGradient>
+      <radialGradient id="lkSea" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#0f1a26"/><stop offset="1" stop-color="#0a0e14"/></radialGradient></defs>
+    <rect width="310" height="520" fill="url(#lkSea)"/>
+    <path d="${path}" fill="url(#lkLand)" stroke="rgba(240,185,11,.55)" stroke-width="1.6" stroke-linejoin="round"/>
+    ${LKCITY.map(([n,x,y])=>`<circle cx="${lkX(x)}" cy="${lkY(y)}" r="2" fill="#6c7480"/><text x="${lkX(x)+5}" y="${lkY(y)+3.5}" font-size="9" fill="#8a93a0">${n}</text>`).join('')}
+    ${Object.values(pts).map(p=>`<g class="lkpt" transform="translate(${lkX(p.lon).toFixed(1)} ${lkY(p.lat).toFixed(1)})"><circle r="14" class="lkping"/><circle r="${p.a.length>1?9:6.5}" fill="#F0B90B" stroke="#181A20" stroke-width="2"/>${p.a.length>1?`<text y="3.5" text-anchor="middle" font-size="9" font-weight="800" fill="#181A20">${p.a.length}</text>`:''}<title>${esc(p.a.map(y=>(y.n||L('නම නැති','No name'))+' · '+(y.city||'')).join('\n'))}</title></g>`).join('')}
+  </svg>`;
+}
+let liveT=null;
 async function liveLoad(){
   const box=$('liveBox');if(!box)return;
   let list=[];
-  try{list=(await post('/owner/live',{token:ownerToken})).live||[];}catch(e){if(inPreview&&window.__liveDemo)list=window.__liveDemo;else{$('liveCount').textContent='–';return;}}
+  try{list=(await post('/owner/live',{token:ownerToken})).live||[];}catch(e){$('liveCount').textContent='–';return;}
   $('liveCount').textContent=list.length;
   const byCity={};list.forEach(x=>{const k=x.city||L('නොදන්නා තැනක්','Unknown place');(byCity[k]=byCity[k]||[]).push(x);});
-  $('liveList').innerHTML=Object.entries(byCity).sort((a,b)=>b[1].length-a[1].length).map(([c,a])=>`<li><span class="ldot"></span><b>${esc(c)}</b><small>${esc(a[0].reg||'')}</small><i>${a.length}</i></li>`).join('')||`<li class="muted">${L('මේ වෙලාවේ කවුරුත් open කරලා නැහැ','Nobody has it open right now')}</li>`;
-  try{await loadLeaflet();}catch(e){$('liveMap').innerHTML=`<p class="muted" style="padding:20px;text-align:center">${L('Map එකට internet ඕනේ','The map needs internet')}</p>`;return;}
-  if(!liveMap||!document.body.contains(liveMap.getContainer())){
-    liveMap=window.L.map('liveMap',{zoomControl:true,attributionControl:true}).setView([7.85,80.7],7);
-    window.L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:18,subdomains:'abcd',attribution:'© OpenStreetMap · © CARTO'}).addTo(liveMap);
-    liveLayer=window.L.layerGroup().addTo(liveMap);
-  }
-  liveLayer.clearLayers();
-  Object.values(byCity).forEach(a=>{const x=a.find(y=>y.lat&&y.lon);if(!x)return;
-    const icon=window.L.divIcon({className:'',html:`<div class="lpin"><i></i><b>${a.length}</b></div>`,iconSize:[34,34],iconAnchor:[17,17]});
-    window.L.marker([x.lat,x.lon],{icon}).addTo(liveLayer).bindPopup(`<b>${esc(x.city||'')}</b><br>${a.map(y=>esc(y.n||L('නම නැති','No name'))+' · '+esc(y.p||'')).join('<br>')}`);});
-  setTimeout(()=>liveMap.invalidateSize(),60);
+  $('liveList').innerHTML=Object.entries(byCity).sort((a,b)=>b[1].length-a[1].length).map(([c,a])=>`<li><span class="ldot"></span><b>${esc(c)}</b><small>${esc(a[0].reg||'')}${a.some(y=>y.gps)?' · 📍':''}</small><i>${a.length}</i></li>`).join('')||`<li class="muted">${L('මේ වෙලාවේ කවුරුත් open කරලා නැහැ','Nobody has it open right now')}</li>`;
+  const out=list.filter(x=>x.lat&&x.lon&&(x.lat<5.7||x.lat>10.1||x.lon<79.4||x.lon>82.1)).length;
+  $('liveMap').innerHTML=lkMap(list)+(out?`<div class="lkout">${L('ලංකාවෙන් පිට: ','Outside Sri Lanka: ')+out}</div>`:'');
 }
 function liveStart(){clearInterval(liveT);liveLoad();liveT=setInterval(()=>{if($('stats').classList.contains('on'))liveLoad();else clearInterval(liveT);},30000);}
 
+// which colour theme people use (to choose the best default later)
+function themeCard(users){
+  const cnt={};THEMES.forEach(t=>cnt[t.id]=0);users.forEach(u=>{const t=THEMES.find(x=>x.id===u.th)?u.th:'gold';cnt[t]++;});
+  const tot=users.length||1,max=Math.max(1,...Object.values(cnt)),top=THEMES.slice().sort((a,b)=>cnt[b.id]-cnt[a.id])[0];
+  return `<div class="chartcard"><h4>${ic('palette')} ${L('ගොඩක් දෙනා කැමති පාට','Most popular colour theme')}</h4><p class="sub">${L('Phones '+users.length+'ක් අනුව · පාට නොතෝරපු අය රන් පාටට ගණන් වෙනවා','From '+users.length+' phones · phones that never picked count as gold')}</p>
+    <div class="thbars">${THEMES.slice().sort((a,b)=>cnt[b.id]-cnt[a.id]).map(t=>`<div class="thr"><i style="background:linear-gradient(135deg,${t.c[1]},${t.c[0]})"></i><span>${L(t.si,t.en)}</span><div class="thb"><b style="width:${cnt[t.id]/max*100}%;background:${t.c[0]}"></b></div><em>${cnt[t.id]} · ${Math.round(cnt[t.id]/tot*100)}%</em></div>`).join('')}</div>
+    <button class="btn sec wide" style="margin-top:10px" onclick="ownerSetTheme('${top.id}')">${ic('check')}${L('"'+top.si+'" අලුත් phones වල default කරන්න','Make “'+top.en+'” the default for new phones')}</button></div>`;
+}
+async function ownerSetTheme(id){showOverlay('…');try{const d=await post('/owner/live',{token:ownerToken});const c=Object.assign({},d.pay||{});c.theme=id==='gold'?'':id;await post('/owner/paycfg',{token:ownerToken,cfg:c});toast(L('Default පාට save වුණා ✓','Default colour saved ✓'));}catch(e){toast(e.message);}finally{hideOverlay();}}
 function openStats(){if(!isOwnerMode())return;$('stats').classList.remove('mini');$('stats').classList.add('on');$('stats').setAttribute('aria-hidden','false');$('statsBody').innerHTML=loaderHTML(L('ගේනවා…','Loading…'));loadStats();}
 function closeStats(){$('stats').classList.remove('on');$('stats').setAttribute('aria-hidden','true');}
 const dkey=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${dd}`;};
@@ -2439,7 +2539,8 @@ function renderStats(){
     <h1 style="margin:4px 0 10px">Analytics</h1>
     <div class="card gold-edge livecard"><div class="row" style="justify-content:space-between"><div><span class="lpulse"></span><b>${L('මේ වෙලාවේ online','Online right now')}</b></div><b class="lnum" id="liveCount">…</b></div>
       <div id="liveMap" class="livemap"></div><ul class="livelist" id="liveList"></ul>
-      <p class="muted" style="font-size:11.5px;margin:6px 2px 0">${L('තැන ආසන්න නගරය විතරයි (internet සම්බන්ධතාවයෙන්) — GPS නැහැ. තත්පර 30න් 30ට අලුත් වෙනවා.','Places are the approximate town from the internet connection — no GPS. Refreshes every 30 seconds.')}</p></div>
+      <p class="muted" style="font-size:11.5px;margin:6px 2px 0">${L('📍 = අවසර දුන්න අයගේ ප්‍රදේශය (කි.මී. 1ක් විතර). අනිත් අයගේ internet එකෙන් හොයාගත්ත ආසන්න නගරය. තත්පර 30න් 30ට අලුත් වෙනවා.','📍 = area of people who allowed it (about 1 km). Others: approximate town from their internet. Refreshes every 30 seconds.')}</p></div>
+    ${themeCard(users)}
     <div class="kpis" id="liveBox">
       <div class="kpi hero"><span>${L('මුළු පාවිච්චි කරන අය','Total users')}</span><b>${users.length}</b><small>${L('අද open කළේ','Opened today')}: ${activeSince(t0)} · ${L('දවස් 7','7 days')}: ${activeSince(new Date(t0.getTime()-6*864e5))}</small></div>
       <div class="kpi"><span>${L('අද අලුතින්','New today')}</span><b>${since(t0)}</b></div>
@@ -2512,7 +2613,7 @@ const platName=()=>{const u=navigator.userAgent;return /iPhone/.test(u)?'iPhone'
 async function pingServer(force){
   if(!navigator.onLine)return;
   const last=load('cb_ping_at',0);if(!force&&Date.now()-last<20*3600e3)return;
-  try{await post('/ping',{id:deviceId,name:load('cb_user_name',''),contact:load('cb_contact',''),ver:APP_VERSION,plat:platName()});save('cb_ping_at',Date.now());}catch(e){}
+  try{await post('/ping',{id:deviceId,name:load('cb_user_name',''),contact:load('cb_contact',''),theme:themeId,ver:APP_VERSION,plat:platName()});save('cb_ping_at',Date.now());}catch(e){}
 }
 /* ===== how long the app is used — sent quietly, the owner sees it in Analytics ===== */
 let useStart=document.visibilityState==='visible'?Date.now():0;
@@ -2715,6 +2816,7 @@ function bassDraw(){if(!bs.on)return;while(bs.q.length&&bs.q[0].t<=bs.ctx.curren
   bs.raf=requestAnimationFrame(bassDraw);}
 async function bassToggle(){
   if(bs.on){bassStop();return;}
+  if(!premOK('bass'))return upgrade('Bass patterns වාදනය Premium එකේ.','Playing bass patterns is Premium.');
   if(!bs.ctx||bs.ctx.state==='closed')bs.ctx=new (window.AudioContext||window.webkitAudioContext)();
   await bs.ctx.resume();bs.on=true;bs.step=0;bs.bar=0;bs.chord=0;bs.q=[];bs.next=bs.ctx.currentTime+.08;
   bassSchedule();bs.timer=setInterval(bassSchedule,25);bassDraw();
@@ -2938,8 +3040,9 @@ const inSets=id=>FOLDERS.filter(f=>sets[f.id].includes(id));
 function openSets(mini){if(mini===undefined)mini=onSongScreen();$('sets').classList.toggle('mini',!!mini);renderSets();$('sets').classList.add('on');$('sets').setAttribute('aria-hidden','false');stopAuto();}
 function closeSets(){$('sets').classList.remove('on');$('sets').setAttribute('aria-hidden','true');}
 function renderSets(){
+  if(!premOK('folder',FOLDERS.findIndex(f=>f.id===curFolder)))curFolder=FOLDERS[0].id;
   $('setFolders').innerHTML=FOLDERS.map(f=>{const n=sets[f.id].filter((id,i)=>id&&slotSong(f.id,i)).length;
-    return `<button class="${f.id===curFolder?'on':''}" onclick="pickFolder('${f.id}')">${ic('folder')}${esc(f.name)} <small>${n}</small></button>`;}).join('');
+    return `<button class="${f.id===curFolder?'on':''}" onclick="pickFolder('${f.id}')">${premOK('folder',FOLDERS.indexOf(f))?ic('folder'):'🔒 '}${esc(f.name)} <small>${n}</small></button>`;}).join('');
   $('setHint').textContent=L('අංකයක් ඔබුවාම සින්දුව open වෙනවා · හිස් අංකයක් ඔබලා සින්දුවක් දාන්න · ඔබාගෙන හිටියොත් අයින් කරන්න',
     'Tap a number to open its song · tap an empty one to add a song · press and hold to remove');
   let h='';
@@ -2947,7 +3050,7 @@ function renderSets(){
     h+=`<button class="tile${sg?' full':''}" data-i="${i}">${'<b>'+(i+1)+'</b>'}${sg?`<span>${esc(sg.title)}</span>`:''}</button>`;}
   $('setTiles').innerHTML=h;
 }
-function pickFolder(id){curFolder=id;save('cb_set_cur',id);renderSets();}
+function pickFolder(id){const fi=FOLDERS.findIndex(f=>f.id===id);if(!premOK('folder',fi))return upgrade('Free එකේ set list folder '+PR().freeSets+'ක් විතරයි.','Free has '+PR().freeSets+' set-list folder(s).');curFolder=id;save('cb_set_cur',id);renderSets();}
 function tileTap(i){
   const sg=slotSong(curFolder,i);
   if(sg){closeSets();tab('songs');showSong(sg.id);toast(FOLDERS.find(f=>f.id===curFolder).name+' · '+(i+1));return;}
@@ -2983,6 +3086,7 @@ function folderPicker(id){
 }
 function toggleFolder(f,id){
   const at=sets[f].indexOf(id);
+  if(at<0&&!premOK('folder',FOLDERS.findIndex(x=>x.id===f))){closeModal();return upgrade('Free එකේ set list folder '+PR().freeSets+'ක් විතරයි.','Free has '+PR().freeSets+' set-list folder(s).');}
   if(at>=0)sets[f][at]=null;
   else{let i=0;while(i<SLOTS&&sets[f][i]&&slotSong(f,i))i++;if(i>=SLOTS){toast(L('මේ folder එක පිරිලා','This folder is full'));return;}sets[f][i]=id;toast(FOLDERS.find(x=>x.id===f).name+' · '+(i+1)+' ✓');}
   saveSets();folderPicker.redraw();renderItemsSafe();
