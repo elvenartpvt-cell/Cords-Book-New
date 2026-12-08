@@ -1177,7 +1177,7 @@ function showList(){
 function renderItems(){
   const q=toSearch(filter.trim()).toLowerCase(),wantTab=sMode==='tabs';
   const list=songs.filter(s=>(s.type==='tab')===wantTab).filter(s=>!q||s.title.toLowerCase().includes(q)||matchScore(q,s.title)>=2||nameSim(q,s.title)>=.6).sort((a,b)=>a.title.localeCompare(b.title));
-  if($('savedHead'))$('savedHead').style.display=q?'':'none';
+  if($('savedHead')){$('savedHead').style.display=q&&list.length?'':'none';$('savedHead').textContent=wantTab?L('SAVE කරපු GUITAR TABS','SAVED GUITAR TABS'):L('SAVE කරපු සින්දු','SAVED SONGS');}
   if(q&&!list.length){$('songItems').innerHTML='';$('songItems').style.cssText='display:none';return;}
   $('songItems').innerHTML=list.length?list.map(s=>`<li class="tap" data-song="${s.id}" onclick="if(!lpFired)showSong('${s.id}')"><span class="av">${ic('songs')}</span><div class="t">${esc(s.title)}${inSets(s.id).length?`<div class="muted" style="font-size:11px">${inSets(s.id).map(f=>esc(f.name)).join(' · ')}</div>`:''}</div>${songKeyName(s)?`<span class="kchip big${s.type==='tab'?' tab':''}">${esc(songKeyName(s))}</span>`:''}<span class="d">${ic('chev')}</span></li>`).join('')
     :`<li class="empty">${wantTab?ic('songs')+'<div><b>'+L('Save කරපු guitar tabs නැහැ','No saved guitar tabs')+'</b></div><div>'+L('සින්දුවේ නම search කරලා tab එක open කරලා Save කරන්න.','Search a song name, open its tab and Save it.')+'</div>':songs.length?ic('search')+'<div>'+L('හම්බුණේ නැහැ','Not found')+'</div>':ic('songs')+'<div><b>'+L('තවම සින්දු නැහැ','No songs yet')+'</b></div><div>'+L('උඩ search කොටුවේ සින්දුවේ නම type කරලා Save කරන්න.','Type a song name in the search box above and Save it.')+'</div>'}</li>`;
@@ -1241,7 +1241,7 @@ function showSong(id){
     <div class="bar">${isPrev?`<button class="link" onclick="showList()">${ic('back')}${L('වෙනත් ප්‍රතිඵල','Other results')}</button><div class="row" style="gap:6px">${playBtnHTML()}<button class="btn sm" onclick="savePreview()">${ic('down')}Save</button></div>`
       :`<button class="link" onclick="showList()">${ic('back')}Songs</button><div class="row" style="gap:6px">${playBtnHTML()}<button class="btn sec sm" onclick="showEditor('${id}')">${ic('text')}Text</button></div>`}</div>
     <h2 class="stitle">${esc(s.title)}${s.url?` <span class="src">${esc(host(s.url))}</span>`:''}</h2>
-    ${s.type==='tab'?`<div class="tools"><span class="tagb tab" style="font-size:12px;padding:4px 8px">GUITAR TAB</span>
+    ${s.type==='tab'?`<div class="tools">
       <div class="grp"><button onclick="setFont(-1)" style="font-size:13px">A</button><button onclick="setFont(1)" style="font-size:19px">A</button></div>
       ${s.url?`<a class="btn sec sm" href="${esc(s.url)}" target="_blank" rel="noopener">${ic('link')}Page</a>`:''}</div>
     <pre class="song tabv" id="songPre" style="font-size:${fontSize}px">${esc(s.text)}</pre>
@@ -1954,7 +1954,7 @@ function spellVariants(q){
   return [...v].slice(0,4);
 }
 // how alike two names are (0–1), so a mistyped name still finds the song
-function nameSim(a,b){a=normName(a).replace(/ /g,'');b=normName(b).replace(/ /g,'');if(!a||!b)return 0;if(b.includes(a))return 1;
+function nameSim(a,b){a=normName(a).replace(/ /g,'');b=normName(b).replace(/ /g,'');if(!a||!b)return 0;if(a.length>=5&&b.includes(a))return 1;
   const g=s=>{const m=new Map();for(let i=0;i<s.length-1;i++){const k=s.slice(i,i+2);m.set(k,(m.get(k)||0)+1);}return m;};
   const A=g(a),B=g(b.slice(0,a.length+3));let hit=0,tot=0;A.forEach((n,k)=>{tot+=n;hit+=Math.min(n,B.get(k)||0);});return tot?hit/tot:0;}
 // guitar tablature lines: "e|--3--0--|" or "-----6--|-6---6--"
@@ -1971,7 +1971,7 @@ let sMode=load('cb_smode','chords'),tabList=load('cb_tablist',null);
 function setSMode(m){if(m==='tabs'&&!premOK('tabs'))return upgrade('Guitar tabs Premium එකේ.','Guitar tabs are Premium.');sMode=m;save('cb_smode',m);document.querySelectorAll('#sModes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));renderItemsSafe();if($('findQ').value.trim().length>=2)doSearch(true);else{$('results').innerHTML='';lastResults=[];}}
 async function getTabList(){if(tabList&&Date.now()-tabList.t<6*3600e3)return tabList.l;try{const l=await api('/tabs');tabList={t:Date.now(),l};save('cb_tablist',tabList);return l;}catch(e){return tabList?tabList.l:[];}}
 // the key a saved song is in (after any transposing you saved)
-function songKeyName(s){if(s.type==='tab')return 'TAB';const r=rankKeys(songChords(s.text).map(parseChord).filter(Boolean))[0];if(!r)return '';const k=r.k+(s.tr||0);return r.minor?nm(k+9,true)+'m':nm(k);}
+function songKeyName(s){if(s.type==='tab')return '';const r=rankKeys(songChords(s.text).map(parseChord).filter(Boolean))[0];if(!r)return '';const k=r.k+(s.tr||0);return r.minor?nm(k+9,true)+'m':nm(k);}
 
 // Search template for a saved website ({q} = song name)
 function siteTemplate(x){
@@ -1993,8 +1993,10 @@ async function doSearch(full=true){
   if(full||!lastResults.length)$('results').innerHTML=`<div class="card">${loaderHTML(L('හොයනවා…','Searching…'))}</div>`;
   showResults(true);
   if(sMode==='tabs'){ // guitar tabs: the site's tab list, matched even with spelling mistakes
-    const all=await getTabList();if(seq!==searchSeq)return;
+    const [all,found]=await Promise.all([getTabList(),api('/search?q='+encodeURIComponent(q)).catch(()=>[])]);if(seq!==searchSeq)return;
     const list=all.map(r=>({...r,src:'chordslankalk.com',kind:'cl',tabs:true,m:Math.max(matchScore(q,r.title),nameSim(q,r.title)>=.55?2:0)})).filter(r=>r.m>0);
+    const seen=new Set(list.map(r=>r.id));
+    found.filter(r=>r.tabs&&!seen.has(r.id)).forEach(r=>list.push({...r,src:'chordslankalk.com',kind:'cl',tabs:true}));
     renderResults(q,saved,list,seq,[],full);return;
   }
   const useSites=sites; // every website the owner added
@@ -2014,6 +2016,7 @@ async function doSearch(full=true){
     const seen=new Set(list.map(r=>r.kind+r.id));
     more.forEach(r=>{if(r.status==='fulfilled')r.value.forEach(x=>{if(!seen.has('cl'+x.id)){seen.add('cl'+x.id);list.push({...x,src:'chordslankalk.com',kind:'cl'});}});});
   }
+  list=list.filter(r=>r.chords!==false); // chords mode: only songs that have chords
   renderResults(q,saved,list,seq,failed,full);
 }
 function renderResults(q,saved,list,seq,failed=[],full=true){
@@ -2024,7 +2027,7 @@ function renderResults(q,saved,list,seq,failed=[],full=true){
   lastResults=[...saved,...list].slice(0,80);
   const others=sites.length-sites.filter(x=>isCL(siteTemplate(x))).length;
   $('results').innerHTML=(lastResults.length
-    ?`<h3>${sMode==='tabs'?'GUITAR TABS':L('INTERNET එකෙන්','FROM THE INTERNET')} · ${lastResults.length}</h3><ul class="list">${lastResults.map((r,i)=>`<li class="tap" onclick="openResult(${i})"><span class="av">${ic(r.kind==='saved'?'check':'songs')}</span><div class="t">${esc(r.title)}${sMode==='tabs'?' <span class="tagb tab">TAB</span>':r.intro?` <span class="tagb">${L('Intro සමඟ','With intro')}</span>`:''}<div class="muted" style="font-size:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="src">${esc(r.src)}</span>${r.artist?esc(r.artist):''}${r.key?`<span class="kchip">${esc(r.key)}${r.sig?' · '+esc(r.sig):''}</span>`:''}</div></div>${r.views?`<span class="muted" style="font-size:12px">${fmtViews(r.views)}</span>`:''}<span class="d">${ic('chev')}</span></li>`).join('')}</ul>`
+    ?`<h3>${sMode==='tabs'?'GUITAR TABS':L('INTERNET එකෙන්','FROM THE INTERNET')} · ${lastResults.length}</h3><ul class="list">${lastResults.map((r,i)=>`<li class="tap" onclick="openResult(${i})"><span class="av">${ic(r.kind==='saved'?'check':'songs')}</span><div class="t">${esc(r.title)}${sMode==='tabs'?'':r.intro?` <span class="tagb">${L('Intro සමඟ','With intro')}</span>`:''}<div class="muted" style="font-size:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="src">${esc(r.src)}</span>${r.artist?esc(r.artist):''}${r.key?`<span class="kchip">${esc(r.key)}${r.sig?' · '+esc(r.sig):''}</span>`:''}</div></div>${r.views?`<span class="muted" style="font-size:12px">${fmtViews(r.views)}</span>`:''}<span class="d">${ic('chev')}</span></li>`).join('')}</ul>`
     :`<div class="card muted">${sMode==='tabs'?L('ඒ නමින් guitar tabs නැහැ. Tabs තියෙන්නේ සින්දු කිහිපයකට විතරයි.','No guitar tabs with that name. Only some songs have tabs.'):L('කිසිම සින්දුවක් හම්බුණේ නැහැ.','No songs found.')}</div>`)
     +(failed.length?`<p class="muted" style="margin:0 4px 12px;font-size:13px">${L('උත්තර ආවේ නැහැ: ','No answer from: ')}${failed.map(esc).join(', ')}</p>`:'');
   showResults(true);
@@ -3232,7 +3235,7 @@ function pickSongFor(i){
   const list=songs.slice().sort((a,b)=>a.title.localeCompare(b.title));
   openModal(`<div class="bar"><h2>${FOLDERS.find(f=>f.id===curFolder).name} · ${i+1}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div>
     <input id="pickQ" placeholder="${L('සින්දුව හොයන්න','Find a song')}" style="margin-bottom:10px">
-    <ul class="list" id="pickList">${list.map(x=>`<li class="tap" data-n="${esc(x.title.toLowerCase())}" onclick="assignSlot(${i},'${x.id}')"><span class="av">${ic('songs')}</span><div class="t">${esc(x.title)}${x.type==='tab'?' <span class="tagb tab">TAB</span>':''}</div></li>`).join('')}</ul>`);
+    <ul class="list" id="pickList">${list.map(x=>`<li class="tap" data-n="${esc(x.title.toLowerCase())}" onclick="assignSlot(${i},'${x.id}')"><span class="av">${ic('songs')}</span><div class="t">${esc(x.title)}${x.type==='tab'?` <small class="muted">(guitar tabs)</small>`:''}</div></li>`).join('')}</ul>`);
   $('pickQ').oninput=e=>{const q=e.target.value.toLowerCase();$('pickList').querySelectorAll('li').forEach(li=>li.style.display=li.dataset.n.includes(q)?'':'none');};
 }
 function assignSlot(i,id){sets[curFolder][i]=id;saveSets();closeModal();renderSets();renderItemsSafe();toast((i+1)+' ✓');}
