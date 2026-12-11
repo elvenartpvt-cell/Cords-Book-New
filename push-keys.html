@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>ChordBook notification keys</title>
+<style>body{font-family:system-ui,sans-serif;background:#0B0E11;color:#EAECEF;max-width:640px;margin:0 auto;padding:20px;line-height:1.5}
+h1{font-size:20px;color:#F0B90B}button{background:#F0B90B;color:#000;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer}
+textarea{width:100%;box-sizing:border-box;background:#1E2329;color:#EAECEF;border:1px solid #333;border-radius:8px;padding:8px;font-family:monospace;font-size:12px}
+.box{margin:16px 0}.warn{color:#ff8a75;font-size:14px}small{color:#848E9C}</style></head>
+<body>
+<h1>ChordBook notification keys (VAPID)</h1>
+<p>මේ page එක keys හදන්නේ ඔයාගේ phone / computer එක ඇතුළේ විතරයි. කිසිම තැනකට යවන්නේ නැහැ.<br><small>Keys are made inside this browser only. Nothing is sent anywhere.</small></p>
+<button onclick="make()">Keys හදන්න / Make keys</button>
+<div id="out" style="display:none">
+  <div class="box"><b>1. VAPID_PUBLIC</b> <small>(Text විදියට දාන්න / add as Text)</small><textarea id="pub" rows="3" readonly></textarea><button onclick="cp('pub')">Copy</button></div>
+  <div class="box"><b>2. VAPID_PRIVATE</b> <small>(Secret විදියට දාන්න / add as Secret)</small><textarea id="priv" rows="6" readonly></textarea><button onclick="cp('priv')">Copy</button></div>
+  <p class="warn">Private key එක කාටවත් දෙන්න එපා, chat එකක දාන්න එපා. Cloudflare එකේ Secret එකක් විදියට විතරක් දාන්න. නැති වුණොත් අලුත් keys හදලා දෙකම මාරු කරන්න (එතකොට phones ආයේ notifications ON කරන්න ඕනේ).<br>
+  <small>Never share the private key or paste it in a chat. Put it only in a Cloudflare Secret. If it is lost, make new keys and replace both (phones then turn notifications on again).</small></p>
+</div>
+<script>
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function make(){
+  const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+  const raw=await crypto.subtle.exportKey('raw',k.publicKey);
+  const jwk=await crypto.subtle.exportKey('jwk',k.privateKey);
+  document.getElementById('pub').value=b64u(raw);
+  document.getElementById('priv').value=JSON.stringify({kty:jwk.kty,crv:jwk.crv,x:jwk.x,y:jwk.y,d:jwk.d});
+  document.getElementById('out').style.display='';}
+function cp(id){const t=document.getElementById(id);t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);}
+</script>
+</body></html>

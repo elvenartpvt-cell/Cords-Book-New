@@ -1,7 +1,7 @@
 // Keeps the app working without internet.
 // Online: always takes the newest app from the site (so updates show at once, on Home Screen apps too).
 // Offline: uses the saved copy.
-const CACHE = 'chordbook-v33g';
+const CACHE = 'chordbook-v33h';
 const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './favicon-32.png', './icon-maskable-512.png', './js-logo.png', './js-badge.png'];
 
 self.addEventListener('install', e => {
@@ -12,7 +12,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+    Promise.all(keys.filter(k => k !== CACHE && k !== 'cb-meta').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', e => {
@@ -43,4 +43,43 @@ self.addEventListener('fetch', e => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
     return res;
   }).catch(() => caches.match(e.request, { ignoreSearch: true }))));
+});
+
+// ---- Phone notifications ----
+// The push carries no text. The phone asks the server for the owner's latest message
+// (cfg.urg for everyone, cfg.ann for picked premium phones) and shows it.
+// The app saves this phone's id and server in the 'cb-meta' cache.
+const PUSH_SERVER = 'https://cordsbook.elvenart-pvt.workers.dev';
+const annKey = id => { let h = 2166136261; for (const ch of String(id || '')) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; return h.toString(36); };
+const metaText = async (m, k) => { const r = await m.match(k); return r ? r.text() : ''; };
+self.addEventListener('push', e => {
+  e.waitUntil((async () => {
+    let title = 'ChordBook', body = 'අලුත් පණිවිඩයක් තියෙනවා. App එක open කරන්න.', tag = 'cb-msg';
+    try {
+      const meta = await caches.open('cb-meta');
+      const id = await metaText(meta, '/cb-id'), srv = (await metaText(meta, '/cb-server')) || PUSH_SERVER;
+      const p = await (await fetch(srv + '/paycfg?id=' + encodeURIComponent(id), { cache: 'no-store' })).json();
+      const seen = (await metaText(meta, '/cb-pushed')).split(',').filter(Boolean);
+      const c = [];
+      if (p.urg && p.urg.id) c.push(Object.assign({ k: 'urg' }, p.urg));
+      if (p.ann && p.ann.id && p.paid && (!Array.isArray(p.ann.to) || p.ann.to.includes(annKey(id)))) c.push(Object.assign({ k: 'ann' }, p.ann));
+      c.sort((a, b) => (b.at || 0) - (a.at || 0));
+      const m = c.find(x => !seen.includes(x.id)) || c[0];
+      if (m) {
+        title = (m.k === 'urg' ? '⚠️ ' : '⭐ ') + (m.t || 'ChordBook');
+        body = String(m.b || '').replace(/^\s*([-*•]|\d+[.)])\s*/gm, '• ').slice(0, 300);
+        tag = m.id;
+        await meta.put('/cb-pushed', new Response([m.id, ...seen.filter(x => x !== m.id)].slice(0, 10).join(',')));
+      }
+    } catch (err) {}
+    await self.registration.showNotification(title, { body, tag, icon: './icon-192.png', badge: './icon-192.png', data: { url: './' } });
+  })());
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil((async () => {
+    const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const w of all) { if ('focus' in w) return w.focus(); }
+    return self.clients.openWindow('./');
+  })());
 });
