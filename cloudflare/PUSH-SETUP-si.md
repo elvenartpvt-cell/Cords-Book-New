@@ -51,3 +51,12 @@ Setup එක නොකළත් app එක හරියට වැඩ කරන�
 - දැන් තියෙන Worker code එක `export default { async fetch(request, env, ctx) { ... } }` විදියට ලියලා තියෙනවා.
 - Password එක වැරදි නම් `/owner/live` එක error එකක් දෙනවා (app එකත් ඒක දැනටමත් පාවිච්චි කරනවා). Owner කියලා check කරන්නේ ඒකෙන්.
 - `/push/...` සහ `/owner/push` කියන paths දැන් තියෙන code එකේ පාවිච්චි කරලා නැහැ.
+
+## 7. හදිසි පණිවිඩ / Premium පණිවිඩ server එකේ තියාගන්න (v34 add-on update)
+කලින් Worker code එක `urg` (හදිසි පණිවිඩය) සහ `ann` (premium පණිවිඩය) save කරද්දී අයින් කළා. ඒ නිසා app එක "Server එක මේ වෙනස තියාගත්තේ නැහැ" කිව්වා. අලුත් add-on එක ඒ පණිවිඩ `PUSH_KV` එකේ තියාගෙන `/paycfg` සහ `/owner/live` උත්තර වලට එකතු කරනවා. අලුත් binding හෝ secret ඕනේ නැහැ.
+1. Worker එකේ **Edit code** open කරන්න.
+2. කලින් දාපු add-on කොටස හොයාගන්න: `ChordBook phone notifications (Web Push)` කියන comment එකෙන් පටන් ගන්න `/* =====` පේළිය.
+3. ඒ පේළියේ ඉඳන් file එකේ **අන්තිමට වෙනකම්** ඔක්කොම මකන්න. (`const chordbookApp = {` තියෙන ඔයාගේ පරණ code එකට අත තියන්න එපා.)
+4. අලුත් `push-addon.js` එක ඔක්කොම copy කරලා අන්තිමට paste කරන්න.
+5. **Deploy** කරන්න.
+6. App එකෙන් හදිසි පණිවිඩයක් යවලා බලන්න. "පණිවිඩය යැව්වා ✓" පේනවා නම් හරි.

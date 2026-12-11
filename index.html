@@ -2554,7 +2554,7 @@ function pushBell(){const l=inboxGet();
       :`<div class="bellempty">${ic('bell')}<p class="muted">${L('තාම notifications නැහැ. අලුත් පණිවිඩ ආවම මෙතන පේනවා.','No notifications yet. New messages show here.')}</p></div>`}</div>`);
   if(l.some(x=>!x.r)){save('cb_inbox',l.map(x=>Object.assign({},x,{r:true})));bellRefresh();}}
 async function annRemove(){const key=annKind==='urg'?'urg':'ann';if(!confirm(L('මේ පණිවිඩය ඉවත් කරන්නද?','Remove this message?')))return;showOverlay('…');
-  try{const c=await ownerLiveCfg();delete c[key];await post('/owner/paycfg',{token:ownerToken,cfg:c});hideOverlay();toast(L('ඉවත් කළා','Removed'));annOpen(annKind);}catch(e){hideOverlay();toast(e.message);}}
+  try{const c=await ownerLiveCfg();c[key]=null;await post('/owner/paycfg',{token:ownerToken,cfg:c});hideOverlay();toast(L('ඉවත් කළා','Removed'));annOpen(annKind);}catch(e){hideOverlay();toast(e.message);}}
 async function ownerLiveCfg(){const r=await post('/owner/live',{token:ownerToken});const c=Object.assign({},r.pay||{});c.prem=Object.assign({},c.prem||{});
   ownerFeatOff=c.prem.off||{};ownerMaker=!!c.prem.maker;ownerIntro=!!c.prem.intro;ownerPic=c.prem.pic||'';return c;}
 const sameJ=(a,b)=>JSON.stringify(a||{})===JSON.stringify(b||{});

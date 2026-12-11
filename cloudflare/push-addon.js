@@ -22,6 +22,14 @@
    worker reads the message from /paycfg (cfg.ann or cfg.urg, which the owner
    boxes already save) and shows it as a notification.
    The owner token is checked by asking your existing code's /owner/live.
+
+   Owner messages (v34): your existing code keeps only its own settings, so the
+   urgent message (cfg.urg) and the premium message (cfg.ann) are kept here in
+   PUSH_KV under "msgs" and added to /paycfg and /owner/live answers:
+     POST /owner/paycfg  -> goes to your code as before; when it says OK, the
+                            urg / ann in the saved settings are kept here too
+                            (a key set to null removes that message)
+     /paycfg, /owner/live -> your code's answer, with urg / ann added
    ===================================================================== */
 
 const PUSH_CORS = {
@@ -110,12 +118,61 @@ async function handlePush(request, env, ctx, path) {
   return pushJson({ error: 'not found' }, 404);
 }
 
+// ---- owner messages (urgent message to everyone, premium message) ----
+const MSG_KEYS = ['urg', 'ann'];
+const loadMsgs = async env => (env.PUSH_KV && await env.PUSH_KV.get('msgs', 'json')) || {};
+const cleanMsg = m => (m && typeof m === 'object' && m.id) ? {
+  id: String(m.id).slice(0, 40), t: String(m.t || '').slice(0, 120), b: String(m.b || '').slice(0, 1200),
+  at: Number(m.at) || Date.now(), ...(Array.isArray(m.to) ? { to: m.to.slice(0, 2000).map(x => String(x).slice(0, 20)) } : {}),
+} : null;
+
+// rebuild a JSON answer from your code with extra fields (keeps its status and headers)
+async function withFields(res, add) {
+  if (!res.ok) return res;
+  let d;
+  try { d = await res.clone().json(); } catch (e) { return res; }
+  if (!d || typeof d !== 'object' || d.error) return res;
+  add(d);
+  const h = new Headers(res.headers);
+  h.delete('content-length');
+  h.set('Content-Type', 'application/json');
+  return new Response(JSON.stringify(d), { status: res.status, headers: h });
+}
+
+async function handleMsgs(request, env, ctx, path) {
+  if (path === '/owner/paycfg' && request.method === 'POST') {
+    const raw = await request.text();
+    const res = await chordbookApp.fetch(new Request(request.url, { method: 'POST', headers: request.headers, body: raw }), env, ctx);
+    if (!res.ok) return res;
+    let ok = false;
+    try { const d = await res.clone().json(); ok = !!d && !d.error && d.ok !== false; } catch (e) { ok = true; }
+    let body = {};
+    try { body = JSON.parse(raw); } catch (e) {}
+    const cfg = body && body.cfg;
+    if (ok && cfg && typeof cfg === 'object' && MSG_KEYS.some(k => k in cfg)) {
+      const msgs = await loadMsgs(env);
+      for (const k of MSG_KEYS) if (k in cfg) { const m = cleanMsg(cfg[k]); if (m) msgs[k] = m; else delete msgs[k]; }
+      await env.PUSH_KV.put('msgs', JSON.stringify(msgs));
+    }
+    return res;
+  }
+  const res = await chordbookApp.fetch(request, env, ctx);
+  const msgs = await loadMsgs(env);
+  if (!MSG_KEYS.some(k => msgs[k])) return res;
+  if (path === '/paycfg') return withFields(res, d => { for (const k of MSG_KEYS) if (msgs[k]) d[k] = msgs[k]; });
+  return withFields(res, d => { if (d.pay && typeof d.pay === 'object') for (const k of MSG_KEYS) if (msgs[k]) d.pay[k] = msgs[k]; });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
     if (path.startsWith('/push/') || path === '/owner/push') {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: PUSH_CORS });
       try { return await handlePush(request, env, ctx, path); }
+      catch (e) { return pushJson({ error: String(e && e.message || e) }, 500); }
+    }
+    if (env.PUSH_KV && request.method !== 'OPTIONS' && (path === '/owner/paycfg' || path === '/paycfg' || path === '/owner/live')) {
+      try { return await handleMsgs(request, env, ctx, path); }
       catch (e) { return pushJson({ error: String(e && e.message || e) }, 500); }
     }
     return chordbookApp.fetch(request, env, ctx);
