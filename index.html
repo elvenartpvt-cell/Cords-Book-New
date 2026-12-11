@@ -2264,7 +2264,7 @@ async function ownerUnban(id){try{await post('/owner/unban',{token:ownerToken,id
 
 /* ================= Register (name + phone or email) ================= */
 // Shown 3 s after the welcome box (or after opening, for people who already had it). The app works without it,
-// but a small "Please register" card slides in every 10 s until the phone is registered. Once is enough on a phone.
+// but a small "Please register" card slides in once a minute until the phone is registered. Once is enough on a phone.
 const isReg=()=>!!load('cb_reg',false)||!!ownerToken||!!load('cb_owner_device',false); // the owner's phone is never asked
 let regNudgeT=null,regStarted=false;
 function regPrompt(){
@@ -2306,7 +2306,7 @@ function regNudges(){
     let e=$('regNudge');
     if(!e){document.body.insertAdjacentHTML('beforeend',`<div class="regnudge" id="regNudge"><span>🙏 <b>${L('Please register — සම්පූර්ණයෙන්ම free','Please register — completely free')}</b><small>${L('කිසිම මුදලක් අය කරන්නේ නැහැ','No money is ever charged')}</small></span><button class="btn sm" onclick="hideNudge();regPrompt()">${L('Register','Register')}</button><button class="x" onclick="hideNudge()" aria-label="Close">${ic('x')}</button></div>`);e=$('regNudge');}
     e.classList.add('on');setTimeout(hideNudge,5000);
-  },10000);
+  },60000); // once a minute until the phone is registered, then never again
 }
 function startRegister(){if(regStarted||isReg())return;regStarted=true;setTimeout(regPrompt,3000);}
 async function saveServerOwner(){
