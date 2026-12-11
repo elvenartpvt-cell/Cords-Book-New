@@ -4447,7 +4447,6 @@ let rec={on:false,id:null,mr:null,st:null,chunks:[],t0:0,tick:null,wl:null,cance
 const REC_MAX=20*60; // a recording stops by itself after 20 minutes
 // each song keeps its newest recordings: 10 with Premium (or when Premium is switched off), free phones keep 2 when the owner ticks it
 const recKeep=()=>premLocked()&&PR().recs?Math.max(1,+PR().freeRecs||2):10;
-const recWarned={}; // the Premium message shows once per song each time the app is opened
 function recButtonsHTML(s){
   const n=(s.recs||[]).length,on=rec.on&&rec.id===s.id;
   return `<button class="btn sec sm recbtn${on?' on':''}" id="recStart" onclick="recToggle('${s.id}')">${ic('mic')}${on?L('නවත්තන්න','Stop'):L('Record කරන්න','Record')}</button>`+
@@ -4457,8 +4456,8 @@ function recRefresh(id){const w=$('recWrap'),s=getSong(id);if(w&&s&&w.closest('#
 function recToggle(id){
   if(rec.on){if(rec.id===id)recStop();else toast(L('වෙන සින්දුවක් දැනටමත් record වෙනවා','Another song is already recording'));return;}
   const s=getSong(id),k=recKeep();
-  if(k<10&&s&&(s.recs||[]).length>=k&&!recWarned[id]){recWarned[id]=1; // free phone, list is full: tell them about Premium first
-    return upgrade('Free එකේ recordings '+k+'ක් විතරයි තියාගන්නේ (අලුත් එකක් කළොත් පරණම එක මැකෙනවා). Premium එකෙන් 10ක් තියාගන්න පුළුවන්.','Free phones keep '+k+' recordings (a new one deletes the oldest). Premium keeps 10.');}
+  if(k<10&&s&&(s.recs||[]).length>=k) // free phone, list is full: no recording starts, the Premium message shows instead
+    return upgrade('Free එකේ recordings '+k+'ක් විතරයි කරන්න පුළුවන්. අලුත් එකක් කරන්න Premium ගන්න, නැත්නම් පරණ recording එකක් මකන්න.','Free phones can keep '+k+' recordings. Get Premium to record more, or delete an old recording.');
   recStart(id);
 }
 async function recStart(id){
@@ -4543,7 +4542,7 @@ function recShow(id){
       <div style="flex:1;min-width:0" onclick="recPlay('${id}','${r.k}')"><b>${L('Recording','Recording')} ${list.length-i}</b><small>${esc(recWhen(r.at))} · ${mp3T(r.dur)}</small></div>
       <button class="rbtn" onclick="recToPhone('${id}','${r.k}')" aria-label="Save to phone">${ic('down')}</button>
       <button class="rbtn rdel" onclick="recDel('${id}','${r.k}',1)" aria-label="Delete">${ic('trash')}</button></div>`).join('')}
-    <p class="muted" style="font-size:12px;margin-top:12px">${ic('info')} ${L('අන්තිම recordings '+recKeep()+' විතරයි තියාගන්නේ — අලුත් එකක් කළාම පරණම එක මැකෙනවා. තියාගන්න ඕන එක ⬇ ඔබලා phone එකට save කරගන්න.','Only the newest '+recKeep()+' recordings are kept — a new one deletes the oldest. Tap ⬇ to save the one you want to your phone.')}${recKeep()<10?` <a class="link" onclick="closeModal();upgrade('Premium එකෙන් recordings 10ක් තියාගන්න','Keep 10 recordings with Premium')">${L('Premium = 10','Premium = 10')}</a>`:''}</p>`);
+    <p class="muted" style="font-size:12px;margin-top:12px">${ic('info')} ${recKeep()<10?L('Free එකේ recordings '+recKeep()+'ක් විතරයි. අලුත් එකක් කරන්න පරණ එකක් මකන්න. තියාගන්න ඕන එක ⬇ ඔබලා phone එකට save කරගන්න.','Free phones keep '+recKeep()+' recordings. Delete one to record a new one. Tap ⬇ to save the one you want to your phone.'):L('අන්තිම recordings '+recKeep()+' විතරයි තියාගන්නේ — අලුත් එකක් කළාම පරණම එක මැකෙනවා. තියාගන්න ඕන එක ⬇ ඔබලා phone එකට save කරගන්න.','Only the newest '+recKeep()+' recordings are kept — a new one deletes the oldest. Tap ⬇ to save the one you want to your phone.')}${recKeep()<10?` <a class="link" onclick="closeModal();upgrade('Premium එකෙන් recordings 10ක් තියාගන්න','Keep 10 recordings with Premium')">${L('Premium = 10','Premium = 10')}</a>`:''}</p>`);
 }
 async function recPlay(id,k){
   closeModal();const s=getSong(id),r=((s&&s.recs)||[]).find(x=>x.k===k);if(!r)return;
