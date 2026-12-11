@@ -1,7 +1,7 @@
 // Keeps the app working without internet.
 // Online: always takes the newest app from the site (so updates show at once, on Home Screen apps too).
 // Offline: uses the saved copy.
-const CACHE = 'chordbook-v34l';
+const CACHE = 'chordbook-v34m';
 const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './favicon-32.png', './icon-maskable-512.png', './js-logo.png', './js-badge.png'];
 
 self.addEventListener('install', e => {
@@ -70,6 +70,11 @@ self.addEventListener('push', e => {
         body = String(m.b || '').replace(/^\s*([-*•]|\d+[.)])\s*/gm, '• ').slice(0, 300);
         tag = m.id;
         await meta.put('/cb-pushed', new Response([m.id, ...seen.filter(x => x !== m.id)].slice(0, 10).join(',')));
+        // keep it for the bell list in the app, and show the count on the app icon where the phone allows it
+        let box = []; try { box = JSON.parse((await metaText(meta, '/cb-inbox')) || '[]'); } catch (e2) {}
+        if (!box.some(x => x.id === m.id)) box.unshift({ id: m.id, k: m.k === 'urg' ? 'urg' : 'prem', t: m.t || '', b: m.b || '', at: m.at || Date.now() });
+        await meta.put('/cb-inbox', new Response(JSON.stringify(box.slice(0, 30))));
+        try { if (self.navigator.setAppBadge) await self.navigator.setAppBadge(box.length); } catch (e3) {}
       }
     } catch (err) {}
     await self.registration.showNotification(title, { body, tag, icon: './icon-192.png', badge: './icon-192.png', data: { url: './' } });
