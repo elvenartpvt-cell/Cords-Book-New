@@ -4413,7 +4413,7 @@ async function recStart(id){
     return toast(L('මේ phone එකේ / browser එකේ record කරන්න බැහැ','Recording does not work in this browser'));
   let st;
   try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});}
-  catch(e){return toast(L('Microphone එකට අවසර දෙන්න (phone එකේ settings වලින්)','Please allow the microphone (in your phone settings)'));}
+  catch(e){return toast(e&&e.name==='NotFoundError'?L('Microphone එකක් හම්බුණේ නැහැ','No microphone found'):L('Microphone එකට අවසර දෙන්න (phone එකේ settings වලින්)','Please allow the microphone (in your phone settings)'));}
   const types=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
   const type=types.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
   let mr;try{mr=type?new MediaRecorder(st,{mimeType:type,audioBitsPerSecond:128000}):new MediaRecorder(st);}catch(e){try{mr=new MediaRecorder(st);}catch(e2){st.getTracks().forEach(t=>t.stop());return toast(L('Record කරන්න බැරි වුණා','Could not start recording'));}}
