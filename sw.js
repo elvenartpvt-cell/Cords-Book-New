@@ -1,7 +1,7 @@
 // Keeps the app working without internet.
 // Online: always takes the newest app from the site (so updates show at once, on Home Screen apps too).
 // Offline: uses the saved copy.
-const CACHE = 'chordbook-v33f';
+const CACHE = 'chordbook-v33g';
 const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './favicon-32.png', './icon-maskable-512.png', './js-logo.png', './js-badge.png'];
 
 self.addEventListener('install', e => {
