@@ -4395,6 +4395,9 @@ async function mp3Toggle(id){
   const s=getSong(id);if(!(await apLoad('s_'+id,id,(s&&s.mp3&&s.mp3.name)||'',0)))return;
   mp.anchor='mp3Btn';mp3Open();apPlay();
 }
+function apPlace(w){const W=innerWidth-16,left=8;w.style.width=W+'px';w.style.left=left+'px';
+  const top=Math.max(8,Math.round((innerHeight-w.offsetHeight)/2));w.style.top=top+'px';return{W,left,top};}
+addEventListener('resize',()=>{const w=$('mp3Pop');if(w&&typeof mp!=='undefined'&&mp.open)apPlace(w);});
 function mp3Open(){
   const btn=$(mp.anchor)||$('mp3Btn')||$('recList');const s=getSong(mp.id)||{},isRec=(mp.key||'').startsWith('r_');
   let w=$('mp3Pop');if(!w){document.body.insertAdjacentHTML('beforeend','<div id="mp3Back" class="mp3back" onclick="mp3Close()"></div><div id="mp3Pop" class="mp3pop"></div>');w=$('mp3Pop');}
@@ -4405,10 +4408,10 @@ function mp3Open(){
     ${isRec&&s.mp3?`<button class="apmix${mp.mixOn?' on':''}" id="apMix" onclick="apMixToggle()"><i></i>${ic('songs')}${L('සින්දුවත් එක්කම play කරන්න','Play with the song')}</button>`:''}
     ${isRec?`<div class="aprow"><button class="link mp3rm" onclick="recToPhone('${mp.id}','${mp.key}')">${ic('down')}${L('Phone එකට save කරන්න','Save to phone')}</button><button class="link mp3rm" onclick="recDel('${mp.id}','${mp.key}')">${ic('trash')}${L('මකන්න','Delete')}</button></div>`
       :`<button class="link mp3rm" onclick="mp3Remove('${mp.id}')">${ic('trash')}${L('MP3 එක අයින් කරන්න','Remove MP3')}</button>`}`;
-  // grows out of the button that opened it (or from the bottom of the screen)
-  const W=Math.min(340,innerWidth-24);let left=(innerWidth-W)/2,top=innerHeight-260,ox=W/2,oy=230;
-  if(btn){const r=btn.getBoundingClientRect();left=Math.max(12,Math.min(innerWidth-W-12,r.left+r.width/2-W/2));top=Math.max(12,Math.min(r.bottom+10,innerHeight-250));ox=r.left+r.width/2-left;oy=r.top+r.height/2-top;}
-  w.style.left=left+'px';w.style.top=top+'px';w.style.width=W+'px';w.style.transformOrigin=`${ox}px ${oy}px`;
+  // full width of the screen, in the middle, so the seek bar is long and easy to drag; it grows out of the button that opened it
+  const {W,left,top}=apPlace(w);let ox=W/2,oy=w.offsetHeight/2;
+  if(btn){const r=btn.getBoundingClientRect();ox=r.left+r.width/2-left;oy=r.top+r.height/2-top;}
+  w.style.transformOrigin=`${ox}px ${oy}px`;
   w.classList.remove('on');void w.offsetWidth;w.classList.add('on');$('mp3Back').classList.add('on');mp.open=true;apSeekBind();mp3Paint();
 }
 function mp3Close(instant){
