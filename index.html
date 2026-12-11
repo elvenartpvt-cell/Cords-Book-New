@@ -322,7 +322,7 @@ ol li::marker{color:var(--gold);font-weight:700}
 .recrow.on{background:rgba(240,185,11,.08);border-radius:12px}.recrow.on b{color:var(--gold)}.recrow .mp3btn.on{background:var(--gold);color:#000}
 .recmeter{width:46px;height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;flex:none}.recmeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3ecf6e,#F0B90B);transition:width .08s linear}.recmeter i.hot{background:#e53935}
 .recbar .recgain{background:rgba(255,255,255,.08);color:var(--gold);padding:7px 10px!important;display:flex!important;align-items:center;gap:3px;font-size:12.5px!important}.recgain svg{width:14px;height:14px}
-.tmoreb .ic{width:14px!important;height:14px!important;margin:0 0 0 4px;transition:transform .25s}.tmoreb.on{border-color:var(--gold);color:var(--gold)}.tmoreb.on .ic{transform:rotate(180deg)}
+.tmoreb .ic{width:14px!important;height:14px!important;margin:0 0 0 4px;transform:rotate(90deg);transition:transform .25s}.tmoreb.on{border-color:var(--gold);color:var(--gold)}.tmoreb.on .ic{transform:rotate(-90deg)}
 .tmore{display:none;flex-basis:100%;flex-wrap:wrap;gap:6px;align-items:center;padding-top:6px;border-top:1px dashed var(--line)}.tmore.on{display:flex;animation:tmoreIn .25s ease}@keyframes tmoreIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .tools .fsbar{flex-basis:100%;margin:2px 0 0}
 .recround{width:36px;height:36px;border-radius:50%;border:0;background:linear-gradient(180deg,#ff5a52,#d7261e);display:inline-grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(229,57,53,.45);flex:none;vertical-align:middle}.recround i{display:block;width:13px;height:13px;border-radius:50%;background:#fff;transition:border-radius .2s}.recround.on{animation:recpulse 1.4s ease-in-out infinite}.recround.on i{border-radius:3px;width:12px;height:12px}
@@ -1542,7 +1542,7 @@ function showSong(id){
       <button class="btn sec sm${convOn?' on':''}" onclick="toggleConv('${id}')" title="Lyrics language">${ic('text')}${L('සිංහල අකුරු','English letters')}</button>
       <button class="btn sec sm" onclick="startDragEdit('${id}')">${ic('edit')}Edit</button>
       ${mp3ToolsHTML(s,isPrev,'main')}
-      <button class="btn sec sm tmoreb${toolsOpen()?' on':''}" id="tMoreB" onclick="toolsMore()" aria-expanded="${toolsOpen()}">${L('Optional','Optional')}${ic('down')}</button>
+      <button class="btn sec sm tmoreb${toolsOpen()?' on':''}" id="tMoreB" onclick="toolsMore()" aria-expanded="${toolsOpen()}">${L('Optional','Optional')}${ic('chev')}</button>
       <div class="tmore${toolsOpen()?' on':''}" id="tMore">
         ${origKey(s.text)?`<button class="btn sec sm" onclick="transpose('${id}',-(getSong('${id}').tr||0))" title="Original key">${L('Original','Original')}: <b class="gold" style="margin-left:4px">${origKey(s.text)}</b></button>`:''}
         <button class="btn sec sm" onclick="songKey('${id}')">${ic('key')}Key</button>
