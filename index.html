@@ -920,13 +920,7 @@ button[aria-label="Close"]{background:linear-gradient(180deg,#ff5a52,#e53935)!im
 .apab b{font-size:15px;font-weight:900}.apab small{font-size:9.5px;color:var(--gold);font-variant-numeric:tabular-nums}.apab small:empty{display:none}
 .apab.set{background:linear-gradient(180deg,#FCD535,#E0A800);color:#111;border-color:transparent;box-shadow:0 4px 14px rgba(240,185,11,.35)}.apab.set small{color:#3a2a00}
 .apdash{width:14px;height:2px;border-radius:1px;background:rgba(240,185,11,.4)}.looping .apdash{background:#FFE27A}
-.recbar{transform:translateY(calc(-100% - 40px))!important;opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.2,.9,.25,1.15),opacity .25s,visibility 0s .35s}
-.recbar.on{transform:none!important;opacity:1;visibility:visible;transition:transform .35s cubic-bezier(.2,.9,.25,1.15),opacity .25s,visibility 0s}
-.secpill{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:31;max-width:480px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;border-radius:16px;background:rgba(20,23,29,.97);border:1px solid rgba(240,185,11,.6);box-shadow:0 14px 34px rgba(0,0,0,.55);font-size:13.5px;visibility:hidden;opacity:0;transform:translateY(12px);transition:all .25s}
-.secpill.on{visibility:visible;opacity:1;transform:none}
-.secpill span{flex:1;min-width:0}
-.secpill button{border:0;background:var(--panel2);color:var(--text);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none}
-.secpill .ic{color:var(--gold)}
+.apab.apx2{display:none;min-width:38px;padding:0;color:#ff8a75;border-color:rgba(224,83,61,.5)}.apab.apx2.show{display:flex}.apab.apx2 svg{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -1654,7 +1648,7 @@ function showSong(id){
       <div class="grp"><button onclick="transpose('${id}',-1)" aria-label="Down">${ic('minus')}</button><span>${keyLabel(s.text,tr)}</span><button onclick="transpose('${id}',1)" aria-label="Up">${ic('plus')}</button></div>
       ${origKey(s.text)?`<button class="btn sec sm" onclick="transpose('${id}',-(getSong('${id}').tr||0))" title="Original key">${L('Original','Original')}: <b class="gold" style="margin-left:4px">${origKey(s.text)}</b></button>`:''}
       <button class="btn sec sm fsbtn" id="fsBtn" onclick="fsToggle()" aria-expanded="false"><span style="font-size:12px">A</span><span style="font-size:17px">A</span>${L('අකුරු ප්‍රමාණය','Font size')}</button>
-      <button class="btn sec sm tmoreb${toolsOpen()?' on':''}" id="tMoreB" onclick="toolsMore()" aria-expanded="${toolsOpen()}" aria-label="${L('තව','More')}" title="${L('තව','More')}">${ic('chev')}</button>
+      <button class="btn sec sm tmoreb${toolsOpen()?' on':''}" id="tMoreB" onclick="toolsMore()" aria-expanded="${toolsOpen()}">${L('Optional','Optional')}${ic('chev')}</button>
       <div class="tmore${toolsOpen()?' on':''}" id="tMore">
         ${mp3ToolsHTML(s,isPrev,'main')}
         <button class="btn sec sm${convOn?' on':''}" onclick="toggleConv('${id}')" title="Lyrics language">${ic('text')}${L('සිංහල අකුරු','English letters')}</button>
@@ -1715,12 +1709,6 @@ function fromBlocks(bl){
 const shownTok=(tok,tr)=>splitTok(tok)?renderSong(tok,tr,false).replace(/<[^>]+>/g,''):tok;
 const storeTok=(t,tr)=>splitTok(t)?renderSong(t,-tr,false).replace(/<[^>]+>/g,''):t;
 // mode: 'edit' = a saved song, 'new' = not saved yet (from a link / PDF / photo)
-let secClip=null,secT=null,secFired=false;
-function secPill(){ ... }
-function secClear(){ ... }
-function secDown(e){ ... }
-function secCopy(b){ ... }
-function secPaste(b){ ... }
 function startDragEdit(id,mode){
   const s=getSong(id);if(!s)return;
   if(!premOK('edit')&&mode!=='new')return upgrade('Chords edit කරන එක Premium එකේ.','The chord editor is Premium.');stopAuto();
@@ -1741,7 +1729,6 @@ function startDragEdit(id,mode){
   edRender();scrollTo(0,0);
   $('ed').addEventListener('pointerdown',dragDown);
   $('ed').addEventListener('click',edClick);
-  $('ed').addEventListener('pointerdown',secDown);
 }
 function edRender(){
   const tr=ed.tr;
@@ -1766,7 +1753,7 @@ function dragDown(e){
     if(!edMoved)edChordSheet(b,k);else{const u2=$('edUndo');if(u2)u2.disabled=false;}};
   el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 }
-$('ed').addEventListener('click',edClick);
+function edClick(e){
   if(e.target.closest('.mv'))return;
   const row=e.target.closest('.el,.ly');if(!row)return;const b=+row.dataset.b;
   if(b<0){edSnap();ed.blocks.push({ch:[],ly:''});edRender();edWords(0);return;}
@@ -1818,9 +1805,9 @@ function edSetWords(b){edSnap();const v=$('edWd').value.replace(/\n+/g,' ');ed.b
 function edAddLine(b,kind){edSnap();const nb=kind==='ch'?{ch:[],ly:null}:{ch:[],ly:''};ed.blocks.splice(b+1,0,nb);edRender();
   if(kind==='ly')edWords(b+1);else if(kind==='ch')edChordSheet(b+1,-1,0);}
 function edDelLine(b){edSnap();ed.blocks.splice(b,1);closeModal();edRender();}
-function cancelEdit(){secClear();const e=ed;ed=null;if(!e)return showList();if(e.mode==='new'&&e.id==='preview'&&preview&&preview.fromImport)return showEditor();showSong(e.id);}
+function cancelEdit(){const e=ed;ed=null;if(!e)return showList();if(e.mode==='new'&&e.id==='preview'&&preview&&preview.fromImport)return showEditor();showSong(e.id);}
 function saveDragEdit(){
-  secClear();if(!ed)return;const s=getSong(ed.id);if(!s)return;
+  if(!ed)return;const s=getSong(ed.id);if(!s)return;
   const text=fromBlocks(ed.blocks);if(!text.trim()){toast(L('සින්දුව හිස්','The song is empty'));return;}
   s.text=text;const t=($('edTitle')&&$('edTitle').value.trim())||s.title||'Song';s.title=t.slice(0,80);
   const e=ed;ed=null;
