@@ -1715,6 +1715,12 @@ function fromBlocks(bl){
 const shownTok=(tok,tr)=>splitTok(tok)?renderSong(tok,tr,false).replace(/<[^>]+>/g,''):tok;
 const storeTok=(t,tr)=>splitTok(t)?renderSong(t,-tr,false).replace(/<[^>]+>/g,''):t;
 // mode: 'edit' = a saved song, 'new' = not saved yet (from a link / PDF / photo)
+let secClip=null,secT=null,secFired=false;
+function secPill(){ ... }
+function secClear(){ ... }
+function secDown(e){ ... }
+function secCopy(b){ ... }
+function secPaste(b){ ... }
 function startDragEdit(id,mode){
   const s=getSong(id);if(!s)return;
   if(!premOK('edit')&&mode!=='new')return upgrade('Chords edit කරන එක Premium එකේ.','The chord editor is Premium.');stopAuto();
@@ -1735,6 +1741,7 @@ function startDragEdit(id,mode){
   edRender();scrollTo(0,0);
   $('ed').addEventListener('pointerdown',dragDown);
   $('ed').addEventListener('click',edClick);
+  $('ed').addEventListener('pointerdown',secDown);
 }
 function edRender(){
   const tr=ed.tr;
@@ -1759,7 +1766,7 @@ function dragDown(e){
     if(!edMoved)edChordSheet(b,k);else{const u2=$('edUndo');if(u2)u2.disabled=false;}};
   el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 }
-function edClick(e){
+$('ed').addEventListener('click',edClick);
   if(e.target.closest('.mv'))return;
   const row=e.target.closest('.el,.ly');if(!row)return;const b=+row.dataset.b;
   if(b<0){edSnap();ed.blocks.push({ch:[],ly:''});edRender();edWords(0);return;}
@@ -1811,9 +1818,9 @@ function edSetWords(b){edSnap();const v=$('edWd').value.replace(/\n+/g,' ');ed.b
 function edAddLine(b,kind){edSnap();const nb=kind==='ch'?{ch:[],ly:null}:{ch:[],ly:''};ed.blocks.splice(b+1,0,nb);edRender();
   if(kind==='ly')edWords(b+1);else if(kind==='ch')edChordSheet(b+1,-1,0);}
 function edDelLine(b){edSnap();ed.blocks.splice(b,1);closeModal();edRender();}
-function cancelEdit(){const e=ed;ed=null;if(!e)return showList();if(e.mode==='new'&&e.id==='preview'&&preview&&preview.fromImport)return showEditor();showSong(e.id);}
+function cancelEdit(){secClear();const e=ed;ed=null;if(!e)return showList();if(e.mode==='new'&&e.id==='preview'&&preview&&preview.fromImport)return showEditor();showSong(e.id);}
 function saveDragEdit(){
-  if(!ed)return;const s=getSong(ed.id);if(!s)return;
+  secClear();if(!ed)return;const s=getSong(ed.id);if(!s)return;
   const text=fromBlocks(ed.blocks);if(!text.trim()){toast(L('සින්දුව හිස්','The song is empty'));return;}
   s.text=text;const t=($('edTitle')&&$('edTitle').value.trim())||s.title||'Song';s.title=t.slice(0,80);
   const e=ed;ed=null;
