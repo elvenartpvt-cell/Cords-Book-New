@@ -3197,7 +3197,6 @@ ${own?revBlock:''}
     <p class="muted" style="font-size:13px;margin:0 0 4px">${L('සින්දු හොයන්නේ මේ websites වලින්. ඔයාට කැමති website එකක් එකතු කරන්න, අයින් කරන්න පුළුවන්.','Songs are searched on these websites. You can add or remove any website.')}</p>
     <ul class="list" style="margin-top:8px">${sites.map((x,i)=>`<li><span class="av">${ic('globe')}</span><div class="t">${esc(host(siteTemplate(x)))}</div><button class="rbtn rdel" onclick="delSite(${i})" aria-label="Remove">${ic('trash')}</button></li>`).join('')||`<li class="muted">${L('Websites නැහැ','No websites')}</li>`}</ul>
     <p style="font-size:14px;margin:12px 0 0"><b>${L('Website එකක් එකතු කරන හැටි','How to add a website')}</b></p>${siteSteps(true)}
-    <p class="muted" style="font-size:12px">${L('Websites වැඩි වෙන තරමට search results හොඳ වෙනවා.','More websites give better search results.')}</p>
     <div class="row"><input id="newSite" placeholder="${L('උදා: www.codebook.com','e.g. www.codebook.com')}" autocapitalize="off" autocorrect="off" inputmode="url" oninput="siteSuggest()" onfocus="siteSuggest()"><button class="btn sec" onclick="addSite()" aria-label="Add">${ic('plus')}</button></div>
     <div id="siteErr"></div><div class="sgsug" id="siteSug"></div>
     <p class="muted" style="font-size:12px;margin:8px 2px 0">${ic('check')} ${L('Website එකක් එකතු කරපු ගමන් ඉබේම save වෙනවා. වෙනම Save කරන්න ඕන නැහැ.','A website is saved as soon as you add it. There is no separate Save step.')}</p>
