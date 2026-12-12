@@ -4894,13 +4894,13 @@ function mp3ToolsHTML(s,isPrev,part){
   const has=!!s.mp3,playing=mp.key==='s_'+s.id&&mp.audio&&!mp.audio.paused,mOK=featOK('mp3');
   const add=mOK?`<label class="btn sec sm mp3add" onclick="if(!premOK('mp3')){event.preventDefault();mp3No();}">${ic('songs')}${has?L('MP3 මාරු කරන්න','Change MP3'):L('MP3 එකතු කරන්න','Add MP3')}<input type="file" accept="audio/*,.mp3,.m4a,.aac,.wav" style="display:none" onchange="mp3Pick('${s.id}',this)"></label>`:'';
   const play=mOK&&has?`<button class="mp3btn${playing?' on':''}" id="mp3Btn" onpointerdown="mp3Down(event,'${s.id}')" onpointerup="mp3Up('${s.id}')" onpointercancel="mp3HoldCancel()" onpointerleave="mp3HoldCancel()" oncontextmenu="return false" onclick="if(event.detail===0)mp3Quick('${s.id}')" aria-label="Play / stop MP3 (hold for the player)" title="${L('ඔබන්න = play / stop · ඔබාගෙන ඉන්න = player','Tap = play / stop · hold = player')}">${ic(playing?'pause':'play')}</button>`
-    :mOK&&part==='main'?`<button class="mp3btn empty" id="mp3Btn" onclick="mp3Empty(this)" aria-label="Add an MP3 to play" title="${L('MP3 එකක් එකතු කරන්න','Add an MP3')}">${ic('play')}<input type="file" accept="audio/*,.mp3,.m4a,.aac,.wav" style="display:none" onclick="event.stopPropagation()" onchange="mp3Pick('${s.id}',this)"></button>`:'';
+    :mOK&&part==='main'?`<button class="mp3btn empty" id="mp3Btn" onclick="mp3Empty()" aria-label="Add an MP3 to play" title="${L('MP3 එකක් එකතු කරන්න','Add an MP3')}">${ic('play')}</button><input type="file" id="mp3EmptyIn" hidden accept="audio/*,.mp3,.m4a,.aac,.wav" style="display:none" onchange="mp3Pick('${s.id}',this)">`:'';
   if(part==='main')return `${play}<span class="recwrap" id="recWrap">${recButtonsHTML(s,'main')}</span>`;
   if(part==='more')return `${add}<span class="recwrap" id="recListWrap">${recButtonsHTML(s,'more')}</span>`;
   return `${add}${play}<span class="recwrap" id="recWrap">${recButtonsHTML(s)}</span>`;
 }
 // round ▶ on a song that has no MP3 yet: Premium box on free phones, otherwise pick an MP3 to add
-function mp3Empty(b){if(!premOK('mp3'))return mp3No();toast(L('මේ සින්දුවට MP3 එකක් තෝරන්න','Pick an MP3 for this song'));const i=b.querySelector('input');if(i)i.click();}
+function mp3Empty(){if(!premOK('mp3'))return mp3No();toast(L('මේ සින්දුවට MP3 එකක් තෝරන්න','Pick an MP3 for this song'));const i=$('mp3EmptyIn');if(i)i.click();}
 async function mp3Pick(id,inp){
   const f=inp.files&&inp.files[0];if(!f)return;const s=getSong(id);if(!s)return;
   if(f.size>60e6)return toast(L('File එක ලොකු වැඩියි (60MB ට අඩු එකක් දාන්න)','File too big (use one under 60 MB)'));
