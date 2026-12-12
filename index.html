@@ -483,7 +483,10 @@ body.busy.immersive nav.tabs{transform:none}
 body.immersive nav.tabs{transform:translateY(110%)}
 body.immersive #songsBody .tools{transform:translateY(calc(-100% - env(safe-area-inset-top,0px) - 4px));opacity:0;pointer-events:none}
 body.immersive .hint{opacity:.0;transition:opacity .4s}
-.playb{gap:5px}.playb small{font-size:11px;font-weight:800;background:rgba(0,0,0,.18);border-radius:6px;padding:0 5px;margin-left:2px}
+.playb{gap:4px;padding-left:10px!important;padding-right:10px!important}
+.verln{user-select:none;-webkit-user-select:none;touch-action:manipulation;padding:4px 0;cursor:default}
+.urgrp{display:inline-flex;gap:4px;margin-left:auto;margin-right:2px}.urb{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;padding:0;cursor:pointer}.urb .ic{width:18px;height:18px}.urb:disabled{opacity:.3;cursor:default}.urb:not(:disabled):active{transform:scale(.94)}
+.playb.playb small{font-size:11px;font-weight:800;background:rgba(0,0,0,.18);border-radius:6px;padding:0 5px;margin-left:2px}
 .playb.on{background:linear-gradient(180deg,#2B3139,#1E2329);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(240,185,11,.6)}
 .autofab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:6;width:58px;height:58px;border-radius:50%;border:0;display:grid;place-items:center;
   background:linear-gradient(180deg,#FCD535,#F0B90B);color:#181A20;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 20px -4px var(--glow);opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .25s,transform .25s,bottom .35s}
@@ -546,7 +549,8 @@ pre.song.tabv{color:#e6e8eb;line-height:1.35;font-variant-ligatures:none;font-fe
 .padkeys{display:grid;grid-template-columns:repeat(3,78px);gap:16px 24px}
 .pk{width:78px;height:78px;border-radius:50%;font:inherit;font-size:34px;font-weight:300;color:#fff;cursor:pointer;
   background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.08) 55%,rgba(255,255,255,.14));border:1px solid rgba(255,255,255,.28);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -6px 14px rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);transition:background .1s,transform .1s}
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -6px 14px rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.25);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:background .1s,transform .1s}
+.pad.busy .pk,.pad.busy #padDel{opacity:.35;pointer-events:none}.pad.busy .padt{animation:padBlink 1s infinite}@keyframes padBlink{50%{opacity:.45}}.pad button{touch-action:manipulation}
 .pk:active{background:rgba(255,255,255,.55);transform:scale(.96)}
 .padbar{display:flex;justify-content:space-between;width:282px;margin-top:22px}.padbar button{background:none;border:0;color:#fff;font:inherit;font-size:16px;padding:8px 6px;cursor:pointer}
 .grant{font:inherit;font-size:12px;font-weight:700;border-radius:8px;padding:3px 9px;cursor:pointer;background:rgba(240,185,11,.12);border:1px solid rgba(240,185,11,.5);color:var(--gold)}.grant.paid{background:rgba(14,203,129,.14);border-color:rgba(14,203,129,.6);color:#0ECB81}
@@ -875,6 +879,40 @@ nav.tabs .ic{width:22px;height:22px}
 
 /* close (X) buttons on every pop-up: red and easy to see */
 button[aria-label="Close"]{background:linear-gradient(180deg,#ff5a52,#e53935)!important;color:#fff!important;border:0!important;opacity:1!important;box-shadow:0 0 0 3px rgba(229,57,53,.28),0 4px 12px rgba(229,57,53,.45)!important;min-width:34px;min-height:34px;border-radius:50%!important;display:grid;place-items:center;cursor:pointer}button[aria-label="Close"] .ic{width:17px!important;height:17px!important;stroke:#fff!important;stroke-width:2.6!important;color:#fff!important}button[aria-label="Close"]:active{transform:scale(.92)}
+
+/* v39: on phones the chord sheet box reaches almost to the screen edges */
+@media (max-width:700px){#songsBody pre.song{margin-left:-12px;margin-right:-12px;border-radius:12px;padding:14px 11px}}
+/* v39: guided tour over the real app */
+.tov{position:fixed;inset:0;z-index:80;display:none;touch-action:none}.tov.on{display:block}
+.thole{position:fixed;border-radius:14px;box-shadow:0 0 0 200vmax rgba(0,0,0,.66),0 0 0 2px var(--gold),0 0 22px rgba(240,185,11,.55);transition:all .45s cubic-bezier(.3,.8,.3,1);pointer-events:none}
+.thand{position:fixed;left:0;top:0;font-size:38px;line-height:1;opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.3,.8,.3,1),opacity .3s;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6));z-index:2}
+.thand.on{opacity:1}.thand.tap{animation:tHandTap 1.4s .1s infinite}
+@keyframes tHandTap{0%,60%,100%{margin-top:0}25%{margin-top:7px}}
+.tring{position:fixed;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid var(--gold);opacity:0;pointer-events:none}
+.tring.on{animation:tRing 1.4s .1s infinite}
+@keyframes tRing{0%{transform:scale(.4);opacity:.9}70%{transform:scale(3.4);opacity:0}100%{opacity:0}}
+.ttip{position:fixed;max-width:360px;background:var(--card,#1E2329);color:var(--text,#EAECEF);border:1px solid rgba(240,185,11,.45);border-radius:16px;padding:14px 14px 10px;box-shadow:0 12px 40px rgba(0,0,0,.55);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s,top .45s,left .45s;z-index:3}
+.ttip.in{opacity:1;transform:none}
+.ttip .ttop{display:flex;align-items:center;gap:8px;margin-bottom:6px}.ttip .ttop b{font-size:16px;color:var(--gold)}.ttip .tico .logo{width:28px;height:28px}
+.ttip p{margin:0 0 10px;font-size:14px;line-height:1.55}
+.ttip .tdots{font-size:12px;opacity:.6;margin-bottom:6px}
+.ttip .tbtns{display:flex;align-items:center;gap:8px}
+.ttip button{border:0;border-radius:10px;font:inherit;cursor:pointer;touch-action:manipulation}
+.ttip .tskip{background:none;color:var(--muted,#848E9C);padding:8px 4px;font-size:13px}
+.ttip .tback{background:rgba(255,255,255,.08);color:inherit;width:38px;height:36px;display:grid;place-items:center}.ttip .tback .ic{width:18px;height:18px}
+.ttip .tnext{background:linear-gradient(180deg,#FCD535,#F0B90B);color:#111;font-weight:700;padding:9px 18px}
+/* v39: Metronome on the chord sheet */
+.mtbtn.on{color:#111;background:linear-gradient(180deg,#FCD535,#F0B90B);border-color:transparent}.mtbtn.on .ic{color:#111}.mtbtn.beat{animation:mtBeat .18s ease}@keyframes mtBeat{50%{transform:scale(1.07);box-shadow:0 0 14px rgba(240,185,11,.7)}}
+.mtbtn{touch-action:manipulation;user-select:none;-webkit-user-select:none;font-variant-numeric:tabular-nums}
+.mtadj{display:none;gap:4px;align-items:center}.mtadj.on{display:inline-flex;animation:tmoreIn .2s ease}.mtadj button{width:31px;height:31px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--gold);display:grid;place-items:center;padding:0;touch-action:manipulation}.mtadj .ic{width:16px;height:16px}
+.mtpop .mbpm b{font-size:50px}.mtpop .mbpm{gap:20px;margin-top:0}.mtpop .mdial{max-width:240px;margin-top:8px}.mtpop .mt{padding:0 0 4px}
+.seccorner .scedit{background:#1E2329;color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold),0 3px 10px rgba(0,0,0,.35)}
+nav.tabs button[hidden]{display:none!important}
+/* v39: one close button everywhere: a red ✕ inside a soft glowing ring */
+.x,.pclose{background:radial-gradient(circle at 50% 50%,rgba(246,70,93,.10),rgba(246,70,93,0) 70%)!important;border:1px solid rgba(246,70,93,.45)!important;box-shadow:0 0 10px -2px rgba(246,70,93,.55),inset 0 0 6px rgba(246,70,93,.18)!important;color:#F6465D!important;transition:box-shadow .2s,transform .1s}
+.x .ic,.pclose .ic{stroke-width:2.6;width:15px;height:15px;filter:drop-shadow(0 0 3px rgba(246,70,93,.55))}
+.x:active,.pclose:active{transform:scale(.92);box-shadow:0 0 16px 0 rgba(246,70,93,.75),inset 0 0 8px rgba(246,70,93,.3)!important}
+@media (hover:hover){.x:hover,.pclose:hover{box-shadow:0 0 14px 0 rgba(246,70,93,.7),inset 0 0 8px rgba(246,70,93,.25)!important}}
 </style>
 <style id="apx">
 /* v34: owner message box types like a normal message (wraps, starts at the left with room, no sideways scrolling) */
@@ -918,7 +956,7 @@ button[aria-label="Close"]{background:linear-gradient(180deg,#ff5a52,#e53935)!im
 
 /* v34: Save to phone and Delete buttons in the recording player */
 .aprow2{display:flex;gap:10px;margin:14px 0 2px}
-.aprow2 button{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:14px;padding:11px 12px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;min-width:0;line-height:1.2}
+.aprow2 button,.aprow2 label{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:14px;padding:11px 12px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;min-width:0;line-height:1.2}
 .aprow2 .ic{width:17px;height:17px;flex:none}
 .aprow2 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .apsave{flex:1.6;position:relative;overflow:hidden;border:1px solid #F0B90B;color:#111;background:linear-gradient(135deg,#FFD54A,#F0B90B 55%,#D99A00);box-shadow:0 0 0 0 rgba(240,185,11,.55),0 6px 18px rgba(240,185,11,.25);animation:apSaveGlow 2.2s ease-in-out infinite}
@@ -1002,6 +1040,8 @@ button[aria-label="Close"]{background:linear-gradient(180deg,#ff5a52,#e53935)!im
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
   <symbol id="i-paste" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="4" rx="1"/><path d="M16 4.5h2a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor" stroke="none"/></symbol>
@@ -1216,7 +1256,7 @@ button[aria-label="Close"]{background:linear-gradient(180deg,#ff5a52,#e53935)!im
 <div class="toast" id="toast" onclick="this.classList.remove('on')"></div>
 <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importBackup(this)">
 
-<script type="application/json" id="changelog">{"v38": {"si": ["Premium box එකේ ලැයිස්තුව දැන් Features switches වලින්ම හැදෙනවා. Features එකේ ON / OFF කරාම ඒකත් ඉබේම වෙනස් වෙනවා", "Free අයට ගිටාර් recording 1ක්. දෙවෙනි එකට Premium box එක එනවා", "Free අයට MP3 එකක් දාන්න පුළුවන්, ඒත් විනාඩි 2න් නවතිනවා (Premium = මුළු සින්දුවම)", "Recording එකක් මකද්දී ලස්සන ඔව් / එපා popup එකක්", "Bell එක ළඟ Ads බොත්තම. Premium අයට ads off කරන්න පුළුවන්. අලුතින් එන අයට මුල් විනාඩි 10 ads නැහැ", "භාෂාව මාරු කරන්න එක පොඩි බොත්තමක් (EN / සිං). මුලින්ම සිංහලෙන්", "Learn: Chords, Family Chords (වෙනම), Scales සහ Keys, පුහුණුව, ඊළඟට තව එනවා", "දිග උදව් වචන මුල් වචන කීපයයි, '... MORE' ඔබුවාම ඉතුරු ටික", "Save කරපු සින්දු ගාණ (Saved / No saved) ලැයිස්තුවේ උඩ", "අලුතින් එන අයට app එක පෙන්නන පොඩි tour එකක් (About එකෙනුත් ආයේ බලන්න පුළුවන්)", "Review එකක් දාපු අයගෙන් ආයේ review අහන්නේ නැහැ", "හදිසි පණිවිඩය පේන්නේ දවසයි", "Signal අඩු වෙලාවට app එක ඉක්මනට open වෙනවා, server එකට ආයේ try කරනවා", "Owner: Features එකෙන් Free / Premium / සීමා හැමදේම, කොටස් හංගන වෙනම switch, referral බොත්තම රතු පාටින්, referral ලැයිස්තුව fold, අලුත් registration notification, Premium box preview", "පහළ එක පේළියයි: Version © 2026 Umesh Samaraweera"], "en": ["The Premium box list is now made from the Features switches, so it changes by itself when you switch things on or off", "Free phones get 1 guitar recording; the second one opens the Premium box", "Free phones can add an MP3, but it stops at 2 minutes (Premium = the whole song)", "A clear Yes / No pop-up before deleting a recording", "An Ads button beside the bell. Premium can switch ads off. New phones see no ads for their first 10 minutes", "One small language button (EN / සිං). Sinhala first", "Learn: Chords, Family Chords (on its own), Scales & Keys, Practice, and more coming soon", "Long help text shows the first few words, then '... MORE'", "How many songs are saved (Saved / No saved) at the top of the list", "A short tour for new phones (also in About)", "People who wrote a review are not asked again", "The urgent message shows for one day", "On a weak signal the app opens faster and tries the server again", "Owner: Free / Premium / limits all in Features, a separate switch to hide parts, red referral button, folding referral list, new registration notification, Premium box preview", "One footer line: Version © 2026 Umesh Samaraweera"]}, "v37": {"si": ["Features එකේ switches ON / OFF කරලා Save කරාම, 'Server එක මේ වෙනස තියාගත්තේ නැහැ' කියලා වැරදියට ආපු message එක හැදුවා. Server එක switches හරියට තියාගන්නවා, app එක ඒක බලපු විදිය තමයි වැරදි වුණේ"], "en": ["Fixed the wrong 'The server did not keep this change' message after saving the Features switches. The server was keeping them; the app was checking them the wrong way"]}, "v36": {"si": ["සින්දුවේ කොටසක් (Chorus, Verse …) උඩ ඇඟිල්ල තියාගෙන හිටියොත් ඒ කොටස විතරක් රන් පාට රාමුවකින් select වෙනවා", "ඔබාගෙනම ඉඳලා ඇදලා ගිහින් ඕන තැනක අතෑරියොත් ඒ කොටසේ copy එකක් එතනට වැටෙනවා (Undo එකත් තියෙනවා)", "Select වුණු කොටුවේ දකුණු උඩ කෙළවරේ Copy සහ රතු ✕. ✕ ඔබුවාම ඒ කොටස delete වෙනවා (Undo තියෙනවා). Copy ඔබුවාම \"මෙතනට paste කරන්න\" තැන් එනවා", "Select වුණු කොටසේ \"මෙතනම Edit\" ඔබුවාම ඒ කොටස විතරක් එතනම edit වෙනවා: chord ඇදලා තැන මාරු කරන්න, Save. මුළු සින්දුවම edit කරන්න MORE එකේ Edit සහ උඩ Text තියෙනවා", "Intro එකත් (\"Intro (x2)\", \"Intro - Am | G\" වගේ ලිව්වත්) තමන්ගේම කොටසක් විදියට select වෙනවා", "සින්දුවේ උඩ: පළමු පේළියේ Key (− / +), Original, අකුරු ප්‍රමාණය. ඊට යටින් ▶ Play, ● Record, MORE"], "en": ["Hold a finger on a part of the song (Chorus, Verse …) and only that part is selected, with a gold frame", "Keep holding, drag it and let go where it should go: a copy of the part drops there (with Undo)", "The selected box has Copy and a red ✕ in its top-right corner. ✕ deletes that part (with Undo). Copy shows the \"Paste here\" spots", "On a selected part, \"Edit here\" edits just that part where it is: drag the chords, then Save. To edit the whole song, Edit in MORE and Text at the top are still there", "The Intro is its own part too (also when written like \"Intro (x2)\" or \"Intro - Am | G\")", "Song buttons: Key (− / +), Original and text size on the first row; ▶ Play, ● Record and MORE on the row below"]}, "v35": {"si": ["සින්දුවේ උඩ තියෙන \"Optional\" බොත්තමේ නම දැන් \"MORE\" (පහළට පෙන්නන ඊතලයක් එක්ක). ▶ Play (MP3) සහ රතු ● Record බොත්තම් උඩින්ම, Key, Original සහ අකුරු ප්‍රමාණය (A A) ළඟ", "සින්දුවට MP3 play කරන එකයි record කරන එකයි Features switches අනුව: Free ON නම් හැමෝටම, Free OFF සහ Premium ON නම් Free phone එකකින් ඔබුවාම Premium ගන්න box එක එනවා", "සින්දුව උඩ ඇඟිල්ල තියලා අතෑරියොත් Edit. තත්පර 2ක් තියාගෙන හිටියොත් ඒ කොටස (Chorus, Verse …) copy වෙනවා: \"මෙතනට paste කරන්න\" ඔබලා ඕන තැනට දාන්න, නැත්නම් කොටස මුළුමනින්ම delete කරන්න (Undo එකත් තියෙනවා)", "Edit එකේදී chord එකක් උඩට පහළට ඇදලා වෙන පේළියකටත් දාන්න පුළුවන්", "අලුත් phones websites නැතුව පටන් ගන්නවා. Songs එකේම website එකතු කරන කොටුව, එකක් එකතු කරාම ඒ කොටස අයින් වෙනවා. ගැලපෙන නමක් type කරොත් විතරයි suggestion එක පේන්නේ", "Record නැවැත්තුවම උඩ තියෙන record bar එක සම්පූර්ණයෙන්ම අයින් වෙනවා", "Owner ට: Features එකේ Free OFF, Premium ON කරාම Free අයට බොත්තම පේනවා (⭐), ඔබුවාම Get Premium. Free හෝ Premium phone එකකට පේන විදිය ඔයාගේ phone එකේම බලන්න පුළුවන්", "Owner ට: Analytics එකේ register වුණු අය (අද, ඊයේ, මුළු ගණන, දවසින් දවස), දැන් online ගණන. Referral ගණන් කිරීම හරිගැස්සුවා", "Owner ට: Ads පෙන්නන විදි 3ක් (මැදින් box එකක්, පහළින් පටියක්, දකුණු පැත්තෙන් එන පටියක්) සහ \"Order now\" බොත්තම"], "en": ["The \"Optional\" button on a song is now \"MORE\" (with an arrow that points down). The ▶ Play (MP3) and red ● Record buttons are on top, next to Key, Original and the text size (A A)", "MP3 play and Record follow the Features switches: Free ON means everyone can use them; Free OFF with Premium ON shows the Get Premium box on a free phone", "Hold a finger on the song and let go to edit it. Keep holding 2 seconds to copy that part (Chorus, Verse …): tap \"Paste here\" where it should go, or delete the whole part (with Undo)", "In Edit, drag a chord up or down to put it on another line", "New phones start with no websites. The box to add one is right on Songs and goes away once a website is added. A suggestion shows only when you type a similar name", "After you stop recording, the record bar at the top goes away completely", "For the owner: in Features, Free OFF with Premium ON keeps the button for free phones (⭐) and a tap opens Get Premium. You can see the app as a Free or Premium phone on your own phone", "For the owner: Analytics shows registrations (today, yesterday, total, day by day) and how many are online now. Referral counting is fixed", "For the owner: 3 ways to show ads (box in the middle, bar at the bottom, strip from the right) with an \"Order now\" button"]}, "v34": {"si": ["Record ඔබුවාම play වෙන සින්දුව (MP3, recording, metronome) ඉබේම නවතිනවා — record වෙන්නේ ඔයාගේ ගිටාරය විතරයි", "Recordings දැන් වැඩි සද්දෙන් (Mic 1× – 4×, record වෙද්දී උඩ තියෙන bar එකෙන් මාරු කරන්න පුළුවන්), සද්දේ මනින පොඩි meter එකක් එක්ක", "Recordings list එකේ recording එකක් ඔබුවාම player එක list එකට උඩින්ම open වෙනවා, list එක එහෙමම තියෙනවා — ඊළඟ එක එකපාරම play කරන්න පුළුවන්", "\"අකුරු ප්‍රමාණය\" බොත්තම ඔබලා bar එක වමට දකුණට අදිනකොට සින්දුවේ අකුරු ලොකු පුංචි වෙනවා (save වෙනවා)", "සින්දුවේ උඩ බොත්තම් අඩු කළා: උඩින් තියෙන්නේ Key පාට (− / +), Original, අකුරු ප්‍රමාණය සහ \"Optional\" විතරයි. \"Optional\" ඔබුවාම පහළට ඇරෙනවා: ▶ MP3, රතු ● Record, සිංහල අකුරු, Edit, Key, PDF, Page, Update, MP3 එකතු කරන්න, Recordings. අලුතින් record කරලා නැවැත්තුවම Record එක ළඟ List බොත්තමක් එනවා. MP3 ▶ බොත්තම ඔබුවම සින්දුව play වෙනවා, ආයේ ඔබුවම නවතිනවා. ඔබාගෙන හිටියොත් player එක open වෙනවා.", "Player එකට අලුත් premium පෙනුමක්: කැරකෙන disc එක, රන් පාට bar එක, සද්දෙට නටන ඉරි. Record වෙද්දී උඩ bar එක හැම phone එකකම එක පේළියට", "Player එකේ කොටසක් loop කරන්න පුළුවන්: කොටස පටන් ගන්න තැනදී A, ඉවර වෙන තැනදී B ඔබන්න. ✕ ඔබලා නවත්තන්න", "Recording player එකේ \"සින්දුවත් එක්කම play කරන්න\" බොත්තම අයින් කළා — recording එක තනියම play වෙනවා \"Phone එකට save කරන්න\" ලස්සන දිලිසෙන බොත්තමක්, \"මකන්න\" රතු බොත්තමක් Owner ට: පණිවිඩයක් යැව්වම \"පණිවිඩය යැව්වා ✓\" කියලා පැහැදිලිව පේනවා, phone notification phones කීයකට ගියාද කියලත් පේනවා (නැත්නම් ඇයි කියලා) Owner ට: පණිවිඩය type කරන කොටුව දැන් සාමාන්‍ය විදියට වමේ ඉඳන් පේළි වලට කැඩිලා type වෙනවා", "Theme බොත්තම ළඟ අලුත් 🔔 බොත්තමක්: අලුත් පණිවිඩ කීයක් ආවද කියලා රතු අංකයකින් පේනවා, වරින් වර සීනුව හෙලවෙනවා. ඔබුවාම කලින් ආපු පණිවිඩ ඔක්කොම බලන්නත්, phone notifications ON / OFF කරන්නත් පුළුවන්"], "en": ["Pressing Record stops any song playing (MP3, recording, metronome) by itself — only your guitar is recorded", "Louder recordings (Mic 1× to 4×, change it on the bar at the top while recording), with a small sound level meter", "Tap a recording and the player opens at the top of the list while the list stays, so the next one plays with one tap", "Tap \"Font size\" and drag the bar left or right to make the song text smaller or bigger (it is saved)", "Fewer buttons on a song: only the key (− / +), Original, Font size and \"Optional\" stay on top. Tap \"Optional\" to open the rest below: ▶ MP3, red ● Record, Sinhala letters, Edit, Key, PDF, Page, Update, Add MP3 and Recordings. After you record and stop, a List button shows next to Record. Tap the MP3 ▶ button to play the song and tap again to stop; hold it to open the player.", "A new premium look for the player: a spinning disc, a gold bar and moving sound bars. The recording bar stays on one line on every phone", "Loop a part in the player: tap A where the part starts and B where it ends. Tap ✕ to stop", "Took out \"Play with the song\" from the recording player — a recording plays on its own \"Save to phone\" is now a bright, glowing button and \"Delete\" a red button For the owner: after sending a message you clearly see \"Message sent ✓\" and how many phones got the phone notification (or why none did) For the owner: the message box now types normally from the left and wraps onto new lines", "A new 🔔 button next to the theme button: a red number shows how many new messages came, and the bell swings now and then. Tap it to see all earlier messages and to turn phone notifications on or off"]}, "v33": {"si": ["Register box එක app එක open කරලා විනාඩියකට පස්සේ. ඊට පස්සේ විනාඩි 5ට review එක, ඊට පස්සේ register වෙනකම් විනාඩියකට සැරයක් මතක් කරනවා", "Owner ට: Features switches save කරපු විදියටම ආයේ open කරද්දී පේනවා", "Owner ට: Photo එක දාද්දී රවුමේ වැටෙන විදිය බලලා, අදිලා, ලොකු කරලා crop කරන්න පුළුවන්", "Website එකක් එකතු කරන හැටි Songs එකේ සහ About එකේ පියවරෙන් පියවර. නම type කරද්දී (වැරදුනත්) ගැලපෙන websites පේනවා, ඔබලා එකතු කරන්න. Websites 3ක් හෝ 4ක් තියාගන්න එක හොඳම. අලුත් phones websites නැතුව පටන් ගන්නවා. List එකේ නැති website එකක් ලිපිනය හරියටම type කරලා එකතු කරන්න පුළුවන්, එකතු කරපු ගමන් save වෙනවා", "Owner ට: තෝරපු premium අයට පණිවිඩයක් සහ හැමෝටම හදිසි පණිවිඩයක් යවන්න පුළුවන්. App එක open කරද්දී popup එකක් විදියට එක පාරක් පේනවා", "Intro එකේ Made by එකට උඩින් owner ගේ photo එක රවුමේ (Features එකෙන් ON / OFF). Premium අයට intro එකේ නමට උඩින් ⭐ PREMIUM ලකුණ", "Phone notifications: About එකේ ON කරන්න පුළුවන් (server එක සූදානම් වුණාම පේනවා)", "උඩ තියෙන ChordBook නමට පොඩි animation එකක් සහ විනාඩියකට සැරයක් shine එකක්"], "en": ["The register box shows 1 minute after opening, the review box at 5 minutes, then a register reminder once a minute until registered", "For the owner: Features switches show what was saved when opened again", "For the owner: crop your photo in a round frame (drag and zoom) before it is saved", "Step-by-step help to add a website, in Songs and in About. Typing a name (even misspelled) suggests matching websites to add with one tap. 3 or 4 websites work best. New phones start with no websites. A website not in the list can be added by typing its exact address; it saves as soon as it is added", "For the owner: send a message to picked premium users, or an urgent message to everyone. It shows once as a popup when the app opens", "The owner photo in a round frame above Made by on the intro screen (ON / OFF in Features). Premium phones see a ⭐ PREMIUM sign above the name on the intro screen", "Phone notifications: turn them on in About (shows once the server is ready)", "A small animation on the ChordBook name at the top, with a shine once a minute"]}, "v32": {"si": ["සින්දුවක් open කරලා \"Record කරන්න\" ඔබලා ඔයා ගිටාරය වාදනය කරන එක record කරගන්න පුළුවන් — අන්තිම recordings තියාගන්නවා (Premium = 10)", "Recording එකක් phone එකට save කරගන්න පුළුවන් (⬇)", "Recording එක තනියම, නැත්නම් සින්දුවේ MP3 එකත් එක්කම play කරන්න පුළුවන්", "Recordings සහ MP3 දෙකටම එකම player එක — Play/Pause, 10s පස්සට / ඉස්සරහට, 0:00 ඉඳන් පටන් ගන්න, ඇඟිල්ලෙන් අදින්න පුළුවන් bar එක", "හැම pop-up එකකම close (X) බොත්තම රතු පාටින්, හොඳට පේන විදියට", "About එකේ Chord websites list එක ආයෙත් පේනවා — ඕනම කෙනෙක්ට website එකතු කරන්න, අයින් කරන්න පුළුවන්", "Premium box එකේ කෙටි list එකක්, \"හැමදේම බලන්න\" ඔබුවම සම්පූර්ණ list එක ලොකු pop-up එකක", "අලුත් \"Learn\" tab එක — Chords, Scales, පුහුණුව එක තැනක. Metronome එකට වෙනම tab එකක්", "Set list එකේ දැන් open කරලා තියෙන සින්දුවේ අංකය රතු පාටින් පේනවා. අනිත් අංක කළු පාටින් පැහැදිලිව පේනවා", "Owner ට: About එකේ \"Referral Access\" button එක — ඉල්ලපු අය උඩින්, access තියෙන අය යටින්, එතනින්ම accept කරන්න", "Owner ට: \"Features\" button එක — app එකේ කොටස් Free අයට සහ Premium අයට වෙන වෙනම ON / OFF කරන්න", "\"Made by\" කොටස අලුතින් — Umesh ගේ photo එක දිලිසෙන රන් පාට රවුමක"], "en": ["Open a song and tap \"Record\" to record yourself playing along — your newest recordings are kept (Premium = 10)", "Save a recording to your phone (⬇)", "Play a recording on its own or together with the song's MP3", "One player for recordings and MP3s: play/pause, 10 s back / forward, a bar that starts at 0:00 and drags with your finger", "The close (X) button on every pop-up is now red and easy to see", "The chord websites list is back in About — anyone can add or remove websites", "The Premium box shows a short list; tap \"See everything\" for the full list in a bigger pop-up", "New \"Learn\" tab with Chords, Scales and Practice in one place, and its own tab for the Metronome", "In the set list, the song you have open now shows in red, and the other numbers are black and easy to read", "For the owner: a \"Referral Access\" button in About lists requests first, then people with access, and you can accept right there", "For the owner: a \"Features\" button to switch parts of the app ON or OFF for free and Premium phones separately", "New \"Made by\" box with Umesh's photo in a shining gold circle"]}, "v31": {"si": ["Search එක ඉක්මන් — මුලින්ම උත්තර දුන්න website එකේ සින්දු වහාම පේනවා, අනිත් ඒවා පස්සේ එකතු වෙනවා", "හැම සින්දුවකටම \"Intro සමඟ\" බලනවා (පහළට යනකොට 10 බැගින්)", "ලැයිස්තුව පහළට යනකොට 10 බැගින් 100 වෙනකම්, ඊට පස්සේ 50 බැගින් බොත්තමෙන්", "සින්දුවේ උඩ තියෙන website menu, artist වගේ දේවල් අයින් කරලා සින්දුව විතරක් පෙන්නනවා", "\"Intro first\" ON නම් intro තියෙන සින්දු හම්බවෙන ගමන්ම ලැයිස්තුවේ උඩට එනවා"], "en": ["Faster search: songs appear as soon as the first website answers", "\"With intro\" is checked for every song (10 at a time as you scroll)", "Lists load 10 at a time as you scroll (up to 100), then 50 more with a button", "Website menus and other text above the song are left out", "With \"Intro first\" ON, songs with an intro move to the top as soon as they are found"]}, "v30": {"si": ["සින්දුවේ නම සිංහලෙන් type කළත් හොයනවා (\"කන්දේ\" / \"කන්දෙ\" දෙකම)", "අනිත් websites වල සින්දුවලටත් \"Intro සමඟ\" ලකුණ (මුලින්ම chords විතරක් තියෙනවා නම්)", "INTRO/INTER, ADLIB වගේ නම් තිබුණත් intro එක හරියට අඳුරගන්නවා"], "en": ["Search works with Sinhala letters too", "\"With intro\" mark for songs from the other websites (chords on their own at the start)", "Intros are found even under names like INTRO/INTER or ADLIB"]}, "v29": {"si": ["මුල් පිටුවේ reviews දැන් ඇඟිල්ලෙන් scroll කරන්න පුළුවන්", "About එකේ \"Register වෙන්න\" බොත්තම (register වෙලා නැති අයට)", "Referral code එකෙන් access ඉල්ලුවම සහ ලැබුණම අලුත් gift box එකක්"], "en": ["Reviews on the welcome screen now scroll", "\"Register now\" button in About (until you register)", "A new gift box when you ask for and receive referral access"]}, "v28": {"si": ["Internet හෙමින් තිබුණත් (Android / iPhone) අලුත් version එක හරියටම ලැබෙනවා", "පරණ Android phones වලත් වැඩ කරනවා"], "en": ["Updates now arrive reliably even on slow mobile data (Android / iPhone)", "Works on older Android phones too"]}, "v27": {"si": ["Save කරපු සින්දු ඇදලා ඕන පිළිවෙළකට තියන්න (⤒ = උඩටම)", "Tuner: A4 = 439 Hz, D සහ G strings වල කටුව දැන් ස්ථාවරයි", "Guitar tabs site එකේ තියෙන විදියටම (ඉඩ, අංක වෙනස් නොවී) open වෙනවා", "Set list එකේ folders අදිනකොට panel එක වැහෙන්නේ නැහැ"], "en": ["Drag saved songs into your own order (⤒ = to the top)", "Tuner: A4 = 439 Hz, steadier needle on the D and G strings", "Guitar tabs open exactly as on the site (every space and number kept)", "Scrolling the set list folders no longer closes the panel"]}, "v26": {"si": ["අලුත් Practice tab එක: chord මාරු කරන game එක — strum patterns (Sri Lankan 6/8, Baila…), කාලය තෝරන්න, ඔයාගේ වාදනය අහලා level එක කියනවා", "Guitar සහ Bass සද්ද 4 බැගින් තෝරන්න (Acoustic, Classical, Electric, Distortion…)", "Bass එක වාදනය වෙනකොට neck එකේ ගහන තැන පත්තු වෙනවා", "Scales: positions එකින් එක, tempo එක්ක වාදනය", "අලුත් update screen එක", "Auto search: වැඩියෙන්ම play කරපු සින්දු / සියලුම tabs එක පාරට · Intro තියෙන ඒවා මුලට", "සින්දුවකට MP3 එකක් එකතු කරලා එතනම වාදනය කරන්න"], "en": ["New Practice tab: a chord-change game — strum patterns (Sri Lankan 6/8, Baila…), choose the time, it listens and tells your level", "4 guitar and 4 bass sounds to choose (Acoustic, Classical, Electric, Distortion…)", "While the bass plays, the note lights up on the neck", "Scales: positions one by one, played with a tempo", "New update screen", "Auto search: most played songs / all tabs at once · songs with an intro first", "Add an MP3 to a song and play it right there"]}, "v25": {"si": ["Family Chords: chord formula එක සහ diminished chords (dim / m7♭5 / dim7) fretboard එකේ", "About එකෙන් යාළුවන්ට පහසුවෙන් share කරන්න"], "en": ["Family Chords: chord formulas and diminished chords (dim / m7♭5 / dim7) on the fretboard", "Easy “Share with friends” in About"]}, "v22": {"si": ["Guitar Tabs වෙනම — search කරලා බලන්න, වෙනම save කරන්න", "සිංහලෙන් search කරන්න පුළුවන්, අකුරු වැරදුණත් ගැලපෙන සින්දු පේනවා", "Search එකේ \"Intro සමඟ\" සහ key එක පේනවා", "Save කරපු සින්දු ළඟ key එක", "Screenshot / PDF එකෙන් සින්දු කියවන එක වඩා නිවැරදියි", "Bass tab එකේ Major / Minor සහ ලංකාවේ 6/8", "Tuner එක කෙටි කළා — Start උඩින්ම", "අලුත් app icon පාට"], "en": ["Guitar Tabs on their own — search, view and save them separately", "Search in Sinhala too; spelling mistakes still find the song", "Search shows \"With intro\" and the key", "Saved songs show their key", "Reading songs from a screenshot / PDF is more accurate", "Bass tab: Major / Minor and the Sri Lankan 6/8", "Shorter tuner — Start is near the top", "Brighter app icon"]}, "v21": {"si": ["▶ Play බොත්තමෙන් සින්දුව හිමීට scroll වෙනවා (ඔබාගෙන හිටියොත් වේගය)", "Tuner එකට Metronome එකක්", "අලුත් Bass tab එක — bass ගහන හැටි සහ ලංකාවේ patterns", "Chords සහ Family Chords එක tab එකක", "පාට තේමා 6ක්", "Register වෙන්න පුළුවන්"], "en": ["▶ Play scrolls the song slowly (hold it for speed)", "A metronome in the Tuner tab", "New Bass tab — how to play bass, with Sri Lankan patterns", "Chords and Family Chords in one tab", "6 colour themes", "You can register"]}, "v20": {"si": ["Tuner එක අලුතින්: ලස්සන dial එකක්, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, peg එක ඔබුවාම හරි සද්දේ, A4 වෙනස් කරන්න පුළුවන්, වඩා නිවැරදියි", "Load / save / update වෙද්දී tab bar එකට උඩින් රන් පාට ඉරක් දුවනවා", "Update වෙද්දී loading screen එක", "“සින්දුවක් / PDF” බොත්තම — link, PDF / screenshot, අතින් කියලා තෝරන්න", "No connection ඔබුවොත් විතරක් offline විස්තරය", "සින්දුවේ නම ළඟම site එක, පොඩි බොත්තම්, Scroll ON/OFF උඩට", "Message වලට app එක ගැන ඉක්මන් උත්තර + ඒ තැනට යන බොත්තම"], "en": ["New tuner: nicer dial, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, tap a peg to hear the note, adjustable A4, more accurate", "A gold line runs above the tab bar while loading / saving / updating", "Loading screen while updating", "“Song / PDF” button — choose link, PDF / screenshot, or type", "Offline details only when you tap No connection", "Site name next to the song title, smaller buttons, Scroll ON/OFF at the top", "Quick answers about the app in messages, with a button to go there"]}, "v19": {"si": ["අලුත් version එකක් ආවම අලුත් දේවල් පෙන්නලා “Update now” බොත්තම එනවා — Home Screen app එකත් update වෙනවා", "iPhone එකේ Home Screen icon එක අලුත් කරගන්න හැටි About එකේ", "ඕනම chords website link එකකින් සින්දුවක් ගන්න පුළුවන් — නම, Intro, chords, වචන විතරක් ගන්නවා", "PDF / screenshot එකකින් ගද්දී අනවශ්‍ය දේවල් (website නම, link, page අංක) අයින් කරනවා", "අලුත් Edit එක: chords අදින්න, එකතු කරන්න, නම වෙනස් කරන්න, මකන්න, වචන හදන්න, පේළි එකතු කරන්න / මකන්න, Undo"], "en": ["When a new version arrives, a box lists what is new with an “Update now” button — Home Screen apps update too", "How to get the new Home Screen icon on iPhone, in About", "Get a song from any chords website link — only the name, intro, chords and words", "PDF / screenshot import drops extra things (site name, links, page numbers)", "New Edit: drag, add, rename and delete chords, fix words, add / delete lines, Undo"]}, "v18": {"si": ["අලුත් app icon එක (කළු pick + රන් note)", "Powered by JS Sound & Lighting, Angunakolapelessa — logo එකත් එක්ක", "Loading screen එකේ JS Sound & Lighting logo එක"], "en": ["New app icon (black pick + gold note)", "Powered by JS Sound & Lighting, Angunakolapelessa — with the logo", "JS Sound & Lighting logo on the loading screen"]}, "v17": {"si": ["පරණ Android phones වලත් app එක open වෙනවා", "සින්දුවක් බලද්දී වම් කෙළවරෙන් ඇද්දාම set list අංක පටියක් එනවා", "Screenshot / PDF එකකින් සින්දුවක් හදන්න පුළුවන්", "Set list එකේ සින්දු තියෙන අංක රන්වන් පාටින්", "Scroll ON / OFF lock බොත්තම", "Umesh ට message කරන්න පුළුවන්", "Internet නැත්නම් “No connection” කියලා පේනවා", "අලුත් loading screen එක සහ icon එක"], "en": ["Opens on older Android phones too", "While viewing a song, swipe from the left edge for a strip of set-list numbers", "Make a song from a screenshot / PDF", "Set-list numbers with a song are gold", "Scroll ON / OFF lock button", "Message Umesh from the app", "Shows “No connection” when offline", "New loading screen and icon"]}}</script>
+<script type="application/json" id="changelog">{"v39": {"si": ["Play බොත්තම පටු කළා. Songs ළඟ ↶ Undo / ↷ Redo බොත්තම්: වැරදීමකින් වෙනස් කළොත් ආපහු ගන්න", "About එකේ උඩ නම යටින් ආයෙත් Version එක", "Tour එක අලුතින්: ඇත්ත app එක උඩම අතක් බොත්තමෙන් බොත්තමට ගිහින් පෙන්නනවා (Edit, MP3, Record, MORE, සිංහල අකුරු, Recordings, PDF, Metronome)", "Owner password එක ගහද්දී සමහර වෙලාවට හිරවෙච්ච එක හැදුවා. Check කරද්දී පේනවා", "හැම popup එකකම ✕ බොත්තම අලුත් ලස්සන විදියට (රතු ✕, මෘදු දිලිසීමක්)", "MP3 player එකේ \"සින්දුව මාරු කරන්න\" බොත්තම", "MORE එකේ Metronome: ඔබුවාම on / off, play වෙද්දී tempo එක පේනවා, ඔබාගෙන හිටියොත් − / +", "Owner off කරපු tab එකක් සම්පූර්ණයෙන්ම අයින් වෙනවා, අනිත් tabs ඉඩ ගන්නවා", "කොටසක් ඔබාගෙන හිටියාම උඩ කෙළවරේම Edit, Copy, ✕. ✕ ඔබුවාම \"delete කරන්නද?\" කියලා අහනවා", "Get Premium එකේ referral code එක ගැහුවම register වෙලා නැති අයට popup එක වැහෙන්නේ නැහැ. \"Register now\" ඔබලා register වුණාම ඉල්ලීම ඉබේම එනවා", "Chord sheet එක phone එකේ දෙපැත්තටම ළඟට පළල් කළා", "Owner: Analytics එකේ හැම user කෙනෙක්ම ලැයිස්තුවක් (ඔබුවාම ඇරෙනවා). Register අය උඩින්, වැඩිපුරම පාවිච්චි කළ අය මුලින්"], "en": ["A narrower Play button. ↶ Undo / ↷ Redo next to Songs to take back a change made by mistake", "The version is back under the name at the top of About", "A new tour: a hand moves from button to button over the real app (Edit, MP3, Record, MORE, Sinhala letters, Recordings, PDF, Metronome)", "Fixed the owner password pad that sometimes got stuck. It shows when it is checking", "A new, nicer ✕ on every pop-up (red ✕ with a soft glow)", "A \"Replace song\" button in the MP3 player", "Metronome in MORE: tap for on / off, it shows the tempo while it plays, hold for − / +", "A tab the owner switches off is removed completely and the other tabs spread out", "Hold a part to get Edit, Copy and ✕ in its top corner. ✕ asks \"Delete this part?\" first", "In Get Premium, a referral code from someone not registered keeps the box open with \"Register now\". After registering, the request opens by itself", "The chord sheet is wider, close to both edges of the phone", "Owner: a list of every user in Analytics (tap to open). Registered first, most used first"]}, "v38": {"si": ["Premium box එකේ ලැයිස්තුව දැන් Features switches වලින්ම හැදෙනවා. Features එකේ ON / OFF කරාම ඒකත් ඉබේම වෙනස් වෙනවා", "Free අයට ගිටාර් recording 1ක්. දෙවෙනි එකට Premium box එක එනවා", "Free අයට MP3 එකක් දාන්න පුළුවන්, ඒත් විනාඩි 2න් නවතිනවා (Premium = මුළු සින්දුවම)", "Recording එකක් මකද්දී ලස්සන ඔව් / එපා popup එකක්", "Bell එක ළඟ Ads බොත්තම. Premium අයට ads off කරන්න පුළුවන්. අලුතින් එන අයට මුල් විනාඩි 10 ads නැහැ", "භාෂාව මාරු කරන්න එක පොඩි බොත්තමක් (EN / සිං). මුලින්ම සිංහලෙන්", "Learn: Chords, Family Chords (වෙනම), Scales සහ Keys, පුහුණුව, ඊළඟට තව එනවා", "දිග උදව් වචන මුල් වචන කීපයයි, '... MORE' ඔබුවාම ඉතුරු ටික", "Save කරපු සින්දු ගාණ (Saved / No saved) ලැයිස්තුවේ උඩ", "අලුතින් එන අයට app එක පෙන්නන පොඩි tour එකක් (About එකෙනුත් ආයේ බලන්න පුළුවන්)", "Review එකක් දාපු අයගෙන් ආයේ review අහන්නේ නැහැ", "හදිසි පණිවිඩය පේන්නේ දවසයි", "Signal අඩු වෙලාවට app එක ඉක්මනට open වෙනවා, server එකට ආයේ try කරනවා", "Owner: Features එකෙන් Free / Premium / සීමා හැමදේම, කොටස් හංගන වෙනම switch, referral බොත්තම රතු පාටින්, referral ලැයිස්තුව fold, අලුත් registration notification, Premium box preview", "පහළ එක පේළියයි: Version © 2026 Umesh Samaraweera"], "en": ["The Premium box list is now made from the Features switches, so it changes by itself when you switch things on or off", "Free phones get 1 guitar recording; the second one opens the Premium box", "Free phones can add an MP3, but it stops at 2 minutes (Premium = the whole song)", "A clear Yes / No pop-up before deleting a recording", "An Ads button beside the bell. Premium can switch ads off. New phones see no ads for their first 10 minutes", "One small language button (EN / සිං). Sinhala first", "Learn: Chords, Family Chords (on its own), Scales & Keys, Practice, and more coming soon", "Long help text shows the first few words, then '... MORE'", "How many songs are saved (Saved / No saved) at the top of the list", "A short tour for new phones (also in About)", "People who wrote a review are not asked again", "The urgent message shows for one day", "On a weak signal the app opens faster and tries the server again", "Owner: Free / Premium / limits all in Features, a separate switch to hide parts, red referral button, folding referral list, new registration notification, Premium box preview", "One footer line: Version © 2026 Umesh Samaraweera"]}, "v37": {"si": ["Features එකේ switches ON / OFF කරලා Save කරාම, 'Server එක මේ වෙනස තියාගත්තේ නැහැ' කියලා වැරදියට ආපු message එක හැදුවා. Server එක switches හරියට තියාගන්නවා, app එක ඒක බලපු විදිය තමයි වැරදි වුණේ"], "en": ["Fixed the wrong 'The server did not keep this change' message after saving the Features switches. The server was keeping them; the app was checking them the wrong way"]}, "v36": {"si": ["සින්දුවේ කොටසක් (Chorus, Verse …) උඩ ඇඟිල්ල තියාගෙන හිටියොත් ඒ කොටස විතරක් රන් පාට රාමුවකින් select වෙනවා", "ඔබාගෙනම ඉඳලා ඇදලා ගිහින් ඕන තැනක අතෑරියොත් ඒ කොටසේ copy එකක් එතනට වැටෙනවා (Undo එකත් තියෙනවා)", "Select වුණු කොටුවේ දකුණු උඩ කෙළවරේ Copy සහ රතු ✕. ✕ ඔබුවාම ඒ කොටස delete වෙනවා (Undo තියෙනවා). Copy ඔබුවාම \"මෙතනට paste කරන්න\" තැන් එනවා", "Select වුණු කොටසේ \"මෙතනම Edit\" ඔබුවාම ඒ කොටස විතරක් එතනම edit වෙනවා: chord ඇදලා තැන මාරු කරන්න, Save. මුළු සින්දුවම edit කරන්න MORE එකේ Edit සහ උඩ Text තියෙනවා", "Intro එකත් (\"Intro (x2)\", \"Intro - Am | G\" වගේ ලිව්වත්) තමන්ගේම කොටසක් විදියට select වෙනවා", "සින්දුවේ උඩ: පළමු පේළියේ Key (− / +), Original, අකුරු ප්‍රමාණය. ඊට යටින් ▶ Play, ● Record, MORE"], "en": ["Hold a finger on a part of the song (Chorus, Verse …) and only that part is selected, with a gold frame", "Keep holding, drag it and let go where it should go: a copy of the part drops there (with Undo)", "The selected box has Copy and a red ✕ in its top-right corner. ✕ deletes that part (with Undo). Copy shows the \"Paste here\" spots", "On a selected part, \"Edit here\" edits just that part where it is: drag the chords, then Save. To edit the whole song, Edit in MORE and Text at the top are still there", "The Intro is its own part too (also when written like \"Intro (x2)\" or \"Intro - Am | G\")", "Song buttons: Key (− / +), Original and text size on the first row; ▶ Play, ● Record and MORE on the row below"]}, "v35": {"si": ["සින්දුවේ උඩ තියෙන \"Optional\" බොත්තමේ නම දැන් \"MORE\" (පහළට පෙන්නන ඊතලයක් එක්ක). ▶ Play (MP3) සහ රතු ● Record බොත්තම් උඩින්ම, Key, Original සහ අකුරු ප්‍රමාණය (A A) ළඟ", "සින්දුවට MP3 play කරන එකයි record කරන එකයි Features switches අනුව: Free ON නම් හැමෝටම, Free OFF සහ Premium ON නම් Free phone එකකින් ඔබුවාම Premium ගන්න box එක එනවා", "සින්දුව උඩ ඇඟිල්ල තියලා අතෑරියොත් Edit. තත්පර 2ක් තියාගෙන හිටියොත් ඒ කොටස (Chorus, Verse …) copy වෙනවා: \"මෙතනට paste කරන්න\" ඔබලා ඕන තැනට දාන්න, නැත්නම් කොටස මුළුමනින්ම delete කරන්න (Undo එකත් තියෙනවා)", "Edit එකේදී chord එකක් උඩට පහළට ඇදලා වෙන පේළියකටත් දාන්න පුළුවන්", "අලුත් phones websites නැතුව පටන් ගන්නවා. Songs එකේම website එකතු කරන කොටුව, එකක් එකතු කරාම ඒ කොටස අයින් වෙනවා. ගැලපෙන නමක් type කරොත් විතරයි suggestion එක පේන්නේ", "Record නැවැත්තුවම උඩ තියෙන record bar එක සම්පූර්ණයෙන්ම අයින් වෙනවා", "Owner ට: Features එකේ Free OFF, Premium ON කරාම Free අයට බොත්තම පේනවා (⭐), ඔබුවාම Get Premium. Free හෝ Premium phone එකකට පේන විදිය ඔයාගේ phone එකේම බලන්න පුළුවන්", "Owner ට: Analytics එකේ register වුණු අය (අද, ඊයේ, මුළු ගණන, දවසින් දවස), දැන් online ගණන. Referral ගණන් කිරීම හරිගැස්සුවා", "Owner ට: Ads පෙන්නන විදි 3ක් (මැදින් box එකක්, පහළින් පටියක්, දකුණු පැත්තෙන් එන පටියක්) සහ \"Order now\" බොත්තම"], "en": ["The \"Optional\" button on a song is now \"MORE\" (with an arrow that points down). The ▶ Play (MP3) and red ● Record buttons are on top, next to Key, Original and the text size (A A)", "MP3 play and Record follow the Features switches: Free ON means everyone can use them; Free OFF with Premium ON shows the Get Premium box on a free phone", "Hold a finger on the song and let go to edit it. Keep holding 2 seconds to copy that part (Chorus, Verse …): tap \"Paste here\" where it should go, or delete the whole part (with Undo)", "In Edit, drag a chord up or down to put it on another line", "New phones start with no websites. The box to add one is right on Songs and goes away once a website is added. A suggestion shows only when you type a similar name", "After you stop recording, the record bar at the top goes away completely", "For the owner: in Features, Free OFF with Premium ON keeps the button for free phones (⭐) and a tap opens Get Premium. You can see the app as a Free or Premium phone on your own phone", "For the owner: Analytics shows registrations (today, yesterday, total, day by day) and how many are online now. Referral counting is fixed", "For the owner: 3 ways to show ads (box in the middle, bar at the bottom, strip from the right) with an \"Order now\" button"]}, "v34": {"si": ["Record ඔබුවාම play වෙන සින්දුව (MP3, recording, metronome) ඉබේම නවතිනවා — record වෙන්නේ ඔයාගේ ගිටාරය විතරයි", "Recordings දැන් වැඩි සද්දෙන් (Mic 1× – 4×, record වෙද්දී උඩ තියෙන bar එකෙන් මාරු කරන්න පුළුවන්), සද්දේ මනින පොඩි meter එකක් එක්ක", "Recordings list එකේ recording එකක් ඔබුවාම player එක list එකට උඩින්ම open වෙනවා, list එක එහෙමම තියෙනවා — ඊළඟ එක එකපාරම play කරන්න පුළුවන්", "\"අකුරු ප්‍රමාණය\" බොත්තම ඔබලා bar එක වමට දකුණට අදිනකොට සින්දුවේ අකුරු ලොකු පුංචි වෙනවා (save වෙනවා)", "සින්දුවේ උඩ බොත්තම් අඩු කළා: උඩින් තියෙන්නේ Key පාට (− / +), Original, අකුරු ප්‍රමාණය සහ \"Optional\" විතරයි. \"Optional\" ඔබුවාම පහළට ඇරෙනවා: ▶ MP3, රතු ● Record, සිංහල අකුරු, Edit, Key, PDF, Page, Update, MP3 එකතු කරන්න, Recordings. අලුතින් record කරලා නැවැත්තුවම Record එක ළඟ List බොත්තමක් එනවා. MP3 ▶ බොත්තම ඔබුවම සින්දුව play වෙනවා, ආයේ ඔබුවම නවතිනවා. ඔබාගෙන හිටියොත් player එක open වෙනවා.", "Player එකට අලුත් premium පෙනුමක්: කැරකෙන disc එක, රන් පාට bar එක, සද්දෙට නටන ඉරි. Record වෙද්දී උඩ bar එක හැම phone එකකම එක පේළියට", "Player එකේ කොටසක් loop කරන්න පුළුවන්: කොටස පටන් ගන්න තැනදී A, ඉවර වෙන තැනදී B ඔබන්න. ✕ ඔබලා නවත්තන්න", "Recording player එකේ \"සින්දුවත් එක්කම play කරන්න\" බොත්තම අයින් කළා — recording එක තනියම play වෙනවා \"Phone එකට save කරන්න\" ලස්සන දිලිසෙන බොත්තමක්, \"මකන්න\" රතු බොත්තමක් Owner ට: පණිවිඩයක් යැව්වම \"පණිවිඩය යැව්වා ✓\" කියලා පැහැදිලිව පේනවා, phone notification phones කීයකට ගියාද කියලත් පේනවා (නැත්නම් ඇයි කියලා) Owner ට: පණිවිඩය type කරන කොටුව දැන් සාමාන්‍ය විදියට වමේ ඉඳන් පේළි වලට කැඩිලා type වෙනවා", "Theme බොත්තම ළඟ අලුත් 🔔 බොත්තමක්: අලුත් පණිවිඩ කීයක් ආවද කියලා රතු අංකයකින් පේනවා, වරින් වර සීනුව හෙලවෙනවා. ඔබුවාම කලින් ආපු පණිවිඩ ඔක්කොම බලන්නත්, phone notifications ON / OFF කරන්නත් පුළුවන්"], "en": ["Pressing Record stops any song playing (MP3, recording, metronome) by itself — only your guitar is recorded", "Louder recordings (Mic 1× to 4×, change it on the bar at the top while recording), with a small sound level meter", "Tap a recording and the player opens at the top of the list while the list stays, so the next one plays with one tap", "Tap \"Font size\" and drag the bar left or right to make the song text smaller or bigger (it is saved)", "Fewer buttons on a song: only the key (− / +), Original, Font size and \"Optional\" stay on top. Tap \"Optional\" to open the rest below: ▶ MP3, red ● Record, Sinhala letters, Edit, Key, PDF, Page, Update, Add MP3 and Recordings. After you record and stop, a List button shows next to Record. Tap the MP3 ▶ button to play the song and tap again to stop; hold it to open the player.", "A new premium look for the player: a spinning disc, a gold bar and moving sound bars. The recording bar stays on one line on every phone", "Loop a part in the player: tap A where the part starts and B where it ends. Tap ✕ to stop", "Took out \"Play with the song\" from the recording player — a recording plays on its own \"Save to phone\" is now a bright, glowing button and \"Delete\" a red button For the owner: after sending a message you clearly see \"Message sent ✓\" and how many phones got the phone notification (or why none did) For the owner: the message box now types normally from the left and wraps onto new lines", "A new 🔔 button next to the theme button: a red number shows how many new messages came, and the bell swings now and then. Tap it to see all earlier messages and to turn phone notifications on or off"]}, "v33": {"si": ["Register box එක app එක open කරලා විනාඩියකට පස්සේ. ඊට පස්සේ විනාඩි 5ට review එක, ඊට පස්සේ register වෙනකම් විනාඩියකට සැරයක් මතක් කරනවා", "Owner ට: Features switches save කරපු විදියටම ආයේ open කරද්දී පේනවා", "Owner ට: Photo එක දාද්දී රවුමේ වැටෙන විදිය බලලා, අදිලා, ලොකු කරලා crop කරන්න පුළුවන්", "Website එකක් එකතු කරන හැටි Songs එකේ සහ About එකේ පියවරෙන් පියවර. නම type කරද්දී (වැරදුනත්) ගැලපෙන websites පේනවා, ඔබලා එකතු කරන්න. Websites 3ක් හෝ 4ක් තියාගන්න එක හොඳම. අලුත් phones websites නැතුව පටන් ගන්නවා. List එකේ නැති website එකක් ලිපිනය හරියටම type කරලා එකතු කරන්න පුළුවන්, එකතු කරපු ගමන් save වෙනවා", "Owner ට: තෝරපු premium අයට පණිවිඩයක් සහ හැමෝටම හදිසි පණිවිඩයක් යවන්න පුළුවන්. App එක open කරද්දී popup එකක් විදියට එක පාරක් පේනවා", "Intro එකේ Made by එකට උඩින් owner ගේ photo එක රවුමේ (Features එකෙන් ON / OFF). Premium අයට intro එකේ නමට උඩින් ⭐ PREMIUM ලකුණ", "Phone notifications: About එකේ ON කරන්න පුළුවන් (server එක සූදානම් වුණාම පේනවා)", "උඩ තියෙන ChordBook නමට පොඩි animation එකක් සහ විනාඩියකට සැරයක් shine එකක්"], "en": ["The register box shows 1 minute after opening, the review box at 5 minutes, then a register reminder once a minute until registered", "For the owner: Features switches show what was saved when opened again", "For the owner: crop your photo in a round frame (drag and zoom) before it is saved", "Step-by-step help to add a website, in Songs and in About. Typing a name (even misspelled) suggests matching websites to add with one tap. 3 or 4 websites work best. New phones start with no websites. A website not in the list can be added by typing its exact address; it saves as soon as it is added", "For the owner: send a message to picked premium users, or an urgent message to everyone. It shows once as a popup when the app opens", "The owner photo in a round frame above Made by on the intro screen (ON / OFF in Features). Premium phones see a ⭐ PREMIUM sign above the name on the intro screen", "Phone notifications: turn them on in About (shows once the server is ready)", "A small animation on the ChordBook name at the top, with a shine once a minute"]}, "v32": {"si": ["සින්දුවක් open කරලා \"Record කරන්න\" ඔබලා ඔයා ගිටාරය වාදනය කරන එක record කරගන්න පුළුවන් — අන්තිම recordings තියාගන්නවා (Premium = 10)", "Recording එකක් phone එකට save කරගන්න පුළුවන් (⬇)", "Recording එක තනියම, නැත්නම් සින්දුවේ MP3 එකත් එක්කම play කරන්න පුළුවන්", "Recordings සහ MP3 දෙකටම එකම player එක — Play/Pause, 10s පස්සට / ඉස්සරහට, 0:00 ඉඳන් පටන් ගන්න, ඇඟිල්ලෙන් අදින්න පුළුවන් bar එක", "හැම pop-up එකකම close (X) බොත්තම රතු පාටින්, හොඳට පේන විදියට", "About එකේ Chord websites list එක ආයෙත් පේනවා — ඕනම කෙනෙක්ට website එකතු කරන්න, අයින් කරන්න පුළුවන්", "Premium box එකේ කෙටි list එකක්, \"හැමදේම බලන්න\" ඔබුවම සම්පූර්ණ list එක ලොකු pop-up එකක", "අලුත් \"Learn\" tab එක — Chords, Scales, පුහුණුව එක තැනක. Metronome එකට වෙනම tab එකක්", "Set list එකේ දැන් open කරලා තියෙන සින්දුවේ අංකය රතු පාටින් පේනවා. අනිත් අංක කළු පාටින් පැහැදිලිව පේනවා", "Owner ට: About එකේ \"Referral Access\" button එක — ඉල්ලපු අය උඩින්, access තියෙන අය යටින්, එතනින්ම accept කරන්න", "Owner ට: \"Features\" button එක — app එකේ කොටස් Free අයට සහ Premium අයට වෙන වෙනම ON / OFF කරන්න", "\"Made by\" කොටස අලුතින් — Umesh ගේ photo එක දිලිසෙන රන් පාට රවුමක"], "en": ["Open a song and tap \"Record\" to record yourself playing along — your newest recordings are kept (Premium = 10)", "Save a recording to your phone (⬇)", "Play a recording on its own or together with the song's MP3", "One player for recordings and MP3s: play/pause, 10 s back / forward, a bar that starts at 0:00 and drags with your finger", "The close (X) button on every pop-up is now red and easy to see", "The chord websites list is back in About — anyone can add or remove websites", "The Premium box shows a short list; tap \"See everything\" for the full list in a bigger pop-up", "New \"Learn\" tab with Chords, Scales and Practice in one place, and its own tab for the Metronome", "In the set list, the song you have open now shows in red, and the other numbers are black and easy to read", "For the owner: a \"Referral Access\" button in About lists requests first, then people with access, and you can accept right there", "For the owner: a \"Features\" button to switch parts of the app ON or OFF for free and Premium phones separately", "New \"Made by\" box with Umesh's photo in a shining gold circle"]}, "v31": {"si": ["Search එක ඉක්මන් — මුලින්ම උත්තර දුන්න website එකේ සින්දු වහාම පේනවා, අනිත් ඒවා පස්සේ එකතු වෙනවා", "හැම සින්දුවකටම \"Intro සමඟ\" බලනවා (පහළට යනකොට 10 බැගින්)", "ලැයිස්තුව පහළට යනකොට 10 බැගින් 100 වෙනකම්, ඊට පස්සේ 50 බැගින් බොත්තමෙන්", "සින්දුවේ උඩ තියෙන website menu, artist වගේ දේවල් අයින් කරලා සින්දුව විතරක් පෙන්නනවා", "\"Intro first\" ON නම් intro තියෙන සින්දු හම්බවෙන ගමන්ම ලැයිස්තුවේ උඩට එනවා"], "en": ["Faster search: songs appear as soon as the first website answers", "\"With intro\" is checked for every song (10 at a time as you scroll)", "Lists load 10 at a time as you scroll (up to 100), then 50 more with a button", "Website menus and other text above the song are left out", "With \"Intro first\" ON, songs with an intro move to the top as soon as they are found"]}, "v30": {"si": ["සින්දුවේ නම සිංහලෙන් type කළත් හොයනවා (\"කන්දේ\" / \"කන්දෙ\" දෙකම)", "අනිත් websites වල සින්දුවලටත් \"Intro සමඟ\" ලකුණ (මුලින්ම chords විතරක් තියෙනවා නම්)", "INTRO/INTER, ADLIB වගේ නම් තිබුණත් intro එක හරියට අඳුරගන්නවා"], "en": ["Search works with Sinhala letters too", "\"With intro\" mark for songs from the other websites (chords on their own at the start)", "Intros are found even under names like INTRO/INTER or ADLIB"]}, "v29": {"si": ["මුල් පිටුවේ reviews දැන් ඇඟිල්ලෙන් scroll කරන්න පුළුවන්", "About එකේ \"Register වෙන්න\" බොත්තම (register වෙලා නැති අයට)", "Referral code එකෙන් access ඉල්ලුවම සහ ලැබුණම අලුත් gift box එකක්"], "en": ["Reviews on the welcome screen now scroll", "\"Register now\" button in About (until you register)", "A new gift box when you ask for and receive referral access"]}, "v28": {"si": ["Internet හෙමින් තිබුණත් (Android / iPhone) අලුත් version එක හරියටම ලැබෙනවා", "පරණ Android phones වලත් වැඩ කරනවා"], "en": ["Updates now arrive reliably even on slow mobile data (Android / iPhone)", "Works on older Android phones too"]}, "v27": {"si": ["Save කරපු සින්දු ඇදලා ඕන පිළිවෙළකට තියන්න (⤒ = උඩටම)", "Tuner: A4 = 439 Hz, D සහ G strings වල කටුව දැන් ස්ථාවරයි", "Guitar tabs site එකේ තියෙන විදියටම (ඉඩ, අංක වෙනස් නොවී) open වෙනවා", "Set list එකේ folders අදිනකොට panel එක වැහෙන්නේ නැහැ"], "en": ["Drag saved songs into your own order (⤒ = to the top)", "Tuner: A4 = 439 Hz, steadier needle on the D and G strings", "Guitar tabs open exactly as on the site (every space and number kept)", "Scrolling the set list folders no longer closes the panel"]}, "v26": {"si": ["අලුත් Practice tab එක: chord මාරු කරන game එක — strum patterns (Sri Lankan 6/8, Baila…), කාලය තෝරන්න, ඔයාගේ වාදනය අහලා level එක කියනවා", "Guitar සහ Bass සද්ද 4 බැගින් තෝරන්න (Acoustic, Classical, Electric, Distortion…)", "Bass එක වාදනය වෙනකොට neck එකේ ගහන තැන පත්තු වෙනවා", "Scales: positions එකින් එක, tempo එක්ක වාදනය", "අලුත් update screen එක", "Auto search: වැඩියෙන්ම play කරපු සින්දු / සියලුම tabs එක පාරට · Intro තියෙන ඒවා මුලට", "සින්දුවකට MP3 එකක් එකතු කරලා එතනම වාදනය කරන්න"], "en": ["New Practice tab: a chord-change game — strum patterns (Sri Lankan 6/8, Baila…), choose the time, it listens and tells your level", "4 guitar and 4 bass sounds to choose (Acoustic, Classical, Electric, Distortion…)", "While the bass plays, the note lights up on the neck", "Scales: positions one by one, played with a tempo", "New update screen", "Auto search: most played songs / all tabs at once · songs with an intro first", "Add an MP3 to a song and play it right there"]}, "v25": {"si": ["Family Chords: chord formula එක සහ diminished chords (dim / m7♭5 / dim7) fretboard එකේ", "About එකෙන් යාළුවන්ට පහසුවෙන් share කරන්න"], "en": ["Family Chords: chord formulas and diminished chords (dim / m7♭5 / dim7) on the fretboard", "Easy “Share with friends” in About"]}, "v22": {"si": ["Guitar Tabs වෙනම — search කරලා බලන්න, වෙනම save කරන්න", "සිංහලෙන් search කරන්න පුළුවන්, අකුරු වැරදුණත් ගැලපෙන සින්දු පේනවා", "Search එකේ \"Intro සමඟ\" සහ key එක පේනවා", "Save කරපු සින්දු ළඟ key එක", "Screenshot / PDF එකෙන් සින්දු කියවන එක වඩා නිවැරදියි", "Bass tab එකේ Major / Minor සහ ලංකාවේ 6/8", "Tuner එක කෙටි කළා — Start උඩින්ම", "අලුත් app icon පාට"], "en": ["Guitar Tabs on their own — search, view and save them separately", "Search in Sinhala too; spelling mistakes still find the song", "Search shows \"With intro\" and the key", "Saved songs show their key", "Reading songs from a screenshot / PDF is more accurate", "Bass tab: Major / Minor and the Sri Lankan 6/8", "Shorter tuner — Start is near the top", "Brighter app icon"]}, "v21": {"si": ["▶ Play බොත්තමෙන් සින්දුව හිමීට scroll වෙනවා (ඔබාගෙන හිටියොත් වේගය)", "Tuner එකට Metronome එකක්", "අලුත් Bass tab එක — bass ගහන හැටි සහ ලංකාවේ patterns", "Chords සහ Family Chords එක tab එකක", "පාට තේමා 6ක්", "Register වෙන්න පුළුවන්"], "en": ["▶ Play scrolls the song slowly (hold it for speed)", "A metronome in the Tuner tab", "New Bass tab — how to play bass, with Sri Lankan patterns", "Chords and Family Chords in one tab", "6 colour themes", "You can register"]}, "v20": {"si": ["Tuner එක අලුතින්: ලස්සන dial එකක්, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, peg එක ඔබුවාම හරි සද්දේ, A4 වෙනස් කරන්න පුළුවන්, වඩා නිවැරදියි", "Load / save / update වෙද්දී tab bar එකට උඩින් රන් පාට ඉරක් දුවනවා", "Update වෙද්දී loading screen එක", "“සින්දුවක් / PDF” බොත්තම — link, PDF / screenshot, අතින් කියලා තෝරන්න", "No connection ඔබුවොත් විතරක් offline විස්තරය", "සින්දුවේ නම ළඟම site එක, පොඩි බොත්තම්, Scroll ON/OFF උඩට", "Message වලට app එක ගැන ඉක්මන් උත්තර + ඒ තැනට යන බොත්තම"], "en": ["New tuner: nicer dial, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, tap a peg to hear the note, adjustable A4, more accurate", "A gold line runs above the tab bar while loading / saving / updating", "Loading screen while updating", "“Song / PDF” button — choose link, PDF / screenshot, or type", "Offline details only when you tap No connection", "Site name next to the song title, smaller buttons, Scroll ON/OFF at the top", "Quick answers about the app in messages, with a button to go there"]}, "v19": {"si": ["අලුත් version එකක් ආවම අලුත් දේවල් පෙන්නලා “Update now” බොත්තම එනවා — Home Screen app එකත් update වෙනවා", "iPhone එකේ Home Screen icon එක අලුත් කරගන්න හැටි About එකේ", "ඕනම chords website link එකකින් සින්දුවක් ගන්න පුළුවන් — නම, Intro, chords, වචන විතරක් ගන්නවා", "PDF / screenshot එකකින් ගද්දී අනවශ්‍ය දේවල් (website නම, link, page අංක) අයින් කරනවා", "අලුත් Edit එක: chords අදින්න, එකතු කරන්න, නම වෙනස් කරන්න, මකන්න, වචන හදන්න, පේළි එකතු කරන්න / මකන්න, Undo"], "en": ["When a new version arrives, a box lists what is new with an “Update now” button — Home Screen apps update too", "How to get the new Home Screen icon on iPhone, in About", "Get a song from any chords website link — only the name, intro, chords and words", "PDF / screenshot import drops extra things (site name, links, page numbers)", "New Edit: drag, add, rename and delete chords, fix words, add / delete lines, Undo"]}, "v18": {"si": ["අලුත් app icon එක (කළු pick + රන් note)", "Powered by JS Sound & Lighting, Angunakolapelessa — logo එකත් එක්ක", "Loading screen එකේ JS Sound & Lighting logo එක"], "en": ["New app icon (black pick + gold note)", "Powered by JS Sound & Lighting, Angunakolapelessa — with the logo", "JS Sound & Lighting logo on the loading screen"]}, "v17": {"si": ["පරණ Android phones වලත් app එක open වෙනවා", "සින්දුවක් බලද්දී වම් කෙළවරෙන් ඇද්දාම set list අංක පටියක් එනවා", "Screenshot / PDF එකකින් සින්දුවක් හදන්න පුළුවන්", "Set list එකේ සින්දු තියෙන අංක රන්වන් පාටින්", "Scroll ON / OFF lock බොත්තම", "Umesh ට message කරන්න පුළුවන්", "Internet නැත්නම් “No connection” කියලා පේනවා", "අලුත් loading screen එක සහ icon එක"], "en": ["Opens on older Android phones too", "While viewing a song, swipe from the left edge for a strip of set-list numbers", "Make a song from a screenshot / PDF", "Set-list numbers with a song are gold", "Scroll ON / OFF lock button", "Message Umesh from the app", "Shows “No connection” when offline", "New loading screen and icon"]}}</script>
 <script>
 // Polyfills for older phones (old Android Chrome / old iPhones)
 if(!Promise.allSettled)Promise.allSettled=function(ps){return Promise.all(Array.from(ps).map(function(p){return Promise.resolve(p).then(function(v){return{status:'fulfilled',value:v};},function(e){return{status:'rejected',reason:e};});}));};
@@ -1549,6 +1589,9 @@ function renderLearn(){
     `<div class="lcard soon"><span class="lic">${ic('star')}</span><span class="ltx"><b>${L('තව ඉක්මනින්','More coming soon')}</b><small>${L('අලුත් පාඩම් ඉස්සරහට එනවා','New lessons are on the way')}</small></span></div>`;
 }
 function tab(name){
+  // a part the owner switched OFF is not in the app at all: its tab is removed and the others spread out. If a button
+  // for it was still on screen (settings just changed), the tab bar is re-drawn quietly instead of showing a message.
+  {const k=name==='learn'?'learn':TAB_FEAT[name];if(k&&(name==='learn'?!learnOK():featState(k)==='off')){try{applyFeats();}catch(e){}return;}}
   if(name==='learn'?(!learnOK()?(featNo(),true):!featGo('learn')):TAB_FEAT[name]&&!featGo(TAB_FEAT[name]))return;
   const nav=name==='metronome'?'metronome':LEARN_TABS.includes(name)?'learn':name;if(name==='learn')renderLearn();
   if(name==='family'){name='chords';setTimeout(()=>chMode(1),0);}
@@ -1684,7 +1727,7 @@ function saveSong(id){
   if(!text.trim()){toast('Chords/lyrics paste කරන්න');return;}
   if(!title)title=(text.split('\n').find(x=>x.trim())||'Song').trim().slice(0,60);
   const url=$('eUrl').value.trim();
-  if(id){const s=songs.find(x=>x.id===id);Object.assign(s,{title,url,text});}
+  if(id){const s=songs.find(x=>x.id===id);histPush(s);Object.assign(s,{title,url,text});}
   else{if(!premOK('save'))return upgrade('Free එකේ සින්දු '+PR().freeSaves+'ක් විතරයි save කරන්න පුළුවන්.','Free lets you save '+PR().freeSaves+' songs.');id=newId();songs.push({id,title,url,text,tr:0,date:Date.now()});}
   if(saveSongs()){toast('Saved ✓');showSong(id);}
 }
@@ -1695,7 +1738,7 @@ function showSong(id){
   const flat=prefersFlat(s.text),tr=s.tr||0,isPrev=id==='preview';
   $('songsBody').innerHTML=`
     <div class="bar">${isPrev?`<button class="link" onclick="showList()">${ic('back')}${L('වෙනත් ප්‍රතිඵල','Other results')}</button><div class="row" style="gap:6px">${s.type==='tab'?'':playBtnHTML()}<button class="btn sm" onclick="savePreview()">${ic('down')}Save</button></div>`
-      :`<button class="link" onclick="showList()">${ic('back')}Songs</button><div class="row" style="gap:6px">${s.type==='tab'?'':playBtnHTML()}<button class="btn sec sm" onclick="showEditor('${id}')">${ic('text')}Text</button></div>`}</div>
+      :`<button class="link" onclick="showList()">${ic('back')}Songs</button>${histBtns(id)}<div class="row" style="gap:6px">${s.type==='tab'?'':playBtnHTML()}<button class="btn sec sm" onclick="showEditor('${id}')">${ic('text')}Text</button></div>`}</div>
     <h2 class="stitle">${esc(s.title)}${s.url?` <span class="src">${esc(host(s.url))}</span>`:''}</h2>
     ${s.type==='tab'?`<div class="tools">
       <button class="btn sec sm fsbtn" id="fsBtn" onclick="fsToggle()" aria-expanded="false" aria-label="${L('අකුරු ප්‍රමාණය','Font size')}" title="${L('අකුරු ලොකු / පොඩි','Text bigger / smaller')}"><span style="font-size:12px">A</span><span style="font-size:17px">A</span></button>
@@ -1714,6 +1757,7 @@ function showSong(id){
         <button class="btn sec sm" onclick="startDragEdit('${id}')">${ic('edit')}Edit</button>
         <button class="btn sec sm" onclick="songKey('${id}')">${ic('key')}Key</button>
         <button class="btn sec sm" onclick="savePdf('${id}')">${ic('file')}PDF</button>
+        ${isPrev?'':mtBtnHTML()}
         ${s.url?`<a class="btn sec sm" href="${esc(s.url)}" target="_blank" rel="noopener">${ic('link')}Page</a>`:''}
         ${!isPrev&&/^https?:/.test(s.url||'')&&server?`<button class="btn sec sm" onclick="refreshSong('${id}')">${ic('down')}Update</button>`:''}
         ${mp3ToolsHTML(s,isPrev,'more')}
@@ -1737,7 +1781,7 @@ function keyLabel(text,tr){
   if(!r)return 'Key'+sh;
   return 'Key: '+(r.minor?nm(r.k+9+tr,true)+'m':nm(r.k+tr))+sh;
 }
-function transpose(id,d){const s=getSong(id);s.tr=mod((s.tr||0)+d+6)-6;saveSongs();
+function transpose(id,d){const s=getSong(id);if(!s)return;histPush(s);s.tr=mod((s.tr||0)+d+6)-6;saveSongs();
   const y=scrollY;showSong(id);scrollTo(0,y);}
 /* ================= Drag chords into place ================= */
 let currentSong=null;
@@ -1877,7 +1921,7 @@ function cancelEdit(){const e=ed;ed=null;if(!e)return showList();if(e.mode==='ne
 function saveDragEdit(){
   if(!ed)return;const s=getSong(ed.id);if(!s)return;
   const text=fromBlocks(ed.blocks);if(!text.trim()){toast(L('සින්දුව හිස්','The song is empty'));return;}
-  s.text=text;const t=($('edTitle')&&$('edTitle').value.trim())||s.title||'Song';s.title=t.slice(0,80);
+  histPush(s);s.text=text;const t=($('edTitle')&&$('edTitle').value.trim())||s.title||'Song';s.title=t.slice(0,80);
   const e=ed;ed=null;
   if(e.id==='preview'){savePreview();return;}
   saveSongs();toast(L('Save වුණා ✓','Saved ✓'));showSong(e.id);
@@ -1980,8 +2024,8 @@ function lpCancel(){if(lpE.t){clearTimeout(lpE.t);lpE.t=null;}lpE.stage=0;}
 function secUnselect(){document.querySelectorAll('#songPre .sec.sel,#songPre .sec.dragsrc').forEach(x=>x.classList.remove('sel','dragsrc'));document.querySelectorAll('#songPre .secsel,#songPre .secdrop,#songPre .seccorner').forEach(x=>x.remove());}
 function secSelect(id,el){secUnselect();if(!el)return;el.classList.add('sel');const a=+el.dataset.a,b=+el.dataset.b,s=getSong(id);if(!s)return;
   const nm=secName(s.text.split('\n').slice(a,b)),prev=id==='preview';
-  // top-right corner of the gold box: Copy, and a red ✕ that deletes this part (Undo stays for 10 s)
-  el.insertAdjacentHTML('beforeend',`<div class="seccorner"><button class="sccopy" onclick="secCopy('${id}',this.closest('.sec'))">${ic('copy')}${L('Copy','Copy')}</button>${prev?'':`<button class="scdel" onclick="secDel('${id}',${a},${b},true)" aria-label="${L('මේ කොටස delete කරන්න','Delete this part')}">${ic('x')}</button>`}</div>`);
+  // top-right corner of the gold box: Edit (move chords right here), Copy, and a red ✕ that deletes this part (asks first; ↶ Undo at the top brings it back)
+  el.insertAdjacentHTML('beforeend',`<div class="seccorner">${prev?'':`<button class="sccopy scedit" onclick="secEdit('${id}',${a},${b})">${ic('edit')}${L('Edit','Edit')}</button>`}<button class="sccopy" onclick="secCopy('${id}',this.closest('.sec'))">${ic('copy')}${L('Copy','Copy')}</button>${prev?'':`<button class="scdel" onclick="secDel('${id}',${a},${b})" aria-label="${L('මේ කොටස delete කරන්න','Delete this part')}">${ic('x')}</button>`}</div>`);
   el.insertAdjacentHTML('afterend',`<div class="secbar secsel"><span><b>“${esc(nm)}”</b> ${L('select වුණා','selected')}<small>${prev?L('Copy ඔබලා ඕන තැනක paste කරන්න','Tap Copy, then paste it where it should go'):L('Copy ඔබලා "මෙතනට paste කරන්න" තැනකට දාන්න, නැත්නම් ඔබාගෙනම ඇදලා ඕන තැනකට දාන්න. රතු ✕ = මේ කොටස delete','Tap Copy and then "Paste here", or keep holding and drag it where it should go. Red ✕ = delete this part')}</small></span>
     ${prev?'':`<button class="btn sec sm" onclick="secEdit('${id}',${a},${b})">${ic('edit')}${L('මෙතනම Edit','Edit here')}</button>`}
     <button class="btn sec sm" onclick="secUnselect()">${L('එපා','Cancel')}</button></div>`);}
@@ -2065,17 +2109,27 @@ function secCopy(id,el){const s=getSong(id);if(!s)return;const a=el?+el.dataset.
   toast(L('Copy වුණා ✓ "මෙතනට paste කරන්න" ඔබලා ඕන තැනට දාන්න','Copied ✓ Tap "Paste here" where it should go'));}
 function secClose(id){secClip=null;const y=scrollY;showSong(id);scrollTo(0,y);}
 let secUndo=null;
+// Undo / Redo for a saved song (the arrows at the top of the chord sheet). Kept while the app is open.
+const songHist={};
+const histSnap=s=>JSON.stringify({text:s.text,tr:s.tr||0,title:s.title});
+function histPush(s){if(!s||!s.id||s.id==='preview'||s.id==='tour'||s===preview)return;const h=songHist[s.id]||(songHist[s.id]={u:[],r:[]}),snap=histSnap(s);
+  if(h.u[h.u.length-1]===snap)return;h.u.push(snap);if(h.u.length>50)h.u.shift();h.r=[];}
+function histStep(id,dir){const s=getSong(id),h=songHist[id];if(!s||!h||id==='preview')return;const from=dir<0?h.u:h.r,to=dir<0?h.r:h.u;if(!from.length)return;
+  if(typeof ed!=='undefined'&&ed)ed=null;to.push(histSnap(s));const o=JSON.parse(from.pop());s.text=o.text;s.tr=o.tr;s.title=o.title;saveSongs();
+  const y=scrollY;showSong(id);scrollTo(0,y);toast(dir<0?L('ආපහු ගත්තා ✓','Undone ✓'):L('ආයෙත් දැම්මා ✓','Redone ✓'));}
+function histBtns(id){const h=songHist[id]||{u:[],r:[]};
+  return `<span class="urgrp"><button class="urb" onclick="histStep('${id}',-1)" ${h.u.length?'':'disabled'} aria-label="Undo" title="${L('ආපහු (Undo)','Undo')}">${ic('undo')}</button><button class="urb" onclick="histStep('${id}',1)" ${h.r.length?'':'disabled'} aria-label="Redo" title="${L('ආයෙත් (Redo)','Redo')}">${ic('redo')}</button></span>`;}
 function secUndoChip(id){let c=$('secUndo');if(!c){document.body.insertAdjacentHTML('beforeend','<button id="secUndo" class="viewchip secundo"></button>');c=$('secUndo');}
   c.textContent='↶ '+L('ආපහු (Undo)','Undo');c.onclick=()=>{const s=getSong(id);if(s&&secUndo!=null){s.text=secUndo;secUndo=null;saveSongs();showSong(id);toast(L('ආපහු ගත්තා ✓','Undone ✓'));}c.remove();};
   clearTimeout(secUndoChip.t);secUndoChip.t=setTimeout(()=>{c.remove();secUndo=null;},10000);}
 function secKeep(id,fn){const s=getSong(id);if(!s||id==='preview')return;if(!premOK('edit'))return upgrade('සින්දුව වෙනස් කරන එක Premium එකේ.','Editing songs is Premium.');
-  const y=scrollY;secUndo=s.text;fn(s);saveSongs();showSong(id);scrollTo(0,y);secUndoChip(id);}
+  const y=scrollY;histPush(s);fn(s);saveSongs();showSong(id);scrollTo(0,y);}
 function secPaste(id,at){if(!secClip)return;const clip=secClip.text.split('\n');
   secKeep(id,s=>{const L_=s.text.split('\n'),before=at>0&&L_[at-1].trim()?['']:[],after=at<L_.length&&L_[at].trim()?['']:[];
     L_.splice(at,0,...before,...clip,...after);s.text=L_.join('\n');secClip=null;});
   toast(L('Paste කළා ✓','Pasted ✓'));}
-function secDel(id,a,b,now){const s=getSong(id);if(!s)return;const nm=secName(s.text.split('\n').slice(a,b));
-  if(!now&&!confirm(L(`“${nm}” කොටස මුළුමනින්ම delete කරන්නද?`,`Delete the whole “${nm}” part?`)))return;
+async function secDel(id,a,b){const s=getSong(id);if(!s)return;const nm=secName(s.text.split('\n').slice(a,b));
+  if(!(await yesNo(`“${nm}” කොටස delete කරන්නද?`,`Delete the “${nm}” part?`,'වැරදුණොත් උඩ තියෙන ↶ Undo එකෙන් ආපහු ගන්න පුළුවන්.','If it was a mistake, the ↶ Undo arrow at the top brings it back.','ඔව්, delete','Yes, delete')))return;
   secKeep(id,s=>{const L_=s.text.split('\n');L_.splice(a,b-a);s.text=L_.join('\n').replace(/\n{3,}/g,'\n\n');secClip=null;});
   toast(L('Delete කළා ✓','Deleted ✓'));}
 function delSong(id){if(!confirm(L('මේ සින්දුව මකන්නද?','Delete this song?')))return;try{if(mp.id===id)mp3Stop();MP3DB.del('s_'+id);if(rec.on&&rec.id===id){const me=recEnd();me.cancel=true;try{me.mr.stop();}catch(x){}}((getSong(id)||{}).recs||[]).forEach(r=>MP3DB.del(r.k));}catch(e){}songs=songs.filter(x=>x.id!==id);saveSongs();showList();}
@@ -2172,13 +2226,13 @@ function importBackup(inp){
 const host=s=>s.replace(/^https?:\/\//i,'').replace(/^www\./i,'').split('/')[0];
 /* ---- show one song from the server, without saving yet ---- */
 let preview=null;
-const getSong=id=>id==='preview'?preview:songs.find(x=>x.id===id);
+const getSong=id=>id==='preview'?preview:id==='tour'?TOUR_SONG:songs.find(x=>x.id===id);
 // Take the chord sheet again from the site (fixes chord positions in songs saved earlier)
 async function refreshSong(id){
   const s=getSong(id);if(!s||!s.url)return;const m=s.url.match(/song_id=(\d+)/);
   showOverlay('Site එකෙන් අලුතෙන් ගේනවා…');
   try{const d=m&&isCL(s.url)?await api('/song?id='+m[1]):await api('/gsong?url='+encodeURIComponent(s.url));const text=extractSheet(d);if(!text.trim())throw new Error('chords හම්බුණේ නැහැ');
-    s.text=text;saveSongs();toast('Update වුණා ✓');showSong(id);}
+    histPush(s);s.text=text;saveSongs();toast('Update වුණා ✓');showSong(id);}
   catch(e){toast('බැරි වුණා: '+e.message);}
   finally{hideOverlay();}
 }
@@ -2246,7 +2300,7 @@ function savePreview(){
   if(saveSongs()){toast('Saved ✓ — Songs ලැයිස්තුවේ තියෙනවා. PDF එකට PDF ඔබන්න.');showSong(id);}
 }
 /* ================= Settings that only the owner can change ================= */
-const APP_VERSION='v38';
+const APP_VERSION='v39';
 const FOOT_LINE=()=>`Version ${APP_VERSION} © 2026 Umesh Samaraweera`; // the one footer line
 const OWNER_NAME_SI='Umesh Samaraweera', OWNER_NAME_EN='Umesh Samaraweera'; // always in English
 const DEFAULT_SERVER='https://cordsbook.elvenart-pvt.workers.dev';
@@ -2269,9 +2323,9 @@ async function api(path,opt){
 // weak signal: a longer wait, and reading (GET) tries 3 times; sending (POST) tries twice so nothing is sent many times
 const slowNet=()=>{try{const c=navigator.connection;return !!(c&&(c.saveData||/(^|-)2g/.test(c.effectiveType||'')));}catch(e){return false;}};
 async function apiTry(path,opt){
-  let lastErr;const tries=(opt&&opt.method==='POST')?2:3;
+  let lastErr;const tries=opt&&opt.once?1:(opt&&opt.method==='POST')?2:3;
   for(let tryNo=0;tryNo<tries;tryNo++){
-    const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),slowNet()?30000:18000);
+    const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),(opt&&opt.tmo)||(slowNet()?30000:18000));
     try{
       const r=await fetch(server+path,{...opt,signal:ctl.signal,cache:'no-store'});
       const d=await r.json().catch(()=>({error:'HTTP '+r.status}));
@@ -2285,7 +2339,7 @@ async function apiTry(path,opt){
   if(lastErr&&/fetch|network|load failed/i.test(lastErr.message))throw new Error(navigator.onLine?L('Server එකට සම්බන්ධ වෙන්න බැරි වුණා. ටිකකින් ආයේ try කරන්න.','Could not reach the server. Try again shortly.'):L('Internet නැහැ','No internet'));
   throw lastErr;
 }
-const post=(path,body)=>api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+const post=(path,body,x)=>api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),...(x||{})});
 
 /* chord websites (sources) — shown in About; everyone can add and delete their own. The owner's list also goes to everyone. */
 // cb_sites_mine = this phone changed its own list, so the owner's list from the server no longer replaces it
@@ -2631,6 +2685,7 @@ function applyFeats(){
   FEATS.forEach(([k])=>{if(off(k))css.push(`[data-feat="${k}"]`);});
   let st=$('featCss');if(!st){st=document.createElement('style');st.id='featCss';document.head.appendChild(st);}
   st.textContent=css.length?css.join(',')+'{display:none!important}':'';
+  [['learn',!learnOK()],['tuner',off('tuner')],['metronome',off('metro')],['bass',off('bass')]].forEach(([t,h])=>{const b=document.querySelector(`nav.tabs button[data-t="${t}"]`);if(b)b.hidden=h;});
   const v=document.querySelector('.view.on'),f=v&&TAB_FEAT[v.id];
   if(v&&(v.id==='learn'?!learnOK()||featState('learn')==='prem':f&&!featOK(f)))tab('songs');
   // Premium-only parts keep their buttons with a small star
@@ -2931,16 +2986,27 @@ async function refApply(preview){
   let d;try{d=await post('/refcheck',{id:deviceId,code});}catch(e){hideOverlay();return err(e.message);}hideOverlay();
   if(!d.code)return err(L('මේ code එක වැඩ කරන්නේ නැහැ. පහළ විදියට ගෙවන්න පුළුවන්.','This code is not valid. You can pay below as usual.'));
   if(d.paid){payRecheck();return;}
-  if(d.register||!isReg()){err(L('මුලින්ම register වෙන්න (නම + phone number). Register වුණාම code එක ආයේ ගහන්නේ නැතුවම ඉල්ලීම යවන්න පුළුවන්.','Please register first (name + phone number). After that you can send the request without typing the code again.'));
-    refResumeAfterReg=true;setTimeout(()=>{hidePaywall();if(isReg()&&ownerToken===''&&load('cb_reg',false))refResume();else regPrompt();},1800);return;}
+  // registered on this phone but the server has not heard yet: send the registration now and check once more
+  if(d.register&&isReg()){showOverlay(L('Check කරනවා…','Checking…'));try{await pingServer(true);d=await post('/refcheck',{id:deviceId,code});}catch(e){}hideOverlay();}
+  if(d.paid){payRecheck();return;}
+  if(d.register||!isReg()){refResumeAfterReg=true;refRegStep();return;}
   refForm();
 }
+// v39: a good code from a phone that is not registered keeps the Premium box open and shows a "Register now" step.
+// (Before, the box closed by itself after 2 seconds, and on a phone the app thought was registered nothing opened.)
+function refRegStep(){const b=$('refBox1');if(!b)return;
+  b.innerHTML=`<b>✅ ${L('Code එක හරි!','Code accepted!')}</b>
+    <p class="muted" style="margin:6px 0 10px;font-size:13px">${L('Free access ඉල්ලන්න මුලින්ම register වෙන්න (නම + phone number). Register වුණාම code එක ආයේ ගහන්නේ නැතුවම ඉල්ලීම ඉබේම එනවා.','To ask for free access, register first (name + phone number). After that the request opens by itself, without typing the code again.')}</p>
+    <button class="btn wide" onclick="refRegNow()">${ic('check')}${L('Register now','Register now')}</button>`;}
+function refRegNow(){hidePaywall();if($('modal').classList.contains('on'))closeModal();regPrompt(true);}
 // after registering, the referral request continues by itself (the code is still only in memory)
 let refResumeAfterReg=false;
-async function refResume(){if(!refCodeMem)return;refResumeAfterReg=false;
+async function refResume(n){if(!refCodeMem)return;refResumeAfterReg=false;n=n||0;
   await pingServer(true);
   let d;try{d=await post('/refcheck',{id:deviceId,code:refCodeMem});}catch(e){toast(e.message);return;}
-  if(d.paid){payRecheck();return;}if(!d.code||d.register)return;
+  if(d.paid){payRecheck();return;}if(!d.code)return;
+  // the server may need a few seconds to get the new registration: try again, then say so instead of doing nothing
+  if(d.register){if(n<3){setTimeout(()=>refResume(n+1),3000);return;}toast(L('Register එක server එකට තාම ගිහින් නැහැ. ටිකකින් Get Premium එකේ code එක ආයේ ගහන්න.','The registration has not reached the server yet. Type the code in Get Premium again in a little while.'));return;}
   openModal(`<div class="bar"><h2>🎟️ Referral</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div><div class="refbox" id="refBox1"></div>`);refForm();}
 function refForm(){
   $('refBox1').innerHTML=`<b>✅ ${L('Code එක හරි! Free access ඉල්ලන්න','Code accepted! Ask for free access')}</b>
@@ -3069,9 +3135,10 @@ async function ownerUnban(id){try{await post('/owner/unban',{token:ownerToken,id
 // but a small "Please register" card slides in once a minute until the phone is registered. Once is enough on a phone.
 const isReg=()=>!!load('cb_reg',false)||!!ownerToken||!!load('cb_owner_device',false); // the owner's phone is never asked
 let regNudgeT=null,regStarted=false;
-function regPrompt(){
-  if(isReg())return;
-  if($('modal').classList.contains('on')||autoRun){setTimeout(regPrompt,3000);return;} // wait for the other box to close
+function regPrompt(force){
+  if(isReg()&&!force)return;
+  if(!force&&($('modal').classList.contains('on')||autoRun)){setTimeout(regPrompt,3000);return;} // wait for the other box to close
+  if(force&&autoRun)stopAuto();
   openModal(`<div class="reg"><div class="regglow"></div>
       <div class="pulse" style="width:50px;height:50px;margin:0 auto 4px">${LOGO}</div>
       <h2>${L('Please register 🙏','Please register 🙏')}</h2>
@@ -3080,7 +3147,7 @@ function regPrompt(){
       <ul class="regperks"><li>${ic('check')}${L('අලුත් updates මුලින්ම','New updates first')}</li><li>${ic('check')}${L('Umesh ගෙන් ඉක්මන් උදව්','Quick help from Umesh')}</li><li>${ic('check')}${L('ඔයාගේ සින්දු ආරක්ෂිතව','Your songs stay safe')}</li></ul>
       <p class="muted" style="margin:2px 0 8px;font-size:13px">${L('Register වෙන්නේ මේ දේවල් වලට විතරයි. කිසිම මුදලක් අය කරන්නේ නැහැ.','Registering is only for these. No money is charged.')}</p>
       <label>${L('නම','Name')}</label><input id="rgName" autocomplete="name" placeholder="${L('ඔයාගේ නම','Your name')}" value="${esc(load('cb_user_name',''))}">
-      <label>${L('Phone number හෝ Email','Phone number or email')}</label><input id="rgContact" autocomplete="email" inputmode="email" placeholder="07X XXX XXXX / name@gmail.com" onkeydown="if(event.key==='Enter')doRegister()">
+      <label>${L('Phone number හෝ Email','Phone number or email')}</label><input id="rgContact" autocomplete="email" inputmode="email" placeholder="07X XXX XXXX / name@gmail.com" value="${esc(load('cb_contact',''))}" onkeydown="if(event.key==='Enter')doRegister()">
       <p class="regerr" id="rgErr"></p>
       <button class="btn wide" onclick="doRegister()">${ic('check')}${L('Register වෙන්න','Register')}</button>
       <button class="link" style="margin:8px auto 0;display:block;font-size:13px;color:var(--muted)" onclick="closeModal()">${L('පස්සේ','Later')}</button></div>`,'glass');
@@ -3657,7 +3724,7 @@ function setupHeaders(){
 /* ================= About ================= */
 let ownerInbox=null,showLogin=load('cb_owner_device',false),tapN=0,tapT=0;
 (function(){const q=new URLSearchParams(location.search);if(q.get('app')||q.get('import'))save('cb_guest',true);if(q.get('owner')==='1'||location.hash==='#owner'){save('cb_owner_device',true);showLogin=true;history.replaceState(null,'',location.pathname);setTimeout(()=>{try{refreshHeaders();}catch(e){}},500);}})();
-function secretTap(){const n=Date.now();tapN=n-tapT<700?tapN+1:1;tapT=n;if(tapN>=5){tapN=0;if(ownerToken){toast(L('දැනටමත් Owner mode','Already in owner mode'));return;}openPad();}}
+function secretTap(need){const n=Date.now();tapN=n-tapT<600?tapN+1:1;tapT=n;if(tapN>=(need||5)){tapN=0;if(ownerToken){toast(L('දැනටමත් Owner mode','Already in owner mode'));return;}openPad();}}
 function renderAbout(){
   const name=L(OWNER_NAME_SI,OWNER_NAME_EN);
   const own=isOwnerMode();
@@ -3695,7 +3762,8 @@ function renderAbout(){
     <div class="pulse" style="width:72px;height:72px">${LOGO}</div>
     <div style="min-width:0;flex:1"><div style="font-size:22px;font-weight:800">Chord<span class="gold">Book</span></div>
       <div class="muted">Made by <b>${esc(name)}</b></div>
-      <div class="muted" style="font-size:13px">Powered by <span class="gold">JS Sound &amp; Lighting</span> · Angunakolapelessa</div></div>
+      <div class="muted" style="font-size:13px">Powered by <span class="gold">JS Sound &amp; Lighting</span> · Angunakolapelessa</div>
+      <div class="muted verln" style="font-size:13px" onclick="secretTap(2)">${L('Version','Version')} ${APP_VERSION}</div></div>
   </div>
   <button class="btn sec wide" style="margin:0 0 12px" onclick="tourStart()">${ic('info')}${L('App එක පාවිච්චි කරන හැටි (Tour)','How to use the app (Tour)')}</button>
   <div class="sharebox"><div class="sbt">${ic('up')}<b>${L('යාළුවන්ටත් share කරන්න','Share with friends')}</b></div>
@@ -3785,28 +3853,32 @@ async function loadReviews(){
 function loginTop(){if(ownerToken){tab('about');return;}openPad();}
 // Owner passcode pad — iPhone style glass keys, numbers only (opened by tapping the version 5 times in About)
 let padCode='';
+let padBusy=false;
 function openPad(){
-  padCode='';let w=$('pad');
+  if(padBusy)return;padCode='';let w=$('pad');
   if(!w){document.body.insertAdjacentHTML('beforeend',`<div id="pad" class="pad" aria-hidden="true"><div class="padin">
     <div class="padlock">${ic('key')}</div><div class="padt" id="padT"></div>
     <div class="paddots" id="padDots">${'<i></i>'.repeat(6)}</div>
     <div class="padkeys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="pk" onclick="padKey(${n})">${n}</button>`).join('')}<span></span><button class="pk" onclick="padKey(0)">0</button><span></span></div>
     <div class="padbar"><button onclick="closePad()" id="padCancel"></button><button onclick="padDel()" id="padDel"></button></div></div></div>`);w=$('pad');}
   $('padT').textContent=L('Passcode එක ඇතුළත් කරන්න','Enter Passcode');$('padCancel').textContent=L('එපා','Cancel');$('padDel').textContent=L('මකන්න','Delete');
-  padPaint();w.classList.add('on');w.setAttribute('aria-hidden','false');
+  w.classList.remove('busy');padPaint();w.classList.add('on');w.setAttribute('aria-hidden','false');
 }
-function closePad(){const w=$('pad');if(w){w.classList.remove('on');w.setAttribute('aria-hidden','true');}padCode='';}
+function closePad(){padBusy=false;const w=$('pad');if(w){w.classList.remove('on');w.setAttribute('aria-hidden','true');}padCode='';}
 function padPaint(){document.querySelectorAll('#padDots i').forEach((d,i)=>d.classList.toggle('on',i<padCode.length));}
-function padDel(){padCode=padCode.slice(0,-1);padPaint();}
+function padDel(){if(padBusy)return;padCode=padCode.slice(0,-1);padPaint();}
 async function padKey(n){
-  if(padCode.length>=6)return;padCode+=String(n);padPaint();try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}
+  if(padBusy||padCode.length>=6)return;padCode+=String(n);padPaint();try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}
   if(padCode.length<6)return;
-  const code=padCode;
-  try{const d=await post('/owner/login',{password:code,id:deviceId,od:load('cb_owner_device',false)?1:0});
-    ownerToken=d.token;save('cb_owner_token',d.token);save('cb_owner_at',Date.now());save('cb_owner_device',true);
+  // One check at a time, with a clear "Checking…" and a 15 s limit, so the pad never looks frozen.
+  const code=padCode,w=$('pad');padBusy=true;if(w)w.classList.add('busy');if($('padT'))$('padT').textContent=L('Check කරනවා…','Checking…');
+  const done=()=>{padBusy=false;if(w)w.classList.remove('busy');if($('padT'))$('padT').textContent=L('Passcode එක ඇතුළත් කරන්න','Enter Passcode');};
+  try{const d=await post('/owner/login',{password:code,id:deviceId,od:load('cb_owner_device',false)?1:0},{once:true,tmo:15000});
+    if(!$('pad')||!$('pad').classList.contains('on'))return; // closed while checking
+    done();ownerToken=d.token;save('cb_owner_token',d.token);save('cb_owner_at',Date.now());save('cb_owner_device',true);
     closePad();setTimeout(()=>{ownerBadge();pullSites();},300);server=load('cb_server_owner','')||DEFAULT_SERVER;
     toast(L('Owner mode on ✓','Owner mode on ✓'));refreshHeaders();renderAbout();}
-  catch(e){if(e.message==='banned'){closePad();showBanScreen();return;}const dots=$('padDots');dots.classList.remove('shake');void dots.offsetWidth;dots.classList.add('shake');try{navigator.vibrate&&navigator.vibrate([60,40,60]);}catch(_){}
+  catch(e){done();if(!$('pad')||!$('pad').classList.contains('on'))return;if(e.message==='banned'){closePad();showBanScreen();return;}const dots=$('padDots');dots.classList.remove('shake');void dots.offsetWidth;dots.classList.add('shake');try{navigator.vibrate&&navigator.vibrate([60,40,60]);}catch(_){}
     setTimeout(()=>{padCode='';padPaint();},350);if(!/not allowed|403/i.test(e.message))toast(e.message);}
 }
 function refreshHeaders(){document.querySelectorAll('.hdr').forEach(h=>{const st=h.querySelector('.status');h.innerHTML='';if(st)h.appendChild(st);h.insertAdjacentHTML('beforeend',hdrHTML());});}
@@ -4170,6 +4242,24 @@ function regCard(users){
     ${approx?`<p class="muted" style="font-size:11.5px;margin:6px 2px 0">${L(`මේ update එකට කලින් register වුණු ${approx} දෙනාගේ දවස app එක මුලින්ම open කරපු දවස විදියට ගත්තා (ආසන්න).`,`For ${approx} people who registered before this update, the day is the day they first opened the app (approximate).`)}</p>`:''}</div>`;
 }
 var refListOpen=false; // the long referral list starts folded
+// Everybody who uses the app: registered people first, then phones with no name, each most-used first.
+// Time = the last 30 days (Sri Lanka dates); "today" next to it. Tap the bar to open the list.
+let allListOpen=false;
+function allUsersCard(users){
+  const use=(statsData&&statsData.allUse)||null,td=(statsData&&statsData.useToday)||{},now=Date.now(),D=864e5;
+  const sec=u=>use?(use[u.id]||0):(td[u.id]||0),reg=u=>!!(u.n&&u.c);
+  const last=u=>{const d=Math.floor((now-(u.l||u.f||0))/D);return d<1?L('අද','today'):L(`දවස් ${d}කට කලින්`,`${d} days ago`);};
+  const by=(a,b)=>(sec(b)-sec(a))||((b.l||0)-(a.l||0));
+  const R=users.filter(reg).sort(by),U=users.filter(u=>!reg(u)).sort(by),mx=Math.max(1,...users.map(sec)),CAP=300;
+  const row=(u,i)=>`<div class="rfrow"><b class="rfrank">${i+1}</b><div class="rfmain"><div class="rfname"><b>${esc(u.n||L('නම නැති phone','Phone with no name'))}</b><small>${esc(u.c||'')}</small></div>
+      <div class="rfbar"><i style="width:${Math.max(2,sec(u)/mx*100)}%"></i></div>
+      <small class="muted">${fmtDur(sec(u))}${use&&td[u.id]?` · ${L('අද','today')} ${fmtDur(td[u.id])}`:''} · ${L('අන්තිමට','last')} ${last(u)}</small></div></div>`;
+  const grp=(t,list)=>list.length?`<div class="rfhead"><span><b>${t}</b> · ${list.length}</span></div><div class="rflist">${list.slice(0,CAP).map(row).join('')}</div>${list.length>CAP?`<p class="muted" style="font-size:11.5px;margin:6px 0 0">${L(`වැඩිපුරම පාවිච්චි කරපු ${CAP} දෙනා විතරයි පෙන්නන්නේ.`,`Showing the ${CAP} who used it most.`)}</p>`:''}`:'';
+  return `<div class="chartcard" id="allUsersBox"><h4>${ic('user')} ${L('පාවිච්චි කරන හැමෝම','Everyone using the app')}</h4>
+    <p class="sub">${use?L('දවස් 30ක පාවිච්චිය අනුව · වැඩිපුරම පාවිච්චි කරපු අය උඩින්','By use in the last 30 days · most used first'):L('අද පාවිච්චිය අනුව (අලුත් Worker එක දැම්මම දවස් 30ම පේනවා)','By use today (paste the new Worker to see 30 days)')}</p>
+    <details class="rfdet"${allListOpen?' open':''} ontoggle="allListOpen=this.open"><summary>${ic('user')}<span>${L('ලැයිස්තුව','The list')} · ${users.length}</span>${ic('down')}</summary>
+      ${grp(L('Register වෙච්ච අය','Registered'),R)}${grp(L('Register නොවුණු අය','Not registered'),U)}</details></div>`;
+}
 function refCard(users){
   const r=users.filter(u=>u.rf||u.rx);
   if(!r.length)return `<div class="chartcard" id="refCardBox"><h4>🎟️ ${L('Referral එකෙන් free','Free with referral code')}</h4><p class="sub">${L('තවම කාටවත් referral එකෙන් access දීලා නැහැ.','No one has been given access with the referral code yet.')}</p>${refWaitHTML()}</div>`;
@@ -4267,6 +4357,7 @@ function renderStats(){
       <p class="muted" style="font-size:11.5px;margin:6px 2px 0">${L('📍 = අවසර දුන්න අයගේ ප්‍රදේශය (කි.මී. 1ක් විතර). අනිත් අයගේ internet එකෙන් හොයාගත්ත ආසන්න නගරය. විනාඩියෙන් විනාඩියට අලුත් වෙනවා.','📍 = area of people who allowed it (about 1 km). Others: approximate town from their internet. Refreshes every minute.')}</p></div>
     ${regCard(users)}
     ${refCard(users)}
+    ${allUsersCard(users)}
     ${themeCard(users)}
     <div class="kpis" id="liveBox">
       <div class="kpi hero"><span>${L('මුළු පාවිච්චි කරන අය','Total users')}</span><b>${users.length}</b><small>${L('අද open කළේ','Opened today')}: ${activeSince(t0)} · ${L('දවස් 7','7 days')}: ${activeSince(new Date(t0.getTime()-6*864e5))} · ${L('දවස් 30','30 days')}: ${activeSince(new Date(t0.getTime()-29*864e5))}</small>
@@ -5260,7 +5351,7 @@ async function mp3Pick(id,inp){
   const f=inp.files&&inp.files[0];if(!f)return;const s=getSong(id);if(!s)return;
   if(f.size>60e6)return toast(L('File එක ලොකු වැඩියි (60MB ට අඩු එකක් දාන්න)','File too big (use one under 60 MB)'));
   showOverlay(L('MP3 එක save කරනවා…','Saving the MP3…'));
-  try{await MP3DB.put('s_'+id,f);s.mp3={name:f.name.slice(0,80),size:f.size};saveSongs();if(mp.key==='s_'+id)mp3Stop();toast(L('MP3 එක එකතු වුණා ✓','MP3 added ✓'));showSong(id);}
+  try{const had=!!s.mp3;if(mp.key==='s_'+id)mp3Stop();await MP3DB.put('s_'+id,f);s.mp3={name:f.name.slice(0,80),size:f.size};saveSongs();toast(had?L('සින්දුව මාරු වුණා ✓','Song replaced ✓'):L('MP3 එක එකතු වුණා ✓','MP3 added ✓'));showSong(id);}
   catch(e){toast(L('Save කරන්න බැරි වුණා: ','Could not save: ')+e.message);}finally{hideOverlay();}
 }
 // length of the sound: the phone's own number, or (for a fresh recording that does not know it yet) the length measured while recording
@@ -5325,7 +5416,7 @@ function apHTML(inl){const s=getSong(mp.id)||{},isRec=(mp.key||'').startsWith('r
     <div class="mp3ctl"><button class="apskip" onclick="mp3Skip(-10)" aria-label="Back 10 s"><span>↺</span><small>10</small></button><button class="mp3main" id="mp3Main" onclick="mp3PlayPause()">${ic('play')}</button><button class="apskip" onclick="mp3Skip(10)" aria-label="Forward 10 s"><span>↻</span><small>10</small></button></div>
     <div class="aploopr"><span class="aplbl">${L('කොටසක් loop','Loop a part')}</span><button class="apab" id="apA" onclick="apLoopBtn('a')" aria-label="Loop start"><b>A</b><small></small></button><span class="apdash"></span><button class="apab" id="apB" onclick="apLoopBtn('b')" aria-label="Loop end"><b>B</b><small></small></button><button class="apab apx2" id="apLX" onclick="apLoopBtn('x')" aria-label="Stop loop">${ic('x')}</button></div>
     ${isRec?`<div class="aprow2"><button class="apsave" onclick="recToPhone('${mp.id}','${mp.key}')">${ic('down')}<span>${L('Phone එකට save කරන්න','Save to phone')}</span></button><button class="apdel" onclick="recDel('${mp.id}','${mp.key}'${inl?',1':''})">${ic('trash')}<span>${L('මකන්න','Delete')}</span></button></div>`
-      :`<button class="link mp3rm" onclick="mp3Remove('${mp.id}')">${ic('trash')}${L('MP3 එක අයින් කරන්න','Remove MP3')}</button>`}`;}
+      :`<div class="aprow2"><label class="apsave">${ic('songs')}<span>${L('සින්දුව මාරු කරන්න','Replace song')}</span><input type="file" accept="audio/*,.mp3,.m4a,.aac,.wav" style="display:none" onchange="mp3Pick('${mp.id}',this)"></label><button class="apdel" onclick="mp3Remove('${mp.id}')">${ic('trash')}<span>${L('MP3 අයින් කරන්න','Remove MP3')}</span></button></div>`}`;}
 function mp3Open(){
   const btn=$(mp.anchor)||$('mp3Btn')||$('recList');const s=getSong(mp.id)||{},isRec=(mp.key||'').startsWith('r_');
   let w=$('mp3Pop');if(!w){document.body.insertAdjacentHTML('beforeend','<div id="mp3Back" class="mp3back" onclick="mp3Close()"></div><div id="mp3Pop" class="mp3pop"></div>');w=$('mp3Pop');}
@@ -5393,7 +5484,7 @@ function mp3Paint(){
   apLoopPaint();
   recRowsPaint(playing||mp.wantPlay);
 }
-async function mp3Remove(id){const s=getSong(id);if(!s)return;mp3Stop();await MP3DB.del('s_'+id);delete s.mp3;saveSongs();toast(L('MP3 එක අයින් කළා','MP3 removed'));showSong(id);}
+async function mp3Remove(id){const s=getSong(id);if(!s)return;if(!(await yesNo('මේ MP3 එක අයින් කරන්නද?','Remove this MP3?','සින්දුවේ chords එහෙමම තියෙනවා.','The chord sheet stays as it is.','ඔව්, අයින් කරන්න','Yes, remove')))return;mp3Stop();await MP3DB.del('s_'+id);delete s.mp3;saveSongs();toast(L('MP3 එක අයින් කළා','MP3 removed'));showSong(id);}
 
 /* ================= Record yourself playing along to a song (kept on this phone, works offline) ================= */
 // The microphone sound is kept as it is (no noise removal), so the guitar sounds natural.
@@ -5696,7 +5787,7 @@ function buildMetro(){
   ['pointerup','pointercancel'].forEach(ev=>svg.addEventListener(ev,()=>drag=false));
 }
 function metroPaint(){
-  if(!$('mBpm'))return;
+  mtSongPaint();if(!$('mBpm'))return;
   $('mBpm').textContent=mt.bpm;
   const [x,y]=mPt(mAng(mt.bpm),128);const k=$('mKnob');k.setAttribute('cx',x);k.setAttribute('cy',y);
   const [n,d]=SIGS[mt.sig];$('mSig').textContent=n+'/'+d;
@@ -5723,7 +5814,7 @@ function metroSchedule(){
 function metroDraw(){
   if(!mt.on)return;const c=mt.ctx;
   while(mt.q.length&&mt.q[0].t<=c.currentTime){const {b}=mt.q.shift();
-    document.querySelectorAll('#mDots i').forEach((e,i)=>e.classList.toggle('hit',i===b));const p=$('mPlay');if(p){p.classList.remove('beat');void p.offsetWidth;p.classList.add('beat');}}
+    document.querySelectorAll('#mDots i').forEach((e,i)=>e.classList.toggle('hit',i===b));const p=$('mPlay');if(p){p.classList.remove('beat');void p.offsetWidth;p.classList.add('beat');}const sb=$('mtSongBtn');if(sb){sb.classList.remove('beat');void sb.offsetWidth;sb.classList.add('beat');}}
   mt.raf=requestAnimationFrame(metroDraw);
 }
 async function metroToggle(){
@@ -5732,6 +5823,23 @@ async function metroToggle(){
   await mt.ctx.resume();mt.on=true;mt.beat=0;mt.q=[];mt.next=mt.ctx.currentTime+.06;
   metroSchedule();mt.timer=setInterval(metroSchedule,25);metroDraw();metroPaint();
 }
+/* ---- Metronome on the chord sheet (MORE → Metronome) ----
+   First tap opens a small Metronome window (the same metronome as the Metronome tab: dial, − / +, tap, time signature).
+   After that the button is a quick switch: tap = on / off, and while it plays it shows the tempo.
+   Hold the button = small − / + buttons to change the tempo, and ⚙ for the full window again. */
+let mtLp={t:null,long:false};
+function mtHome(){const m=document.querySelector('#sheet .mt'),home=$('metro');if(m&&home)home.appendChild(m);}
+function mtBtnHTML(){if(typeof featState!=='function'||featState('metro')==='off')return '';
+  return `<button class="btn sec sm mtbtn${mt.on?' on':''}" id="mtSongBtn" onpointerdown="mtDown(event)" onpointerup="mtUp()" onpointercancel="mtCancel()" onpointerleave="mtCancel()" oncontextmenu="return false" onclick="if(event.detail===0)mtTap()" aria-label="Metronome">${ic('metro')}<span id="mtSongLbl">${mt.on?mt.bpm+' BPM':'Metronome'}</span></button><span class="mtadj" id="mtAdj"><button onclick="mtAdjBpm(-1)" aria-label="Slower">${ic('minus')}</button><button onclick="mtAdjBpm(1)" aria-label="Faster">${ic('plus')}</button><button onclick="mtPop()" aria-label="${L('Metronome සැකසුම්','Metronome settings')}">${ic('grid')}</button></span>`;}
+function mtSongPaint(){const b=$('mtSongBtn');if(!b)return;b.classList.toggle('on',mt.on);const l=$('mtSongLbl');if(l)l.textContent=mt.on?mt.bpm+' BPM':'Metronome';}
+function mtDown(e){if(e.button>0)return;mtLp.long=false;clearTimeout(mtLp.t);mtLp.t=setTimeout(()=>{mtLp.t=null;mtLp.long=true;const a=$('mtAdj');if(a)a.classList.toggle('on');try{navigator.vibrate&&navigator.vibrate(12);}catch(x){}},500);}
+function mtUp(){if(!mtLp.t)return;clearTimeout(mtLp.t);mtLp.t=null;if(!mtLp.long)mtTap();}
+function mtCancel(){clearTimeout(mtLp.t);mtLp.t=null;}
+function mtTap(){if(!featGo('metro'))return;if(!load('cb_mtpop',false))return mtPop();if(mt.on)metroStop();else metroToggle();}
+function mtAdjBpm(d){if(!featGo('metro'))return;metroSet(mt.bpm+d);}
+function mtPop(){if(!featGo('metro'))return;save('cb_mtpop',true);if(!$('metro'))return;if(!$('metro').querySelector('.mt'))buildMetro();
+  openModal(`<div class="bar"><h2>${ic('metro')} Metronome</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div><div id="mtPopBody" class="mtpop"></div><p class="muted" style="font-size:12px;text-align:center;margin:4px 0 0">${L('මේක වැහුවත් metronome එක දිගටම යනවා. Chord sheet එකේ Metronome button එක ඔබලා නවත්තන්න.','It keeps playing after you close this. Tap the Metronome button on the chord sheet to stop it.')}</p>`,true);
+  const m=$('metro').querySelector('.mt');if(m)$('mtPopBody').appendChild(m);metroPaint();}
 function metroStop(){mt.on=false;clearInterval(mt.timer);cancelAnimationFrame(mt.raf);document.querySelectorAll('#mDots i').forEach(e=>e.classList.remove('hit'));metroPaint();}
 
 /* ================= Guitar tuner (works offline) ================= */
@@ -6168,33 +6276,113 @@ function renderSheetConv(text,n){
 }
 
 /* ================= Modal & events ================= */
-function openModal(html,center){$('sheet').innerHTML=html;$('modal').classList.toggle('center',!!center);$('modal').classList.toggle('glass',center==='glass');$('modal').classList.add('on');$('sheet').scrollTop=0;}
-function closeModal(){$('modal').classList.remove('on');document.body.classList.remove('touring');document.querySelectorAll('nav.tabs button.tourhi').forEach(b=>b.classList.remove('tourhi'));try{if(mp.inline)mp3Stop();}catch(e){}}
+function openModal(html,center){mtHome();$('sheet').innerHTML=html;$('modal').classList.toggle('center',!!center);$('modal').classList.toggle('glass',center==='glass');$('modal').classList.add('on');$('sheet').scrollTop=0;}
+function closeModal(){mtHome();$('modal').classList.remove('on');document.body.classList.remove('touring');document.querySelectorAll('nav.tabs button.tourhi').forEach(b=>b.classList.remove('tourhi'));try{if(mp.inline)mp3Stop();}catch(e){}}
 document.addEventListener('click',e=>{const c=e.target.closest('.ch');if(c&&c.dataset.c){e.preventDefault();showChord(c.dataset.c);}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 
 /* ================= Init ================= */
 function hideSplash(){const sp=$('splash');if(!sp||sp.classList.contains('out'))return;sp.classList.add('out');setTimeout(()=>sp.remove(),700);setTimeout(()=>tourMaybe(0),3000);}
 /* ================= First-time tour (new phones only, once) ================= */
+/* ================= Guided tour =================
+   It walks over the real app: the screen goes dark except the part it talks about, a hand moves to that
+   button and taps it, and a small note next to it says what it does. It uses a demo song (not saved), so a new
+   phone with no songs sees the chord sheet buttons too. Parts that are switched off are skipped.
+   It runs by itself the first time the app opens, and any time from About → "How to use the app (Tour)". */
+const TOUR_SONG={id:'tour',title:'ChordBook Demo',url:'',tr:0,date:0,text:`Intro: C  G  Am  F
+
+Verse 1
+C              G
+Udaya ira payana kale
+Am             F
+Mal pipila sinahewenawa
+C          G         F     C
+Gee gayana kurullo ekathu wela
+
+Chorus
+F         G
+Ape gee ape hithe
+C           Am
+Hamadama rawa dena
+F         G        C
+Mihiri gee hadaa`};
+const tGoList=()=>{if(!$('songs').classList.contains('on'))tab('songs');if(!$('songItems'))showList();};
+const tGoSong=()=>{if(!$('songs').classList.contains('on'))tab('songs');if(showSong.cur!=='tour'||!$('songPre'))showSong('tour');
+  const m=$('tMore'),b=$('tMoreB');if(m)m.classList.remove('on');if(b)b.classList.remove('on');};
+const tGoMore=()=>{tGoSong();const m=$('tMore'),b=$('tMoreB');if(m)m.classList.add('on');if(b)b.classList.add('on');};
 const TOUR=[
-  {t:null,ico:'logo',si:['ChordBook එකට සාදරයෙන් පිළිගන්නවා!','සින්දු chords හොයන්න, save කරන්න, ගිටාර් පුහුණු වෙන්න එක තැනක්. පොඩි ගමනක් යමු.'],en:['Welcome to ChordBook!','Find song chords, save them and practise guitar in one place. Here is a quick look.']},
-  {t:'songs',ico:'search',si:['සින්දුවක් හොයන්න','Songs එකේ උඩ තියෙන search box එකේ සින්දුවේ නම ගහන්න. හම්බුණාම Save ඔබන්න, internet නැතුවත් බලන්න පුළුවන්.'],en:['Find a song','Type a song name in the search box on Songs. Tap Save to keep it, even with no internet.']},
-  {t:'songs',ico:'play',si:['සින්දුව වාදනය කරද්දී','Chord එකක් ඔබුවාම ඇඟිලි තියන හැටි පේනවා. ▶ Play ඔබුවාම page එක හිමීට පහළට යනවා.'],en:['While you play','Tap a chord to see the fingers. Tap ▶ Play and the page scrolls down slowly.']},
-  {t:'learn',ico:'learn',si:['ඉගෙන ගන්න','Learn එකේ Chords, Family Chords, Scales සහ Keys, පුහුණුව game එක තියෙනවා.'],en:['Learn','Learn has Chords, Family Chords, Scales & Keys and the practice game.']},
-  {t:'tuner',ico:'tuner',si:['Tuner සහ Metronome','ගිටාරය tune කරන්න Tuner එක, තාලෙට වාදනය කරන්න Metronome එක.'],en:['Tuner and Metronome','Tune your guitar with the Tuner, keep time with the Metronome.']},
-  {t:null,ico:'bell',si:['උඩ තියෙන buttons','🔔 පණිවිඩ, 🎨 පාට තේමාව, EN / සිං භාෂාව මාරු කරන්න. ප්‍රශ්නයක් තිබුණොත් About එකෙන් අපිට කියන්න.'],en:['The top buttons','🔔 messages, 🎨 colour theme, EN / සිං to switch language. Questions? Tell us from About.']}];
-let tourI=0;
+  {go:tGoList,ico:'logo',si:['ChordBook එකට සාදරයෙන් පිළිගන්නවා!','සින්දු chords හොයන්න, save කරන්න, ගිටාර් පුහුණු වෙන්න එක තැනක්. App එක පාවිච්චි කරන හැටි මම පෙන්නන්නම්.'],en:['Welcome to ChordBook!','Find song chords, save them and practise guitar in one place. Let me show you around.']},
+  {go:tGoList,sel:'#findQ',si:['සින්දුවක් හොයන්න','මෙතන සින්දුවේ නම ගහන්න (සිංහලෙන් හෝ English වලින්). හම්බුණාම Save ඔබන්න, internet නැතුවත් බලන්න පුළුවන්.'],en:['Find a song','Type the song name here (Sinhala or English). Tap Save to keep it, and it works without internet too.']},
+  {go:tGoList,sel:'#songsBody button[onclick="addChooser()"]',si:['ඔයාගේම සින්දුවක් / PDF','ඔයා ළඟ තියෙන chords paste කරන්න, නැත්නම් PDF එකක් හෝ photo එකක් දාන්න.'],en:['Your own song or PDF','Paste chords you have, or add a PDF or a photo of a chord sheet.']},
+  {go:tGoSong,sel:'#songPre .ch',si:['Chord එකක් ඔබන්න','Chord sheet එකේ ඕනම chord එකක් ඔබුවාම ඇඟිලි තියන හැටි සහ සද්දේ එනවා.'],en:['Tap a chord','Tap any chord on the sheet to see the fingers and hear it.']},
+  {go:tGoSong,sel:'#autoBtn',si:['▶ Play (ඉබේම පහළට)','ඔබුවාම chord sheet එක හිමීට පහළට යනවා, ගහන ගමන් කියවන්න. ඔබාගෙන හිටියොත් වේගය වෙනස් කරන්න පුළුවන්.'],en:['▶ Play (auto scroll)','Tap and the sheet scrolls down slowly while you play. Hold it to change the speed.']},
+  {go:tGoSong,sel:'.urgrp',si:['↶ Undo · ↷ Redo','සින්දුවේ මොනවා හරි වෙනස් කළාම වැරදුණොත් ↶ එකෙන් ආපහු ගන්න. ↷ එකෙන් ආයෙත් දාන්න.'],en:['↶ Undo · ↷ Redo','Changed something by mistake? ↶ brings it back, ↷ puts it again.']},
+  {go:tGoSong,sel:'#songsBody .tools .grp',si:['Key එක මාරු කරන්න','− / + ඔබලා සින්දුව ඔයාට ගැලපෙන key එකට ගන්න. Chords ඔක්කොම ඉබේම මාරු වෙනවා.'],en:['Change the key','Tap − / + to move the song to a key that suits you. All the chords change with it.']},
+  {go:tGoSong,sel:'#mp3Btn',si:['සින්දුවේ MP3 එක','සින්දුවට MP3 එකක් දාලා මෙතනින් play කරන්න. ඔබාගෙන හිටියොත් player එක එනවා: loop, ඉස්සරහට / පස්සට, "සින්දුව මාරු කරන්න".'],en:['The song MP3','Add an MP3 to the song and play it here. Hold for the player: loop, skip, and "Replace song".']},
+  {go:tGoSong,sel:'#recStart',si:['● Record කරන්න','ඔයා ගහන එක record කරන්න. ආයේ ඔබුවාම නවතිනවා. Recordings ලැයිස්තුව MORE එකේ තියෙනවා.'],en:['● Record','Record yourself playing. Tap again to stop. Your recordings list is under MORE.']},
+  {go:tGoSong,sel:'#tMoreB',si:['MORE','තව options ටික මෙතන. ඔබුවාම පහළට ඇරෙනවා.'],en:['MORE','More options are here. Tap to open them.']},
+  {go:tGoMore,sel:'#tMore button[onclick^="toggleConv"]',si:['සිංහල අකුරු','English අකුරෙන් ලියපු සිංහල වචන (Singlish) සිංහල අකුරු වලට මාරු කරනවා. ආයේ ඔබුවාම ආපහු.'],en:['Sinhala letters','Turns lyrics written in English letters (Singlish) into Sinhala letters. Tap again to go back.']},
+  {go:tGoMore,sel:'#tMore button[onclick^="startDragEdit"]',si:['Edit','Chords ඇදලා හරි තැනට දාන්න, වචන හදන්න, පේළි එකතු කරන්න.'],en:['Edit','Drag chords to the right place, fix the words and add lines.']},
+  {go:tGoMore,sel:'#tMore .mp3add',si:['MP3 එකතු කරන්න','Phone එකේ තියෙන සින්දුවේ MP3 එක මෙතනින් දාන්න. Recordings button එකෙන් ඔයාගේ recordings ලැයිස්තුව බලන්න.'],en:['Add an MP3','Add the song MP3 from your phone here. The Recordings button shows your recordings list.']},
+  {go:tGoMore,sel:'#tMore button[onclick^="savePdf"]',si:['PDF','Chord sheet එක PDF එකක් විදියට ගන්න. Print කරන්න, යාළුවන්ට යවන්න.'],en:['PDF','Get the chord sheet as a PDF to print or send to friends.']},
+  {go:tGoMore,sel:'#mtSongBtn',si:['Metronome','සින්දුව ගහද්දීම තාලෙට click එක. ඔබුවාම on / off, play වෙද්දී tempo එක පේනවා. ඔබාගෙන හිටියොත් − / + එනවා.'],en:['Metronome','A click to keep time while you play. Tap for on / off; it shows the tempo while it plays. Hold it for − / +.']},
+  {go:tGoSong,sel:'#songPre .sec',si:['කොටසක් ඔබාගෙන ඉන්න','Chorus, Verse වගේ කොටසක් උඩ ඇඟිල්ල තියාගෙන හිටියොත් ඒක select වෙනවා: Edit, Copy, ✕ delete. ඔබාගෙනම ඇද්දොත් ඕන තැනකට copy වෙනවා.'],en:['Hold a part','Hold your finger on a part like Chorus or Verse to select it: Edit, Copy, ✕ delete. Keep holding and drag to copy it somewhere else.']},
+  {go:tGoList,sel:'nav.tabs button[data-t="learn"]',si:['ඉගෙනුම','Chords, Family Chords, Scales සහ Keys, chord මාරු කරන පුහුණු game එක.'],en:['Learn','Chords, Family Chords, Scales & Keys, and the chord-change practice game.']},
+  {sel:'nav.tabs button[data-t="tuner"]',si:['Tuner','ගිටාරය tune කරන්න. Phone එකේ mic එකෙන් අහලා හරිද කියලා පෙන්නනවා.'],en:['Tuner','Tune your guitar. It listens with the phone mic and shows when a string is right.']},
+  {sel:'nav.tabs button[data-t="metronome"]',si:['Metronome','තාලෙට වාදනය කරන්න පුහුණු වෙන්න. Tempo එක සහ time signature එක තෝරන්න.'],en:['Metronome','Practise playing in time. Pick the tempo and the time signature.']},
+  {sel:'nav.tabs button[data-t="bass"]',si:['Bass','Bass ගිටාර් notes සහ පුහුණුව.'],en:['Bass','Bass guitar notes and practice.']},
+  {go:tGoList,sel:'#songsBody .hdr',si:['උඩ තියෙන buttons','🔔 පණිවිඩ, 🎨 පාට තේමාව, EN / සිං භාෂාව මාරු කරන්න.'],en:['The top buttons','🔔 messages, 🎨 colour theme, and EN / සිං to switch the language.']},
+  {sel:'nav.tabs button[data-t="about"]',si:['About','ප්‍රශ්නයක් තිබුණොත් About එකෙන් අපිට message කරන්න. මේ tour එක ආයේ බලන්නත් About එකේ button එකක් තියෙනවා.'],en:['About','Questions? Message us from About. There is a button there to see this tour again.']}
+];
+let tourI=0,tourOn=false,tourFrom='',tourSeq=0;
 function tourMaybe(n){if(load('cb_tour',0)||ownerToken||inPreview)return;if(+load('cb_use',0)>180){save('cb_tour',1);return;}
   if(document.hidden||$('modal').classList.contains('on')||document.querySelector('.paywall.on,#adbox.on,#pad.on,.ynwrap')){if(n<40)setTimeout(()=>tourMaybe(n+1),5000);return;}
   tourStart();}
-function tourStart(){tourI=0;save('cb_tour',1);tourShow();}
-function tourShow(){const st=TOUR[tourI],tx=lang==='si'?st.si:st.en,last=tourI===TOUR.length-1;document.body.classList.add('touring');
-  document.querySelectorAll('nav.tabs button.tourhi').forEach(b=>b.classList.remove('tourhi'));
-  if(st.t){const b=document.querySelector(`nav.tabs button[data-t="${st.t}"]`);if(b)b.classList.add('tourhi');}
-  openModal(`<div class="tourc"><div class="tourico">${st.ico==='logo'?LOGO:ic(st.ico)}</div><h2>${esc(tx[0])}</h2><p>${esc(tx[1])}</p>
-    <div class="tourdots">${TOUR.map((x,i)=>`<i class="${i===tourI?'on':''}"></i>`).join('')}</div>
-    <div class="tourbtns"><button class="btn sec" onclick="tourEnd()">${last?L('වහන්න','Close'):L('Skip','Skip')}</button><button class="btn" onclick="${last?'tourEnd()':'tourI++;tourShow()'}">${last?L('පටන් ගමු','Let\'s start'):L('ඊළඟ','Next')}</button></div></div>`,true);}
-function tourEnd(){save('cb_tour',1);document.querySelectorAll('nav.tabs button.tourhi').forEach(b=>b.classList.remove('tourhi'));closeModal();}
+function tourStart(){if(tourOn)return;save('cb_tour',1);closeModal();const v=document.querySelector('.view.on');tourFrom=v?v.id:'songs';tourI=0;tourOn=true;
+  document.body.classList.add('touring');let w=$('tourOv');
+  if(!w){document.body.insertAdjacentHTML('beforeend',`<div id="tourOv" class="tov" role="dialog" aria-modal="true"><div class="thole" id="tHole"></div><div class="tring" id="tRing"></div><div class="thand" id="tHand">👆</div>
+    <div class="ttip" id="tTip"><div class="ttop"><span class="tico" id="tIco"></span><b id="tT"></b></div><p id="tP"></p><div class="tdots" id="tDots"></div>
+      <div class="tbtns"><button class="tskip" onclick="tourEnd()" id="tSkip"></button><span style="flex:1"></span><button class="tback" onclick="tourGo(-1)" id="tBack" aria-label="Back">${ic('back')}</button><button class="tnext" onclick="tourGo(1)" id="tNext"></button></div></div></div>`);w=$('tourOv');}
+  w.classList.add('on');tourShow(0,1);}
+function tourGo(d){const n=tourI+d;if(n>=TOUR.length)return tourEnd();if(n<0)return;tourShow(n,d);}
+function tVis(el){if(!el||!el.isConnected)return false;const r=el.getBoundingClientRect();if(r.width<2||r.height<2)return false;const cs=getComputedStyle(el);return cs.visibility!=='hidden'&&cs.display!=='none';}
+async function tourShow(i,dir){if(!tourOn)return;const seq=++tourSeq;
+  let st=TOUR[i],el=null;
+  for(;;){st=TOUR[i];if(!st)return tourEnd();try{st.go&&st.go();}catch(e){}
+    if(!st.sel)break;el=[...document.querySelectorAll(st.sel)].find(tVis)||null;if(el)break;
+    i+=dir||1;if(i<0){i=0;dir=1;}if(i>=TOUR.length)return tourEnd();}
+  tourI=i;
+  if(el){const r=el.getBoundingClientRect(),fixed=getComputedStyle(el).position==='fixed'||!!el.closest('nav.tabs');
+    if(!fixed&&(r.top<90||r.bottom>innerHeight-200)){el.scrollIntoView({block:'center',behavior:'smooth'});await new Promise(r=>setTimeout(r,450));}
+    if(seq!==tourSeq||!tourOn)return;}
+  tourPlace(el);
+  const tx=lang==='si'?st.si:st.en;
+  $('tIco').innerHTML=st.ico==='logo'?LOGO:'';$('tIco').style.display=st.ico==='logo'?'':'none';
+  $('tT').textContent=tx[0];$('tP').textContent=tx[1];
+  $('tDots').innerHTML=`<span>${i+1} / ${TOUR.length}</span>`;
+  $('tSkip').textContent=L('Skip','Skip');$('tBack').style.visibility=i?'':'hidden';
+  $('tNext').textContent=i===TOUR.length-1?L('පටන් ගමු','Let\'s start'):L('ඊළඟ','Next');}
+function tourPlace(el){const H=$('tHole'),T=$('tTip'),hand=$('tHand'),ring=$('tRing'),W=innerWidth,Hh=innerHeight;
+  T.classList.remove('in');void T.offsetWidth;
+  if(!el){H.style.cssText=`left:${W/2}px;top:${Hh/2}px;width:0;height:0`;hand.classList.remove('on');ring.classList.remove('on');
+    T.style.left=Math.max(12,(W-Math.min(360,W-24))/2)+'px';T.style.top=Math.max(20,Hh/2-110)+'px';T.classList.add('in');return;}
+  const r=el.getBoundingClientRect(),p=6,x=Math.max(4,r.left-p),y=Math.max(4,r.top-p),w=Math.min(W-8,r.right+p)-x,h=Math.min(Hh-4,r.bottom+p)-y;
+  H.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+  const cx=r.left+r.width/2,cy=r.top+r.height/2,low=cy>Hh*0.55;
+  // the hand slides to the button, then taps it
+  hand.textContent=low?'👇':'👆';hand.classList.add('on');hand.classList.remove('tap');
+  hand.style.transform=`translate(${Math.round(cx-20)}px,${Math.round(low?r.top-48:r.bottom-6)}px)`;
+  ring.classList.remove('on');clearTimeout(tourPlace.t);
+  tourPlace.t=setTimeout(()=>{hand.classList.add('tap');ring.style.left=cx+'px';ring.style.top=cy+'px';ring.classList.remove('on');void ring.offsetWidth;ring.classList.add('on');},650);
+  // the note sits under the button, or over it when the button is low on the screen
+  const tw=Math.min(360,W-24);T.style.width=tw+'px';T.style.left=Math.round(Math.min(W-tw-12,Math.max(12,cx-tw/2)))+'px';
+  T.style.top='0px';const th=T.offsetHeight;
+  let ty=low?y-th-62:y+h+58;ty=Math.max(12,Math.min(Hh-th-12,ty));T.style.top=Math.round(ty)+'px';T.classList.add('in');}
+function tourEnd(){save('cb_tour',1);tourOn=false;tourSeq++;const w=$('tourOv');if(w)w.classList.remove('on');document.body.classList.remove('touring');
+  if(showSong.cur==='tour'){showSong.cur=null;if(currentSong==='tour')currentSong=null;showList();}
+  if(tourFrom&&tourFrom!=='songs'){try{tab(tourFrom==='tuner'?'tuner':tourFrom);}catch(e){}}
+  scrollTo(0,0);}
+addEventListener('resize',()=>{if(tourOn)tourShow(tourI,1);});
 function init(){
   setTimeout(hideSplash,1900);
   const typeOpts=TYPES.map(t=>`<option value="${t.id}">${t.label}</option>`).join('');
