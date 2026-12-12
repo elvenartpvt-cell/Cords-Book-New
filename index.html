@@ -178,6 +178,7 @@ h2.stitle{margin:2px 0 8px;line-height:1.3}h2.stitle .src{font-size:12px;font-we
 .ed .el{position:relative;height:1.75em;white-space:pre}
 .ed .ly{white-space:pre;min-height:1.5em}
 .ed .mv{position:absolute;top:.1em;padding:0 5px;margin-left:-5px;border-radius:7px;background:rgba(240,185,11,.12);box-shadow:inset 0 0 0 1px rgba(240,185,11,.55);color:var(--gold);font-weight:800;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;transition:box-shadow .15s}
+.ed .blk.drop{background:rgba(240,185,11,.08);box-shadow:inset 0 0 0 1px rgba(240,185,11,.35);border-radius:8px}
 .ed .mv.drag{background:var(--gold);color:#181A20;box-shadow:0 0 18px var(--glow);cursor:grabbing;z-index:2}
 .edbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;display:flex;gap:8px;align-items:center;justify-content:space-between;margin:0 -16px 12px;padding:10px 16px;background:rgba(11,14,17,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(240,185,11,.35)}
 .btn.on{background:rgba(240,185,11,.16);box-shadow:inset 0 0 0 1px rgba(240,185,11,.6);color:var(--gold)}
@@ -302,6 +303,7 @@ ol li::marker{color:var(--gold);font-weight:700}
 .tcard .gsvg{width:100%;height:92px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}.tcard span{font-size:10.5px;font-weight:700;line-height:1.2;text-align:center}
 .tcard.on{border-color:var(--gold);background:rgba(240,185,11,.12);box-shadow:0 0 0 1px var(--gold) inset,0 0 16px rgba(240,185,11,.2)}
 .mp3add{position:relative}.mp3btn{width:36px;height:36px;border-radius:50%;border:0;background:linear-gradient(180deg,#FCD535,#F0B90B);color:#111;display:inline-grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(240,185,11,.4);transition:transform .2s}
+.mp3btn{flex:none;vertical-align:middle;padding:0;overflow:hidden}.mp3btn.mp3none{opacity:.75;box-shadow:none}pre.song.lpedit{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}pre.song.lpedit.lpon{box-shadow:0 0 0 2px var(--gold),0 0 22px var(--glow);transition:box-shadow .5s}
 .mp3btn svg{width:16px;height:16px}.mp3btn.on{animation:mp3pulse 1.6s ease-in-out infinite}.mp3btn.suck{animation:mp3suck .45s ease}
 @keyframes mp3pulse{0%,100%{box-shadow:0 0 0 0 rgba(240,185,11,.55)}50%{box-shadow:0 0 0 8px rgba(240,185,11,0)}}@keyframes mp3suck{40%{transform:scale(1.25)}100%{transform:scale(1)}}
 .mp3back{position:fixed;inset:0;z-index:43;display:none}.mp3back.on{display:block}
@@ -309,7 +311,7 @@ ol li::marker{color:var(--gold);font-weight:700}
 .mp3pop.on{transform:scale(1);opacity:1;pointer-events:auto}
 .mp3head{display:flex;align-items:center;gap:10px}.mp3head b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mp3head small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mp3head .x{width:32px;height:32px}
 .mp3disc{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#FCD535,#B8860B);color:#111;display:grid;place-items:center;flex:none}.mp3disc svg{width:20px;height:20px}
-.apseek{position:relative;height:34px;margin:6px 0 0;display:flex;align-items:center;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;outline:none}.aptrack{position:relative;flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.14)}.aptrack i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:linear-gradient(90deg,#F0B90B,#FCD535)}.aptrack b{position:absolute;top:50%;left:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#FCD535;box-shadow:0 0 0 4px rgba(240,185,11,.22),0 2px 6px rgba(0,0,0,.5);transition:transform .15s}.apseek.drag .aptrack b,.apseek:focus-visible .aptrack b{transform:scale(1.3)}.mp3disc.rec{background:linear-gradient(135deg,#ff6b6b,#c62828);color:#fff}.recwrap{display:contents}.recbtn svg{color:#ff6b6b}.recbtn.on{border-color:#e53935!important;color:#ff6b6b;animation:recpulse 1.4s ease-in-out infinite}@keyframes recpulse{0%,100%{box-shadow:0 0 0 0 rgba(229,57,53,.5)}50%{box-shadow:0 0 0 6px rgba(229,57,53,0)}}.recbar{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translate(-50%,-160%);z-index:46;display:flex;align-items:center;gap:10px;padding:7px 7px 7px 14px;border-radius:999px;background:rgba(20,23,29,.97);border:1px solid rgba(229,57,53,.65);box-shadow:0 12px 30px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,.9,.25,1.15);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.recbar.on{transform:translate(-50%,0)}.recdot{width:12px;height:12px;border-radius:50%;background:#e53935;animation:recblink 1.2s ease-in-out infinite;flex:none}@keyframes recblink{50%{opacity:.25}}.rect{font-weight:800;font-variant-numeric:tabular-nums;min-width:42px;color:var(--text)}.recbar button{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;display:grid;place-items:center}.fsbtn{gap:2px}.fsbtn>span{font-weight:800;line-height:1}.fsbtn>span:nth-child(2){margin-right:6px}.fsbtn.on{border-color:var(--gold);color:var(--gold)}
+.apseek{position:relative;height:34px;margin:6px 0 0;display:flex;align-items:center;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;outline:none}.aptrack{position:relative;flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.14)}.aptrack i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:linear-gradient(90deg,#F0B90B,#FCD535)}.aptrack b{position:absolute;top:50%;left:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#FCD535;box-shadow:0 0 0 4px rgba(240,185,11,.22),0 2px 6px rgba(0,0,0,.5);transition:transform .15s}.apseek.drag .aptrack b,.apseek:focus-visible .aptrack b{transform:scale(1.3)}.mp3disc.rec{background:linear-gradient(135deg,#ff6b6b,#c62828);color:#fff}.recwrap{display:contents}.recbtn svg{color:#ff6b6b}.recbtn.on{border-color:#e53935!important;color:#ff6b6b;animation:recpulse 1.4s ease-in-out infinite}@keyframes recpulse{0%,100%{box-shadow:0 0 0 0 rgba(229,57,53,.5)}50%{box-shadow:0 0 0 6px rgba(229,57,53,0)}}.recbar{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translate(-50%,-160%);z-index:46;display:flex;align-items:center;gap:10px;padding:7px 7px 7px 14px;border-radius:999px;background:rgba(20,23,29,.97);border:1px solid rgba(229,57,53,.65);box-shadow:0 12px 30px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,.9,.25,1.15);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.recbar.on{transform:translate(-50%,0)}.recdot{width:12px;height:12px;border-radius:50%;background:#e53935;animation:recblink 1.2s ease-in-out infinite;flex:none}@keyframes recblink{50%{opacity:.25}}.rect{font-weight:800;font-variant-numeric:tabular-nums;min-width:42px;color:var(--text)}.recbar button{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;display:grid;place-items:center}.fsbtn{gap:2px}.fsbtn>span{font-weight:800;line-height:1}.fsbtn>span:nth-child(2){margin-right:0}.fsbtn.on{border-color:var(--gold);color:var(--gold)}
 .fsbar{display:none;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;border:1px solid rgba(240,185,11,.45);background:var(--panel2)}.fsbar.on{display:flex}
 .fsstep{border:0;background:none;color:var(--text);font:inherit;font-weight:800;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;flex:none}
 .fsval{min-width:24px;text-align:right;color:var(--gold);font-variant-numeric:tabular-nums}
@@ -322,9 +324,9 @@ ol li::marker{color:var(--gold);font-weight:700}
 .recrow.on{background:rgba(240,185,11,.08);border-radius:12px}.recrow.on b{color:var(--gold)}.recrow .mp3btn.on{background:var(--gold);color:#000}
 .recmeter{width:46px;height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;flex:none}.recmeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3ecf6e,#F0B90B);transition:width .08s linear}.recmeter i.hot{background:#e53935}
 .recbar .recgain{background:rgba(255,255,255,.08);color:var(--gold);padding:7px 10px!important;display:flex!important;align-items:center;gap:3px;font-size:12.5px!important}.recgain svg{width:14px;height:14px}
-.tmoreb .ic{width:14px!important;height:14px!important;margin:0 0 0 4px;transform:rotate(90deg);transition:transform .25s}.tmoreb.on{border-color:var(--gold);color:var(--gold)}.tmoreb.on .ic{transform:rotate(-90deg)}
+.tmoreb{letter-spacing:.06em;font-weight:800}.tmoreb .ic{width:16px!important;height:16px!important;margin:0 0 0 4px;stroke-width:3;transform:rotate(90deg);transition:transform .25s}.tmoreb.on{border-color:var(--gold);color:var(--gold)}.tmoreb.on .ic{transform:rotate(-90deg)}
 .tmoreb:not(.on) .ic{animation:tmoreHint 1.6s ease-in-out infinite}.tmoreb:not(.on){animation:tmoreGlow 2.4s ease-in-out infinite}
-@keyframes tmoreHint{0%,100%{transform:rotate(90deg) translateX(0) scale(1)}45%{transform:rotate(90deg) translateX(4px) scale(1.25)}65%{transform:rotate(90deg) translateX(1px) scale(1.05)}}
+@keyframes tmoreHint{0%,100%{transform:rotate(90deg) translateX(-1px)}30%{transform:rotate(90deg) translateX(5px)}45%{transform:rotate(90deg) translateX(2px)}60%{transform:rotate(90deg) translateX(4px)}}
 @keyframes tmoreGlow{0%,100%{box-shadow:0 0 0 0 rgba(240,185,11,0)}50%{box-shadow:0 0 0 4px rgba(240,185,11,.18)}}
 @media (prefers-reduced-motion:reduce){.tmoreb:not(.on) .ic,.tmoreb:not(.on){animation:none}}
 .tmore{display:none;flex-basis:100%;flex-wrap:wrap;gap:6px;align-items:center;padding-top:6px;border-top:1px dashed var(--line)}.tmore.on{display:flex;animation:tmoreIn .25s ease}@keyframes tmoreIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -333,6 +335,30 @@ ol li::marker{color:var(--gold);font-weight:700}
 .recstop{background:#e53935;color:#fff}#mp3Btn{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}.recbar{left:8px;right:8px;max-width:520px;margin:0 auto;transform:translateY(-160%);gap:8px;padding:6px 6px 6px 12px;white-space:nowrap;flex-wrap:nowrap;box-sizing:border-box}.recbar.on{transform:none}
 .recbar>*{flex:none}.recbar .rect{min-width:38px;font-size:14px}.recbar .recmeter{flex:1 1 auto;width:auto;min-width:20px}
 .recbar button{white-space:nowrap;font-size:12.5px;padding:8px 11px;line-height:1}.recbar .recstop{display:flex!important;align-items:center;gap:6px;margin-left:auto}.recsq{display:block;width:9px;height:9px;border-radius:2px;background:#fff;flex:none}
+.ftview{margin:0 0 12px;padding:10px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:12px;display:grid;gap:6px}.ftview .seg{display:flex;gap:6px}.ftview .seg button{flex:1;padding:8px 6px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:transparent;color:inherit;font:inherit;font-size:13px}.ftview .seg button.on{border-color:var(--gold);color:var(--gold);background:rgba(255,200,80,.08)}.viewchip{position:fixed;left:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;border:1px solid var(--gold);color:var(--gold);background:rgba(0,0,0,.75);border-radius:20px;padding:6px 12px;font:inherit;font-size:12.5px}
+.regcard .kpis{grid-template-columns:1fr 1fr}.refwait{display:grid;gap:4px;margin:6px 0 4px;font-size:12.5px}.refwait .link{text-align:left;padding:0}
+pre.song .sec{border-radius:10px;transition:background .3s,box-shadow .3s}pre.song .sec.hold{background:rgba(240,185,11,.06)}pre.song .sec.picked{background:rgba(240,185,11,.1);box-shadow:inset 3px 0 0 var(--gold)}
+.secpaste{display:block;width:100%;margin:4px 0;padding:7px;border:1.5px dashed var(--gold);border-radius:10px;background:rgba(240,185,11,.06);color:var(--gold);font:inherit;font-family:system-ui,-apple-system,'Noto Sans Sinhala',sans-serif;font-size:13px;white-space:normal;animation:secPulse 1.6s ease-in-out infinite}
+@keyframes secPulse{50%{background:rgba(240,185,11,.16)}}
+.secbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px;padding:8px 10px;border-radius:12px;background:rgba(240,185,11,.1);border:1px solid rgba(240,185,11,.35);font-family:system-ui,-apple-system,'Noto Sans Sinhala',sans-serif;font-size:13px;white-space:normal;color:var(--text,#eee)}.secbar span{flex:1 1 140px}.secbar.top{margin:0 0 10px}
+.secundo{bottom:calc(120px + env(safe-area-inset-bottom));left:auto;right:12px}
+#adbox.st-bottom,#adbox.st-side{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none;padding:0;animation:none}
+.adstrip{pointer-events:auto;position:fixed;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text,#eee);background:var(--panel);border:1px solid rgba(240,185,11,.55);box-shadow:0 14px 40px rgba(0,0,0,.55);padding:8px 40px 8px 8px;overflow:hidden;transition:transform .38s cubic-bezier(.2,.9,.3,1.1),opacity .3s}
+.adstrip img{width:56px;height:56px;object-fit:cover;border-radius:10px;flex:none;background:#000}
+.adtx{flex:1;min-width:0;display:flex;flex-direction:column}.adtx small{font-size:10px;font-weight:800;color:var(--muted)}.adtx b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adorder{flex:none;padding:8px 13px;border-radius:22px;background:linear-gradient(135deg,#F6CE4B,#E0A100);color:#1a1300;font-weight:800;font-size:12.5px;white-space:nowrap;box-shadow:0 0 0 0 rgba(240,185,11,.6);animation:adPing 1.6s ease-out infinite}
+@keyframes adPing{70%{box-shadow:0 0 0 9px rgba(240,185,11,0)}100%{box-shadow:0 0 0 0 rgba(240,185,11,0)}}
+.adstrip .adx{top:50%;right:6px;margin-top:-14px;width:28px;height:28px}
+.adbar2{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold);transform-origin:left;animation:adbar2 linear forwards}@keyframes adbar2{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+#adbox.st-bottom .adstrip{left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;border-radius:16px;transform:translateY(160%)}
+#adbox.st-side .adstrip{right:0;top:38%;width:min(340px,90vw);border-radius:16px 0 0 16px;border-right:0;transform:translateX(105%)}
+#adbox.st-bottom.on .adstrip,#adbox.st-side.on .adstrip{transform:none}
+#adbox.st-bottom.out .adstrip{transform:translateY(160%)}#adbox.st-side.out .adstrip{transform:translateX(105%)}
+.adstyles{display:grid;gap:6px;margin:4px 0 8px}.adst{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:6px 8px}.adst.on{border-color:var(--gold);background:rgba(240,185,11,.07)}
+.adstpick{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;font:inherit;font-size:13.5px;text-align:left;padding:4px 0}
+.adico{position:relative;width:26px;height:40px;border:1.5px solid var(--muted);border-radius:5px;flex:none}.adico:after{content:'';position:absolute;background:var(--gold);border-radius:2px}
+.adico.center:after{left:4px;right:4px;top:12px;height:14px}.adico.bottom:after{left:3px;right:3px;bottom:6px;height:6px}.adico.side:after{right:-1px;top:16px;width:14px;height:6px}
+.recbar:not(.on){visibility:hidden;opacity:0;pointer-events:none;transition:transform .25s,opacity .2s,visibility 0s linear .25s}.recbar.on{visibility:visible;opacity:1}
 @media (max-width:360px){.recbar{gap:6px;padding-left:10px}.recbar button{font-size:12px;padding:7px 9px}.recbar .recgain{padding:7px 7px!important}.recbar .rect{font-size:13px;min-width:34px}}
 .reccancel{background:rgba(255,255,255,.08);color:var(--muted);padding:8px!important}.reccancel svg{width:16px;height:16px}.lcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:0 0 12px;padding:16px;border-radius:18px;border:1px solid rgba(240,185,11,.35);background:linear-gradient(160deg,rgba(240,185,11,.10),rgba(255,255,255,.02));color:var(--text);font:inherit;cursor:pointer}.lcard:active{transform:scale(.98)}.lic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#FCD535,#B8860B);color:#111;flex:none}.lic .ic{width:26px;height:26px}.ltx{flex:1;min-width:0}.ltx b{display:block;font-size:17px}.ltx small{display:block;color:var(--muted);font-size:13px;margin-top:2px}.lcard>.ic{color:var(--gold)}.learnback{display:inline-flex;align-items:center;gap:4px;margin:2px 0 0;padding:4px 2px;border:0;background:none;color:var(--gold);font:inherit;font-size:14px;font-weight:700;cursor:pointer}.learnback .ic{width:18px;height:18px}.raopen{margin:10px 0 14px;position:relative}.rabadge{margin-left:8px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#e53935;color:#fff;font-size:12px;font-weight:800;display:inline-grid;place-items:center}.rah{margin:14px 0 8px}.rarow{display:flex;gap:10px;align-items:center;padding:10px 12px;margin-bottom:8px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}.rarow.req{border-color:var(--gold);background:rgba(240,185,11,.07);align-items:flex-start;flex-wrap:wrap}.rarow.off{opacity:.55}.ramain{flex:1;min-width:0}.ramain b{display:block}.ramain small{color:var(--muted);font-size:12px}.ramain p{margin:4px 0;font-size:13px}.raact{display:flex;gap:6px;flex-wrap:wrap}.ftrow{display:grid;grid-template-columns:1fr 64px 64px;align-items:center;gap:6px;padding:9px 2px;border-bottom:1px solid var(--line)}.ftrow b{font-size:14px;font-weight:600}.ftone{grid-template-columns:1fr 64px;margin-top:10px;border:1px solid rgba(240,185,11,.35);border-radius:12px;padding:10px}.ftone small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:2px}.ftone #ftMaker{justify-self:center}.ftrow .autosw{justify-self:center}.fthead{border:0;padding-bottom:0}.fthead small{text-align:center;color:var(--gold);font-weight:800}.makercard{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 0% 0%,rgba(240,185,11,.16),rgba(255,255,255,.02) 55%),var(--panel);border:1px solid rgba(240,185,11,.35)}
 .maker{display:flex;align-items:center;gap:16px;margin-bottom:12px}
@@ -523,7 +549,7 @@ main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env
 .themes i{width:46px;height:46px;border-radius:50%;box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.35)}.themes button.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 .tuhead h1{font-size:30px}
 .lgn{display:inline-flex;align-items:center;gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;color:var(--text);cursor:pointer}
-.lgn .ic{width:15px;height:15px;color:var(--gold)}.lgn.on{color:var(--gold);border-color:rgba(240,185,11,.5)}
+.lgn .ic{width:15px;height:15px;color:var(--gold)}.lgn.on{color:var(--gold);border-color:rgba(240,185,11,.5)}.lgn.lgnic{padding:6px 8px}.lgn.lgnic .ic{width:17px;height:17px}
 .lang{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:2px}
 .lang{cursor:pointer;color:inherit;font:inherit}
 .lang span{color:var(--muted);font-size:12px;font-weight:700;padding:6px 9px;border-radius:8px;min-height:30px;display:inline-flex;align-items:center;transition:all .2s}
@@ -1162,7 +1188,7 @@ button[aria-label="Close"]{background:linear-gradient(180deg,#ff5a52,#e53935)!im
 <div class="toast" id="toast" onclick="this.classList.remove('on')"></div>
 <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importBackup(this)">
 
-<script type="application/json" id="changelog">{"v34": {"si": ["Record ඔබුවාම play වෙන සින්දුව (MP3, recording, metronome) ඉබේම නවතිනවා — record වෙන්නේ ඔයාගේ ගිටාරය විතරයි", "Recordings දැන් වැඩි සද්දෙන් (Mic 1× – 4×, record වෙද්දී උඩ තියෙන bar එකෙන් මාරු කරන්න පුළුවන්), සද්දේ මනින පොඩි meter එකක් එක්ක", "Recordings list එකේ recording එකක් ඔබුවාම player එක list එකට උඩින්ම open වෙනවා, list එක එහෙමම තියෙනවා — ඊළඟ එක එකපාරම play කරන්න පුළුවන්", "\"අකුරු ප්‍රමාණය\" බොත්තම ඔබලා bar එක වමට දකුණට අදිනකොට සින්දුවේ අකුරු ලොකු පුංචි වෙනවා (save වෙනවා)", "සින්දුවේ උඩ බොත්තම් අඩු කළා: උඩින් තියෙන්නේ Key පාට (− / +), Original, අකුරු ප්‍රමාණය සහ \"Optional\" විතරයි. \"Optional\" ඔබුවාම පහළට ඇරෙනවා: ▶ MP3, රතු ● Record, සිංහල අකුරු, Edit, Key, PDF, Page, Update, MP3 එකතු කරන්න, Recordings. අලුතින් record කරලා නැවැත්තුවම Record එක ළඟ List බොත්තමක් එනවා. MP3 ▶ බොත්තම ඔබුවම සින්දුව play වෙනවා, ආයේ ඔබුවම නවතිනවා. ඔබාගෙන හිටියොත් player එක open වෙනවා.", "Player එකට අලුත් premium පෙනුමක්: කැරකෙන disc එක, රන් පාට bar එක, සද්දෙට නටන ඉරි. Record වෙද්දී උඩ bar එක හැම phone එකකම එක පේළියට", "Player එකේ කොටසක් loop කරන්න පුළුවන්: කොටස පටන් ගන්න තැනදී A, ඉවර වෙන තැනදී B ඔබන්න. ✕ ඔබලා නවත්තන්න", "Recording player එකේ \"සින්දුවත් එක්කම play කරන්න\" බොත්තම අයින් කළා — recording එක තනියම play වෙනවා \"Phone එකට save කරන්න\" ලස්සන දිලිසෙන බොත්තමක්, \"මකන්න\" රතු බොත්තමක් Owner ට: පණිවිඩයක් යැව්වම \"පණිවිඩය යැව්වා ✓\" කියලා පැහැදිලිව පේනවා, phone notification phones කීයකට ගියාද කියලත් පේනවා (නැත්නම් ඇයි කියලා) Owner ට: පණිවිඩය type කරන කොටුව දැන් සාමාන්‍ය විදියට වමේ ඉඳන් පේළි වලට කැඩිලා type වෙනවා", "Theme බොත්තම ළඟ අලුත් 🔔 බොත්තමක්: අලුත් පණිවිඩ කීයක් ආවද කියලා රතු අංකයකින් පේනවා, වරින් වර සීනුව හෙලවෙනවා. ඔබුවාම කලින් ආපු පණිවිඩ ඔක්කොම බලන්නත්, phone notifications ON / OFF කරන්නත් පුළුවන්"], "en": ["Pressing Record stops any song playing (MP3, recording, metronome) by itself — only your guitar is recorded", "Louder recordings (Mic 1× to 4×, change it on the bar at the top while recording), with a small sound level meter", "Tap a recording and the player opens at the top of the list while the list stays, so the next one plays with one tap", "Tap \"Font size\" and drag the bar left or right to make the song text smaller or bigger (it is saved)", "Fewer buttons on a song: only the key (− / +), Original, Font size and \"Optional\" stay on top. Tap \"Optional\" to open the rest below: ▶ MP3, red ● Record, Sinhala letters, Edit, Key, PDF, Page, Update, Add MP3 and Recordings. After you record and stop, a List button shows next to Record. Tap the MP3 ▶ button to play the song and tap again to stop; hold it to open the player.", "A new premium look for the player: a spinning disc, a gold bar and moving sound bars. The recording bar stays on one line on every phone", "Loop a part in the player: tap A where the part starts and B where it ends. Tap ✕ to stop", "Took out \"Play with the song\" from the recording player — a recording plays on its own \"Save to phone\" is now a bright, glowing button and \"Delete\" a red button For the owner: after sending a message you clearly see \"Message sent ✓\" and how many phones got the phone notification (or why none did) For the owner: the message box now types normally from the left and wraps onto new lines", "A new 🔔 button next to the theme button: a red number shows how many new messages came, and the bell swings now and then. Tap it to see all earlier messages and to turn phone notifications on or off"]}, "v33": {"si": ["Register box එක app එක open කරලා විනාඩියකට පස්සේ. ඊට පස්සේ විනාඩි 5ට review එක, ඊට පස්සේ register වෙනකම් විනාඩියකට සැරයක් මතක් කරනවා", "Owner ට: Features switches save කරපු විදියටම ආයේ open කරද්දී පේනවා", "Owner ට: Photo එක දාද්දී රවුමේ වැටෙන විදිය බලලා, අදිලා, ලොකු කරලා crop කරන්න පුළුවන්", "Website එකක් එකතු කරන හැටි Songs එකේ සහ About එකේ පියවරෙන් පියවර. නම type කරද්දී (වැරදුනත්) ගැලපෙන websites පේනවා, ඔබලා එකතු කරන්න. Websites 3ක් හෝ 4ක් තියාගන්න එක හොඳම. අලුත් phones websites නැතුව පටන් ගන්නවා. List එකේ නැති website එකක් ලිපිනය හරියටම type කරලා එකතු කරන්න පුළුවන්, එකතු කරපු ගමන් save වෙනවා", "Owner ට: තෝරපු premium අයට පණිවිඩයක් සහ හැමෝටම හදිසි පණිවිඩයක් යවන්න පුළුවන්. App එක open කරද්දී popup එකක් විදියට එක පාරක් පේනවා", "Intro එකේ Made by එකට උඩින් owner ගේ photo එක රවුමේ (Features එකෙන් ON / OFF). Premium අයට intro එකේ නමට උඩින් ⭐ PREMIUM ලකුණ", "Phone notifications: About එකේ ON කරන්න පුළුවන් (server එක සූදානම් වුණාම පේනවා)", "උඩ තියෙන ChordBook නමට පොඩි animation එකක් සහ විනාඩියකට සැරයක් shine එකක්"], "en": ["The register box shows 1 minute after opening, the review box at 5 minutes, then a register reminder once a minute until registered", "For the owner: Features switches show what was saved when opened again", "For the owner: crop your photo in a round frame (drag and zoom) before it is saved", "Step-by-step help to add a website, in Songs and in About. Typing a name (even misspelled) suggests matching websites to add with one tap. 3 or 4 websites work best. New phones start with no websites. A website not in the list can be added by typing its exact address; it saves as soon as it is added", "For the owner: send a message to picked premium users, or an urgent message to everyone. It shows once as a popup when the app opens", "The owner photo in a round frame above Made by on the intro screen (ON / OFF in Features). Premium phones see a ⭐ PREMIUM sign above the name on the intro screen", "Phone notifications: turn them on in About (shows once the server is ready)", "A small animation on the ChordBook name at the top, with a shine once a minute"]}, "v32": {"si": ["සින්දුවක් open කරලා \"Record කරන්න\" ඔබලා ඔයා ගිටාරය වාදනය කරන එක record කරගන්න පුළුවන් — අන්තිම recordings තියාගන්නවා (Premium = 10)", "Recording එකක් phone එකට save කරගන්න පුළුවන් (⬇)", "Recording එක තනියම, නැත්නම් සින්දුවේ MP3 එකත් එක්කම play කරන්න පුළුවන්", "Recordings සහ MP3 දෙකටම එකම player එක — Play/Pause, 10s පස්සට / ඉස්සරහට, 0:00 ඉඳන් පටන් ගන්න, ඇඟිල්ලෙන් අදින්න පුළුවන් bar එක", "හැම pop-up එකකම close (X) බොත්තම රතු පාටින්, හොඳට පේන විදියට", "About එකේ Chord websites list එක ආයෙත් පේනවා — ඕනම කෙනෙක්ට website එකතු කරන්න, අයින් කරන්න පුළුවන්", "Premium box එකේ කෙටි list එකක්, \"හැමදේම බලන්න\" ඔබුවම සම්පූර්ණ list එක ලොකු pop-up එකක", "අලුත් \"Learn\" tab එක — Chords, Scales, පුහුණුව එක තැනක. Metronome එකට වෙනම tab එකක්", "Set list එකේ දැන් open කරලා තියෙන සින්දුවේ අංකය රතු පාටින් පේනවා. අනිත් අංක කළු පාටින් පැහැදිලිව පේනවා", "Owner ට: About එකේ \"Referral Access\" button එක — ඉල්ලපු අය උඩින්, access තියෙන අය යටින්, එතනින්ම accept කරන්න", "Owner ට: \"Features\" button එක — app එකේ කොටස් Free අයට සහ Premium අයට වෙන වෙනම ON / OFF කරන්න", "\"Made by\" කොටස අලුතින් — Umesh ගේ photo එක දිලිසෙන රන් පාට රවුමක"], "en": ["Open a song and tap \"Record\" to record yourself playing along — your newest recordings are kept (Premium = 10)", "Save a recording to your phone (⬇)", "Play a recording on its own or together with the song's MP3", "One player for recordings and MP3s: play/pause, 10 s back / forward, a bar that starts at 0:00 and drags with your finger", "The close (X) button on every pop-up is now red and easy to see", "The chord websites list is back in About — anyone can add or remove websites", "The Premium box shows a short list; tap \"See everything\" for the full list in a bigger pop-up", "New \"Learn\" tab with Chords, Scales and Practice in one place, and its own tab for the Metronome", "In the set list, the song you have open now shows in red, and the other numbers are black and easy to read", "For the owner: a \"Referral Access\" button in About lists requests first, then people with access, and you can accept right there", "For the owner: a \"Features\" button to switch parts of the app ON or OFF for free and Premium phones separately", "New \"Made by\" box with Umesh's photo in a shining gold circle"]}, "v31": {"si": ["Search එක ඉක්මන් — මුලින්ම උත්තර දුන්න website එකේ සින්දු වහාම පේනවා, අනිත් ඒවා පස්සේ එකතු වෙනවා", "හැම සින්දුවකටම \"Intro සමඟ\" බලනවා (පහළට යනකොට 10 බැගින්)", "ලැයිස්තුව පහළට යනකොට 10 බැගින් 100 වෙනකම්, ඊට පස්සේ 50 බැගින් බොත්තමෙන්", "සින්දුවේ උඩ තියෙන website menu, artist වගේ දේවල් අයින් කරලා සින්දුව විතරක් පෙන්නනවා", "\"Intro first\" ON නම් intro තියෙන සින්දු හම්බවෙන ගමන්ම ලැයිස්තුවේ උඩට එනවා"], "en": ["Faster search: songs appear as soon as the first website answers", "\"With intro\" is checked for every song (10 at a time as you scroll)", "Lists load 10 at a time as you scroll (up to 100), then 50 more with a button", "Website menus and other text above the song are left out", "With \"Intro first\" ON, songs with an intro move to the top as soon as they are found"]}, "v30": {"si": ["සින්දුවේ නම සිංහලෙන් type කළත් හොයනවා (\"කන්දේ\" / \"කන්දෙ\" දෙකම)", "අනිත් websites වල සින්දුවලටත් \"Intro සමඟ\" ලකුණ (මුලින්ම chords විතරක් තියෙනවා නම්)", "INTRO/INTER, ADLIB වගේ නම් තිබුණත් intro එක හරියට අඳුරගන්නවා"], "en": ["Search works with Sinhala letters too", "\"With intro\" mark for songs from the other websites (chords on their own at the start)", "Intros are found even under names like INTRO/INTER or ADLIB"]}, "v29": {"si": ["මුල් පිටුවේ reviews දැන් ඇඟිල්ලෙන් scroll කරන්න පුළුවන්", "About එකේ \"Register වෙන්න\" බොත්තම (register වෙලා නැති අයට)", "Referral code එකෙන් access ඉල්ලුවම සහ ලැබුණම අලුත් gift box එකක්"], "en": ["Reviews on the welcome screen now scroll", "\"Register now\" button in About (until you register)", "A new gift box when you ask for and receive referral access"]}, "v28": {"si": ["Internet හෙමින් තිබුණත් (Android / iPhone) අලුත් version එක හරියටම ලැබෙනවා", "පරණ Android phones වලත් වැඩ කරනවා"], "en": ["Updates now arrive reliably even on slow mobile data (Android / iPhone)", "Works on older Android phones too"]}, "v27": {"si": ["Save කරපු සින්දු ඇදලා ඕන පිළිවෙළකට තියන්න (⤒ = උඩටම)", "Tuner: A4 = 439 Hz, D සහ G strings වල කටුව දැන් ස්ථාවරයි", "Guitar tabs site එකේ තියෙන විදියටම (ඉඩ, අංක වෙනස් නොවී) open වෙනවා", "Set list එකේ folders අදිනකොට panel එක වැහෙන්නේ නැහැ"], "en": ["Drag saved songs into your own order (⤒ = to the top)", "Tuner: A4 = 439 Hz, steadier needle on the D and G strings", "Guitar tabs open exactly as on the site (every space and number kept)", "Scrolling the set list folders no longer closes the panel"]}, "v26": {"si": ["අලුත් Practice tab එක: chord මාරු කරන game එක — strum patterns (Sri Lankan 6/8, Baila…), කාලය තෝරන්න, ඔයාගේ වාදනය අහලා level එක කියනවා", "Guitar සහ Bass සද්ද 4 බැගින් තෝරන්න (Acoustic, Classical, Electric, Distortion…)", "Bass එක වාදනය වෙනකොට neck එකේ ගහන තැන පත්තු වෙනවා", "Scales: positions එකින් එක, tempo එක්ක වාදනය", "අලුත් update screen එක", "Auto search: වැඩියෙන්ම play කරපු සින්දු / සියලුම tabs එක පාරට · Intro තියෙන ඒවා මුලට", "සින්දුවකට MP3 එකක් එකතු කරලා එතනම වාදනය කරන්න"], "en": ["New Practice tab: a chord-change game — strum patterns (Sri Lankan 6/8, Baila…), choose the time, it listens and tells your level", "4 guitar and 4 bass sounds to choose (Acoustic, Classical, Electric, Distortion…)", "While the bass plays, the note lights up on the neck", "Scales: positions one by one, played with a tempo", "New update screen", "Auto search: most played songs / all tabs at once · songs with an intro first", "Add an MP3 to a song and play it right there"]}, "v25": {"si": ["Family Chords: chord formula එක සහ diminished chords (dim / m7♭5 / dim7) fretboard එකේ", "About එකෙන් යාළුවන්ට පහසුවෙන් share කරන්න"], "en": ["Family Chords: chord formulas and diminished chords (dim / m7♭5 / dim7) on the fretboard", "Easy “Share with friends” in About"]}, "v22": {"si": ["Guitar Tabs වෙනම — search කරලා බලන්න, වෙනම save කරන්න", "සිංහලෙන් search කරන්න පුළුවන්, අකුරු වැරදුණත් ගැලපෙන සින්දු පේනවා", "Search එකේ \"Intro සමඟ\" සහ key එක පේනවා", "Save කරපු සින්දු ළඟ key එක", "Screenshot / PDF එකෙන් සින්දු කියවන එක වඩා නිවැරදියි", "Bass tab එකේ Major / Minor සහ ලංකාවේ 6/8", "Tuner එක කෙටි කළා — Start උඩින්ම", "අලුත් app icon පාට"], "en": ["Guitar Tabs on their own — search, view and save them separately", "Search in Sinhala too; spelling mistakes still find the song", "Search shows \"With intro\" and the key", "Saved songs show their key", "Reading songs from a screenshot / PDF is more accurate", "Bass tab: Major / Minor and the Sri Lankan 6/8", "Shorter tuner — Start is near the top", "Brighter app icon"]}, "v21": {"si": ["▶ Play බොත්තමෙන් සින්දුව හිමීට scroll වෙනවා (ඔබාගෙන හිටියොත් වේගය)", "Tuner එකට Metronome එකක්", "අලුත් Bass tab එක — bass ගහන හැටි සහ ලංකාවේ patterns", "Chords සහ Family Chords එක tab එකක", "පාට තේමා 6ක්", "Register වෙන්න පුළුවන්"], "en": ["▶ Play scrolls the song slowly (hold it for speed)", "A metronome in the Tuner tab", "New Bass tab — how to play bass, with Sri Lankan patterns", "Chords and Family Chords in one tab", "6 colour themes", "You can register"]}, "v20": {"si": ["Tuner එක අලුතින්: ලස්සන dial එකක්, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, peg එක ඔබුවාම හරි සද්දේ, A4 වෙනස් කරන්න පුළුවන්, වඩා නිවැරදියි", "Load / save / update වෙද්දී tab bar එකට උඩින් රන් පාට ඉරක් දුවනවා", "Update වෙද්දී loading screen එක", "“සින්දුවක් / PDF” බොත්තම — link, PDF / screenshot, අතින් කියලා තෝරන්න", "No connection ඔබුවොත් විතරක් offline විස්තරය", "සින්දුවේ නම ළඟම site එක, පොඩි බොත්තම්, Scroll ON/OFF උඩට", "Message වලට app එක ගැන ඉක්මන් උත්තර + ඒ තැනට යන බොත්තම"], "en": ["New tuner: nicer dial, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, tap a peg to hear the note, adjustable A4, more accurate", "A gold line runs above the tab bar while loading / saving / updating", "Loading screen while updating", "“Song / PDF” button — choose link, PDF / screenshot, or type", "Offline details only when you tap No connection", "Site name next to the song title, smaller buttons, Scroll ON/OFF at the top", "Quick answers about the app in messages, with a button to go there"]}, "v19": {"si": ["අලුත් version එකක් ආවම අලුත් දේවල් පෙන්නලා “Update now” බොත්තම එනවා — Home Screen app එකත් update වෙනවා", "iPhone එකේ Home Screen icon එක අලුත් කරගන්න හැටි About එකේ", "ඕනම chords website link එකකින් සින්දුවක් ගන්න පුළුවන් — නම, Intro, chords, වචන විතරක් ගන්නවා", "PDF / screenshot එකකින් ගද්දී අනවශ්‍ය දේවල් (website නම, link, page අංක) අයින් කරනවා", "අලුත් Edit එක: chords අදින්න, එකතු කරන්න, නම වෙනස් කරන්න, මකන්න, වචන හදන්න, පේළි එකතු කරන්න / මකන්න, Undo"], "en": ["When a new version arrives, a box lists what is new with an “Update now” button — Home Screen apps update too", "How to get the new Home Screen icon on iPhone, in About", "Get a song from any chords website link — only the name, intro, chords and words", "PDF / screenshot import drops extra things (site name, links, page numbers)", "New Edit: drag, add, rename and delete chords, fix words, add / delete lines, Undo"]}, "v18": {"si": ["අලුත් app icon එක (කළු pick + රන් note)", "Powered by JS Sound & Lighting, Angunakolapelessa — logo එකත් එක්ක", "Loading screen එකේ JS Sound & Lighting logo එක"], "en": ["New app icon (black pick + gold note)", "Powered by JS Sound & Lighting, Angunakolapelessa — with the logo", "JS Sound & Lighting logo on the loading screen"]}, "v17": {"si": ["පරණ Android phones වලත් app එක open වෙනවා", "සින්දුවක් බලද්දී වම් කෙළවරෙන් ඇද්දාම set list අංක පටියක් එනවා", "Screenshot / PDF එකකින් සින්දුවක් හදන්න පුළුවන්", "Set list එකේ සින්දු තියෙන අංක රන්වන් පාටින්", "Scroll ON / OFF lock බොත්තම", "Umesh ට message කරන්න පුළුවන්", "Internet නැත්නම් “No connection” කියලා පේනවා", "අලුත් loading screen එක සහ icon එක"], "en": ["Opens on older Android phones too", "While viewing a song, swipe from the left edge for a strip of set-list numbers", "Make a song from a screenshot / PDF", "Set-list numbers with a song are gold", "Scroll ON / OFF lock button", "Message Umesh from the app", "Shows “No connection” when offline", "New loading screen and icon"]}}</script>
+<script type="application/json" id="changelog">{"v35": {"si": ["සින්දුවේ උඩ තියෙන \"Optional\" බොත්තමේ නම දැන් \"MORE\" (පහළට පෙන්නන ඊතලයක් එක්ක). ▶ Play (MP3) සහ රතු ● Record බොත්තම් උඩින්ම, Key, Original සහ අකුරු ප්‍රමාණය (A A) ළඟ", "සින්දුවට MP3 play කරන එකයි record කරන එකයි Features switches අනුව: Free ON නම් හැමෝටම, Free OFF සහ Premium ON නම් Free phone එකකින් ඔබුවාම Premium ගන්න box එක එනවා", "සින්දුව උඩ ඇඟිල්ල තියලා අතෑරියොත් Edit. තත්පර 2ක් තියාගෙන හිටියොත් ඒ කොටස (Chorus, Verse …) copy වෙනවා: \"මෙතනට paste කරන්න\" ඔබලා ඕන තැනට දාන්න, නැත්නම් කොටස මුළුමනින්ම delete කරන්න (Undo එකත් තියෙනවා)", "Edit එකේදී chord එකක් උඩට පහළට ඇදලා වෙන පේළියකටත් දාන්න පුළුවන්", "අලුත් phones websites නැතුව පටන් ගන්නවා. Songs එකේම website එකතු කරන කොටුව, එකක් එකතු කරාම ඒ කොටස අයින් වෙනවා. ගැලපෙන නමක් type කරොත් විතරයි suggestion එක පේන්නේ", "Record නැවැත්තුවම උඩ තියෙන record bar එක සම්පූර්ණයෙන්ම අයින් වෙනවා", "Owner ට: Features එකේ Free OFF, Premium ON කරාම Free අයට බොත්තම පේනවා (⭐), ඔබුවාම Get Premium. Free හෝ Premium phone එකකට පේන විදිය ඔයාගේ phone එකේම බලන්න පුළුවන්", "Owner ට: Analytics එකේ register වුණු අය (අද, ඊයේ, මුළු ගණන, දවසින් දවස), දැන් online ගණන. Referral ගණන් කිරීම හරිගැස්සුවා", "Owner ට: Ads පෙන්නන විදි 3ක් (මැදින් box එකක්, පහළින් පටියක්, දකුණු පැත්තෙන් එන පටියක්) සහ \"Order now\" බොත්තම"], "en": ["The \"Optional\" button on a song is now \"MORE\" (with an arrow that points down). The ▶ Play (MP3) and red ● Record buttons are on top, next to Key, Original and the text size (A A)", "MP3 play and Record follow the Features switches: Free ON means everyone can use them; Free OFF with Premium ON shows the Get Premium box on a free phone", "Hold a finger on the song and let go to edit it. Keep holding 2 seconds to copy that part (Chorus, Verse …): tap \"Paste here\" where it should go, or delete the whole part (with Undo)", "In Edit, drag a chord up or down to put it on another line", "New phones start with no websites. The box to add one is right on Songs and goes away once a website is added. A suggestion shows only when you type a similar name", "After you stop recording, the record bar at the top goes away completely", "For the owner: in Features, Free OFF with Premium ON keeps the button for free phones (⭐) and a tap opens Get Premium. You can see the app as a Free or Premium phone on your own phone", "For the owner: Analytics shows registrations (today, yesterday, total, day by day) and how many are online now. Referral counting is fixed", "For the owner: 3 ways to show ads (box in the middle, bar at the bottom, strip from the right) with an \"Order now\" button"]}, "v34": {"si": ["Record ඔබුවාම play වෙන සින්දුව (MP3, recording, metronome) ඉබේම නවතිනවා — record වෙන්නේ ඔයාගේ ගිටාරය විතරයි", "Recordings දැන් වැඩි සද්දෙන් (Mic 1× – 4×, record වෙද්දී උඩ තියෙන bar එකෙන් මාරු කරන්න පුළුවන්), සද්දේ මනින පොඩි meter එකක් එක්ක", "Recordings list එකේ recording එකක් ඔබුවාම player එක list එකට උඩින්ම open වෙනවා, list එක එහෙමම තියෙනවා — ඊළඟ එක එකපාරම play කරන්න පුළුවන්", "\"අකුරු ප්‍රමාණය\" බොත්තම ඔබලා bar එක වමට දකුණට අදිනකොට සින්දුවේ අකුරු ලොකු පුංචි වෙනවා (save වෙනවා)", "සින්දුවේ උඩ බොත්තම් අඩු කළා: උඩින් තියෙන්නේ Key පාට (− / +), Original, අකුරු ප්‍රමාණය සහ \"Optional\" විතරයි. \"Optional\" ඔබුවාම පහළට ඇරෙනවා: ▶ MP3, රතු ● Record, සිංහල අකුරු, Edit, Key, PDF, Page, Update, MP3 එකතු කරන්න, Recordings. අලුතින් record කරලා නැවැත්තුවම Record එක ළඟ List බොත්තමක් එනවා. MP3 ▶ බොත්තම ඔබුවම සින්දුව play වෙනවා, ආයේ ඔබුවම නවතිනවා. ඔබාගෙන හිටියොත් player එක open වෙනවා.", "Player එකට අලුත් premium පෙනුමක්: කැරකෙන disc එක, රන් පාට bar එක, සද්දෙට නටන ඉරි. Record වෙද්දී උඩ bar එක හැම phone එකකම එක පේළියට", "Player එකේ කොටසක් loop කරන්න පුළුවන්: කොටස පටන් ගන්න තැනදී A, ඉවර වෙන තැනදී B ඔබන්න. ✕ ඔබලා නවත්තන්න", "Recording player එකේ \"සින්දුවත් එක්කම play කරන්න\" බොත්තම අයින් කළා — recording එක තනියම play වෙනවා \"Phone එකට save කරන්න\" ලස්සන දිලිසෙන බොත්තමක්, \"මකන්න\" රතු බොත්තමක් Owner ට: පණිවිඩයක් යැව්වම \"පණිවිඩය යැව්වා ✓\" කියලා පැහැදිලිව පේනවා, phone notification phones කීයකට ගියාද කියලත් පේනවා (නැත්නම් ඇයි කියලා) Owner ට: පණිවිඩය type කරන කොටුව දැන් සාමාන්‍ය විදියට වමේ ඉඳන් පේළි වලට කැඩිලා type වෙනවා", "Theme බොත්තම ළඟ අලුත් 🔔 බොත්තමක්: අලුත් පණිවිඩ කීයක් ආවද කියලා රතු අංකයකින් පේනවා, වරින් වර සීනුව හෙලවෙනවා. ඔබුවාම කලින් ආපු පණිවිඩ ඔක්කොම බලන්නත්, phone notifications ON / OFF කරන්නත් පුළුවන්"], "en": ["Pressing Record stops any song playing (MP3, recording, metronome) by itself — only your guitar is recorded", "Louder recordings (Mic 1× to 4×, change it on the bar at the top while recording), with a small sound level meter", "Tap a recording and the player opens at the top of the list while the list stays, so the next one plays with one tap", "Tap \"Font size\" and drag the bar left or right to make the song text smaller or bigger (it is saved)", "Fewer buttons on a song: only the key (− / +), Original, Font size and \"Optional\" stay on top. Tap \"Optional\" to open the rest below: ▶ MP3, red ● Record, Sinhala letters, Edit, Key, PDF, Page, Update, Add MP3 and Recordings. After you record and stop, a List button shows next to Record. Tap the MP3 ▶ button to play the song and tap again to stop; hold it to open the player.", "A new premium look for the player: a spinning disc, a gold bar and moving sound bars. The recording bar stays on one line on every phone", "Loop a part in the player: tap A where the part starts and B where it ends. Tap ✕ to stop", "Took out \"Play with the song\" from the recording player — a recording plays on its own \"Save to phone\" is now a bright, glowing button and \"Delete\" a red button For the owner: after sending a message you clearly see \"Message sent ✓\" and how many phones got the phone notification (or why none did) For the owner: the message box now types normally from the left and wraps onto new lines", "A new 🔔 button next to the theme button: a red number shows how many new messages came, and the bell swings now and then. Tap it to see all earlier messages and to turn phone notifications on or off"]}, "v33": {"si": ["Register box එක app එක open කරලා විනාඩියකට පස්සේ. ඊට පස්සේ විනාඩි 5ට review එක, ඊට පස්සේ register වෙනකම් විනාඩියකට සැරයක් මතක් කරනවා", "Owner ට: Features switches save කරපු විදියටම ආයේ open කරද්දී පේනවා", "Owner ට: Photo එක දාද්දී රවුමේ වැටෙන විදිය බලලා, අදිලා, ලොකු කරලා crop කරන්න පුළුවන්", "Website එකක් එකතු කරන හැටි Songs එකේ සහ About එකේ පියවරෙන් පියවර. නම type කරද්දී (වැරදුනත්) ගැලපෙන websites පේනවා, ඔබලා එකතු කරන්න. Websites 3ක් හෝ 4ක් තියාගන්න එක හොඳම. අලුත් phones websites නැතුව පටන් ගන්නවා. List එකේ නැති website එකක් ලිපිනය හරියටම type කරලා එකතු කරන්න පුළුවන්, එකතු කරපු ගමන් save වෙනවා", "Owner ට: තෝරපු premium අයට පණිවිඩයක් සහ හැමෝටම හදිසි පණිවිඩයක් යවන්න පුළුවන්. App එක open කරද්දී popup එකක් විදියට එක පාරක් පේනවා", "Intro එකේ Made by එකට උඩින් owner ගේ photo එක රවුමේ (Features එකෙන් ON / OFF). Premium අයට intro එකේ නමට උඩින් ⭐ PREMIUM ලකුණ", "Phone notifications: About එකේ ON කරන්න පුළුවන් (server එක සූදානම් වුණාම පේනවා)", "උඩ තියෙන ChordBook නමට පොඩි animation එකක් සහ විනාඩියකට සැරයක් shine එකක්"], "en": ["The register box shows 1 minute after opening, the review box at 5 minutes, then a register reminder once a minute until registered", "For the owner: Features switches show what was saved when opened again", "For the owner: crop your photo in a round frame (drag and zoom) before it is saved", "Step-by-step help to add a website, in Songs and in About. Typing a name (even misspelled) suggests matching websites to add with one tap. 3 or 4 websites work best. New phones start with no websites. A website not in the list can be added by typing its exact address; it saves as soon as it is added", "For the owner: send a message to picked premium users, or an urgent message to everyone. It shows once as a popup when the app opens", "The owner photo in a round frame above Made by on the intro screen (ON / OFF in Features). Premium phones see a ⭐ PREMIUM sign above the name on the intro screen", "Phone notifications: turn them on in About (shows once the server is ready)", "A small animation on the ChordBook name at the top, with a shine once a minute"]}, "v32": {"si": ["සින්දුවක් open කරලා \"Record කරන්න\" ඔබලා ඔයා ගිටාරය වාදනය කරන එක record කරගන්න පුළුවන් — අන්තිම recordings තියාගන්නවා (Premium = 10)", "Recording එකක් phone එකට save කරගන්න පුළුවන් (⬇)", "Recording එක තනියම, නැත්නම් සින්දුවේ MP3 එකත් එක්කම play කරන්න පුළුවන්", "Recordings සහ MP3 දෙකටම එකම player එක — Play/Pause, 10s පස්සට / ඉස්සරහට, 0:00 ඉඳන් පටන් ගන්න, ඇඟිල්ලෙන් අදින්න පුළුවන් bar එක", "හැම pop-up එකකම close (X) බොත්තම රතු පාටින්, හොඳට පේන විදියට", "About එකේ Chord websites list එක ආයෙත් පේනවා — ඕනම කෙනෙක්ට website එකතු කරන්න, අයින් කරන්න පුළුවන්", "Premium box එකේ කෙටි list එකක්, \"හැමදේම බලන්න\" ඔබුවම සම්පූර්ණ list එක ලොකු pop-up එකක", "අලුත් \"Learn\" tab එක — Chords, Scales, පුහුණුව එක තැනක. Metronome එකට වෙනම tab එකක්", "Set list එකේ දැන් open කරලා තියෙන සින්දුවේ අංකය රතු පාටින් පේනවා. අනිත් අංක කළු පාටින් පැහැදිලිව පේනවා", "Owner ට: About එකේ \"Referral Access\" button එක — ඉල්ලපු අය උඩින්, access තියෙන අය යටින්, එතනින්ම accept කරන්න", "Owner ට: \"Features\" button එක — app එකේ කොටස් Free අයට සහ Premium අයට වෙන වෙනම ON / OFF කරන්න", "\"Made by\" කොටස අලුතින් — Umesh ගේ photo එක දිලිසෙන රන් පාට රවුමක"], "en": ["Open a song and tap \"Record\" to record yourself playing along — your newest recordings are kept (Premium = 10)", "Save a recording to your phone (⬇)", "Play a recording on its own or together with the song's MP3", "One player for recordings and MP3s: play/pause, 10 s back / forward, a bar that starts at 0:00 and drags with your finger", "The close (X) button on every pop-up is now red and easy to see", "The chord websites list is back in About — anyone can add or remove websites", "The Premium box shows a short list; tap \"See everything\" for the full list in a bigger pop-up", "New \"Learn\" tab with Chords, Scales and Practice in one place, and its own tab for the Metronome", "In the set list, the song you have open now shows in red, and the other numbers are black and easy to read", "For the owner: a \"Referral Access\" button in About lists requests first, then people with access, and you can accept right there", "For the owner: a \"Features\" button to switch parts of the app ON or OFF for free and Premium phones separately", "New \"Made by\" box with Umesh's photo in a shining gold circle"]}, "v31": {"si": ["Search එක ඉක්මන් — මුලින්ම උත්තර දුන්න website එකේ සින්දු වහාම පේනවා, අනිත් ඒවා පස්සේ එකතු වෙනවා", "හැම සින්දුවකටම \"Intro සමඟ\" බලනවා (පහළට යනකොට 10 බැගින්)", "ලැයිස්තුව පහළට යනකොට 10 බැගින් 100 වෙනකම්, ඊට පස්සේ 50 බැගින් බොත්තමෙන්", "සින්දුවේ උඩ තියෙන website menu, artist වගේ දේවල් අයින් කරලා සින්දුව විතරක් පෙන්නනවා", "\"Intro first\" ON නම් intro තියෙන සින්දු හම්බවෙන ගමන්ම ලැයිස්තුවේ උඩට එනවා"], "en": ["Faster search: songs appear as soon as the first website answers", "\"With intro\" is checked for every song (10 at a time as you scroll)", "Lists load 10 at a time as you scroll (up to 100), then 50 more with a button", "Website menus and other text above the song are left out", "With \"Intro first\" ON, songs with an intro move to the top as soon as they are found"]}, "v30": {"si": ["සින්දුවේ නම සිංහලෙන් type කළත් හොයනවා (\"කන්දේ\" / \"කන්දෙ\" දෙකම)", "අනිත් websites වල සින්දුවලටත් \"Intro සමඟ\" ලකුණ (මුලින්ම chords විතරක් තියෙනවා නම්)", "INTRO/INTER, ADLIB වගේ නම් තිබුණත් intro එක හරියට අඳුරගන්නවා"], "en": ["Search works with Sinhala letters too", "\"With intro\" mark for songs from the other websites (chords on their own at the start)", "Intros are found even under names like INTRO/INTER or ADLIB"]}, "v29": {"si": ["මුල් පිටුවේ reviews දැන් ඇඟිල්ලෙන් scroll කරන්න පුළුවන්", "About එකේ \"Register වෙන්න\" බොත්තම (register වෙලා නැති අයට)", "Referral code එකෙන් access ඉල්ලුවම සහ ලැබුණම අලුත් gift box එකක්"], "en": ["Reviews on the welcome screen now scroll", "\"Register now\" button in About (until you register)", "A new gift box when you ask for and receive referral access"]}, "v28": {"si": ["Internet හෙමින් තිබුණත් (Android / iPhone) අලුත් version එක හරියටම ලැබෙනවා", "පරණ Android phones වලත් වැඩ කරනවා"], "en": ["Updates now arrive reliably even on slow mobile data (Android / iPhone)", "Works on older Android phones too"]}, "v27": {"si": ["Save කරපු සින්දු ඇදලා ඕන පිළිවෙළකට තියන්න (⤒ = උඩටම)", "Tuner: A4 = 439 Hz, D සහ G strings වල කටුව දැන් ස්ථාවරයි", "Guitar tabs site එකේ තියෙන විදියටම (ඉඩ, අංක වෙනස් නොවී) open වෙනවා", "Set list එකේ folders අදිනකොට panel එක වැහෙන්නේ නැහැ"], "en": ["Drag saved songs into your own order (⤒ = to the top)", "Tuner: A4 = 439 Hz, steadier needle on the D and G strings", "Guitar tabs open exactly as on the site (every space and number kept)", "Scrolling the set list folders no longer closes the panel"]}, "v26": {"si": ["අලුත් Practice tab එක: chord මාරු කරන game එක — strum patterns (Sri Lankan 6/8, Baila…), කාලය තෝරන්න, ඔයාගේ වාදනය අහලා level එක කියනවා", "Guitar සහ Bass සද්ද 4 බැගින් තෝරන්න (Acoustic, Classical, Electric, Distortion…)", "Bass එක වාදනය වෙනකොට neck එකේ ගහන තැන පත්තු වෙනවා", "Scales: positions එකින් එක, tempo එක්ක වාදනය", "අලුත් update screen එක", "Auto search: වැඩියෙන්ම play කරපු සින්දු / සියලුම tabs එක පාරට · Intro තියෙන ඒවා මුලට", "සින්දුවකට MP3 එකක් එකතු කරලා එතනම වාදනය කරන්න"], "en": ["New Practice tab: a chord-change game — strum patterns (Sri Lankan 6/8, Baila…), choose the time, it listens and tells your level", "4 guitar and 4 bass sounds to choose (Acoustic, Classical, Electric, Distortion…)", "While the bass plays, the note lights up on the neck", "Scales: positions one by one, played with a tempo", "New update screen", "Auto search: most played songs / all tabs at once · songs with an intro first", "Add an MP3 to a song and play it right there"]}, "v25": {"si": ["Family Chords: chord formula එක සහ diminished chords (dim / m7♭5 / dim7) fretboard එකේ", "About එකෙන් යාළුවන්ට පහසුවෙන් share කරන්න"], "en": ["Family Chords: chord formulas and diminished chords (dim / m7♭5 / dim7) on the fretboard", "Easy “Share with friends” in About"]}, "v22": {"si": ["Guitar Tabs වෙනම — search කරලා බලන්න, වෙනම save කරන්න", "සිංහලෙන් search කරන්න පුළුවන්, අකුරු වැරදුණත් ගැලපෙන සින්දු පේනවා", "Search එකේ \"Intro සමඟ\" සහ key එක පේනවා", "Save කරපු සින්දු ළඟ key එක", "Screenshot / PDF එකෙන් සින්දු කියවන එක වඩා නිවැරදියි", "Bass tab එකේ Major / Minor සහ ලංකාවේ 6/8", "Tuner එක කෙටි කළා — Start උඩින්ම", "අලුත් app icon පාට"], "en": ["Guitar Tabs on their own — search, view and save them separately", "Search in Sinhala too; spelling mistakes still find the song", "Search shows \"With intro\" and the key", "Saved songs show their key", "Reading songs from a screenshot / PDF is more accurate", "Bass tab: Major / Minor and the Sri Lankan 6/8", "Shorter tuner — Start is near the top", "Brighter app icon"]}, "v21": {"si": ["▶ Play බොත්තමෙන් සින්දුව හිමීට scroll වෙනවා (ඔබාගෙන හිටියොත් වේගය)", "Tuner එකට Metronome එකක්", "අලුත් Bass tab එක — bass ගහන හැටි සහ ලංකාවේ patterns", "Chords සහ Family Chords එක tab එකක", "පාට තේමා 6ක්", "Register වෙන්න පුළුවන්"], "en": ["▶ Play scrolls the song slowly (hold it for speed)", "A metronome in the Tuner tab", "New Bass tab — how to play bass, with Sri Lankan patterns", "Chords and Family Chords in one tab", "6 colour themes", "You can register"]}, "v20": {"si": ["Tuner එක අලුතින්: ලස්සන dial එකක්, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, peg එක ඔබුවාම හරි සද්දේ, A4 වෙනස් කරන්න පුළුවන්, වඩා නිවැරදියි", "Load / save / update වෙද්දී tab bar එකට උඩින් රන් පාට ඉරක් දුවනවා", "Update වෙද්දී loading screen එක", "“සින්දුවක් / PDF” බොත්තම — link, PDF / screenshot, අතින් කියලා තෝරන්න", "No connection ඔබුවොත් විතරක් offline විස්තරය", "සින්දුවේ නම ළඟම site එක, පොඩි බොත්තම්, Scroll ON/OFF උඩට", "Message වලට app එක ගැන ඉක්මන් උත්තර + ඒ තැනට යන බොත්තම"], "en": ["New tuner: nicer dial, headstock pegs, Standard / ½ Step down / Drop D / Open G / DADGAD, tap a peg to hear the note, adjustable A4, more accurate", "A gold line runs above the tab bar while loading / saving / updating", "Loading screen while updating", "“Song / PDF” button — choose link, PDF / screenshot, or type", "Offline details only when you tap No connection", "Site name next to the song title, smaller buttons, Scroll ON/OFF at the top", "Quick answers about the app in messages, with a button to go there"]}, "v19": {"si": ["අලුත් version එකක් ආවම අලුත් දේවල් පෙන්නලා “Update now” බොත්තම එනවා — Home Screen app එකත් update වෙනවා", "iPhone එකේ Home Screen icon එක අලුත් කරගන්න හැටි About එකේ", "ඕනම chords website link එකකින් සින්දුවක් ගන්න පුළුවන් — නම, Intro, chords, වචන විතරක් ගන්නවා", "PDF / screenshot එකකින් ගද්දී අනවශ්‍ය දේවල් (website නම, link, page අංක) අයින් කරනවා", "අලුත් Edit එක: chords අදින්න, එකතු කරන්න, නම වෙනස් කරන්න, මකන්න, වචන හදන්න, පේළි එකතු කරන්න / මකන්න, Undo"], "en": ["When a new version arrives, a box lists what is new with an “Update now” button — Home Screen apps update too", "How to get the new Home Screen icon on iPhone, in About", "Get a song from any chords website link — only the name, intro, chords and words", "PDF / screenshot import drops extra things (site name, links, page numbers)", "New Edit: drag, add, rename and delete chords, fix words, add / delete lines, Undo"]}, "v18": {"si": ["අලුත් app icon එක (කළු pick + රන් note)", "Powered by JS Sound & Lighting, Angunakolapelessa — logo එකත් එක්ක", "Loading screen එකේ JS Sound & Lighting logo එක"], "en": ["New app icon (black pick + gold note)", "Powered by JS Sound & Lighting, Angunakolapelessa — with the logo", "JS Sound & Lighting logo on the loading screen"]}, "v17": {"si": ["පරණ Android phones වලත් app එක open වෙනවා", "සින්දුවක් බලද්දී වම් කෙළවරෙන් ඇද්දාම set list අංක පටියක් එනවා", "Screenshot / PDF එකකින් සින්දුවක් හදන්න පුළුවන්", "Set list එකේ සින්දු තියෙන අංක රන්වන් පාටින්", "Scroll ON / OFF lock බොත්තම", "Umesh ට message කරන්න පුළුවන්", "Internet නැත්නම් “No connection” කියලා පේනවා", "අලුත් loading screen එක සහ icon එක"], "en": ["Opens on older Android phones too", "While viewing a song, swipe from the left edge for a strip of set-list numbers", "Make a song from a screenshot / PDF", "Set-list numbers with a song are gold", "Scroll ON / OFF lock button", "Message Umesh from the app", "Shows “No connection” when offline", "New loading screen and icon"]}}</script>
 <script>
 // Polyfills for older phones (old Android Chrome / old iPhones)
 if(!Promise.allSettled)Promise.allSettled=function(ps){return Promise.all(Array.from(ps).map(function(p){return Promise.resolve(p).then(function(v){return{status:'fulfilled',value:v};},function(e){return{status:'rejected',reason:e};});}));};
@@ -1488,12 +1514,12 @@ function navOn(k){document.querySelectorAll('nav.tabs button').forEach(b=>b.clas
 function renderLearn(){
   const c=(t,ico,title,sub)=>`<button class="lcard" onclick="tab('${t}')"><span class="lic">${ic(ico)}</span><span class="ltx"><b>${title}</b><small>${sub}</small></span>${ic('chev')}</button>`;
   $('learnBody').innerHTML=`<p class="muted" style="margin:0 2px 12px;font-size:13px">${L('Chords, scales ඉගෙන ගන්න සහ chord මාරු කරන එක පුහුණු වෙන්න.','Learn chords and scales, and practise changing chords.')}</p>`+
-    (featOK('chords')?c('chords','pick','Chords',L('Chord එකක ඇඟිලි තියන හැටි, notes සහ Family Chords','Finger charts, notes and Family Chords')):'')+
-    (featOK('scales')?c('scales','piano',L('Scales සහ Keys','Scales & Keys'),L('Scales සහ සින්දුවේ key එක හොයන Key Finder','Scales and the Key Finder')):'')+
-    (featOK('practice')?c('practice','game',L('පුහුණුව','Practice'),L('Chord මාරු කරන game එක','The chord-change game')):'');
+    (featVis('chords')?c('chords','pick','Chords',L('Chord එකක ඇඟිලි තියන හැටි, notes සහ Family Chords','Finger charts, notes and Family Chords')):'')+
+    (featVis('scales')?c('scales','piano',L('Scales සහ Keys','Scales & Keys'),L('Scales සහ සින්දුවේ key එක හොයන Key Finder','Scales and the Key Finder')):'')+
+    (featVis('practice')?c('practice','game',L('පුහුණුව','Practice'),L('Chord මාරු කරන game එක','The chord-change game')):'');
 }
 function tab(name){
-  if(name==='learn'?!learnOK():TAB_FEAT[name]&&!featOK(TAB_FEAT[name])){featNo();return;}
+  if(name==='learn'?(!learnOK()?(featNo(),true):!featGo('learn')):TAB_FEAT[name]&&!featGo(TAB_FEAT[name]))return;
   const nav=name==='metronome'?'metronome':LEARN_TABS.includes(name)?'learn':name;if(name==='learn')renderLearn();
   if(name==='family'){name='chords';setTimeout(()=>chMode(1),0);}
   if(name==='metronome'){name='tuner';setTimeout(()=>tuMode(1),0);}
@@ -1511,7 +1537,7 @@ function tab(name){
 function chMode(m){$('chPane').style.display=m?'none':'';$('famPane').style.display=m?'':'none';$('segCh').classList.toggle('on',!m);$('segFam').classList.toggle('on',!!m);}
 // Tuner tab: Tuner / Metronome
 let tuCur=0;
-function tuMode(m){if(!featOK(m?'metro':'tuner')){if($('tuner')&&$('tuner').classList.contains('on'))navOn(m?'tuner':'metronome');return featNo();}const tv=$('tuner')&&$('tuner').classList.contains('on');if(m&&!premOK('metro')){if(tv)navOn('tuner');return upgrade('Metronome එක Premium එකේ.','The metronome is Premium.');}if(tv)navOn(m?'metronome':'tuner');tuCur=m?1:0;if(m&&tn.on)stopTuner();if(!m&&typeof mt!=='undefined'&&mt.on)metroStop();
+function tuMode(m){if(!featOK(m?'metro':'tuner')){if($('tuner')&&$('tuner').classList.contains('on'))navOn(m?'tuner':'metronome');return featGo(m?'metro':'tuner');}const tv=$('tuner')&&$('tuner').classList.contains('on');if(m&&!premOK('metro')){if(tv)navOn('tuner');return upgrade('Metronome එක Premium එකේ.','The metronome is Premium.');}if(tv)navOn(m?'metronome':'tuner');tuCur=m?1:0;if(m&&tn.on)stopTuner();if(!m&&typeof mt!=='undefined'&&mt.on)metroStop();
   $('tun').style.display=m?'none':'';$('tHelp').style.display=m?'none':'';$('metro').style.display=m?'':'none';
   // the small button always shows the other one
   const b=$('tuSwap');if(b)b.innerHTML=`<svg class="ic"><use href="#i-${m?'tuner':'metro'}"/></svg><span>${m?'Tuner':'Metronome'}</span>`;
@@ -1639,7 +1665,7 @@ function showSong(id){
       :`<button class="link" onclick="showList()">${ic('back')}Songs</button><div class="row" style="gap:6px">${s.type==='tab'?'':playBtnHTML()}<button class="btn sec sm" onclick="showEditor('${id}')">${ic('text')}Text</button></div>`}</div>
     <h2 class="stitle">${esc(s.title)}${s.url?` <span class="src">${esc(host(s.url))}</span>`:''}</h2>
     ${s.type==='tab'?`<div class="tools">
-      <button class="btn sec sm fsbtn" id="fsBtn" onclick="fsToggle()" aria-expanded="false"><span style="font-size:12px">A</span><span style="font-size:17px">A</span>${L('අකුරු ප්‍රමාණය','Font size')}</button>
+      <button class="btn sec sm fsbtn" id="fsBtn" onclick="fsToggle()" aria-expanded="false" aria-label="${L('අකුරු ප්‍රමාණය','Font size')}" title="${L('අකුරු ලොකු / පොඩි','Text bigger / smaller')}"><span style="font-size:12px">A</span><span style="font-size:17px">A</span></button>
       ${s.url?`<a class="btn sec sm" href="${esc(s.url)}" target="_blank" rel="noopener">${ic('link')}Page</a>`:''}${mp3ToolsHTML(s,isPrev)}
       ${fsBarHTML()}</div>
     <pre class="song tabv" id="songPre" style="font-size:${fontSize}px">${esc(s.text)}</pre>
@@ -1647,10 +1673,10 @@ function showSong(id){
     <div class="tools">
       <div class="grp"><button onclick="transpose('${id}',-1)" aria-label="Down">${ic('minus')}</button><span>${keyLabel(s.text,tr)}</span><button onclick="transpose('${id}',1)" aria-label="Up">${ic('plus')}</button></div>
       ${origKey(s.text)?`<button class="btn sec sm" onclick="transpose('${id}',-(getSong('${id}').tr||0))" title="Original key">${L('Original','Original')}: <b class="gold" style="margin-left:4px">${origKey(s.text)}</b></button>`:''}
-      <button class="btn sec sm fsbtn" id="fsBtn" onclick="fsToggle()" aria-expanded="false"><span style="font-size:12px">A</span><span style="font-size:17px">A</span>${L('අකුරු ප්‍රමාණය','Font size')}</button>
-      <button class="btn sec sm tmoreb${toolsOpen()?' on':''}" id="tMoreB" onclick="toolsMore()" aria-expanded="${toolsOpen()}">${L('Optional','Optional')}${ic('chev')}</button>
+      <button class="btn sec sm fsbtn" id="fsBtn" onclick="fsToggle()" aria-expanded="false" aria-label="${L('අකුරු ප්‍රමාණය','Font size')}" title="${L('අකුරු ලොකු / පොඩි','Text bigger / smaller')}"><span style="font-size:12px">A</span><span style="font-size:17px">A</span></button>
+      ${mp3ToolsHTML(s,isPrev,'main')}
+      <button class="btn sec sm tmoreb${toolsOpen()?' on':''}" id="tMoreB" onclick="toolsMore()" aria-expanded="${toolsOpen()}">MORE${ic('chev')}</button>
       <div class="tmore${toolsOpen()?' on':''}" id="tMore">
-        ${mp3ToolsHTML(s,isPrev,'main')}
         <button class="btn sec sm${convOn?' on':''}" onclick="toggleConv('${id}')" title="Lyrics language">${ic('text')}${L('සිංහල අකුරු','English letters')}</button>
         <button class="btn sec sm" onclick="startDragEdit('${id}')">${ic('edit')}Edit</button>
         <button class="btn sec sm" onclick="songKey('${id}')">${ic('key')}Key</button>
@@ -1661,8 +1687,9 @@ function showSong(id){
       </div>
       ${fsBarHTML()}
     </div>
-    <p class="hint">${ic('info')}${L('Chord එකක් ඔබුවාම ඇඟිලි තියන හැටි · ▶ Play ඔබුවාම හිමීට පල්ලෙහාට යනවා (ඔබාගෙන හිටියොත් වේගය)','Tap a chord for the finger chart · ▶ Play scrolls slowly (hold it for speed)')}</p>
-    <pre class="song" id="songPre" style="font-size:${fontSize}px">${renderSheetConv(s.text,tr)}</pre>
+    <p class="hint">${ic('info')}${L('Chord එකක් ඔබුවාම ඇඟිලි තියන හැටි · ඇඟිල්ල තියලා අතෑරියොත් Edit · තත්පර 2ක් තියාගෙන හිටියොත් ඒ කොටස (Chorus, Verse) copy වෙනවා · ▶ Play ඔබුවාම හිමීට පල්ලෙහාට යනවා (ඔබාගෙන හිටියොත් වේගය)','Tap a chord for the finger chart · hold and let go to edit · keep holding 2 seconds to copy that part (Chorus, Verse) · ▶ Play scrolls slowly (hold it for speed)')}</p>
+    ${secClip&&!isPrev?`<div class="secbar top"><span>📋 “${esc(secClip.name)}” ${L('copy කරලා තියෙන්නේ. ඕන තැනක "මෙතනට paste කරන්න" ඔබන්න.','is copied. Tap "Paste here" where it should go.')}</span><button class="btn sec sm" onclick="secClose('${id}')">${ic('x')}</button></div>`:''}
+    <pre class="song lpedit" id="songPre" data-id="${id}" style="font-size:${fontSize}px">${renderSecs(s.text,tr,id)}</pre>
     ${isPrev?`<button class="btn wide" onclick="savePreview()">${ic('down')}${L('Save — offline බලන්න','Save — view offline')}</button>`:`<button class="btn red sm" onclick="delSong('${id}')">${ic('trash')}Delete</button>`}`}`;
   scrollTo(0,0);
   currentSong=id;stopAuto();
@@ -1719,7 +1746,7 @@ function startDragEdit(id,mode){
       <button class="btn sm" onclick="saveDragEdit()">${ic('check')}Save</button></div>
     <label>${L('සින්දුවේ නම','Song name')}</label><input id="edTitle" value="${esc(s.title||'')}">
     <div class="card edhelp"><b>${ic('info')} ${L('හදන හැටි','How to edit')}</b>
-      <ul><li>${L('Chord එක <b>අදින්න</b> → තැන මාරු වෙනවා','<b>Drag</b> a chord to move it')}</li>
+      <ul><li>${L('Chord එක <b>අදින්න</b> → තැන මාරු වෙනවා (උඩට / පහළට ඇද්දොත් වෙන පේළියකට)','<b>Drag</b> a chord to move it (up or down to put it on another line)')}</li>
       <li>${L('Chord එක <b>ඔබන්න</b> → නම වෙනස් කරන්න / මකන්න','<b>Tap</b> a chord to change or delete it')}</li>
       <li>${L('Chord පේළියේ හිස් තැනක් ඔබන්න → අලුත් chord එකක්','Tap an empty spot on a chord row to add a chord')}</li>
       <li>${L('වචන පේළිය ඔබන්න → වචන හදන්න, chord එකක් දාන්න, පේළි එකතු කරන්න / මකන්න','Tap the words to fix them, add a chord, or add / delete lines')}</li></ul></div>
@@ -1747,12 +1774,20 @@ function dragDown(e){
   const el=e.target.closest('.mv');if(!el)return;
   e.preventDefault();el.setPointerCapture(e.pointerId);
   const b=+el.dataset.b,k=+el.dataset.k,u=ed.blocks[b].ch[k];
-  const cw=charW(),x0=e.clientX,c0=u.col;let snapped=false;edMoved=false;
-  const move=ev=>{const c=Math.max(0,Math.round(c0+(ev.clientX-x0)/cw));if(Math.abs(ev.clientX-x0)>6){if(!snapped){edSnap();snapped=true;}edMoved=true;el.classList.add('drag');}if(edMoved){u.col=c;el.style.left=c+'ch';}};
-  const up=()=>{el.classList.remove('drag');el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);
-    if(!edMoved)edChordSheet(b,k);else{const u2=$('edUndo');if(u2)u2.disabled=false;}};
+  const cw=charW(),x0=e.clientX,y0=e.clientY,c0=u.col;let snapped=false,lx=x0,ly=y0;edMoved=false;
+  // left / right moves the chord along its line; up / down carries it to another line (dropped where the finger lets go)
+  const move=ev=>{lx=ev.clientX;ly=ev.clientY;const c=Math.max(0,Math.round(c0+(lx-x0)/cw));if(Math.abs(lx-x0)>6||Math.abs(ly-y0)>8){if(!snapped){edSnap();snapped=true;}edMoved=true;el.classList.add('drag');}
+    if(edMoved){u.col=c;el.style.left=c+'ch';const dy=ly-y0;el.style.transform=Math.abs(dy)>8?'translateY('+dy+'px)':'';edDropMark(el,lx,ly,b);}};
+  const up=ev=>{el.classList.remove('drag');el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);
+    const to=edMoved&&ev&&ev.type==='pointerup'?edDropAt(el,lx,ly):b;edDropMark();el.style.transform='';
+    if(!edMoved)edChordSheet(b,k);else{if(to>=0&&to!==b)edMoveChord(b,k,to);const u2=$('edUndo');if(u2)u2.disabled=false;}};
   el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 }
+// the line under the finger while a chord is carried up / down
+function edDropAt(el,x,y){el.style.visibility='hidden';const t=document.elementFromPoint(x,y);el.style.visibility='';const blk=t&&t.closest&&t.closest('#ed .blk');return blk?+blk.dataset.b:-1;}
+function edDropMark(el,x,y,from){document.querySelectorAll('#ed .blk.drop').forEach(x=>x.classList.remove('drop'));if(!el)return;const to=edDropAt(el,x,y);if(to>=0&&to!==from){const n=document.querySelector('#ed .blk[data-b="'+to+'"]');if(n)n.classList.add('drop');}}
+function edMoveChord(b,k,to){const c=ed.blocks[b].ch.splice(k,1)[0];if(!c)return;ed.blocks[to].ch.push(c);ed.blocks[to].ch.sort((x,y)=>x.col-y.col);
+  const del=!ed.blocks[b].ch.length&&ed.blocks[b].ly==null;if(del)ed.blocks.splice(b,1);edRender();}
 function edClick(e){
   if(e.target.closest('.mv'))return;
   const row=e.target.closest('.el,.ly');if(!row)return;const b=+row.dataset.b;
@@ -1900,10 +1935,62 @@ function fsSet(v){fontSize=Math.max(FS_MIN,Math.min(FS_MAX,Math.round(v)));save(
 function fsBarHTML(){return `<div class="fsbar" id="fsBar"><button class="fsstep" onclick="fsSet(fontSize-1)" aria-label="Smaller"><span style="font-size:13px">A</span></button>
   <input type="range" id="fsRange" min="${FS_MIN}" max="${FS_MAX}" step="1" value="${fontSize}" style="--fsp:${(fontSize-FS_MIN)/(FS_MAX-FS_MIN)*100}%" oninput="fsSet(this.value)" aria-label="${L('අකුරු ප්‍රමාණය','Font size')}">
   <button class="fsstep" onclick="fsSet(fontSize+1)" aria-label="Bigger"><span style="font-size:21px">A</span></button><b class="fsval" id="fsVal">${fontSize}</b></div>`;}
-// "Optional": the less used song buttons open below the main ones. Open / closed is remembered.
+// "More": the less used song buttons open below the main ones. Open / closed is remembered.
 const toolsOpen=()=>!!load('cb_tools_more',false);
 function toolsMore(){const on=!toolsOpen();save('cb_tools_more',on);const m=$('tMore'),b=$('tMoreB');if(m)m.classList.toggle('on',on);if(b){b.classList.toggle('on',on);b.setAttribute('aria-expanded',on);}}
 function fsToggle(){const b=$('fsBar'),btn=$('fsBtn');if(!b)return;const on=!b.classList.contains('on');b.classList.toggle('on',on);if(btn){btn.classList.toggle('on',on);btn.setAttribute('aria-expanded',on);}}
+// Hold a finger on the chord sheet (without moving): let go after the glow = Edit (same as Edit under More);
+// keep holding about 2 seconds = that part (Chorus, Verse …) is copied, then tap "Paste here" where it should go, or delete the part
+let lpE={t:null,t2:null,x:0,y:0,fired:false,stage:0,p:null,sec:null,id:null};
+function lpCancel(){if(lpE.t){clearTimeout(lpE.t);lpE.t=null;}if(lpE.t2){clearTimeout(lpE.t2);lpE.t2=null;}lpE.stage=0;const p=$('songPre');if(p){p.classList.remove('lpon');p.querySelectorAll('.sec.hold').forEach(x=>x.classList.remove('hold'));}}
+document.addEventListener('pointerdown',e=>{const p=e.target&&e.target.closest&&e.target.closest('pre.song.lpedit');
+  lpE.fired=false;if(e.target&&e.target.closest&&e.target.closest('.secbar,.secpaste'))return;lpCancel();
+  if(!p||e.button>0||e.isPrimary===false)return;lpE.x=e.clientX;lpE.y=e.clientY;lpE.p=p;lpE.id=p.dataset.id;lpE.sec=e.target.closest('.sec');
+  lpE.t=setTimeout(()=>{lpE.t=null;if(!p.isConnected||(typeof ed!=='undefined'&&ed))return;lpE.stage=1;p.classList.add('lpon');if(lpE.sec)lpE.sec.classList.add('hold');try{navigator.vibrate&&navigator.vibrate(15);}catch(x){}
+    lpE.t2=setTimeout(()=>{lpE.t2=null;if(!p.isConnected)return;lpE.stage=2;lpE.fired=true;p.classList.remove('lpon');try{navigator.vibrate&&navigator.vibrate([20,40,20]);}catch(x){}secCopy(lpE.id,lpE.sec);},1500);},600);},{passive:true});
+document.addEventListener('pointermove',e=>{if((lpE.t||lpE.stage===1)&&Math.hypot(e.clientX-lpE.x,e.clientY-lpE.y)>10)lpCancel();},{passive:true});
+document.addEventListener('pointerup',()=>{if(lpE.stage===1){const id=lpE.id,p=lpE.p;lpE.fired=true;lpCancel();if(p&&p.isConnected)startDragEdit(id);return;}if(lpE.t)lpCancel();},{passive:true});
+document.addEventListener('pointercancel',()=>{if(lpE.t||lpE.stage===1)lpCancel();},{passive:true});
+addEventListener('scroll',()=>{if(lpE.t||lpE.stage===1)lpCancel();},{passive:true,capture:true});
+document.addEventListener('click',e=>{if(lpE.fired){lpE.fired=false;e.stopPropagation();e.preventDefault();}},true); // the finger chart does not open after a hold
+document.addEventListener('contextmenu',e=>{if(e.target&&e.target.closest&&e.target.closest('pre.song.lpedit'))e.preventDefault();});
+
+/* ---- song parts (Intro, Verse, Chorus …): copy, paste somewhere else, delete ---- */
+const SEC_RE=/^\s*[\[\(]?\s*(intro|verse|chorus|pre[\s-]?chorus|bridge|outro|inter(lude)?|solo|hook|refrain|ending|end|coda|instrumental|music|tag|start|පද(ය)?|කෝරස්)\s*\d*\s*(x\s*\d+)?\s*[\]\)]?\s*(:|-|–|\.)?\s*(\S.*)?$/i;
+function isSecHead(l){const t=String(l||'').trim();if(!t||t.length>60)return false;const m=t.match(SEC_RE);if(!m)return false;
+  const rest=m[7]||'';return !rest||!!m[6]||/^[\[(]/.test(t)||isChordLine(rest);} // "Chorus", "[Verse 2]", "Intro: Am G C"
+// [start, end) line ranges that cover the whole song; by headers, or by empty lines when the song has none
+function secRanges(text){const L_=text.split('\n'),heads=[];L_.forEach((l,i)=>{if(isSecHead(l))heads.push(i);});const r=[];
+  if(heads.length){if(heads[0]>0)r.push([0,heads[0]]);heads.forEach((h,k)=>r.push([h,k+1<heads.length?heads[k+1]:L_.length]));return r;}
+  let a=0,i=0;while(i<L_.length){if(!L_[i].trim()){let j=i;while(j<L_.length&&!L_[j].trim())j++;if(L_.slice(a,i).some(x=>x.trim())){r.push([a,j]);a=j;}i=j;}else i++;}
+  if(a<L_.length)r.push([a,L_.length]);return r.length?r:[[0,L_.length]];}
+let secClip=null; // {text,name} — the copied part (kept while the app is open)
+function secName(lines){const h=lines.find(x=>x.trim());return h&&isSecHead(h)?h.trim().replace(/[\[\]():]/g,'').trim().slice(0,24):L('මේ කොටස','this part');}
+function renderSecs(text,tr,id){const L_=text.split('\n'),rs=secRanges(text),canPaste=!!secClip&&id!=='preview';
+  const slot=at=>canPaste?`<button class="secpaste" onclick="secPaste('${id}',${at})">⤵ ${L('මෙතනට paste කරන්න','Paste here')}</button>`:'';
+  return rs.map(([a,b])=>slot(a)+`<div class="sec" data-a="${a}" data-b="${b}">${renderSheetConv(L_.slice(a,b).join('\n'),tr)}</div>`).join('')+slot(L_.length);}
+function secCopy(id,el){const s=getSong(id);if(!s)return;const a=el?+el.dataset.a:0,b=el?+el.dataset.b:s.text.split('\n').length;
+  const lines=s.text.split('\n').slice(a,b);while(lines.length&&!lines[lines.length-1].trim())lines.pop();if(!lines.length)return;
+  secClip={text:lines.join('\n'),name:secName(lines)};try{navigator.clipboard&&navigator.clipboard.writeText(secClip.text).catch(()=>{});}catch(e){}
+  const y=scrollY;showSong(id);scrollTo(0,y);
+  const n=document.querySelector(`#songPre .sec[data-a="${a}"]`);if(n){n.classList.add('picked');
+    n.insertAdjacentHTML('afterend',`<div class="secbar"><span>📋 “${esc(secClip.name)}” ${L('copy වුණා','copied')}</span>${id==='preview'?'':`<button class="btn red sm" onclick="secDel('${id}',${a},${b})">${ic('trash')}${L('මේ කොටස delete','Delete this part')}</button>`}<button class="btn sec sm" onclick="secClose('${id}')">${ic('x')}</button></div>`);}
+  toast(L('Copy වුණා ✓ "මෙතනට paste කරන්න" ඔබලා ඕන තැනට දාන්න','Copied ✓ Tap "Paste here" where it should go'));}
+function secClose(id){secClip=null;const y=scrollY;showSong(id);scrollTo(0,y);}
+let secUndo=null;
+function secUndoChip(id){let c=$('secUndo');if(!c){document.body.insertAdjacentHTML('beforeend','<button id="secUndo" class="viewchip secundo"></button>');c=$('secUndo');}
+  c.textContent='↶ '+L('ආපහු (Undo)','Undo');c.onclick=()=>{const s=getSong(id);if(s&&secUndo!=null){s.text=secUndo;secUndo=null;saveSongs();showSong(id);toast(L('ආපහු ගත්තා ✓','Undone ✓'));}c.remove();};
+  clearTimeout(secUndoChip.t);secUndoChip.t=setTimeout(()=>{c.remove();secUndo=null;},10000);}
+function secKeep(id,fn){const s=getSong(id);if(!s||id==='preview')return;if(!premOK('edit'))return upgrade('සින්දුව වෙනස් කරන එක Premium එකේ.','Editing songs is Premium.');
+  const y=scrollY;secUndo=s.text;fn(s);saveSongs();showSong(id);scrollTo(0,y);secUndoChip(id);}
+function secPaste(id,at){if(!secClip)return;const clip=secClip.text.split('\n');
+  secKeep(id,s=>{const L_=s.text.split('\n'),before=at>0&&L_[at-1].trim()?['']:[],after=at<L_.length&&L_[at].trim()?['']:[];
+    L_.splice(at,0,...before,...clip,...after);s.text=L_.join('\n');secClip=null;});
+  toast(L('Paste කළා ✓','Pasted ✓'));}
+function secDel(id,a,b){const s=getSong(id);if(!s)return;const nm=secName(s.text.split('\n').slice(a,b));
+  if(!confirm(L(`“${nm}” කොටස මුළුමනින්ම delete කරන්නද?`,`Delete the whole “${nm}” part?`)))return;
+  secKeep(id,s=>{const L_=s.text.split('\n');L_.splice(a,b-a);s.text=L_.join('\n').replace(/\n{3,}/g,'\n\n');secClip=null;});
+  toast(L('Delete කළා ✓','Deleted ✓'));}
 function delSong(id){if(!confirm(L('මේ සින්දුව මකන්නද?','Delete this song?')))return;try{if(mp.id===id)mp3Stop();MP3DB.del('s_'+id);if(rec.on&&rec.id===id){const me=recEnd();me.cancel=true;try{me.mr.stop();}catch(x){}}((getSong(id)||{}).recs||[]).forEach(r=>MP3DB.del(r.k));}catch(e){}songs=songs.filter(x=>x.id!==id);saveSongs();showList();}
 function songKey(id){
   const s=getSong(id),flat=prefersFlat(s.text);
@@ -2072,7 +2159,7 @@ function savePreview(){
   if(saveSongs()){toast('Saved ✓ — Songs ලැයිස්තුවේ තියෙනවා. PDF එකට PDF ඔබන්න.');showSong(id);}
 }
 /* ================= Settings that only the owner can change ================= */
-const APP_VERSION='v34';
+const APP_VERSION='v35';
 const OWNER_NAME_SI='Umesh Samaraweera', OWNER_NAME_EN='Umesh Samaraweera'; // always in English
 const DEFAULT_SERVER='https://cordsbook.elvenart-pvt.workers.dev';
 // Umesh's own Facebook page and WhatsApp link
@@ -2115,8 +2202,7 @@ const post=(path,body)=>api(path,{method:'POST',headers:{'Content-Type':'applica
 const sitesMine=()=>!isOwnerMode()&&load('cb_sites_mine',false);
 // how to add a website: the full steps while the phone has none, then a short "add more" prompt
 function siteSteps(inAbout){return `<ol class="sgsteps">
-    <li>${L('Chords තියෙන website එකක් phone එකේ browser එකෙන් (Chrome හෝ Safari) open කරන්න.','Open a chords website in your phone browser (Chrome or Safari).')}</li>
-    <li>${L('ඒ website එකේ search කොටුවේ <b>test</b> කියලා type කරලා search කරන්න.','Type <b>test</b> in that website\'s search box and search.')}</li>
+    <li>${L('Chords තියෙන website එකක් phone එකේ browser එකෙන් (Chrome හෝ Safari) open කරලා, ඒකේ ඕනම සින්දුවක් හොයන්න.','Open a chords website in your phone browser (Chrome or Safari) and look up any song on it.')}</li>
     <li>${L('Results පේන page එකේ උඩ address bar එකේ තියෙන link එක ඔබාගෙන ඉඳලා <b>Copy</b> කරන්න.','On the results page, press and hold the link in the address bar and <b>Copy</b> it.')}</li>
     <li>${inAbout?L('මේ පහළ කොටුවට link එක paste කරලා <b>+</b> ඔබන්න.','Paste the link in the box below and tap <b>+</b>.'):L('ChordBook එකේ About එකේ <b>CHORD WEBSITES</b> කොටුවට link එක paste කරලා <b>+</b> ඔබන්න.','In ChordBook, paste the link in the <b>CHORD WEBSITES</b> box in About and tap <b>+</b>.')}</li>
     <li>${L('Website එක list එකට ආවාම, සින්දුවක නම search කරලා බලන්න.','Once the website shows in the list, search for a song.')}</li></ol>
@@ -2125,7 +2211,10 @@ function siteSteps(inAbout){return `<ol class="sgsteps">
 function siteGuideHTML(){
   if(!sites.length)return `<div class="card sguide"><b>${ic('globe')} ${L('සින්දු හොයන්න website එකක් එකතු කරන්න','Add a website to search for songs')}</b>
     <p class="muted" style="font-size:13px;margin:6px 0 4px">${L('ChordBook සින්දු හොයන්නේ ඔයා එකතු කරන websites වලින්. තාම website එකක්වත් නැහැ. මෙහෙම එකතු කරන්න:','ChordBook searches the websites you add. You have none yet. Add one like this:')}</p>
-    ${siteSteps(false)}<button class="btn wide" onclick="goAddSite()">${ic('plus')}${L('Website එකක් එකතු කරන්න','Add a website')}</button></div>`;
+    ${siteSteps(true)}
+    <div class="row"><input id="gnewSite" placeholder="${L('උදා: www.codebook.com','e.g. www.codebook.com')}" autocapitalize="off" autocorrect="off" inputmode="url" oninput="siteSuggest('g')" onkeydown="if(event.key==='Enter')addSite('g')"><button class="btn sec" onclick="addSite('g')" aria-label="Add">${ic('plus')}</button></div>
+    <div id="gsiteErr"></div><div class="sgsug" id="gsiteSug"></div></div>`;
+  return ''; // once a website is added this part goes away (more can be added in About)
   const n=sites.length;
   if(n<3)return `<button class="card sgmore" onclick="goAddSite()"><span>${ic('globe')}</span><span><b>${L('තව websites එකතු කරන්න ඕනද?','Want to add more websites?')}</b>
     <small>${L(`දැනට website ${n}යි. Websites 3ක් හෝ 4ක් තිබ්බොත් search එකෙන් හරියටම ඕන සින්දුව හම්බවෙනවා, results හොඳ වෙනවා.`,`You have ${n} now. With 3 or 4 websites, search finds the right song more often and results are better.`)}</small></span>${ic('chev')}</button>`;
@@ -2143,36 +2232,40 @@ function nearIn(w,k){if(k.includes(w))return true;if(w.length<4)return false;con
 function siteScore(q,h){const k=siteKey(h);const words=q.toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\.(com|lk|net|org|info)\b.*$/,'').split(/[^a-z0-9]+/).filter(w=>w&&w!=='www'&&w!=='sri'&&w!=='site'&&w!=='web'&&w!=='website');
   if(!words.length)return 0;let s=0;const all=words.join('');if(all.length>=2&&k.startsWith(all))s+=3;if(all.length>=3&&nearIn(canonW(all)==='chord'?'chord':all,k))s+=2;
   for(const w0 of words){if(w0.length<2)continue;const w=canonW(w0);if(nearIn(w,k))s+=w.length>=4?2:1;else if(w==='lanka'&&/lk$|lanka|sl/.test(k+h))s+=1;}return s;}
-function siteSuggest(){const box=$('siteSug'),inp=$('newSite');if(!box||!inp)return;
+// nothing is suggested until the typed name looks like a website ChordBook knows
+function siteSuggest(pf=''){const box=$(pf+'siteSug'),inp=$(pf+'newSite');if(!box||!inp)return;
   const q=inp.value.trim(),have=new Set(sites.map(x=>host(siteTemplate(x))));
-  if(!q){const k=knownSites().filter(x=>!have.has(host(siteTemplate(x)))).slice(0,6);
-    box.innerHTML=k.length?`<small class="muted">${L('ChordBook දන්න websites. ඔබලා එකතු කරන්න:','Websites ChordBook knows. Tap to add:')}</small>`+k.map(x=>`<button class="sgchip" onclick="siteAddKnown('${esc(x).replace(/'/g,'&#39;')}')">${ic('plus')}${esc(host(siteTemplate(x)))}</button>`).join(''):'';return;}
-  if(q.replace(/[^a-z0-9]/gi,'').length<2){box.innerHTML='';return;}
+  if(q.replace(/[^a-z0-9]/gi,'').length<3){box.innerHTML='';return;}
   const scored=knownSites().map(x=>({x,h:host(siteTemplate(x))})).map(o=>({...o,s:siteScore(q,o.h)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s);
-  const list=scored.filter(o=>!have.has(o.h)).slice(0,5),already=scored.filter(o=>have.has(o.h)).slice(0,3);
-  box.innerHTML=(list.length?`<small class="muted">${L('මේකද? ඔබලා එකතු කරන්න:','Is it one of these? Tap to add:')}</small>`+list.map(o=>`<button class="sgchip" onclick="siteAddKnown('${esc(o.x).replace(/'/g,'&#39;')}')">${ic('plus')}${esc(o.h)}</button>`).join(''):'')
+  const top=scored.length?scored[0].s:0,near=scored.filter(o=>o.s>=Math.max(2,top-1));
+  const list=near.filter(o=>!have.has(o.h)).slice(0,3),already=near.filter(o=>have.has(o.h)).slice(0,3);
+  box.innerHTML=(list.length?`<small class="muted">${L('මේකද? ඔබලා එකතු කරන්න:','Is it one of these? Tap to add:')}</small>`+list.map(o=>`<button class="sgchip" onclick="siteAddKnown('${esc(o.x).replace(/'/g,'&#39;')}','${pf}')">${ic('plus')}${esc(o.h)}</button>`).join(''):'')
     +(already.length?`<small class="muted">${L('දැනටමත් ඔබේ list එකේ තියෙනවා: ','Already in your list: ')}${already.map(o=>esc(o.h)).join(', ')}</small>`:'');}
-function siteAddKnown(x){if(sites.some(s=>host(siteTemplate(s))===host(siteTemplate(x))))return;sites.push(x);if($('newSite'))$('newSite').value='';sitesChanged(host(siteTemplate(x)));setTimeout(()=>{if($('siteSug'))siteSuggest();},50);}
+function siteAddKnown(x,pf=''){if(sites.some(s=>host(siteTemplate(s))===host(siteTemplate(x))))return;sites.push(x);if($(pf+'newSite'))$(pf+'newSite').value='';sitesChanged(host(siteTemplate(x)));setTimeout(()=>{if($(pf+'siteSug'))siteSuggest(pf);},50);}
 function goAddSite(){tab('about');setTimeout(()=>{const c=$('siteAdd');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},250);}
 function siteGuidePaint(){const g=$('siteGuide');if(g)g.innerHTML=siteGuideHTML();}
 function sitesChanged(added){save('cb_sites',sites);siteGuidePaint();if(isOwnerMode())pushSites();else{save('cb_sites_mine',true);toast(added?L(added+' එකතු කළා, save වුණා ✓',added+' added and saved ✓'):L('Websites list එක save වුණා ✓','Website list saved ✓'));}renderAbout();}
 async function sitesReset(){if(!confirm(L('ඔයාගේ වෙනස්කම් අයින් කරලා මුල් websites list එක ගන්නද?','Remove your changes and use the original website list?')))return;save('cb_sites_mine',false);await pullSites();renderAbout();toast(L('මුල් list එක ආපහු ගත්තා ✓','Original list restored ✓'));}
-function siteErr(m){const e=$('siteErr');if(e)e.innerHTML=m?`<p class="regerr" style="margin:8px 0 0">${m}</p>`:'';else if(m)toast(m.replace(/<[^>]+>/g,''));}
-function addSite(){
-  let v=$('newSite').value.trim();siteErr('');if(!v)return;
+function siteErr(m,pf=''){const e=$(pf+'siteErr');if(e)e.innerHTML=m?`<p class="regerr" style="margin:8px 0 0">${m}</p>`:'';else if(m)toast(m.replace(/<[^>]+>/g,''));}
+function addSite(pf=''){
+  let v=$(pf+'newSite').value.trim();siteErr('',pf);if(!v)return;
   // a website that is not in the list must be typed as its exact address, like www.codebook.com
   if(/\s/.test(v)||!/^(https?:\/\/)?([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(:\d+)?([\/?#].*)?$/i.test(v)){
-    siteErr(L('Website එකේ ලිපිනය හරියටම type කරන්න, උදාහරණයක් විදියට <b>www.codebook.com</b>. පහළ list එකේ තියෙන එකක් නම් ඒක ඔබන්නත් පුළුවන්.','Type the exact website address, for example <b>www.codebook.com</b>. If it shows in the list below, you can tap it instead.'));siteSuggest();return;}
-  const kn=knownSites().find(x=>host(siteTemplate(x)).toLowerCase()===host(v).toLowerCase());if(kn){siteAddKnown(kn);return;}
+    siteErr(L('Website එකේ ලිපිනය හරියටම type කරන්න, උදාහරණයක් විදියට <b>www.codebook.com</b>. පහළ list එකේ තියෙන එකක් නම් ඒක ඔබන්නත් පුළුවන්.','Type the exact website address, for example <b>www.codebook.com</b>. If it shows in the list below, you can tap it instead.'),pf);siteSuggest(pf);return;}
+  const kn=knownSites().find(x=>host(siteTemplate(x)).toLowerCase()===host(v).toLowerCase());if(kn){siteAddKnown(kn,pf);return;}
   if(!v.includes('://'))v='https://'+v;
   if(!v.includes('{q}')){
     if(/([?&=\/+])test(\b|$)/i.test(v))v=v.replace(/([?&=\/+])test(\b|$)/i,'$1{q}$2');
-    else{try{v=new URL(v).origin+'/?s={q}';}catch(e){toast(L('Link එක හරි නැහැ','That link is not valid'));return;}}
+    else{try{const u=new URL(v),k=['q','s','search','query','keyword','keywords','term','k','search_query','text','find'].find(x=>u.searchParams.get(x));
+      // any song they looked up: its words in the link become the search words
+      if(k){u.searchParams.set(k,'QQQ');v=u.toString().replace('QQQ','{q}');}
+      else if(/\/search\/[^\/]+\/?$/i.test(u.pathname)){v=u.origin+u.pathname.replace(/\/search\/[^\/]+\/?$/i,'/search/{q}');}
+      else v=u.origin+'/?s={q}';}catch(e){toast(L('Link එක හරි නැහැ','That link is not valid'));return;}}
   }
-  checkSite(v);
+  checkSite(v,pf);
 }
 // the server opens the site first: if the address was typed a little wrong (no www, an extra word …) it finds the right one
-async function checkSite(v){
+async function checkSite(v,pf=''){
   if(!isCL(v)){showOverlay(L('Website එක check කරනවා…','Checking the website…'));
     try{const d=await api('/gsite?url='+encodeURIComponent(v.replace('{q}','test')));
       if(d&&d.ok&&d.url){const u=new URL(d.url),o=new URL(v.replace('{q}','test'));
@@ -2181,12 +2274,14 @@ async function checkSite(v){
       else if(d&&d.ok===false)toast(L('මේ website එක open කරන්න බැරි වුණා — ඒත් එකතු කළා','Could not open this website — added anyway'));
     }catch(e){}finally{hideOverlay();}}
   if(sites.some(x=>host(siteTemplate(x))===host(v))){toast(L('මේ website එක දැනටමත් තියෙනවා','This website is already added'));return;}
-  sites.push(v);$('newSite').value='';sitesChanged(host(v));
+  sites.push(v);if($(pf+'newSite'))$(pf+'newSite').value='';sitesChanged(host(v));
 }
 function delSite(i){const h=host(siteTemplate(sites[i]||''));if(!confirm(L('මේ website එක අයින් කරන්නද? ','Remove this website? ')+h))return;sites.splice(i,1);sitesChanged();}
 // the owner's website list is kept on the server, so every phone uses the same websites
-async function pushSites(){try{await post('/owner/sites',{token:ownerToken,sites});toast(L('හැමෝගෙම app වලට update වුණා ✓','Updated for everyone ✓'));}catch(e){toast(L('Server එකට save කරන්න බැරි වුණා: ','Could not save to the server: ')+e.message);}}
-async function pullSites(){try{const d=await api('/sites');if(!Array.isArray(d.sites)||!d.sites.length)return;save('cb_sites_known',d.sites);if(sitesMine())return;
+async function pushSites(){try{await post('/owner/sites',{token:ownerToken,sites});toast(L('Suggestions update වුණා ✓ (අනිත් අය නම type කරද්දී විතරයි පේන්නේ)','Suggestions updated ✓ (others see them only when they type a similar name)'));}catch(e){toast(L('Server එකට save කරන්න බැරි වුණා: ','Could not save to the server: ')+e.message);}}
+// other phones never get the owner's list as their own any more: each person adds their own websites;
+// the owner's list is only used for the suggestions that show while they type a similar name
+async function pullSites(){try{const d=await api('/sites');if(!Array.isArray(d.sites)||!d.sites.length)return;save('cb_sites_known',d.sites);if(!isOwnerMode())return;
   // first time after the update: the owner's own list goes up to the server instead of being replaced
   if(isOwnerMode()&&d.sites.length===1&&sites.length>1){await post('/owner/sites',{token:ownerToken,sites}).catch(()=>{});return;}
   sites=d.sites;save('cb_sites',sites);siteGuidePaint();if($('aboutBody'))renderAbout();}catch(e){}}
@@ -2399,12 +2494,22 @@ var FEATS=[['learn','Learn tab','Learn tab'],['chords','Chords','Chords'],['scal
   ['tuner','Tuner','Tuner'],['metro','Metronome','Metronome'],['bass','Bass','Bass'],['rec','Recording (ගිටාර් record කරන එක)','Recording'],['mp3','MP3 player (MP3 එකතු කරන එක)','MP3 player (Add MP3)'],['setlist','Set list','Set list']];
 var userPaid=()=>!!(pay&&pay.paid)||!!load('cb_paid',false);
 var featOffMap=()=>(pay&&pay.prem&&pay.prem.off)||{};
-function featOK(k){if(ownerToken)return true;const x=featOffMap()[k];if(!x)return true;return userPaid()?!x.p:!x.f;}
+// the owner can look at the app the way a Free or a Premium phone sees it (Features → "See it as"); '' = owner (everything)
+var viewAs=()=>ownerToken?load('cb_view_as',''):'';
+// 'on' = can use it · 'prem' = OFF for Free but ON for Premium (the button stays, a tap opens Get Premium) · 'off' = hidden
+function featState(k){if(ownerToken&&!viewAs())return 'on';const x=featOffMap()[k];if(!x)return 'on';
+  const paid=viewAs()?viewAs()==='prem':userPaid();return paid?(x.p?'off':'on'):(x.f?(x.p?'off':'prem'):'on');}
+function featOK(k){return featState(k)==='on';}
+var featVis=k=>featState(k)!=='off'; // shown (maybe with Get Premium on tap)
+// use a part: true when it is ON; Premium-only opens Get Premium; OFF says it is switched off
+function featGo(k){const st=featState(k);if(st==='on')return true;
+  if(st==='prem'){const f=FEATS.find(x=>x[0]===k),n=f?L(f[1],f[2]):k;upgrade(n+' Premium එකේ. Premium ගත්තම පාවිච්චි කරන්න පුළුවන්.',n+' is Premium. Get Premium to use it.');}
+  else featNo();return false;}
 var featNo=()=>toast(L('මේ කොටස දැනට වහලා තියෙන්නේ.','This part is switched off for now.'));
 var TAB_FEAT={learn:'learn',chords:'chords',family:'chords',scales:'scales',practice:'practice',tuner:'tuner',metronome:'metro',bass:'bass'};
-function learnOK(){return featOK('learn')&&['chords','scales','practice'].some(featOK);}
+function learnOK(){return featVis('learn')&&['chords','scales','practice'].some(featVis);}
 function applyFeats(){
-  const off=k=>!featOK(k),css=[];
+  const off=k=>featState(k)==='off',css=[];
   if(!learnOK())css.push('nav.tabs button[data-t="learn"]');
   if(off('tuner'))css.push('nav.tabs button[data-t="tuner"]');
   if(off('metro'))css.push('nav.tabs button[data-t="metronome"]');
@@ -2414,7 +2519,15 @@ function applyFeats(){
   let st=$('featCss');if(!st){st=document.createElement('style');st.id='featCss';document.head.appendChild(st);}
   st.textContent=css.length?css.join(',')+'{display:none!important}':'';
   const v=document.querySelector('.view.on'),f=v&&TAB_FEAT[v.id];
-  if(v&&(v.id==='learn'?!learnOK():f&&!featOK(f)))tab('songs');
+  if(v&&(v.id==='learn'?!learnOK()||featState('learn')==='prem':f&&!featOK(f)))tab('songs');
+  // Premium-only parts keep their buttons with a small star
+  const pl=[];[['learn','learn'],['tuner','tuner'],['metro','metronome'],['bass','bass']].forEach(([k,t])=>{if(featState(k)==='prem')pl.push(`nav.tabs button[data-t="${t}"]`);});
+  FEATS.forEach(([k])=>{if(featState(k)==='prem')pl.push(`[data-feat="${k}"]`);});
+  st.textContent+=pl.length?pl.join(',')+'{position:relative}'+pl.map(x=>x+'::after').join(',')+"{content:'⭐';position:absolute;top:2px;right:4px;font-size:9px;line-height:1}":'';
+  // the round ▶ and ● buttons: star on the rim, not cut off
+  const rnd=[];if(featState('mp3')==='prem')rnd.push('.mp3btn[data-feat="mp3"]');if(featState('rec')==='prem')rnd.push('.recround[data-feat="rec"]');
+  if(rnd.length)st.textContent+=rnd.join(',')+'{overflow:visible}'+rnd.map(x=>x+'::after').join(',')+'{top:-4px;right:-4px;font-size:12px}';
+  if($('learnBody')&&$('learn')&&$('learn').classList.contains('on'))renderLearn();
 }
 let ownerFeatOff={},featDraft={};
 let makerDraft=false,introDraft=false;
@@ -2565,7 +2678,9 @@ async function featuresOpen(){
   if(!$('ftWrap'))return;
   featDraft=JSON.parse(JSON.stringify(ownerFeatOff||{}));makerDraft=ownerMaker;introDraft=ownerIntro;
   $('ftWrap').innerHTML=`
-    <p class="muted" style="font-size:13px;margin:0 0 10px">${L('Free අයට සහ Premium අයට වෙන වෙනම ON / OFF කරන්න. OFF කරපු කොටස ඒ අයට පේන්නේ නැහැ. ඔයාට (owner) හැමදේම පේනවා.','Switch each part ON or OFF for free and Premium phones separately. A part that is OFF is hidden for them. You (the owner) always see everything.')}</p>
+    <p class="muted" style="font-size:13px;margin:0 0 10px">${L('Free අයට සහ Premium අයට වෙන වෙනම ON / OFF කරන්න. Free OFF, Premium ON කළොත් Free අයට බොත්තම පේනවා (⭐), ඔබුවාම Get Premium එනවා. දෙකම OFF කළොත් ඒ කොටස කාටවත් පේන්නේ නැහැ.','Switch each part ON or OFF for free and Premium phones separately. Free OFF with Premium ON: free phones still see the button (⭐), and a tap opens Get Premium. Both OFF: the part is hidden for everyone.')}</p>
+    <div class="ftview"><b>${L('ඔයාගේ phone එකේ බලන්න','See it on your phone as')}</b><div class="seg" id="ftView"></div>
+      <small class="muted">${L('Owner = හැමදේම පේනවා. Free හෝ Premium තෝරලා Save කරාම, ඒ අයට පේන විදියටම ඔයාටත් පේනවා. ආයේ Owner ඔබන්න.','Owner = you see everything. Pick Free or Premium to see the app exactly as they do. Tap Owner to go back.')}</small></div>
     <div class="ftrow fthead"><span></span><small>Free</small><small>Premium</small></div><div id="ftList"></div>
     <h4 class="fthd">${L('ඔයාගේ photo එක: switches 2ක්','Your photo: 2 switches')}</h4>
     <div class="ftrow ftone"><b>1. ${L('About එකේ "Made by" photo එක','Photo in About ("Made by")')}<small>${L('OFF = About එක දැන් තියෙන විදියට.','OFF = About as it is today.')}</small></b><span id="ftMaker"></span></div>
@@ -2574,7 +2689,15 @@ async function featuresOpen(){
     <button class="btn wide" style="margin-top:12px" onclick="featuresSave()">${ic('check')}Save</button><div id="ftErr"></div>`;
   featPaint();
 }
-function featPaint(){const sw=(k,w)=>{const on=!(featDraft[k]&&featDraft[k][w]);return `<button class="autosw${on?' on':''}" onclick="featFlip('${k}','${w}')" aria-label="${w==='f'?'Free':'Premium'} ON / OFF"><i></i></button>`;};
+function viewSegPaint(){const b=$('ftView');if(!b)return;const v=viewAs();b.innerHTML=[['',L('Owner','Owner')],['free','Free'],['prem','Premium']].map(([k,t])=>`<button class="${v===k?'on':''}" onclick="viewAsSet('${k}')">${t}</button>`).join('');}
+function viewAsSet(v){save('cb_view_as',v||'');viewSegPaint();applyFeats();viewChip();
+  if(currentSong&&$('songPre'))showSong(currentSong);
+  toast(v?L((v==='free'?'Free':'Premium')+' phone එකකට පේන විදියට පෙන්නනවා',`Showing the app as a ${v==='free'?'Free':'Premium'} phone sees it`):L('Owner විදියට (හැමදේම)','Back to owner view (everything)'));}
+// small chip while the owner looks at the app as Free / Premium; a tap goes back to the owner view
+function viewChip(){let c=$('viewChip');const v=viewAs();if(!v){if(c)c.remove();return;}
+  if(!c){document.body.insertAdjacentHTML('beforeend','<button id="viewChip" class="viewchip" onclick="viewAsSet(\'\')"></button>');c=$('viewChip');}
+  c.textContent='👁 '+(v==='free'?'Free':'Premium')+L(' විදියට · ✕',' view · ✕');}
+function featPaint(){viewSegPaint();const sw=(k,w)=>{const on=!(featDraft[k]&&featDraft[k][w]);return `<button class="autosw${on?' on':''}" onclick="featFlip('${k}','${w}')" aria-label="${w==='f'?'Free':'Premium'} ON / OFF"><i></i></button>`;};
   $('ftMaker').innerHTML=`<button class="autosw${makerDraft?' on':''}" onclick="makerDraft=!makerDraft;featPaint()" aria-label="Made by ON / OFF"><i></i></button>`;
   $('ftIntro').innerHTML=`<button class="autosw${introDraft?' on':''}" onclick="introDraft=!introDraft;featPaint()" aria-label="Intro photo ON / OFF"><i></i></button>`;
   $('ftList').innerHTML=FEATS.map(([k,si,en])=>`<div class="ftrow"><b>${L(si,en)}</b>${sw(k,'f')}${sw(k,'p')}</div>`).join('');}
@@ -2591,9 +2714,10 @@ async function featuresSave(){showOverlay(L('Save කරනවා…','Saving…
 /* ================= Free / Premium (switched on / off by the owner) ================= */
 // While OFF everybody has everything. When ON, free phones get limits (e.g. 50 saved songs, 1 set-list folder);
 // paying once (same bank details and WhatsApp receipt as above) gives Premium for life.
-const premLocked=()=>!!(pay&&pay.premNeed&&pay.prem&&pay.prem.on&&!pay.paid&&!load('cb_paid',false)&&!ownerToken);
+const premLocked=()=>ownerToken?(viewAs()==='free'&&!!(pay&&pay.prem&&pay.prem.on)):!!(pay&&pay.premNeed&&pay.prem&&pay.prem.on&&!pay.paid&&!load('cb_paid',false));
 const PR=()=>Object.assign({freeSaves:50,freeSets:1,freePrac:3,freeRecs:2,saves:true,folders:true,slots:true},(pay&&pay.prem)||{});
 function premOK(what,extra){
+  if(what==='mp3'||what==='rec')return featState(what)==='on'; // only the Features switches decide: Free ON = everyone; Free OFF + Premium ON = Get Premium on tap
   if(!premLocked())return true;
   const p=PR();
   if(what==='save')return !p.saves||songs.length<p.freeSaves;
@@ -2615,7 +2739,8 @@ function upgrade(reasonSi,reasonEn,all){
   const ticked=PREM_FEATS_F().filter(([k])=>p[k]).length;
   const perks=PREM_FEATS_F().filter(([k])=>p[k]||(all&&!ticked)).map(([k,lab,kind])=>k==='saves'?L('සින්දු '+p.freeSaves+'කට වඩා save කරන්න','Save more than '+p.freeSaves+' songs'):k==='folders'?L('Set list folders 6ම','All 6 set-list folders'):k==='slots'?L('Set list එකේ අංක 100ක්','100 set-list numbers'):k==='recs'?L('ගිටාර් recordings 10ක් තියාගන්න (free = '+(p.freeRecs||2)+')','Keep 10 guitar recordings (free = '+(p.freeRecs||2)+')'):lab).map(x=>[x]);
   let w=$('paywall');if(!w){document.body.insertAdjacentHTML('beforeend','<div id="paywall" class="paywall"></div>');w=$('paywall');}
-  premPerks=perks.map(x=>x[0]);w.innerHTML=paywallHTML(c,false,{si:reasonSi,en:reasonEn,perks:premPerks});w.classList.add('on');w.scrollTop=0;
+  FEATS.filter(f=>featState(f[0])==='prem').forEach(f=>perks.push([L(f[1],f[2])]));
+  premPerks=[...new Set(perks.map(x=>x[0]))];w.innerHTML=paywallHTML(c,false,{si:reasonSi,en:reasonEn,perks:premPerks});w.classList.add('on');w.scrollTop=0;
 }
 
 /* ================= Referral code → free Premium (owner approves) ================= */
@@ -2641,8 +2766,18 @@ async function refApply(preview){
   let d;try{d=await post('/refcheck',{id:deviceId,code});}catch(e){hideOverlay();return err(e.message);}hideOverlay();
   if(!d.code)return err(L('මේ code එක වැඩ කරන්නේ නැහැ. පහළ විදියට ගෙවන්න පුළුවන්.','This code is not valid. You can pay below as usual.'));
   if(d.paid){payRecheck();return;}
-  if(d.register||!isReg()){err(L('මුලින්ම සම්පූර්ණයෙන් register වෙන්න (නම + phone number). ඊට පස්සේ ආයේ code එක දාන්න.','Please register fully first (name + phone number), then enter the code again.'));
-    setTimeout(()=>{hidePaywall();regPrompt();},1800);return;}
+  if(d.register||!isReg()){err(L('මුලින්ම register වෙන්න (නම + phone number). Register වුණාම code එක ආයේ ගහන්නේ නැතුවම ඉල්ලීම යවන්න පුළුවන්.','Please register first (name + phone number). After that you can send the request without typing the code again.'));
+    refResumeAfterReg=true;setTimeout(()=>{hidePaywall();if(isReg()&&ownerToken===''&&load('cb_reg',false))refResume();else regPrompt();},1800);return;}
+  refForm();
+}
+// after registering, the referral request continues by itself (the code is still only in memory)
+let refResumeAfterReg=false;
+async function refResume(){if(!refCodeMem)return;refResumeAfterReg=false;
+  await pingServer(true);
+  let d;try{d=await post('/refcheck',{id:deviceId,code:refCodeMem});}catch(e){toast(e.message);return;}
+  if(d.paid){payRecheck();return;}if(!d.code||d.register)return;
+  openModal(`<div class="bar"><h2>🎟️ Referral</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div><div class="refbox" id="refBox1"></div>`);refForm();}
+function refForm(){
   $('refBox1').innerHTML=`<b>✅ ${L('Code එක හරි! Free access ඉල්ලන්න','Code accepted! Ask for free access')}</b>
     <div style="text-align:left"><label>${L('නම','Name')}</label><input id="rfName" value="${esc(load('cb_user_name',''))}">
     <label>${L('Phone number','Phone number')}</label><input id="rfPhone" inputmode="tel" value="${esc(load('cb_contact',''))}">
@@ -2657,7 +2792,7 @@ async function refSend(){const code=refCodeMem;
   try{const d=await post('/refreq',{id:deviceId,code,name:n,contact:c,text:t});
     if(d.paid){hideOverlay();payRecheck();return;}
     if(!d.sent)throw new Error(d.register?L('මුලින්ම register වෙන්න','Please register first'):L('Code එක වැඩ කරන්නේ නැහැ','Code not valid'));
-    refCodeMem='';save('cb_ref_req',Date.now());save('cb_gift_wait',true);hidePaywall();giftSent();}
+    refCodeMem='';save('cb_ref_req',Date.now());save('cb_gift_wait',true);hidePaywall();if($('modal').classList.contains('on'))closeModal();giftSent();}
   catch(e){$('refErr').textContent=e.message;}finally{hideOverlay();}
 }
 // owner: referral requests with "give free access"
@@ -2691,7 +2826,7 @@ async function refAccess(){
   openModal(`<div class="bar"><h2>Referral Access</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div><div id="raBody">${loaderHTML(L('ගේනවා…','Loading…'))}</div>`,true);
   let reqs=[],users=[];
   try{const [a,b]=await Promise.all([post('/owner/refs',{token:ownerToken}),post('/owner/stats',{token:ownerToken}).catch(()=>null)]);
-    reqs=a.reqs||[];if(b){statsData=b;users=(b.users||[]).filter(u=>u.rf);}}
+    reqs=a.reqs||[];if(b){statsData=b;users=(b.users||[]).filter(u=>u.rf||u.rx);}}
   catch(e){if($('raBody'))$('raBody').innerHTML=`<p class="regerr">${esc(e.message)}</p>`;return;}
   if(!$('raBody'))return;
   const when=ts=>ts?dateStr(ts):'';
@@ -2704,10 +2839,18 @@ async function refAccess(){
       <div class="rfsw"><button class="autosw${u.pd?' on':''}" onclick="raUser('${esc(u.id)}',${u.pd?0:1})" aria-label="Access ON / OFF"><i></i></button><small>${u.pd?'Access ON':'Access OFF'}</small></div></div>`).join('');
   $('raBody').innerHTML=
     `<h3 class="rah">${L('ඉල්ලපු අය','Asking for access')} · ${reqs.length}</h3>`+(reqH||`<p class="muted" style="font-size:13px">${L('දැනට කිසිම ඉල්ලීමක් නැහැ.','No requests right now.')}</p>`)+
-    `<h3 class="rah">${L('Access දීලා තියෙන අය','Have access')} · ${users.length}</h3>`+(hasH||`<p class="muted" style="font-size:13px">${L('තවම කාටවත් referral access දීලා නැහැ.','No one has referral access yet.')}</p>`);
+    `<h3 class="rah">${L('Access දීලා තියෙන අය','Have access')} · ${users.length}</h3>`+(hasH||`<p class="muted" style="font-size:13px">${L('තවම කාටවත් referral access දීලා නැහැ.','No one has referral access yet.')}</p>`)+
+    `<div class="card" style="margin-top:12px"><b>${L('Referral එකෙන් දුන්න කෙනෙක් මෙතන නැද්ද?','Someone you gave it to is missing?')}</b>
+      <p class="muted" style="font-size:12.5px;margin:4px 0 8px">${L('"Access දෙන්න" බොත්තමෙන් දුන්න අය referral විදියට ගණන් වුණේ නැහැ. එයාගේ phone code එක (Get Premium එකේ පේන අකුරු 6) දාලා එකතු කරන්න.','People given access with the "Give access" button were not counted as referrals. Type their phone code (the 6 letters in their Get Premium screen) to add them.')}</p>
+      <div class="row"><input id="raCode" placeholder="${L('Phone code','Phone code')}" autocapitalize="characters" autocomplete="off"><button class="btn sm" onclick="raAddCode()">${ic('plus')}${L('එකතු කරන්න','Add')}</button></div></div>`;
 }
 async function raGive(id,ok){const a=$('raa_'+id);showOverlay('…');
   try{await post('/owner/refok',{token:ownerToken,id,ok:!!ok,ads:!!(a&&a.checked)});toast(ok?L('Free Premium දුන්නා ✓','Free Premium given ✓'):L('ඉල්ලීම අයින් කළා','Request removed'));loadRefs();refAccess();}
+  catch(e){toast(e.message);}finally{hideOverlay();}}
+async function raAddCode(){const c=($('raCode')&&$('raCode').value||'').trim();if(!c)return;showOverlay('…');
+  try{const d=await post('/owner/grant',{token:ownerToken,code:c,ref:true});
+    if(!d.rf){toast(L('Server එක තවම මේකට update වෙලා නැහැ. අලුත් Worker code එක දාන්න.','The server is not updated for this yet. Paste the new Worker code.'));return;}
+    toast(L('Referral එකට එකතු කළා ✓ ','Added as a referral ✓ ')+(d.n||''));refAccess();}
   catch(e){toast(e.message);}finally{hideOverlay();}}
 async function raUser(id,on){showOverlay('…');
   try{await post('/owner/refuser',{token:ownerToken,id,on:!!on});toast(on?L('Access ON ✓','Access ON ✓'):L('Access OFF — එයාට ආයේ ඉල්ලන්න වෙනවා','Access OFF — they must ask again'));refAccess();}
@@ -2788,6 +2931,7 @@ function doRegister(){
   clearInterval(regNudgeT);hideNudge();closeModal();pingServer(true);
   toast(L('ස්තූතියි '+n+'! ❤️ Register වුණා','Thank you '+n+'! ❤️ You are registered'));
   setTimeout(premOfferOnce,60000);if($('regTop'))$('regTop').innerHTML='';
+  if(refResumeAfterReg&&refCodeMem){setTimeout(refResume,800);return;}
   setTimeout(askLocation,2500);
 }
 // gentle reminder card (does not block the app)
@@ -3332,7 +3476,7 @@ new MutationObserver(ms=>{if(lang!=='en')return;for(const m of ms)for(const n of
 
 /* header: language switch + About on every page */
 const isOwnerPhone=()=>!!load('cb_owner_device',false);
-function hdrHTML(){return `${bellHTML()}<button class="thm" onclick="openThemes()" aria-label="Colour theme">${ic('palette')}</button>${ownerToken?`<button class="lgn on" onclick="tab('about')">${ic('key')}Owner</button>`:''}<button class="lang" onclick="toggleLang()" aria-label="Language"><span class="${lang==='si'?'on':''}">සිං</span><span class="${lang==='en'?'on':''}">EN</span></button>`;}
+function hdrHTML(){return `${bellHTML()}<button class="thm" onclick="openThemes()" aria-label="Colour theme">${ic('palette')}</button>${ownerToken?`<button class="lgn on lgnic" onclick="tab('about')" aria-label="Owner" title="Owner">${ic('key')}</button>`:''}<button class="lang" onclick="toggleLang()" aria-label="Language"><span class="${lang==='si'?'on':''}">සිං</span><span class="${lang==='en'?'on':''}">EN</span></button>`;}
 function setupHeaders(){
   document.querySelectorAll('.view .bar .hdr').forEach(h=>{const st=h.querySelector('.status');h.innerHTML='';if(st)h.appendChild(st);h.insertAdjacentHTML('beforeend',hdrHTML());});
   const tb={songs:['Songs','සින්දු'],find:['Find','හොයන්න'],tuner:['Tuner','Tuner'],metronome:['Metronome','Metronome'],learn:['Learn','ඉගෙනුම'],chords:['Chords','Chords'],scales:['Scales','Scales'],bass:['Bass','Bass'],practice:['Practice','පුහුණුව'],about:['About','About']};
@@ -3372,7 +3516,7 @@ function renderAbout(){
       <button class="btn sec wide" onclick="annOpen('prem')">${ic('star')}${L('Premium අයට පණිවිඩයක්','Message to premium users')}</button>
       <button class="btn sec wide urgbtn" onclick="annOpen('urg')">${ic('info')}${L('හැමෝටම හදිසි පණිවිඩයක්','Urgent message to everyone')}</button>
       <button class="btn sec wide" onclick="showUsers()">${ic('songs')}${L('දැනට පාවිච්චි කරන අය','People using the app')} <span id="userCount" class="ucount">…</span></button>
-      <button class="btn sec wide" onclick="pushSites()">${ic('globe')}${L('මගේ websites හැමෝටම යවන්න','Send my websites to everyone')} (${sites.length})</button></div>
+      <button class="btn sec wide" onclick="pushSites()">${ic('globe')}${L('මගේ websites suggestions විදියට දාන්න','Use my websites as suggestions')} (${sites.length})</button></div>
     <div class="card gold-edge" id="payAdmin">${loaderHTML('')}</div>
     <div class="card gold-edge" id="adsAdmin">${loaderHTML('')}</div>
     <div id="refBox"></div><div id="banBox"></div><div id="inbox">${loaderHTML(L('Messages ගේනවා…','Loading messages…'))}</div>`
@@ -3433,7 +3577,6 @@ ${own?revBlock:''}
     <div class="row"><input id="newSite" placeholder="${L('උදා: www.codebook.com','e.g. www.codebook.com')}" autocapitalize="off" autocorrect="off" inputmode="url" oninput="siteSuggest()" onfocus="siteSuggest()"><button class="btn sec" onclick="addSite()" aria-label="Add">${ic('plus')}</button></div>
     <div id="siteErr"></div><div class="sgsug" id="siteSug"></div>
     <p class="muted" style="font-size:12px;margin:8px 2px 0">${ic('check')} ${L('Website එකක් එකතු කරපු ගමන් ඉබේම save වෙනවා. වෙනම Save කරන්න ඕන නැහැ.','A website is saved as soon as you add it. There is no separate Save step.')}</p>
-    ${sitesMine()?`<button class="link" style="display:block;margin:10px auto 0;font-size:12px;color:var(--muted)" onclick="sitesReset()">${L('මුල් websites list එක ආපහු ගන්න','Use the original website list again')}</button>`:''}
   </div>
 
   <p class="muted" style="text-align:center;font-size:12px;margin:18px 0 6px">© ${new Date().getFullYear()} ${esc(name)} · ChordBook ${APP_VERSION}</p>`;
@@ -3812,7 +3955,7 @@ function liveShow(st,kv){
   const sw=$('liveSw');if(!sw||!st)return;sw.classList.toggle('on',!!st.on);
   $('liveWrap').style.display=st.on?'':'none';$('livePulse').style.opacity=st.on?1:.25;
   $('liveNote').innerHTML=st.on?'':st.auto?`⚠️ ${L('KV එකෙන් භාගයක් පාවිච්චි වුණ නිසා අදට තනියම OFF වුණා. ON කළොත් අදට ආයේ වැඩ.','Switched itself OFF for today because half the KV is used. Turn ON to use it again today.')}`:L('OFF — phones online යවන්නේ නැහැ, map එකත් නැහැ. KV ඉතුරු වෙනවා.','OFF — phones don’t send online status and there is no map. Saves KV.');
-  $('liveCount').style.color=st.on?'':'var(--muted)';if(!st.on)$('liveCount').textContent='OFF';
+  $('liveCount').style.color=st.on?'':'var(--muted)';if(!st.on){$('liveCount').textContent='OFF';if($('regLive'))$('regLive').textContent='OFF';}
   $('kvMeter').innerHTML=kvMeterHTML(kv);
 }
 async function liveToggle(){const on=!$('liveSw').classList.contains('on');
@@ -3822,7 +3965,7 @@ async function liveLoad(){
   let list=[],d;
   try{d=await post('/owner/live',{token:ownerToken});list=d.live||[];}catch(e){$('liveCount').textContent='–';return;}
   liveShow(d.state||{on:true},d.kv);if(d.state&&!d.state.on)return;
-  $('liveCount').textContent=list.length;
+  $('liveCount').textContent=list.length;if($('regLive'))$('regLive').textContent=list.length;
   const byCity={};list.forEach(x=>{const k=x.city||L('නොදන්නා තැනක්','Unknown place');(byCity[k]=byCity[k]||[]).push(x);});
   $('liveList').innerHTML=Object.entries(byCity).sort((a,b)=>b[1].length-a[1].length).map(([c,a])=>`<li><span class="ldot"></span><b>${esc(c)}</b><small>${esc(a[0].reg||'')}${a.some(y=>y.gps)?' · 📍':''}</small><i>${a.length}</i></li>`).join('')||`<li class="muted">${L('මේ වෙලාවේ කවුරුත් open කරලා නැහැ','Nobody has it open right now')}</li>`;
   const out=list.filter(x=>x.lat&&x.lon&&(x.lat<5.7||x.lat>10.1||x.lon<79.4||x.lon>82.1)).length;
@@ -3832,9 +3975,31 @@ function liveStart(){clearInterval(liveT);liveLoad();liveT=setInterval(()=>{if($
 
 // people given free Premium with the referral code: how many still use the app, who uses it most, ON / OFF each
 const fmtDur=sec=>{sec=Math.round(sec||0);const h=Math.floor(sec/3600),m=Math.round(sec%3600/60);return h?L(`පැය ${h} මි. ${m}`,`${h}h ${m}m`):L(`මි. ${m}`,`${m} min`);};
+// people who typed the code but are not counted yet: waiting for your Accept, or stopped at "register first"
+function refWaitHTML(){const q=(statsData&&statsData.refReq)||0,n=(statsData&&statsData.refNoReg)||0;if(!q&&!n)return '';
+  return `<div class="refwait">${q?`<button class="link gold" onclick="refAccess()">⏳ ${L(`ඉල්ලීම් ${q}ක් ඔයාගේ Accept එක බලාගෙන`,`${q} request${q>1?'s':''} waiting for your Accept`)}</button>`:''}${n?`<span class="muted">🚶 ${L(`${n} දෙනෙක් code එක ගැහුවා, ඒත් register වෙලා නැති නිසා නතර වුණා`,`${n} typed the code but stopped because they are not registered`)}</span>`:''}</div>`;}
+// registrations (name + phone/email): today, yesterday, all so far, and day by day
+function regCard(users){
+  const reg=users.filter(u=>u.n&&u.c),at=u=>u.rg||u.f||0,approx=reg.filter(u=>!u.rg||u.rgo).length;
+  const t0=new Date();t0.setHours(0,0,0,0);const D=864e5,day=(k)=>{const a=t0.getTime()-k*D;return reg.filter(u=>at(u)>=a&&at(u)<a+D).length;};
+  const dl=[],dv=[];for(let i=29;i>=0;i--){const d=new Date(t0.getTime()-i*D);dl.push(d);dv.push(day(i));}
+  const fmtD=d=>d.toLocaleDateString(lang==='en'?'en-GB':'si-LK',{day:'numeric',month:'short'});
+  regCard.chart=[dl.map(fmtD),dv];
+  return `<div class="chartcard regcard"><h4>📝 ${L('Register වුණු අය','Registrations')}</h4>
+    <div class="kpis">
+      <div class="kpi"><span>${L('දැන් online','Online now')}</span><b id="regLive">…</b></div>
+      <div class="kpi"><span>${L('අද අලුතින් register','New today')}</span><b>${dv[29]}</b></div>
+      <div class="kpi"><span>${L('ඊයේ','Yesterday')}</span><b>${dv[28]}</b></div>
+      <div class="kpi"><span>${L('මුළු register වුණු ගණන','Registered so far')}</span><b>${reg.length}</b><small>${L('App එක තියෙන phones','Phones with the app')}: ${users.length}</small></div>
+    </div>
+    <p class="sub" style="margin-top:10px">${L('දවසින් දවස register වුණු ගණන · පහුගිය දවස් 30','Registrations day by day · last 30 days')} · ${L('එකතුව','total')} ${dv.reduce((a,b)=>a+b,0)}</p>
+    <div class="fig" id="chReg"></div>
+    <details><summary>${L('දවසින් දවස (table)','Day by day (table)')}</summary><table>${dl.map((d,i)=>`<tr><td>${fmtD(d)}</td><td>${dv[i]}</td></tr>`).reverse().join('')}</table></details>
+    ${approx?`<p class="muted" style="font-size:11.5px;margin:6px 2px 0">${L(`මේ update එකට කලින් register වුණු ${approx} දෙනාගේ දවස app එක මුලින්ම open කරපු දවස විදියට ගත්තා (ආසන්න).`,`For ${approx} people who registered before this update, the day is the day they first opened the app (approximate).`)}</p>`:''}</div>`;
+}
 function refCard(users){
-  const r=users.filter(u=>u.rf);
-  if(!r.length)return `<div class="chartcard" id="refCardBox"><h4>🎟️ ${L('Referral එකෙන් free','Free with referral code')}</h4><p class="sub">${L('තවම කාටවත් referral එකෙන් access දීලා නැහැ.','No one has been given access with the referral code yet.')}</p></div>`;
+  const r=users.filter(u=>u.rf||u.rx);
+  if(!r.length)return `<div class="chartcard" id="refCardBox"><h4>🎟️ ${L('Referral එකෙන් free','Free with referral code')}</h4><p class="sub">${L('තවම කාටවත් referral එකෙන් access දීලා නැහැ.','No one has been given access with the referral code yet.')}</p>${refWaitHTML()}</div>`;
   const now=Date.now(),D=864e5,ago=u=>(now-(u.l||u.f||0))/D,use=(statsData&&statsData.rfUse)||{},sec=u=>use[u.id]||0;
   const g=[
     {si:'දැන් පාවිච්චි කරනවා (දවස් 7)',en:'Using it (last 7 days)',c:'var(--gold)',f:u=>u.pd&&ago(u)<=7},
@@ -3848,7 +4013,7 @@ function refCard(users){
   const mx=Math.max(1,...rows.map(sec));
   const last=u=>{const d=Math.floor(ago(u));return d<1?L('අද','today'):L(`දවස් ${d}කට කලින්`,`${d} days ago`);};
   return `<div class="chartcard" id="refCardBox"><h4>🎟️ ${L('Referral එකෙන් free','Free with referral code')}</h4>
-    <p class="sub">${L(`මුළු ${tot} දෙනෙක්ට දීලා · දැන් පාවිච්චි කරන්නේ ${act} යි`,`Given to ${tot} · ${act} using it now`)}</p>
+    <p class="sub">${L(`මුළු ${tot} දෙනෙක්ට දීලා · දැන් පාවිච්චි කරන්නේ ${act} යි`,`Given to ${tot} · ${act} using it now`)}</p>${refWaitHTML()}
     ${statsData&&statsData.refOn===false?`<p style="margin:4px 0;font-size:12.5px;color:var(--red)">⏸ ${L('Referral OFF — මේ අයට දැන් free නැහැ (ගෙවන්න වෙනවා). ON කළාම ආයේ ලැබෙනවා.','Referral is OFF — these people have no free access now (they must pay). Turn it ON to give it back.')}</p>`:''}
     <div class="refseg">${g.filter(x=>x.list.length).map(x=>`<i title="${esc(L(x.si,x.en))}: ${x.list.length}" style="flex:${x.list.length};background:${x.c}"></i>`).join('')}</div>
     <div class="reflegend">${g.map(x=>`<div><i style="background:${x.c}"></i><span>${L(x.si,x.en)}</span><b>${x.list.length}</b></div>`).join('')}</div>
@@ -3926,10 +4091,12 @@ function renderStats(){
       <div id="liveWrap"><div id="liveMap" class="livemap"></div><ul class="livelist" id="liveList"></ul></div>
       <div class="kvmeter" id="kvMeter"></div>
       <p class="muted" style="font-size:11.5px;margin:6px 2px 0">${L('📍 = අවසර දුන්න අයගේ ප්‍රදේශය (කි.මී. 1ක් විතර). අනිත් අයගේ internet එකෙන් හොයාගත්ත ආසන්න නගරය. විනාඩියෙන් විනාඩියට අලුත් වෙනවා.','📍 = area of people who allowed it (about 1 km). Others: approximate town from their internet. Refreshes every minute.')}</p></div>
+    ${regCard(users)}
     ${refCard(users)}
     ${themeCard(users)}
     <div class="kpis" id="liveBox">
-      <div class="kpi hero"><span>${L('මුළු පාවිච්චි කරන අය','Total users')}</span><b>${users.length}</b><small>${L('අද open කළේ','Opened today')}: ${activeSince(t0)} · ${L('දවස් 7','7 days')}: ${activeSince(new Date(t0.getTime()-6*864e5))}</small></div>
+      <div class="kpi hero"><span>${L('මුළු පාවිච්චි කරන අය','Total users')}</span><b>${users.length}</b><small>${L('අද open කළේ','Opened today')}: ${activeSince(t0)} · ${L('දවස් 7','7 days')}: ${activeSince(new Date(t0.getTime()-6*864e5))} · ${L('දවස් 30','30 days')}: ${activeSince(new Date(t0.getTime()-29*864e5))}</small>
+        <small>${L('Register වුණු','Registered')}: ${users.filter(u=>u.n&&u.c).length} · ${L('අද අලුතින් register','new today')}: ${users.filter(u=>u.n&&u.c&&(u.rg||u.f||0)>=t0.getTime()).length}</small></div>
       <div class="kpi"><span>${L('අද අලුතින්','New today')}</span><b>${since(t0)}</b></div>
       <div class="kpi"><span>${L('මේ සතියේ අලුතින්','New this week')}</span><b>${since(wk)}</b></div>
       <div class="kpi"><span>${L('මේ මාසයේ අලුතින්','New this month')}</span><b>${since(mo)}</b></div>
@@ -3955,7 +4122,7 @@ function renderStats(){
     <div class="chartcard"><h4>${L('Phone වර්ග','Phone types')}</h4>${hb(count('p'))}</div>
     <div class="chartcard"><h4>${L('Versions','Versions')}</h4>${hb(count('v'))}</div>
     <p class="muted" style="font-size:12px;margin:4px 2px 20px">${L('“අලුතින්” කියන්නේ phone එක පළවෙනි පාර app එක open කළ දවස. ගණන් කිරීම පටන් ගත්තේ මේ update එකෙන්.','“New” is the day a phone first opened the app. Counting started with this update.')} ${L('කාලය ගණන් කරන්නේ v18 එකෙන් පස්සේ; app එක screen එකේ open වෙලා තියෙන වෙලාව විතරයි.','Time is counted from v18 on, only while the app is open on screen.')}</p>`;
-  drawBars('chDay',dl.map(fmtD),dv,6);drawBars('chMonth',ml.map(fmtM),mv,1);drawLine('chActive',dl.map(fmtD),av,6);drawBars('chUse',dl.map(fmtD),uv,6);
+  if(regCard.chart)drawBars('chReg',regCard.chart[0],regCard.chart[1],6);drawBars('chDay',dl.map(fmtD),dv,6);drawBars('chMonth',ml.map(fmtM),mv,1);drawLine('chActive',dl.map(fmtD),av,6);drawBars('chUse',dl.map(fmtD),uv,6);
 }
 // bar chart sized to the real box; tap/hover shows the value
 function drawBars(id,labels,vals,every){
@@ -3999,8 +4166,10 @@ const deviceId=load('cb_device','')||(()=>{const id=Date.now().toString(36)+Math
 const platName=()=>{const u=navigator.userAgent;return /iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'Other';};
 async function pingServer(force){
   if(!navigator.onLine)return;
-  const last=load('cb_ping_at',0);if(!force&&Date.now()-last<20*3600e3)return;
-  try{await post('/ping',{id:deviceId,name:load('cb_user_name',''),contact:load('cb_contact',''),theme:themeId,ver:APP_VERSION,plat:platName()});save('cb_ping_at',Date.now());}catch(e){}
+  // once every Sri Lanka day (it was once per 20 hours, so a phone opened today could still count as "last seen yesterday")
+  const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Colombo'}),last=load('cb_ping_at',0);
+  if(!force&&load('cb_ping_day','')===today&&Date.now()-last<20*3600e3)return;
+  try{await post('/ping',{id:deviceId,name:load('cb_user_name',''),contact:load('cb_contact',''),theme:themeId,ver:APP_VERSION,plat:platName()});save('cb_ping_at',Date.now());save('cb_ping_day',today);}catch(e){}
 }
 /* ===== how long the app is used — sent quietly, the owner sees it in Analytics ===== */
 let useStart=document.visibilityState==='visible'?Date.now():0;
@@ -4132,9 +4301,13 @@ async function fetchVer(){
   try{log=JSON.parse((t.match(/<script type="application\/json" id="changelog">([\s\S]*?)<\/script>/)||[])[1]);}catch(e){}
   return{v:(t.match(/APP_VERSION='([^']+)'/)||[])[1],log};
 }
+// the version inside the app file on the site (version.json can be newer than index.html if a file did not upload right)
+async function pageVer(){try{const t=await (await fetch('./index.html?u='+Date.now(),{cache:'no-store'})).text();return (t.match(/APP_VERSION='([^']+)'/)||[])[1]||'';}catch(e){return '';}}
+const verNum=x=>parseFloat(String(x).replace(/[^0-9.]/g,''))||0;
 async function checkUpdate(){
   const box=$('updBox');box.innerHTML=loaderHTML(L('බලනවා…','Checking…'));
   try{const {v,log}=await fetchVer();
+    if(v&&verNum(v)>verNum(APP_VERSION)&&verNum(await pageVer())<verNum(v)){box.innerHTML=`<p class="muted" style="margin:0 4px 12px">${L('අලුත් version එක ('+esc(v)+') site එකේ තාම සම්පූර්ණයෙන් ලෑස්ති නැහැ. විනාඩි කීපයකින් ආයේ බලන්න.','The new version ('+esc(v)+') is not fully on the site yet. Check again in a few minutes.')} (${APP_VERSION})</p>`;return;}
     if(v&&v!==APP_VERSION)box.innerHTML=`<div class="card gold-edge"><b>${L('අලුත් version එකක් තියෙනවා: ','New version available: ')}${esc(v)}</b>${changeList(log,v)}<button class="btn wide" onclick="doUpdate('${esc(v)}')">${ic('down')}${L('දැන් update කරන්න','Update now')}</button></div>`;
     else box.innerHTML=`<p class="muted" style="margin:0 4px 12px">${L('ඔයා ළඟ තියෙන්නේ අලුත්ම version එක ✓','You have the latest version ✓')} (${APP_VERSION})</p>`;}
   catch(e){box.innerHTML=`<p class="muted" style="margin:0 4px 12px">${L('Internet නැහැ — පස්සේ බලන්න','No internet — try later')}</p>`;}
@@ -4671,19 +4844,26 @@ function adCanShow(){
   return true;
 }
 function adTick(){if(Date.now()-adLast<(adsCfg.every||1)*60e3)return;if(!adCanShow())return;showAd();}
+// 3 ways to show an ad (owner picks in About → Ads): 'center' box, 'bottom' bar, 'side' strip that slides in from the right
+const AD_STYLES=[['center','මැදින් box එකක්','Box in the middle'],['bottom','පහළින් පටියක්','Bar at the bottom'],['side','දකුණු පැත්තෙන් එන පටියක්','Strip from the right']];
 function showAd(a,preview){
   const list=adsCfg.list||[];a=a||list[adIdx%list.length];if(!a)return;
   if(!preview){adIdx=(adIdx+1)%list.length;save('cb_ad_i',adIdx);adLast=Date.now();}
   let w=$('adbox');if(!w){document.body.insertAdjacentHTML('beforeend','<div id="adbox" class="adwrap" onclick="if(event.target===this)hideAd()"></div>');w=$('adbox');}
-  const dur=Math.max(2,(preview&&preview.dur)||adsCfg.dur||3);
-  w.innerHTML=`<div class="adcard"><span class="adtag">${L('දැන්වීම','Ad')}</span><button class="x adx" onclick="hideAd()" aria-label="Close">${ic('x')}</button>
-    <a href="${esc(a.url)}" target="_blank" rel="sponsored noopener" onclick="setTimeout(hideAd,300)"><img src="${esc(a.img)}" alt="${esc(a.title||'Ad')}"></a>
+  const dur=Math.max(2,(preview&&preview.dur)||adsCfg.dur||3),st=(preview&&preview.style)||adsCfg.style||'center';
+  const go=esc((preview&&preview.btn)||adsCfg.btn||'Order now'),href=esc(a.url),lk=`href="${href}" target="_blank" rel="sponsored noopener" onclick="setTimeout(hideAd,300)"`;
+  const x=`<button class="x adx" onclick="event.preventDefault();event.stopPropagation();hideAd()" aria-label="Close">${ic('x')}</button>`;
+  w.className='adwrap st-'+st;clearTimeout(hideAd.t);
+  w.innerHTML=st==='center'?`<div class="adcard"><span class="adtag">${L('දැන්වීම','Ad')}</span>${x}
+    <a ${lk}><img src="${esc(a.img)}" alt="${esc(a.title||'Ad')}"></a>
     ${a.title?`<div class="adtitle">${esc(a.title)}</div>`:''}
-    <a class="btn wide adgo" href="${esc(a.url)}" target="_blank" rel="sponsored noopener" onclick="setTimeout(hideAd,300)">${L('බලන්න','Open')} ${ic('chev')}</a>
-    <div class="adbar"><i style="animation-duration:${dur}s"></i></div></div>`;
-  w.classList.add('on');clearTimeout(showAd.t);showAd.t=setTimeout(hideAd,dur*1000);
+    <a class="btn wide adgo" ${lk}>${go} ${ic('chev')}</a>
+    <div class="adbar"><i style="animation-duration:${dur}s"></i></div></div>`
+   :`<a class="adstrip" ${lk}><img src="${esc(a.img)}" alt=""><span class="adtx"><small>${L('දැන්වීම','Ad')}</small><b>${esc(a.title||host(a.url))}</b></span><span class="adorder">${go}</span>${x}<i class="adbar2" style="animation-duration:${dur}s"></i></a>`;
+  void w.offsetWidth;w.classList.add('on');clearTimeout(showAd.t);showAd.t=setTimeout(hideAd,dur*1000);
 }
-function hideAd(){const w=$('adbox');if(w)w.classList.remove('on');clearTimeout(showAd.t);adLast=Date.now();}
+function hideAd(){const w=$('adbox');clearTimeout(showAd.t);adLast=Date.now();if(!w||!w.classList.contains('on'))return;
+  if(w.classList.contains('st-center'))w.classList.remove('on');else{w.classList.add('out');hideAd.t=setTimeout(()=>w.classList.remove('on','out'),380);}}
 adT=setInterval(adTick,10000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-adLast>(adsCfg.every||1)*60e3)adLast=Date.now()-((adsCfg.every||1)*60e3)+20e3;});
 
@@ -4699,9 +4879,12 @@ function ownerAdsRender(){
   box.innerHTML=`<div class="pysec${adsOpen||!c.list.length?' open':''}"><div class="pyrow" onclick="if(!event.target.closest('.autosw')){this.parentNode.classList.toggle('open');adsOpen=this.parentNode.classList.contains('open');}"><div><b>📢 ${L('Ads (affiliate links)','Ads (affiliate links)')}</b><small>${c.on?L(`ON — විනාඩි ${c.every}කට සැරයක්, තත්පර ${c.dur}ක්`,`ON — every ${c.every} min, ${c.dur} s`):'OFF'} · ${c.list.length} ${L('ads','ads')}</small></div>
     <button class="autosw${c.on?' on':''}" onclick="adsEdit.on=!adsEdit.on;ownerAdsSave()"><i></i></button></div>
     <div class="pybody">
-    <p class="muted" style="font-size:12.5px;margin:2px 0 8px">${L('මැදින් box එකක් විදියට එනවා. Chord sheet එකේ ඉන්නකොට, practice game එක යනකොට, tuner එක අහනකොට එන්නේ නැහැ. ඔයාට කවදාවත් පේන්නේ නැහැ (Preview එකෙන් බලන්න).','Shows as a box in the middle. Never on a chord sheet, during a practice round or while the tuner listens. You never see it (use Preview).')}</p>
+    <p class="muted" style="font-size:12.5px;margin:2px 0 8px">${L('තෝරපු විදියට එනවා (පහළ). Chord sheet එකේ ඉන්නකොට, practice game එක යනකොට, tuner එක අහනකොට එන්නේ නැහැ. ඔයාට කවදාවත් පේන්නේ නැහැ (Preview එකෙන් බලන්න).','Shows as a box in the middle. Never on a chord sheet, during a practice round or while the tuner listens. You never see it (use Preview).')}</p>
     <div class="row" style="gap:8px"><div style="flex:1"><label>${L('විනාඩි කීයකට සැරයක්','Every (minutes)')}</label><input id="adEvery" type="number" min="1" max="120" value="${c.every}"></div>
       <div style="flex:1"><label>${L('පේන තත්පර','Shown (seconds)')}</label><input id="adDur" type="number" min="2" max="30" value="${c.dur}"></div></div>
+    <label>${L('Ad එක පෙන්නන විදිය','How the ad shows')}</label>
+    <div class="adstyles">${AD_STYLES.map(([k,si,en])=>`<div class="adst${(c.style||'center')===k?' on':''}"><button class="adstpick" onclick="adsEdit.style='${k}';ownerAdsRender()"><i class="adico ${k}"></i>${L(si,en)}</button><button class="link gold" onclick="adStylePrev('${k}')">${ic('eye')}${L('බලන්න','Preview')}</button></div>`).join('')}</div>
+    <label>${L('බොත්තමේ අකුරු','Button text')}</label><input id="adBtn" maxlength="24" value="${esc(c.btn||'Order now')}" placeholder="Order now">
     <label class="prchk"><input type="checkbox" id="adNoPrem" ${c.noPrem!==false?'checked':''}> ${L('Premium / ගෙවපු අයට ads එපා','No ads for Premium / paid people')}</label>
     <p class="muted" style="font-size:12px;margin:6px 0 0">${L('Free අයට: මේ switch එක ON නම් ads එනවා. Referral එකෙන් access දුන්න අයට: access දෙනකොට තෝරන්න, නැත්නම් Analytics → "Referral එකෙන් free" එකේ එක්කෙනාට හරි ඔක්කොටම හරි ON/OFF.','Free people: ads show while this switch is ON. Referral-access people: choose when you approve, or in Analytics → “Free with referral code” (one person or all).')}</p>
     <div class="adlist">${c.list.map((a,i)=>`<div class="adrow"><img src="${esc(a.img)}" alt=""><div><b>${esc(a.title||L('නමක් නැහැ','No title'))}</b><small>${esc(a.url)}</small></div>
@@ -4719,6 +4902,10 @@ function ownerAdsRender(){
     <button class="btn wide" style="margin-top:10px" onclick="ownerAdsSave()">${ic('check')}Save</button></div></div>`;
 }
 let adNewImg='',adEditI=-1;
+// preview a style with the first ad (or a sample picture when there is none yet)
+function adStylePrev(k){const smp={url:'https://example.com',title:L('උදා: Yamaha guitar 20% off','e.g. Yamaha guitar 20% off'),
+  img:'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320"><rect width="320" height="320" fill="#1b1f24"/><text x="160" y="175" font-size="48" text-anchor="middle" fill="#F0B90B" font-family="sans-serif">AD</text></svg>')};
+  const a=(adsEdit&&adsEdit.list&&adsEdit.list[0])||smp;showAd(a,{dur:+(($('adDur')||{}).value)||4,style:k,btn:(($('adBtn')||{}).value||'').trim()||'Order now'});}
 function adEditStart(i){const a=adsEdit.list[i];if(!a)return;adEditI=i;adsOpen=true;adNewImg=a.img;ownerAdsRender();
   $('adUrl').value=a.url;$('adTitle').value=a.title||'';if(!/^data:/.test(a.img))$('adImgUrl').value=a.img;adShowNew();$('adForm').scrollIntoView({behavior:'smooth',block:'center'});}
 function adShowNew(){const p=$('adNewPrev');if(p)p.innerHTML=adNewImg?`<img src="${esc(adNewImg)}" alt="" style="max-width:100%;max-height:160px;border-radius:12px;margin-top:8px">`:'';}
@@ -4734,7 +4921,7 @@ function adAdd(){const url=$('adUrl').value.trim(),title=$('adTitle').value.trim
   if(adsEdit.list.length>=12)return toast(L('Ads 12කට වඩා බෑ','Up to 12 ads'));
   adsEdit.list.push({id:Date.now().toString(36),img:adNewImg,url,title});adNewImg='';ownerAdsSave();}
 async function ownerAdsSave(){
-  if($('adEvery')){adsEdit.every=+$('adEvery').value||1;adsEdit.dur=+$('adDur').value||3;adsEdit.noPrem=$('adNoPrem').checked;}
+  if($('adEvery')){adsEdit.every=+$('adEvery').value||1;adsEdit.dur=+$('adDur').value||3;adsEdit.noPrem=$('adNoPrem').checked;adsEdit.btn=($('adBtn').value||'').trim().slice(0,24);}
   showOverlay(L('Save කරනවා…','Saving…'));
   try{const d=await post('/owner/ads',{token:ownerToken,cfg:adsEdit});adsEdit=d.cfg;adsCfg=d.cfg;save('cb_ads',d.cfg);toast(L('Ads save වුණා ✓','Ads saved ✓'));}
   catch(e){toast(e.message);}finally{hideOverlay();ownerAdsRender();}
@@ -4864,16 +5051,19 @@ const MP3DB={db:null,open(){return this.db||(this.db=new Promise((ok,bad)=>{cons
 // ONE player for both kinds of sound: the MP3 added to a song, and your own guitar recordings.
 // mp.key = where the sound is kept on this phone (IndexedDB): 's_<song>' for the MP3, 'r_<song>_<time>' for a recording.
 let mp={id:null,key:null,audio:null,url:null,open:false,sub:'',dur:0,anchor:'mp3Btn',drag:false,dragF:0,fixing:false,wantPlay:false,mixOn:false,mix:null,off:0};
-// part: 'main' = the round Play (MP3) and red Record buttons on top; 'more' = Add / Change MP3 and the Recordings list (under Optional)
+// part: 'main' = the round Play (MP3) and red Record buttons on top; 'more' = Add / Change MP3 and the Recordings list (under More)
 function mp3ToolsHTML(s,isPrev,part){
   if(isPrev||!window.indexedDB)return '';
-  const has=!!s.mp3,playing=mp.key==='s_'+s.id&&mp.audio&&!mp.audio.paused,mOK=featOK('mp3');
-  const add=mOK?`<label class="btn sec sm mp3add">${ic('songs')}${has?L('MP3 මාරු කරන්න','Change MP3'):L('MP3 එකතු කරන්න','Add MP3')}<input type="file" accept="audio/*,.mp3,.m4a,.aac,.wav" style="display:none" onchange="mp3Pick('${s.id}',this)"></label>`:'';
-  const play=mOK&&has?`<button class="mp3btn${playing?' on':''}" id="mp3Btn" onpointerdown="mp3Down(event,'${s.id}')" onpointerup="mp3Up('${s.id}')" onpointercancel="mp3HoldCancel()" onpointerleave="mp3HoldCancel()" oncontextmenu="return false" onclick="if(event.detail===0)mp3Quick('${s.id}')" aria-label="Play / stop MP3 (hold for the player)" title="${L('ඔබන්න = play / stop · ඔබාගෙන ඉන්න = player','Tap = play / stop · hold = player')}">${ic(playing?'pause':'play')}</button>`:'';
+  const has=!!s.mp3,playing=mp.key==='s_'+s.id&&mp.audio&&!mp.audio.paused,mOK=featState('mp3')!=='off';
+  const add=mOK?`<label class="btn sec sm mp3add" onclick="if(!premOK('mp3')){event.preventDefault();mp3No();}">${ic('songs')}${has?L('MP3 මාරු කරන්න','Change MP3'):L('MP3 එකතු කරන්න','Add MP3')}<input type="file" accept="audio/*,.mp3,.m4a,.aac,.wav" style="display:none" onchange="mp3Pick('${s.id}',this)"></label>`:'';
+  const play=mOK&&has?`<button data-feat="mp3" class="mp3btn${playing?' on':''}" id="mp3Btn" onpointerdown="mp3Down(event,'${s.id}')" onpointerup="mp3Up('${s.id}')" onpointercancel="mp3HoldCancel()" onpointerleave="mp3HoldCancel()" oncontextmenu="return false" onclick="if(event.detail===0)mp3Quick('${s.id}')" aria-label="Play / stop MP3 (hold for the player)" title="${L('ඔබන්න = play / stop · ඔබාගෙන ඉන්න = player','Tap = play / stop · hold = player')}">${ic(playing?'pause':'play')}</button>`
+    :mOK&&part==='main'?`<button data-feat="mp3" class="mp3btn mp3none" id="mp3Btn" onclick="mp3Empty()" aria-label="Add an MP3 to play" title="${L('MP3 එකක් එකතු කරන්න','Add an MP3')}">${ic('play')}</button><input type="file" id="mp3EmptyIn" hidden accept="audio/*,.mp3,.m4a,.aac,.wav" style="display:none" onchange="mp3Pick('${s.id}',this)">`:'';
   if(part==='main')return `${play}<span class="recwrap" id="recWrap">${recButtonsHTML(s,'main')}</span>`;
   if(part==='more')return `${add}<span class="recwrap" id="recListWrap">${recButtonsHTML(s,'more')}</span>`;
   return `${add}${play}<span class="recwrap" id="recWrap">${recButtonsHTML(s)}</span>`;
 }
+// round ▶ on a song that has no MP3 yet: Premium box on free phones, otherwise pick an MP3 to add
+function mp3Empty(){if(!premOK('mp3'))return mp3No();toast(L('මේ සින්දුවට MP3 එකක් තෝරන්න','Pick an MP3 for this song'));const i=$('mp3EmptyIn');if(i)i.click();}
 async function mp3Pick(id,inp){
   const f=inp.files&&inp.files[0];if(!f)return;const s=getSong(id);if(!s)return;
   if(f.size>60e6)return toast(L('File එක ලොකු වැඩියි (60MB ට අඩු එකක් දාන්න)','File too big (use one under 60 MB)'));
@@ -4910,20 +5100,21 @@ function mp3Down(e,id){if(e.button>0)return;mpHold.long=false;clearTimeout(mpHol
   mpHold.t=setTimeout(()=>{mpHold.t=null;mpHold.long=true;try{navigator.vibrate&&navigator.vibrate(15);}catch(x){}mp3OpenPlayer(id);},500);}
 function mp3Up(id){if(!mpHold.t)return;clearTimeout(mpHold.t);mpHold.t=null;if(!mpHold.long)mp3Quick(id);}
 function mp3HoldCancel(){clearTimeout(mpHold.t);mpHold.t=null;}
-async function mp3Quick(id){
+const mp3No=()=>upgrade('සින්දුවට MP3 එකක් දාලා play කරන එක Premium එකේ.','Playing an MP3 with the song is Premium.');
+async function mp3Quick(id){if(!premOK('mp3'))return mp3No();
   if(mp.key==='s_'+id&&mp.audio){if(mp.audio.paused&&!mp.wantPlay)apPlay();else{mp.wantPlay=false;mp.audio.pause();}return;}
   const s=getSong(id);if(!(await apLoad('s_'+id,id,(s&&s.mp3&&s.mp3.name)||'',0)))return;
   mp.anchor='mp3Btn';apPlay();
   if(!load('cb_mp3_tip',false)){save('cb_mp3_tip',true);toast(L('Player එක ඕනේ නම් ▶ බොත්තම ඔබාගෙන ඉන්න','Hold the ▶ button to open the player'));}
 }
 async function mp3OpenPlayer(id){
-  if(mp.open){mp3Close();return;}
+  if(mp.open){mp3Close();return;}if(!premOK('mp3'))return mp3No();
   const fresh=!(mp.key==='s_'+id&&mp.audio);const s=getSong(id);
   if(!(await apLoad('s_'+id,id,(s&&s.mp3&&s.mp3.name)||'',0)))return;
   mp.anchor='mp3Btn';mp3Open();if(fresh)apPlay();
 }
 async function mp3Toggle(id){
-  if(mp.open){mp3Close();return;}                          // tap the button again = the player goes back in
+  if(mp.open){mp3Close();return;}if(!premOK('mp3'))return mp3No();                          // tap the button again = the player goes back in
   const s=getSong(id);if(!(await apLoad('s_'+id,id,(s&&s.mp3&&s.mp3.name)||'',0)))return;
   mp.anchor='mp3Btn';mp3Open();apPlay();
 }
@@ -5015,20 +5206,21 @@ const recNew={}; // songs recorded since the app was opened
 const REC_MAX=20*60; // a recording stops by itself after 20 minutes
 // each song keeps its newest recordings: 10 with Premium (or when Premium is switched off), free phones keep 2 when the owner ticks it
 const recKeep=()=>premLocked()&&PR().recs?Math.max(1,+PR().freeRecs||2):10;
-// part 'main' = the round red Record button (next to the round Play button) and, after a new recording, the List button; 'more' = Recordings (under Optional)
-function recButtonsHTML(s,part){if(!featOK('rec'))return '';
+// part 'main' = the round red Record button (next to the round Play button) and, after a new recording, the List button; 'more' = Recordings (under More)
+function recButtonsHTML(s,part){if(featState('rec')==='off')return '';
   const n=(s.recs||[]).length,on=rec.on&&rec.id===s.id;
-  const big=`<button class="btn sec sm recbtn${on?' on':''}" id="recStart" onclick="recToggle('${s.id}')">${ic('mic')}${on?L('නවත්තන්න','Stop'):L('Record කරන්න','Record')}</button>`;
-  const round=`<button class="recround${on?' on':''}" id="recStart" onclick="recToggle('${s.id}')" aria-label="${on?'Stop recording':'Record'}"><i></i></button>`;
+  const big=`<button data-feat="rec" class="btn sec sm recbtn${on?' on':''}" id="recStart" onclick="recToggle('${s.id}')">${ic('mic')}${on?L('නවත්තන්න','Stop'):L('Record කරන්න','Record')}</button>`;
+  const round=`<button data-feat="rec" class="recround${on?' on':''}" id="recStart" onclick="recToggle('${s.id}')" aria-label="${on?'Stop recording':'Record'}"><i></i></button>`;
   const list=n?`<button class="btn sec sm" id="recList" onclick="recShow('${s.id}')">${ic('play')}${L('Recordings','Recordings')} <b class="gold" style="margin-left:4px">${n}</b></button>`:'';
   // right after you record and stop, a "List" button shows next to the red Record button (until the app is closed).
-  // "Recordings" under Optional is always there for the ones saved before.
+  // "Recordings" under More is always there for the ones saved before.
   const top=n&&recNew[s.id]?`<button class="btn sec sm reclist" id="recListTop" onclick="recShow('${s.id}')">${ic('play')}${L('List','List')} <b class="gold" style="margin-left:4px">${n}</b></button>`:'';
   return part==='main'?round+top:part==='more'?list:big+list;
 }
 function recRefresh(id){const w=$('recWrap'),s=getSong(id);if(!(w&&s&&w.closest('#songsBody')&&$('recStart')&&$('recStart').getAttribute('onclick').includes("'"+id+"'")))return;
   const l=$('recListWrap');if(l){w.innerHTML=recButtonsHTML(s,'main');l.innerHTML=recButtonsHTML(s,'more');}else w.innerHTML=recButtonsHTML(s);}
-function recToggle(id){if(!featOK('rec'))return featNo();
+function recToggle(id){if(featState('rec')==='off')return featNo();
+  if(!rec.on&&!premOK('rec'))return upgrade('ගිටාරය record කරන එක Premium එකේ.','Recording yourself is Premium.');
   if(rec.on){if(rec.id===id)recStop();else toast(L('වෙන සින්දුවක් දැනටමත් record වෙනවා','Another song is already recording'));return;}
   const s=getSong(id),k=recKeep();
   if(k<10&&s&&(s.recs||[]).length>=k) // free phone, list is full: no recording starts, the Premium message shows instead
@@ -5158,7 +5350,7 @@ function recShow(id){
   openModal(`<div class="bar"><h2>${L('මගේ recordings','My recordings')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div>
     <p class="muted" style="margin:0 0 6px">${esc(s.title||'')}</p>
     <div class="recplayer" id="recPlayer"></div>
-    ${list.map((r,i)=>`<div class="recrow" data-k="${r.k}"><button class="mp3btn" onclick="recPlay('${id}','${r.k}')" aria-label="Play">${ic('play')}</button>
+    ${list.map((r,i)=>`<div class="recrow" data-k="${r.k}"><button data-feat="mp3" class="mp3btn" onclick="recPlay('${id}','${r.k}')" aria-label="Play">${ic('play')}</button>
       <div style="flex:1;min-width:0" onclick="recPlay('${id}','${r.k}')"><b>${L('Recording','Recording')} ${list.length-i}</b><small>${esc(recWhen(r.at))} · ${mp3T(r.dur)}</small></div>
       <button class="rbtn" onclick="recToPhone('${id}','${r.k}')" aria-label="Save to phone">${ic('down')}</button>
       <button class="rbtn rdel" onclick="recDel('${id}','${r.k}',1)" aria-label="Delete">${ic('trash')}</button></div>`).join('')}
@@ -5501,7 +5693,7 @@ FOLDERS.forEach(f=>{if(!Array.isArray(sets[f.id]))sets[f.id]=[];});
 const saveSets=()=>save('cb_sets',sets);
 const slotSong=(f,i)=>{const id=sets[f][i];return id?songs.find(x=>x.id===id):null;};
 const inSets=id=>FOLDERS.filter(f=>sets[f.id].includes(id));
-function openSets(mini){if(!featOK('setlist'))return featNo();if(mini===undefined)mini=onSongScreen();$('sets').classList.toggle('mini',!!mini);renderSets();$('sets').classList.add('on');$('sets').setAttribute('aria-hidden','false');stopAuto();}
+function openSets(mini){if(!featGo('setlist'))return;if(mini===undefined)mini=onSongScreen();$('sets').classList.toggle('mini',!!mini);renderSets();$('sets').classList.add('on');$('sets').setAttribute('aria-hidden','false');stopAuto();}
 function closeSets(){$('sets').classList.remove('on');$('sets').setAttribute('aria-hidden','true');}
 function renderSets(){
   if($('setRenameTxt'))$('setRenameTxt').textContent=L('මේ folder එකේ නම වෙනස් කරන්න','Rename this folder');
@@ -5634,6 +5826,7 @@ async function autoUpdateCheck(){
     const {v,log}=await fetchVer();
     const num=x=>parseFloat(String(x).replace(/[^0-9.]/g,''))||0;
     if(!v||num(v)<=num(APP_VERSION))return; // only move forward, never back to an older copy
+    if(num(await pageVer())<num(v))return; // the app file on the site is not the new one yet: say nothing, look again later
     if(autoRun||$('modal').classList.contains('on'))return; // not while a song auto-scrolls or a box is open; asks again next time
     const later=load('cb_upd_later',{});if(later.v===v&&Date.now()-later.at<3*3600e3)return; // "Later" = ask again in 3 hours
     openModal(`<div style="text-align:center"><div class="glogo">${LOGO}</div>
