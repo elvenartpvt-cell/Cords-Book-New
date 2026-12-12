@@ -4301,9 +4301,13 @@ async function fetchVer(){
   try{log=JSON.parse((t.match(/<script type="application\/json" id="changelog">([\s\S]*?)<\/script>/)||[])[1]);}catch(e){}
   return{v:(t.match(/APP_VERSION='([^']+)'/)||[])[1],log};
 }
+// the version inside the app file on the site (version.json can be newer than index.html if a file did not upload right)
+async function pageVer(){try{const t=await (await fetch('./index.html?u='+Date.now(),{cache:'no-store'})).text();return (t.match(/APP_VERSION='([^']+)'/)||[])[1]||'';}catch(e){return '';}}
+const verNum=x=>parseFloat(String(x).replace(/[^0-9.]/g,''))||0;
 async function checkUpdate(){
   const box=$('updBox');box.innerHTML=loaderHTML(L('බලනවා…','Checking…'));
   try{const {v,log}=await fetchVer();
+    if(v&&verNum(v)>verNum(APP_VERSION)&&verNum(await pageVer())<verNum(v)){box.innerHTML=`<p class="muted" style="margin:0 4px 12px">${L('අලුත් version එක ('+esc(v)+') site එකේ තාම සම්පූර්ණයෙන් ලෑස්ති නැහැ. විනාඩි කීපයකින් ආයේ බලන්න.','The new version ('+esc(v)+') is not fully on the site yet. Check again in a few minutes.')} (${APP_VERSION})</p>`;return;}
     if(v&&v!==APP_VERSION)box.innerHTML=`<div class="card gold-edge"><b>${L('අලුත් version එකක් තියෙනවා: ','New version available: ')}${esc(v)}</b>${changeList(log,v)}<button class="btn wide" onclick="doUpdate('${esc(v)}')">${ic('down')}${L('දැන් update කරන්න','Update now')}</button></div>`;
     else box.innerHTML=`<p class="muted" style="margin:0 4px 12px">${L('ඔයා ළඟ තියෙන්නේ අලුත්ම version එක ✓','You have the latest version ✓')} (${APP_VERSION})</p>`;}
   catch(e){box.innerHTML=`<p class="muted" style="margin:0 4px 12px">${L('Internet නැහැ — පස්සේ බලන්න','No internet — try later')}</p>`;}
@@ -5822,6 +5826,7 @@ async function autoUpdateCheck(){
     const {v,log}=await fetchVer();
     const num=x=>parseFloat(String(x).replace(/[^0-9.]/g,''))||0;
     if(!v||num(v)<=num(APP_VERSION))return; // only move forward, never back to an older copy
+    if(num(await pageVer())<num(v))return; // the app file on the site is not the new one yet: say nothing, look again later
     if(autoRun||$('modal').classList.contains('on'))return; // not while a song auto-scrolls or a box is open; asks again next time
     const later=load('cb_upd_later',{});if(later.v===v&&Date.now()-later.at<3*3600e3)return; // "Later" = ask again in 3 hours
     openModal(`<div style="text-align:center"><div class="glogo">${LOGO}</div>
