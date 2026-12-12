@@ -3651,6 +3651,7 @@ function setupHeaders(){
   if($('chIntro'))$('chIntro').innerHTML=moreHTML(L('Root note එකයි chord වර්ගයයි තෝරන්න — ඇඟිලි තියන හැටි, notes සහ හැඩ පේනවා. Chord එක ඔබුවාම සද්දෙත් ඇහෙනවා.','Pick a root note and chord type to see the finger chart, notes and shapes.'));
   if($('famIntro'))$('famIntro').innerHTML=moreHTML(L('Key එකක් තෝරන්න — ඒ key එකේ සින්දුවක එන chords (I ii iii IV V vi vii°) සහ බහුලවම යන chord පිළිවෙළවල් පේනවා.','Pick a key to see the chords that belong to it (I ii iii IV V vi vii°) and common progressions.'));
   document.querySelectorAll('nav.tabs button').forEach(b=>{const t=tb[b.dataset.t];if(t)b.lastChild.nodeValue=lang==='en'?t[0]:t[1];});
+  document.querySelectorAll('.learnback span').forEach(sp=>{sp.textContent=lang==='en'?'Learn':'ඉගෙනුම';});
 }
 
 /* ================= About ================= */
