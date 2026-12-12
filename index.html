@@ -1944,7 +1944,7 @@ function fsToggle(){const b=$('fsBar'),btn=$('fsBtn');if(!b)return;const on=!b.c
 let lpE={t:null,t2:null,x:0,y:0,fired:false,stage:0,p:null,sec:null,id:null};
 function lpCancel(){if(lpE.t){clearTimeout(lpE.t);lpE.t=null;}if(lpE.t2){clearTimeout(lpE.t2);lpE.t2=null;}lpE.stage=0;const p=$('songPre');if(p){p.classList.remove('lpon');p.querySelectorAll('.sec.hold').forEach(x=>x.classList.remove('hold'));}}
 document.addEventListener('pointerdown',e=>{const p=e.target&&e.target.closest&&e.target.closest('pre.song.lpedit');
-  if(e.target&&e.target.closest&&e.target.closest('.secbar,.secpaste'))return;lpCancel();lpE.fired=false;
+  lpE.fired=false;if(e.target&&e.target.closest&&e.target.closest('.secbar,.secpaste'))return;lpCancel();
   if(!p||e.button>0||e.isPrimary===false)return;lpE.x=e.clientX;lpE.y=e.clientY;lpE.p=p;lpE.id=p.dataset.id;lpE.sec=e.target.closest('.sec');
   lpE.t=setTimeout(()=>{lpE.t=null;if(!p.isConnected||(typeof ed!=='undefined'&&ed))return;lpE.stage=1;p.classList.add('lpon');if(lpE.sec)lpE.sec.classList.add('hold');try{navigator.vibrate&&navigator.vibrate(15);}catch(x){}
     lpE.t2=setTimeout(()=>{lpE.t2=null;if(!p.isConnected)return;lpE.stage=2;lpE.fired=true;p.classList.remove('lpon');try{navigator.vibrate&&navigator.vibrate([20,40,20]);}catch(x){}secCopy(lpE.id,lpE.sec);},1500);},600);},{passive:true});
