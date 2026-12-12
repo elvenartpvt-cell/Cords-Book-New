@@ -397,6 +397,7 @@ pre.song .sec.dragsrc{opacity:.45;box-shadow:0 0 0 1.5px dashed var(--gold)}
 .rfdet{margin-top:8px}.rfdet summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);font-weight:700}.rfdet summary::-webkit-details-marker{display:none}.rfdet summary span{flex:1}.rfdet summary .ic{width:16px;height:16px}.rfdet summary .ic:last-child{transition:transform .2s}.rfdet[open] summary .ic:last-child{transform:rotate(180deg)}
 .tourc{text-align:center;padding:6px 4px 2px}.tourc h2{margin:10px 0 6px;font-size:20px}.tourc p{margin:0 0 14px;color:var(--muted);line-height:1.55}.tourico{width:64px;height:64px;margin:0 auto;border-radius:18px;display:grid;place-items:center;background:rgba(240,185,11,.12);color:var(--gold)}.tourico .ic,.tourico svg{width:34px;height:34px}
 .tourdots{display:flex;justify-content:center;gap:6px;margin:0 0 14px}.tourdots i{width:7px;height:7px;border-radius:4px;background:var(--line2)}.tourdots i.on{width:20px;background:var(--gold)}.tourbtns{display:flex;gap:8px}.tourbtns .btn{flex:1}
+body.touring nav.tabs{z-index:21!important;pointer-events:none;transform:none!important}
 nav.tabs button.tourhi{color:var(--gold)!important;box-shadow:inset 0 0 0 2px var(--gold);border-radius:12px;animation:hotPulse 1.6s infinite}
 .lcard.soon{opacity:.6;border-style:dashed;cursor:default}
 .savedcnt{flex:none;font-size:12.5px;font-weight:700;color:var(--muted);padding:5px 10px;border-radius:15px;border:1px solid var(--line);background:var(--panel2)}.savedcnt b{color:var(--gold);margin-left:2px}.savedcnt.none{opacity:.8}
@@ -3571,7 +3572,7 @@ function setLang(l){lang=l;save('cb_lang',l);document.documentElement.lang=l;
   if($('tStrings'))buildTuner();
   if(songOpen)showSong(currentSong);else showList();
   if(lastResults.length&&$('findQ').value.trim())doSearch(false);
-  if(cur)tab(cur.id);
+  if(cur)tab(cur.id==='chords'&&$('famPane')&&$('famPane').style.display!=='none'?'family':cur.id);
 }
 // Fixed English for the Sinhala text written in the page
 const EN={
@@ -6167,7 +6168,7 @@ function renderSheetConv(text,n){
 
 /* ================= Modal & events ================= */
 function openModal(html,center){$('sheet').innerHTML=html;$('modal').classList.toggle('center',!!center);$('modal').classList.toggle('glass',center==='glass');$('modal').classList.add('on');$('sheet').scrollTop=0;}
-function closeModal(){$('modal').classList.remove('on');document.querySelectorAll('nav.tabs button.tourhi').forEach(b=>b.classList.remove('tourhi'));try{if(mp.inline)mp3Stop();}catch(e){}}
+function closeModal(){$('modal').classList.remove('on');document.body.classList.remove('touring');document.querySelectorAll('nav.tabs button.tourhi').forEach(b=>b.classList.remove('tourhi'));try{if(mp.inline)mp3Stop();}catch(e){}}
 document.addEventListener('click',e=>{const c=e.target.closest('.ch');if(c&&c.dataset.c){e.preventDefault();showChord(c.dataset.c);}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 
@@ -6186,7 +6187,7 @@ function tourMaybe(n){if(load('cb_tour',0)||ownerToken||inPreview)return;if(+loa
   if(document.hidden||$('modal').classList.contains('on')||document.querySelector('.paywall.on,#adbox.on,#pad.on,.ynwrap')){if(n<40)setTimeout(()=>tourMaybe(n+1),5000);return;}
   tourStart();}
 function tourStart(){tourI=0;save('cb_tour',1);tourShow();}
-function tourShow(){const st=TOUR[tourI],tx=lang==='si'?st.si:st.en,last=tourI===TOUR.length-1;
+function tourShow(){const st=TOUR[tourI],tx=lang==='si'?st.si:st.en,last=tourI===TOUR.length-1;document.body.classList.add('touring');
   document.querySelectorAll('nav.tabs button.tourhi').forEach(b=>b.classList.remove('tourhi'));
   if(st.t){const b=document.querySelector(`nav.tabs button[data-t="${st.t}"]`);if(b)b.classList.add('tourhi');}
   openModal(`<div class="tourc"><div class="tourico">${st.ico==='logo'?LOGO:ic(st.ico)}</div><h2>${esc(tx[0])}</h2><p>${esc(tx[1])}</p>
