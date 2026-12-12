@@ -1,7 +1,7 @@
 // Keeps the app working without internet.
 // Online: always takes the newest app from the site (so updates show at once, on Home Screen apps too).
 // Offline: uses the saved copy.
-const CACHE = 'chordbook-v37a';
+const CACHE = 'chordbook-v38a';
 const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './favicon-32.png', './icon-maskable-512.png', './js-logo.png', './js-badge.png'];
 
 self.addEventListener('install', e => {
@@ -22,18 +22,22 @@ self.addEventListener('fetch', e => {
   if (url.searchParams.has('u') || url.pathname.endsWith('version.json')) return; // update checks always ask the site itself
   const isPage = e.request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
   if (isPage) {
-    // network first (fresh, no browser cache), 9 s limit, then the saved copy
+    // network first (fresh, no browser cache). On a weak signal the saved copy opens after 4 s
+    // (9 s when there is no saved copy yet), and the fresh page is still saved for next time when it arrives.
+    const net = fetch(url.href, { cache: 'no-store', credentials: 'same-origin' }).then(async res => {
+      if (res.ok) { const c = await caches.open(CACHE); await c.put('./index.html', res.clone()); }
+      return res;
+    });
+    e.waitUntil(net.catch(() => {}));
     e.respondWith((async () => {
       const cache = await caches.open(CACHE);
+      const saved = (await cache.match('./index.html')) || (await cache.match(e.request, { ignoreSearch: true }));
       try {
-        const res = await Promise.race([
-          fetch(url.href, { cache: 'no-store', credentials: 'same-origin' }),
-          new Promise((_, rej) => setTimeout(() => rej(new Error('slow')), 9000))
-        ]);
-        if (res.ok) { cache.put('./index.html', res.clone()); return res; }
+        const res = await Promise.race([net, new Promise((_, rej) => setTimeout(() => rej(new Error('slow')), saved ? 4000 : 9000))]);
+        if (res.ok) return res.clone();
         throw new Error('HTTP ' + res.status);
       } catch (err) {
-        return (await cache.match('./index.html')) || (await cache.match(e.request, { ignoreSearch: true })) || fetch(e.request);
+        return saved || fetch(e.request);
       }
     })());
     return;
@@ -62,17 +66,18 @@ self.addEventListener('push', e => {
       const seen = (await metaText(meta, '/cb-pushed')).split(',').filter(Boolean);
       const c = [];
       if (p.urg && p.urg.id) c.push(Object.assign({ k: 'urg' }, p.urg));
+      if (p.reg && p.reg.id) c.push(Object.assign({ k: 'reg' }, p.reg)); // owner's phone only: a new registration
       if (p.ann && p.ann.id && p.paid && (!Array.isArray(p.ann.to) || p.ann.to.includes(annKey(id)))) c.push(Object.assign({ k: 'ann' }, p.ann));
       c.sort((a, b) => (b.at || 0) - (a.at || 0));
       const m = c.find(x => !seen.includes(x.id)) || c[0];
       if (m) {
-        title = (m.k === 'urg' ? '⚠️ ' : '⭐ ') + (m.t || 'ChordBook');
-        body = String(m.b || '').replace(/^\s*([-*•]|\d+[.)])\s*/gm, '• ').slice(0, 300);
+        title = m.k === 'reg' ? '🆕 අලුත් registration එකක්' : (m.k === 'urg' ? '⚠️ ' : '⭐ ') + (m.t || 'ChordBook');
+        body = m.k === 'reg' ? String(m.b || '') + ' register වුණා' : String(m.b || '').replace(/^\s*([-*•]|\d+[.)])\s*/gm, '• ').slice(0, 300);
         tag = m.id;
         await meta.put('/cb-pushed', new Response([m.id, ...seen.filter(x => x !== m.id)].slice(0, 10).join(',')));
         // keep it for the bell list in the app, and show the count on the app icon where the phone allows it
         let box = []; try { box = JSON.parse((await metaText(meta, '/cb-inbox')) || '[]'); } catch (e2) {}
-        if (!box.some(x => x.id === m.id)) box.unshift({ id: m.id, k: m.k === 'urg' ? 'urg' : 'prem', t: m.t || '', b: m.b || '', at: m.at || Date.now() });
+        if (!box.some(x => x.id === m.id)) box.unshift({ id: m.id, k: m.k === 'urg' || m.k === 'reg' ? m.k : 'prem', t: m.t || '', b: m.b || '', at: m.at || Date.now() });
         await meta.put('/cb-inbox', new Response(JSON.stringify(box.slice(0, 30))));
         try { if (self.navigator.setAppBadge) await self.navigator.setAppBadge(box.length); } catch (e3) {}
       }
