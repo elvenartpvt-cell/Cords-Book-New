@@ -909,10 +909,12 @@ button[aria-label="Close"]{background:linear-gradient(180deg,#ff5a52,#e53935)!im
 .seccorner .scedit{background:#1E2329;color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold),0 3px 10px rgba(0,0,0,.35)}
 nav.tabs button[hidden]{display:none!important}
 /* v39: one close button everywhere: a red ✕ inside a soft glowing ring */
-.x,.pclose{background:radial-gradient(circle at 50% 50%,rgba(246,70,93,.10),rgba(246,70,93,0) 70%)!important;border:1px solid rgba(246,70,93,.45)!important;box-shadow:0 0 10px -2px rgba(246,70,93,.55),inset 0 0 6px rgba(246,70,93,.18)!important;color:#F6465D!important;transition:box-shadow .2s,transform .1s}
+button[aria-label="Close"],.x,.pclose{min-width:34px;min-height:34px;border-radius:50%!important;display:grid;place-items:center;opacity:1!important}
+button[aria-label="Close"] .ic{stroke:currentColor!important;color:inherit!important;stroke-width:2.6!important;width:15px!important;height:15px!important;filter:drop-shadow(0 0 3px rgba(246,70,93,.55))}
+button[aria-label="Close"],.x,.pclose{background:radial-gradient(circle at 50% 50%,rgba(246,70,93,.14),rgba(246,70,93,.04) 70%),rgba(11,14,17,.35)!important;border:1px solid rgba(246,70,93,.45)!important;box-shadow:0 0 10px -2px rgba(246,70,93,.55),inset 0 0 6px rgba(246,70,93,.18)!important;color:#F6465D!important;transition:box-shadow .2s,transform .1s}
 .x .ic,.pclose .ic{stroke-width:2.6;width:15px;height:15px;filter:drop-shadow(0 0 3px rgba(246,70,93,.55))}
-.x:active,.pclose:active{transform:scale(.92);box-shadow:0 0 16px 0 rgba(246,70,93,.75),inset 0 0 8px rgba(246,70,93,.3)!important}
-@media (hover:hover){.x:hover,.pclose:hover{box-shadow:0 0 14px 0 rgba(246,70,93,.7),inset 0 0 8px rgba(246,70,93,.25)!important}}
+button[aria-label="Close"]:active,.x:active,.pclose:active{transform:scale(.92);box-shadow:0 0 16px 0 rgba(246,70,93,.75),inset 0 0 8px rgba(246,70,93,.3)!important}
+@media (hover:hover){button[aria-label="Close"]:hover,.x:hover,.pclose:hover{box-shadow:0 0 14px 0 rgba(246,70,93,.7),inset 0 0 8px rgba(246,70,93,.25)!important}}
 </style>
 <style id="apx">
 /* v34: owner message box types like a normal message (wraps, starts at the left with room, no sideways scrolling) */
