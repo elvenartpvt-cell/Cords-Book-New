@@ -1695,7 +1695,7 @@ function showSong(id){
       </div>
       ${fsBarHTML()}
     </div>
-    <p class="hint">${ic('info')}${L('Chord එකක් ඔබුවාම ඇඟිලි තියන හැටි · කොටසක් (Chorus, Verse) උඩ ඇඟිල්ල තියාගෙන හිටියොත් ඒ කොටස විතරක් select වෙනවා: ඇදලා ඕන තැනකට copy කරන්න, නැත්නම් Copy / Edit / Delete · ▶ Play ඔබුවාම හිමීට පල්ලෙහාට යනවා (ඔබාගෙන හිටියොත් වේගය)','Tap a chord for the finger chart · hold a part (Chorus, Verse) to select just that part: drag it to copy it somewhere else, or use Copy / Edit / Delete · ▶ Play scrolls slowly (hold it for speed)')}</p>
+    <p class="hint">${ic('info')}${L('Chord එකක් ඔබුවාම ඇඟිලි තියන හැටි · කොටසක් (Chorus, Verse) උඩ ඇඟිල්ල තියාගෙන හිටියොත් ඒ කොටස විතරක් select වෙනවා: ඇදලා ඕන තැනකට copy කරන්න, නැත්නම් Copy, රතු ✕ (delete), මෙතනම Edit · ▶ Play ඔබුවාම හිමීට පල්ලෙහාට යනවා (ඔබාගෙන හිටියොත් වේගය)','Tap a chord for the finger chart · hold a part (Chorus, Verse) to select just that part: drag it to copy it somewhere else, or use Copy, the red ✕ (delete) or Edit here · ▶ Play scrolls slowly (hold it for speed)')}</p>
     ${secClip&&!isPrev?`<div class="secbar top"><span>📋 “${esc(secClip.name)}” ${L('copy කරලා තියෙන්නේ. ඕන තැනක "මෙතනට paste කරන්න" ඔබන්න.','is copied. Tap "Paste here" where it should go.')}</span><button class="btn sec sm" onclick="secClose('${id}')">${ic('x')}</button></div>`:''}
     <pre class="song lpedit" id="songPre" data-id="${id}" style="font-size:${fontSize}px">${renderSecs(s.text,tr,id)}</pre>
     ${isPrev?`<button class="btn wide" onclick="savePreview()">${ic('down')}${L('Save — offline බලන්න','Save — view offline')}</button>`:`<button class="btn red sm" onclick="delSong('${id}')">${ic('trash')}Delete</button>`}`}`;
