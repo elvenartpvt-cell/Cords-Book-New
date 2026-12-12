@@ -126,6 +126,23 @@ const cleanMsg = m => (m && typeof m === 'object' && m.id) ? {
   at: Number(m.at) || Date.now(), ...(Array.isArray(m.to) ? { to: m.to.slice(0, 2000).map(x => String(x).slice(0, 20)) } : {}),
 } : null;
 
+// Premium settings your code does not keep (MP3 play, Record, recordings limit, Features switches, owner photo,
+// Made by / intro switches) are kept here too, so they stay as the owner saved them.
+const PREMX_BOOL = ['mp3', 'rec', 'recs', 'maker', 'intro'];
+const loadPremX = async env => (env.PUSH_KV && await env.PUSH_KV.get('premx', 'json')) || null;
+function cleanPremX(pc) {
+  const x = {};
+  for (const k of PREMX_BOOL) if (k in pc) x[k] = !!pc[k];
+  if ('freeRecs' in pc) { const n = Math.round(+pc.freeRecs); x.freeRecs = isFinite(n) ? Math.max(0, Math.min(10, n)) : 2; }
+  if (pc.off && typeof pc.off === 'object') {
+    const off = {};
+    for (const [k, v] of Object.entries(pc.off).slice(0, 60)) if (/^[a-z0-9_]{1,20}$/i.test(k) && v && typeof v === 'object') off[k] = { f: !!v.f, p: !!v.p };
+    x.off = off;
+  }
+  if (typeof pc.pic === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(pc.pic) && pc.pic.length < 400000) x.pic = pc.pic;
+  return x;
+}
+
 // rebuild a JSON answer from your code with extra fields (keeps its status and headers)
 async function withFields(res, add) {
   if (!res.ok) return res;
@@ -154,13 +171,18 @@ async function handleMsgs(request, env, ctx, path) {
       for (const k of MSG_KEYS) if (k in cfg) { const m = cleanMsg(cfg[k]); if (m) msgs[k] = m; else delete msgs[k]; }
       await env.PUSH_KV.put('msgs', JSON.stringify(msgs));
     }
+    if (ok && cfg && typeof cfg === 'object' && cfg.prem && typeof cfg.prem === 'object') await env.PUSH_KV.put('premx', JSON.stringify(cleanPremX(cfg.prem)));
     return res;
   }
   const res = await chordbookApp.fetch(request, env, ctx);
-  const msgs = await loadMsgs(env);
-  if (!MSG_KEYS.some(k => msgs[k])) return res;
-  if (path === '/paycfg') return withFields(res, d => { for (const k of MSG_KEYS) if (msgs[k]) d[k] = msgs[k]; });
-  return withFields(res, d => { if (d.pay && typeof d.pay === 'object') for (const k of MSG_KEYS) if (msgs[k]) d.pay[k] = msgs[k]; });
+  const [msgs, px] = await Promise.all([loadMsgs(env), loadPremX(env)]);
+  if (!MSG_KEYS.some(k => msgs[k]) && !px) return res;
+  const addTo = c => {
+    for (const k of MSG_KEYS) if (msgs[k]) c[k] = msgs[k];
+    if (px) c.prem = Object.assign({}, c.prem || {}, px);
+  };
+  if (path === '/paycfg') return withFields(res, addTo);
+  return withFields(res, d => { if (d.pay && typeof d.pay === 'object') addTo(d.pay); });
 }
 
 export default {
