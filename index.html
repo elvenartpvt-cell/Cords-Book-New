@@ -6328,12 +6328,12 @@ const TOUR=[
   {go:tGoMore,sel:'#tMore .mp3add',si:['MP3 එකතු කරන්න','Phone එකේ තියෙන සින්දුවේ MP3 එක මෙතනින් දාන්න. Recordings button එකෙන් ඔයාගේ recordings ලැයිස්තුව බලන්න.'],en:['Add an MP3','Add the song MP3 from your phone here. The Recordings button shows your recordings list.']},
   {go:tGoMore,sel:'#tMore button[onclick^="savePdf"]',si:['PDF','Chord sheet එක PDF එකක් විදියට ගන්න. Print කරන්න, යාළුවන්ට යවන්න.'],en:['PDF','Get the chord sheet as a PDF to print or send to friends.']},
   {go:tGoMore,sel:'#mtSongBtn',si:['Metronome','සින්දුව ගහද්දීම තාලෙට click එක. ඔබුවාම on / off, play වෙද්දී tempo එක පේනවා. ඔබාගෙන හිටියොත් − / + එනවා.'],en:['Metronome','A click to keep time while you play. Tap for on / off; it shows the tempo while it plays. Hold it for − / +.']},
-  {go:tGoSong,sel:'#songPre .sec',si:['කොටසක් ඔබාගෙන ඉන්න','Chorus, Verse වගේ කොටසක් උඩ ඇඟිල්ල තියාගෙන හිටියොත් ඒක select වෙනවා: Edit, Copy, ✕ delete. ඔබාගෙනම ඇද්දොත් ඕන තැනකට copy වෙනවා.'],en:['Hold a part','Hold your finger on a part like Chorus or Verse to select it: Edit, Copy, ✕ delete. Keep holding and drag to copy it somewhere else.']},
+  {go:tGoSong,sel:'#songPre .sec',last:1,si:['කොටසක් ඔබාගෙන ඉන්න','Chorus, Verse වගේ කොටසක් උඩ ඇඟිල්ල තියාගෙන හිටියොත් ඒක select වෙනවා: Edit, Copy, ✕ delete. ඔබාගෙනම ඇද්දොත් ඕන තැනකට copy වෙනවා.'],en:['Hold a part','Hold your finger on a part like Chorus or Verse to select it: Edit, Copy, ✕ delete. Keep holding and drag to copy it somewhere else.']},
   {go:tGoList,sel:'nav.tabs button[data-t="learn"]',si:['ඉගෙනුම','Chords, Family Chords, Scales සහ Keys, chord මාරු කරන පුහුණු game එක.'],en:['Learn','Chords, Family Chords, Scales & Keys, and the chord-change practice game.']},
   {sel:'nav.tabs button[data-t="tuner"]',si:['Tuner','ගිටාරය tune කරන්න. Phone එකේ mic එකෙන් අහලා හරිද කියලා පෙන්නනවා.'],en:['Tuner','Tune your guitar. It listens with the phone mic and shows when a string is right.']},
   {sel:'nav.tabs button[data-t="metronome"]',si:['Metronome','තාලෙට වාදනය කරන්න පුහුණු වෙන්න. Tempo එක සහ time signature එක තෝරන්න.'],en:['Metronome','Practise playing in time. Pick the tempo and the time signature.']},
   {sel:'nav.tabs button[data-t="bass"]',si:['Bass','Bass ගිටාර් notes සහ පුහුණුව.'],en:['Bass','Bass guitar notes and practice.']},
-  {go:tGoList,sel:'#songsBody .hdr',si:['උඩ තියෙන buttons','🔔 පණිවිඩ, 🎨 පාට තේමාව, EN / සිං භාෂාව මාරු කරන්න.'],en:['The top buttons','🔔 messages, 🎨 colour theme, and EN / සිං to switch the language.']},
+  {go:tGoList,sel:'#songsBody .hdr',si:['උඩ තියෙන buttons','AD දැන්වීම්, 🔔 පණිවිඩ, 🎨 පාට තේමාව, EN / සිං භාෂාව මාරු කරන්න.'],en:['The top buttons','AD for ads, 🔔 messages, 🎨 colour theme, and EN / සිං to switch the language.']},
   {sel:'nav.tabs button[data-t="about"]',si:['About','ප්‍රශ්නයක් තිබුණොත් About එකෙන් අපිට message කරන්න. මේ tour එක ආයේ බලන්නත් About එකේ button එකක් තියෙනවා.'],en:['About','Questions? Message us from About. There is a button there to see this tour again.']}
 ];
 let tourI=0,tourOn=false,tourFrom='',tourSeq=0;
@@ -6351,11 +6351,11 @@ function tVis(el){if(!el||!el.isConnected)return false;const r=el.getBoundingCli
 async function tourShow(i,dir){if(!tourOn)return;const seq=++tourSeq;
   let st=TOUR[i],el=null;
   for(;;){st=TOUR[i];if(!st)return tourEnd();try{st.go&&st.go();}catch(e){}
-    if(!st.sel)break;el=[...document.querySelectorAll(st.sel)].find(tVis)||null;if(el)break;
+    if(!st.sel)break;{const all=[...document.querySelectorAll(st.sel)].filter(tVis);el=(st.last?all[all.length-1]:all[0])||null;}if(el)break;
     i+=dir||1;if(i<0){i=0;dir=1;}if(i>=TOUR.length)return tourEnd();}
   tourI=i;
   if(el){const r=el.getBoundingClientRect(),fixed=getComputedStyle(el).position==='fixed'||!!el.closest('nav.tabs');
-    if(!fixed&&(r.top<90||r.bottom>innerHeight-200)){el.scrollIntoView({block:'center',behavior:'smooth'});await new Promise(r=>setTimeout(r,450));}
+    if(!fixed&&!el.closest('.bar')&&(r.top<70||r.bottom>innerHeight-200)){el.scrollIntoView({block:'center',behavior:'smooth'});await new Promise(r=>setTimeout(r,450));}
     if(seq!==tourSeq||!tourOn)return;}
   tourPlace(el);
   const tx=lang==='si'?st.si:st.en;
