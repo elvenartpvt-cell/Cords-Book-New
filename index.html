@@ -6742,7 +6742,8 @@ function folderPicker(id){
   openModal(`<div class="bar"><h2>${L('Folder වලට දාන්න','Add to folders')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div>
     <p><b>${esc(sg.title)}</b></p><p class="muted" style="font-size:13px">${L('Folder එකක් ඔබුවාම එකේ ඊළඟ හිස් අංකයට දානවා. ආයේ ඔබුවාම අයින් වෙනවා.','Tap a folder to put the song on its next free number. Tap again to take it out.')}</p>
     <div class="fold-pick" id="foldPick">${btns()}</div>
-    <button class="btn sec wide" onclick="closeModal();openSets()">${ic('grid')}Set list</button>`,true);
+    <button class="btn sec wide" onclick="closeModal();openSets()">${ic('grid')}Set list</button>
+    <button class="btn sec wide red" style="margin-top:8px;color:var(--red);border-color:rgba(246,70,93,.45)" onclick="closeModal();delSong('${id}')">${ic('trash')}${L('මකන්න','Delete')}</button>`,true);
   folderPicker.redraw=()=>{$('foldPick').innerHTML=btns();};
 }
 function toggleFolder(f,id){
@@ -6756,17 +6757,17 @@ let lpFired=false;
 (function setupHold(){
   let t=null,x0=0,y0=0,target=null;
   const start=e=>{
-    const li=e.target.closest('#songItems li[data-song]'),tile=e.target.closest('#setTiles .tile');
-    target=li||tile;if(!target)return;
+    const li=e.target.closest('#songItems li[data-song]'),tile=e.target.closest('#setTiles .tile'),bl=!bandReo&&e.target.closest('#bandItems li[data-bid],#bandMineBox li[data-bid]');
+    target=li||tile||(bl&&!e.target.closest('button')?bl:null);if(!target)return;
     const p=e.touches?e.touches[0]:e;x0=p.clientX;y0=p.clientY;lpFired=false;
     t=setTimeout(()=>{lpFired=true;if(navigator.vibrate)navigator.vibrate(15);
-      if(target.dataset.song)folderPicker(target.dataset.song);else tileHold(+target.dataset.i);},550);
+      if(target.dataset.bid)bandHold(target);else if(target.dataset.song)folderPicker(target.dataset.song);else tileHold(+target.dataset.i);},550);
   };
   const move=e=>{if(!t)return;const p=e.touches?e.touches[0]:e;if(Math.abs(p.clientX-x0)>10||Math.abs(p.clientY-y0)>10){clearTimeout(t);t=null;}};
   const end=()=>{clearTimeout(t);t=null;setTimeout(()=>{lpFired=false;},350);};
   addEventListener('touchstart',start,{passive:true});addEventListener('touchmove',move,{passive:true});addEventListener('touchend',end);
   addEventListener('mousedown',start);addEventListener('mousemove',move);addEventListener('mouseup',end);
-  addEventListener('contextmenu',e=>{if(e.target.closest('#songItems li[data-song],#setTiles .tile'))e.preventDefault();});
+  addEventListener('contextmenu',e=>{if(e.target.closest('#songItems li[data-song],#setTiles .tile,#bandItems li[data-bid],#bandMineBox li[data-bid]'))e.preventDefault();});
   document.addEventListener('click',e=>{const tile=e.target.closest('#setTiles .tile');if(tile&&!lpFired)tileTap(+tile.dataset.i);});
 })();
 // swipe in from the left edge opens the set list; swipe left closes it
@@ -7059,7 +7060,7 @@ function bandPaint(){const ul=$('bandItems');if(!ul)return;const q=bandQ.trim().
   const ok=x=>bandMatch(x,q,bandSM)&&bandIsArt(x,bandArt);
   // the band songs saved on this phone come first
   const mine=bandSort(songs.filter(s=>s.band&&ok(s)).sort((a,b)=>(b.date||0)-(a.date||0))),mb=$('bandMineBox');
-  if(mb)mb.innerHTML=mine.length?`<div class="btop"><h3>${L('මේ PHONE එකේ BAND SONGS','BAND SONGS ON THIS PHONE')}</h3>${band.length?'':`<button class="btn sec sm${bandReo?' on':''}" onclick="bandReo=!bandReo;bandPaint()" aria-label="Reorder" title="${L('උඩට / පහළට','Up / down')}">${bandReo?ic('check')+L('හරි','Done'):'⇅'}</button>`}</div><ul class="list">${mine.map(s=>`<li class="${bandReo?'reo':'tap'}" data-bid="${s.id}" onclick="${bandReo?'':`bandMine('${s.id}')`}">${bandReo?reoHandle():`<span class="av">${ic('songs')}</span>`}<div class="t">${esc(s.title)}${bandSubHTML(s)}</div>${songKeyName(s)&&!bandReo?`<span class="kchip big">${esc(songKeyName(s))}</span>`:''}${bandReo?reoBtns(s.id):`<span class="d">${ic('chev')}</span>`}</li>`).join('')}</ul>`:'';
+  if(mb)mb.innerHTML=mine.length?`<div class="btop"><h3>${L('මේ PHONE එකේ BAND SONGS','BAND SONGS ON THIS PHONE')}</h3>${band.length?'':`<button class="btn sec sm${bandReo?' on':''}" onclick="bandReo=!bandReo;bandPaint()" aria-label="Reorder" title="${L('උඩට / පහළට','Up / down')}">${bandReo?ic('check')+L('හරි','Done'):'⇅'}</button>`}</div><ul class="list">${mine.map(s=>`<li class="${bandReo?'reo':'tap'}" data-bid="${s.id}" onclick="${bandReo?'':`if(!lpFired)bandMine('${s.id}')`}">${bandReo?reoHandle():`<span class="av">${ic('songs')}</span>`}<div class="t">${esc(s.title)}${bandSubHTML(s)}</div>${songKeyName(s)&&!bandReo?`<span class="kchip big">${esc(songKeyName(s))}</span>`:''}${bandReo?reoBtns(s.id):`<span class="d">${ic('chev')}</span>`}</li>`).join('')}</ul>`:'';
   const sv=bandSv.filter(ok).sort((a,b)=>(b.date||0)-(a.date||0)),svBox=$('bandSvBox');
   if(svBox)svBox.innerHTML=off||sv.length?`<div class="btop"><h3>📥 ${L('OFFLINE SAVE කරපු BAND SONGS','BAND SONGS SAVED FOR OFFLINE')}</h3></div><ul class="list">${sv.length?sv.map(v=>`<li class="tap" onclick="bandMine('${v.id}')"><span class="av">${ic('down')}</span><div class="t">${esc(v.title)}${bandSubHTML(v)}</div>${v.key?`<span class="kchip big">${esc(v.key)}</span>`:''}<span class="d">${ic('chev')}</span></li>`).join('')
     :`<li class="empty">${ic('down')}<div><b>${q||bandArt?L('හම්බුණේ නැහැ','Not found'):L('Offline save කරපු band songs නැහැ','No band songs saved for offline')}</b></div>${q||bandArt?'':`<div>${L('Online එකේ song එකක් open කරලා යට තියෙන 📥 Save ඔබන්න.','Open a song in Online and tap 📥 Save at the bottom.')}</div>`}</li>`}</ul>`:'';
@@ -7069,7 +7070,7 @@ function bandPaint(){const ul=$('bandItems');if(!ul)return;const q=bandQ.trim().
   // a rearrange artist's songs come grouped by the original artist
   if(byA)rows.sort((a,b)=>String(a.x.sa||'~').localeCompare(String(b.x.sa||'~')));
   ul.innerHTML=rows.length?rows.map(({x,i},k)=>{const gh=byA&&(k===0||(rows[k-1].x.sa||'')!==(x.sa||''))?`<li class="bahead">🎤 ${esc(x.sa||'Other')}</li>`:'',open=own||(bandCanOpen(x,i)&&x.text!=null),mineA=art&&x.aid&&x.aid===art.id;
-    return gh+`<li class="${bandReo?'reo':'tap'}${open?'':' locked'}" data-bid="${x.id}" onclick="${bandReo?'':`bandTap(${i})`}">${bandReo?reoHandle():`<span class="av">${ic(open?'songs':'lock')}</span>`}<div class="t">${esc(x.title)}${bandSubHTML(x)}</div>
+    return gh+`<li class="${bandReo?'reo':'tap'}${open?'':' locked'}" data-bid="${x.id}" onclick="${bandReo?'':`if(!lpFired)bandTap(${i})`}">${bandReo?reoHandle():`<span class="av">${ic(open?'songs':'lock')}</span>`}<div class="t">${esc(x.title)}${bandSubHTML(x)}</div>
       ${bandReo?reoBtns(x.id):`${x.key?`<span class="kchip big">${esc(x.key)}</span>`:''}${!open?`<span class="bprem">⭐ Premium</span>`:x.pm==='f'&&!own?`<span class="bfree pf">FREE</span>`:fr<1e9&&i<fr&&!own&&x.pm!=='p'?`<span class="bfree">FREE</span>`:''}${bandSaved(x.sid)?'<span class="bsvd" title="Saved">📥</span>':''}
       ${own||mineA?`<button class="rvdel" onclick="event.stopPropagation();${own?`bandDel('${esc(x.sid)}')`:`artDel('${esc(x.sid)}')`}" aria-label="Delete">${ic('trash')}</button>`:`<span class="d">${ic('chev')}</span>`}`}</li>`;}).join('')
     :`<li class="empty">${ic('songs')}<div><b>${band.length||q||bandArt?L('හම්බුණේ නැහැ','Not found'):L('Band songs ඉක්මනින් එනවා','Band songs are coming soon')}</b></div>${band.length||q||bandArt?'':`<div>${navigator.onLine?L('අලුත් chord sheets එකතු කළාම මෙතන පේනවා.','New chord sheets show here once they are added.'):L('Internet එක on කරලා බලන්න.','Turn on the internet to load them.')}</div>`}</li>`;
@@ -7286,6 +7287,13 @@ function beParse(text){const secs=[];let cur=null;
     if(!cur){cur={name:'',rows:[]};secs.push(cur);}cur.rows.push(l);}
   if(!secs.length)secs.push({name:'Verse',rows:['']});return secs;}
 const beText=()=>be.secs.map(s=>[s.name,...s.rows].filter((x,i)=>i||x).join('\n')).join('\n\n').replace(/\n{3,}/g,'\n\n').trim();
+// v47: hold a band song in the list -> Edit or Delete (only songs this phone may change: the owner all, an artist their own, anyone the songs on their own phone)
+function bandHold(li){const id=li.dataset.bid,own=isOwnerMode(),local=songs.find(s=>s.id===id&&s.band&&!s.sid&&!band.some(b=>b.id===id));
+  const i=band.findIndex(b=>b.id===id),x=band[i],mineA=x&&art&&x.aid&&x.aid===art.id;
+  if(!local&&!(x&&(own||mineA)))return;
+  const open=()=>{if(local)bandMine(id);else bandTap(i);};
+  chMenu(li,chItems({rename:()=>{open();setTimeout(()=>{if(getSong(id))bandEdit(id);},60);},renameT:'Edit',
+    del:()=>{if(local)delSong(id).then(()=>bandPaint&&bandPaint());else if(own)bandDel(x.sid);else artDel(x.sid);}}),li.querySelector('.t')?li.querySelector('.t').firstChild.textContent:'');}
 function bandEdit(id,isNew){const s=getSong(id);if(!s)return;
   if(!isNew&&s.type!=='tab'&&$('songPre')&&showSong.cur===id){bandSecEdit(id,0);return;} // v47: the sheet itself becomes the editor
   be={id,isNew:!!isNew,title:s.title||'',sa:s.sa||'',secs:beParse(s.text),sid:s.sid||''};fsMode(true);bePaint();scrollTo(0,0);}
