@@ -1031,6 +1031,7 @@ pre.song.bandv .balt .ch,pre.song.bandv .balt.ch{color:#fff;text-shadow:none}
 nav.tabs button[data-t="tools"]{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 @media (prefers-reduced-motion:reduce){nav.tabs .navmode button .bmic::after,nav.tabs .navmode button .bmic .ic,nav.tabs .navmode button.bandglow{animation:none}}
 /* v43 first open */
+.reg.simple .regperks,.reg.simple .regx{display:none}
 .rgdemo{font-size:12.5px;font-weight:800;color:#111;background:linear-gradient(135deg,#FCD535,#F0B90B);border-radius:10px;padding:6px 10px;margin:4px 0 6px;text-align:center;animation:tipIn .3s ease-out}
 input.demo{box-shadow:0 0 0 2px rgba(240,185,11,.7),0 0 16px rgba(240,185,11,.35)!important;color:var(--gold)!important}
 .demohi{animation:demoHi .8s ease-in-out infinite}
@@ -1823,7 +1824,7 @@ function showList(){bandIn=false;bandAdding=false;
   $('songsBody').innerHTML=`
     <div class="bar">${BRAND}<div class="hdr">${hdrHTML()}</div></div>
     <div class="bar" style="min-height:0"><h1 style="margin:4px 0 14px">${L('සින්දු','Songs')}</h1><div class="row"><button class="btn sec sm" data-feat="setlist" onclick="openSets()">${ic('grid')}Set list</button><button class="btn sm" onclick="addChooser()">${ic('plus')}${L('සින්දුවක් / PDF','Song / PDF')}</button></div></div>
-    <div id="siteGuide">${sites.length?'':ssNoneHTML()}</div>
+    <div id="siteGuide"></div>
     <div id="slotTop"></div>
     <h3 id="savedHead" style="display:none">${L('SAVE කරපු සින්දු','SAVED SONGS')}</h3>
     <div class="reobar" id="reoBar"></div>
@@ -2614,7 +2615,7 @@ function siteSuggest(pf=''){const box=$(pf+'siteSug'),inp=$(pf+'newSite');if(!bo
     +(!list.length&&!already.length&&q.replace(/[^a-z0-9]/gi,'').length>=5?`<small class="muted">${L('ChordBook දන්න website එකක් මේ නමට ගැළපෙන්නේ නැහැ. නම හරියට type කරන්න.','No website ChordBook knows matches this name. Check the spelling.')}</small>`:'');}
 function siteAddKnown(x,pf=''){if(sites.some(s=>host(siteTemplate(s))===host(siteTemplate(x))))return;sites.push(x);if($(pf+'newSite'))$(pf+'newSite').value='';siteErr('',pf);sitesChanged(host(siteTemplate(x)),pf);}
 function goAddSite(){tab('about');setTimeout(()=>{const c=$('siteAdd');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},250);}
-function siteGuidePaint(){const g=$('siteGuide');if(g)g.innerHTML=sites.length?'':ssNoneHTML();if($('ssBox'))ssPaint();}
+function siteGuidePaint(){if($('ssBox'))ssPaint();}
 function sitesChanged(added,pf){save('cb_sites',sites);siteGuidePaint();if(tourOn&&pf==='t'){tSitePaint();if(sites.length>=SITE_GOAL)setTimeout(()=>{if(tourOn&&TOUR[tourI]&&TOUR[tourI].site)tourGo(1);},1200);else setTimeout(()=>{const i=$('tnewSite');if(i)i.focus({preventScroll:true});},80);}const n=sites.length,left=SITE_GOAL-n;
   if(isOwnerMode())pushSites();else{save('cb_sites_mine',true);
     toast(!added?L('Websites list එක save වුණා ✓','Website list saved ✓'):left>0?L(`✓ ${added} එකතු කළා (${n}/${SITE_GOAL}). තව ${left}ක් එකතු කරන්න.`,`✓ ${added} added (${n}/${SITE_GOAL}). Add ${left} more.`):n===SITE_GOAL?L(`✓ ${added} එකතු කළා. Websites 4ම හරි! 🎉`,`✓ ${added} added. All 4 websites done! 🎉`):L(added+' එකතු කළා, save වුණා ✓',added+' added and saved ✓'));}
@@ -3410,7 +3411,7 @@ function regPrompt(force){
       <div class="freebadge">✓ ${L('සම්පූර්ණයෙන්ම FREE','COMPLETELY FREE')}</div>
 
       <ul class="regperks"><li>${ic('check')}${L('අලුත් updates මුලින්ම','New updates first')}</li><li>${ic('check')}${L('Umesh ගෙන් ඉක්මන් උදව්','Quick help from Umesh')}</li><li>${ic('check')}${L('ඔයාගේ සින්දු ආරක්ෂිතව','Your songs stay safe')}</li></ul>
-      <p class="muted" style="margin:2px 0 8px;font-size:13px">${L('Register වෙන්නේ මේ දේවල් වලට විතරයි. කිසිම මුදලක් අය කරන්නේ නැහැ.','Registering is only for these. No money is charged.')}</p>
+      <p class="muted regx" style="margin:2px 0 8px;font-size:13px">${L('Register වෙන්නේ මේ දේවල් වලට විතරයි. කිසිම මුදලක් අය කරන්නේ නැහැ.','Registering is only for these. No money is charged.')}</p>
       <label>${L('නම','Name')}</label><input id="rgName" autocomplete="name" placeholder="${L('ඔයාගේ නම','Your name')}" value="${esc(load('cb_user_name',''))}">
       <label>${L('Phone number හෝ Email','Phone number or email')}</label><input id="rgContact" autocomplete="email" inputmode="email" placeholder="07X XXX XXXX / name@gmail.com" value="${esc(load('cb_contact',''))}" onkeydown="if(event.key==='Enter')doRegister()">
       <p class="regerr" id="rgErr"></p>
@@ -6914,8 +6915,8 @@ const bandMetaHTML=s=>{const p=[];if(s.sa)p.push(`🎵 <i>${esc(s.sa)}</i>`);if(
 /* v43 first open: language → register (a short demo shows how; any touch stops it) → "You are registered" → add websites → tour.
    No ads and no Premium box during this. */
 let regDemoT=0;
-function regDemo(){const sh=$('sheet'),n=$('rgName'),c=$('rgContact');if(!sh||!n||!c||n.value||c.value)return;
-  let stop=false;const off=()=>{if(stop)return;stop=true;clearTimeout(regDemoT);n.value='';c.value='';n.classList.remove('demo');c.classList.remove('demo');const h=$('rgDemoTip');if(h)h.remove();
+function regDemo(){const sh=$('sheet'),n=$('rgName'),c=$('rgContact');if(!sh||!n||!c)return;const rg=sh.querySelector('.reg');if(rg)rg.classList.add('simple');if(n.value||c.value)return;
+  let stop=false;const off=()=>{if(stop)return;stop=true;clearTimeout(regDemoT);n.value='';c.value='';n.classList.remove('demo');c.classList.remove('demo');const h=$('rgDemoTip');if(h)h.style.visibility='hidden';
     sh.removeEventListener('pointerdown',off,true);sh.removeEventListener('keydown',off,true);};
   sh.addEventListener('pointerdown',off,true);sh.addEventListener('keydown',off,true);
   n.insertAdjacentHTML('beforebegin',`<div class="rgdemo" id="rgDemoTip">👆 ${L('මෙහෙම දාන්න. ඔබුවාම නවතිනවා','Fill it like this. Touch to stop')}</div>`);
@@ -6950,7 +6951,7 @@ function ssPaint(first){const b=$('ssBox');if(!b)return;const n=sites.length,hav
   if(first&&!n)ssDemo();
   else setTimeout(()=>{const i=$('ssnewSite');if(i&&n<4&&!first){i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length);}},60);}
 function ssDemo(){const box=$('ssBox'),i=$('ssnewSite');if(!box||!i)return;let stop=false;
-  const off=()=>{if(stop)return;stop=true;clearTimeout(ssDemoT);i.value='www.';i.classList.remove('demo');const t=$('ssTip');if(t)t.remove();box.querySelectorAll('.demohi').forEach(x=>x.classList.remove('demohi'));box.removeEventListener('pointerdown',off,true);};
+  const off=()=>{if(stop)return;stop=true;clearTimeout(ssDemoT);i.value='www.';i.classList.remove('demo');const t=$('ssTip');if(t)t.style.visibility='hidden';box.querySelectorAll('.demohi').forEach(x=>x.classList.remove('demohi'));box.removeEventListener('pointerdown',off,true);};
   box.addEventListener('pointerdown',off,true);
   i.parentNode.insertAdjacentHTML('beforebegin',`<div class="rgdemo" id="ssTip">👆 ${L('මෙහෙම නම type කරලා + ඔබන්න, නැත්නම් පහළ list එකෙන් + ඔබන්න. ඔබුවාම නවතිනවා','Type a name like this and tap +, or tap + in the list below. Touch to stop')}</div>`);
   const word='www.chordslankalk.com';
