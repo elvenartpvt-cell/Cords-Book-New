@@ -2543,7 +2543,11 @@ let secClip=null; // {text,name} — the copied part (kept while the app is open
 function secName(lines){const h=lines.find(x=>x.trim());return h&&isSecHead(h)?h.trim().replace(/[\[\]():]/g,'').trim().slice(0,24):L('මේ කොටස','this part');}
 function renderSecs(text,tr,id){const L_=text.split('\n'),rs=secRanges(text),canPaste=!!secClip&&id!=='preview';
   const slot=at=>canPaste?`<button class="secpaste" onclick="secPaste('${id}',${at})">⤵ ${L('මෙතනට paste කරන්න','Paste here')}</button>`:'';
-  return rs.map(([a,b])=>slot(a)+`<div class="sec" data-a="${a}" data-b="${b}">${renderSheetConv(L_.slice(a,b).join('\n'),tr)}</div>`).join('')+slot(L_.length);}
+  const so=getSong(id);RS_BEG=!!(so&&!so.band&&!so.tab);
+  try{return rs.map(([a,b])=>slot(a)+`<div class="sec" data-a="${a}" data-b="${b}">${renderSheetConv(L_.slice(a,b).join('\n'),tr)}</div>`).join('')+slot(L_.length);}finally{RS_BEG=false;}}
+// v47: in Beginner songs a line of chords with no words under it (intro, music, interlude …) shows as bars, like the band sheets
+let RS_BEG=false;
+const begBarLine=l=>{const t=chNorm(l).trim().split(/\s+/).filter(Boolean);if(!t.length||t.length>16)return null;return '| '+t.join(' | ')+' |';};
 function secCopy(id,el){const s=getSong(id);if(!s)return;const a=el?+el.dataset.a:0,b=el?+el.dataset.b:s.text.split('\n').length;
   const lines=s.text.split('\n').slice(a,b);while(lines.length&&!lines[lines.length-1].trim())lines.pop();if(!lines.length)return;
   secClip={text:lines.join('\n'),name:secName(lines)};try{navigator.clipboard&&navigator.clipboard.writeText(secClip.text).catch(()=>{});}catch(e){}
@@ -6922,10 +6926,10 @@ function toSinglish(t){
   }
   return out;
 }
-const LABEL_RE=/^\s*[\[(]?(intro|chorus|verse|bridge|outro|inter(lude)?|pre[- ]?chorus|solo|music|repeat|end|ending|riff|tag|hook|ad[- ]?libs?|instrumental|coda|refrain|break|humming|lead|fill|vamp)\b/i; // section names stay in English
+const LABEL_RE=/^\s*[\[(]?(?:\d+(?:st|nd|rd|th)\s+)?(intro|chorus|verse|bridge|outro|inter(lude)?|pre[- ]?chorus|solo|music|repeat|end|ending|riff|tag|hook|ad[- ]?libs?|instrumental|coda|refrain|break|humming|lead|fill|vamp)\b/i; // section names stay in English
 let convOn=load('cb_conv',true);
 function lyricConv(line){
-  if(!convOn||LABEL_RE.test(line))return null;
+  if(!convOn||LABEL_RE.test(line)||isSecHead(line))return null;
   if(lang==='si'&&/[a-z]/i.test(line)&&!/[඀-෿]/.test(line))return line.replace(/[A-Za-z]+/g,w=>toSinhala(w));
   if(lang==='en'&&/[඀-෿]/.test(line))return toSinglish(line);
   return null;
@@ -6958,6 +6962,11 @@ function renderSheetConv(text,n){
       const conv=lyricConv(nx);
       if(conv!=null){const p=pairHTML(l,nx,conv,n);if(p){h+=p;i++;continue;}}
     }
+    if(RS_BEG&&isSecHead(l)){const t=l.trim(),m=t.match(SEC_RE),rest=(m&&m[6]||'').trim();
+      if(rest&&!/^[\[(]/.test(t)){const rc=rest.replace(/[|:/]+/g,' ').replace(/^[\-–]\s*/,'').trim();
+        if(isChordLine(rc)){const bl=/\|/.test(rest)?'| '+rest.replace(/^[\s|\-–:]+|[\s|]+$/g,'')+' |':begBarLine(rc);
+          if(bl){h+=`<div class="ll">${esc(t.slice(0,t.length-rest.length).replace(/[\s:\-–|.]+$/,''))}</div>`+renderSheet(bl,n);continue;}}}}
+    if(RS_BEG&&isChordLine(l)&&!isBarChart(l)&&!isSecHead(l)&&l.trim()&&(nx==null||!nx.trim()||isChordLine(nx)||isSecHead(nx)||BE_HEAD(nx))){const bl=begBarLine(l);if(bl){h+=renderSheet(bl,n);continue;}}
     if(!isChordLine(l)){const conv=lyricConv(l);if(conv!=null){h+=`<div class="ll">${esc(conv)}</div>`;continue;}}
     h+=renderSheet(l,n);
   }
