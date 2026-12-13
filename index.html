@@ -1257,6 +1257,30 @@ input,textarea,select,[contenteditable],[contenteditable] *,.seltxt,.seltxt *{-w
 .ynic.q{background:rgba(240,185,11,.16);color:var(--gold,#F0B90B)}
 .btarrow .btopt{font-size:12px;font-weight:800;letter-spacing:.3px;margin-right:4px}
 .btarrow{width:auto;padding:0 8px 0 11px;border-radius:16px;gap:2px}
+.bnetrow .status{order:2;margin-left:auto}
+.chmenu{position:fixed;z-index:9990;max-width:94vw;padding:8px;border-radius:14px;background:#0E1318;border:1px solid rgba(240,185,11,.55);box-shadow:0 10px 30px rgba(0,0,0,.6);font-family:-apple-system,system-ui,sans-serif}
+.chmenu>b{display:block;color:var(--gold);font-size:13px;margin:0 4px 6px}
+.chmb{display:flex;flex-wrap:wrap;gap:6px}
+.chmb button{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#1B222B;color:#EAECEF;font-size:14px;font-weight:700;cursor:pointer}
+.chmb button .ic{width:16px;height:16px}.chmb .chi{font-size:16px;line-height:1}
+.chmb button.red{color:#fff;background:rgba(246,70,93,.85);border-color:transparent}
+.mvbar{position:fixed;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9980;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#14191F;border:1px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.6);font-size:13.5px;color:#EAECEF}
+.mvbar span{flex:1}
+.mvghost{position:fixed;z-index:9995;pointer-events:none;transform:translate(-50%,-130%);padding:6px 12px;border-radius:10px;background:var(--gold);color:#111;font-weight:900;font-family:ui-monospace,Menlo,monospace;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.mvsrc{background:var(--gold)!important;color:#111!important;border-radius:8px;touch-action:none;box-shadow:0 0 0 3px rgba(240,185,11,.35)}
+.bm.mvsrc{background:rgba(240,185,11,.25)!important}
+.mving .dt{outline:2px dashed rgba(240,185,11,.7);outline-offset:1px;border-radius:7px}
+.dthot{background:rgba(240,185,11,.35)!important}
+.bsesec{display:inline-block;margin:.3em 0 .2em;padding:.2em 1em;border:0;border-radius:999px;background:linear-gradient(135deg,#FCD535,#F0B90B);color:#111;font:900 .85em -apple-system,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(240,185,11,.35)}
+.bsedrop{display:block;width:100%;margin:4px 0;padding:6px;border-radius:10px;border:1px dashed var(--gold);background:rgba(240,185,11,.08);color:var(--gold);font-weight:800;cursor:pointer}
+.bsearc{cursor:pointer;pointer-events:auto}.bsearc::after{content:'';position:absolute;left:-6px;right:-6px;top:-8px;bottom:-8px}
+.bsetools{display:flex;align-items:center;gap:8px;margin:6px 0}
+.bsekey{padding:3px 10px;border-radius:999px;background:rgba(240,185,11,.16);color:var(--gold);font:800 13px -apple-system,system-ui,sans-serif}
+.bsemeta{display:grid;gap:6px;margin:6px 0 8px;font-family:-apple-system,system-ui,sans-serif}
+.bsemeta label{display:grid;gap:3px;font-size:12px;color:var(--muted,#9aa)}
+.bsemeta input{font-size:15px}
+.ed .edin{position:absolute;top:0;z-index:3;min-width:3ch;padding:0 .2em;border-radius:6px;border:1px solid var(--gold);background:#0E1318;color:var(--gold);font:inherit;font-weight:800}
+.ed.mving .el,.ed.mving .ly{outline:1px dashed rgba(240,185,11,.45);outline-offset:-1px;cursor:copy}
 /* v47-end */
 </style>
 <style id="apx">
@@ -2250,9 +2274,9 @@ function edRender(){
   const tr=ed.tr;
   $('ed').innerHTML=ed.blocks.map((b,i)=>{
     if(!b.ch.length&&b.ly!=null&&!b.ly.trim())return `<div class="blk gap" data-b="${i}"><div class="ly" data-b="${i}"> </div></div>`;
-    return `<div class="blk" data-b="${i}"><div class="el" data-b="${i}">${b.ch.map((c,k)=>`<span class="mv${splitTok(c.tok)?'':' lbl'}" data-b="${i}" data-k="${k}" style="left:${c.col}ch">${esc(shownTok(c.tok,tr))}</span>`).join('')}</div>`+
+    return `<div class="blk" data-b="${i}"><div class="el" data-b="${i}">${b.ch.map((c,k)=>`<span class="mv${splitTok(c.tok)?'':' lbl'}${ed.mv&&ed.mv.b===i&&ed.mv.k===k?' mvsrc':''}" data-b="${i}" data-k="${k}" style="left:${c.col}ch">${esc(shownTok(c.tok,tr))}</span>`).join('')}</div>`+
       (b.ly!=null?`<div class="ly" data-b="${i}">${esc(b.ly)||' '}</div>`:'')+`</div>`;}).join('')||`<div class="ly" data-b="-1">${L('(හිස්) ඔබලා පේළියක් එකතු කරන්න','(empty) tap to add a line')}</div>`;
-  const u=$('edUndo');if(u)u.disabled=!ed.undo.length;
+  const u=$('edUndo');if(u)u.disabled=!ed.undo.length;const E=$('ed');if(E)E.classList.toggle('mving',!!ed.mv);
 }
 function edSnap(){ed.undo.push(JSON.stringify(ed.blocks));if(ed.undo.length>60)ed.undo.shift();}
 function edUndo(){if(!ed.undo.length)return;ed.blocks=JSON.parse(ed.undo.pop());edRender();}
@@ -2260,7 +2284,7 @@ function colAt(row,x){return Math.max(0,Math.round((x-row.getBoundingClientRect(
 function charW(){const e=$('ed');const t=document.createElement('span');t.style.cssText='position:absolute;visibility:hidden;white-space:pre';t.textContent='0000000000';e.appendChild(t);const w=t.getBoundingClientRect().width/10;t.remove();return w||8;}
 let edMoved=false;
 function dragDown(e){
-  const el=e.target.closest('.mv');if(!el)return;
+  const el=e.target.closest('.mv');if(!el||(ed&&ed.mv))return;
   e.preventDefault();el.setPointerCapture(e.pointerId);
   const b=+el.dataset.b,k=+el.dataset.k,u=ed.blocks[b].ch[k];
   const cw=charW(),x0=e.clientX,y0=e.clientY,c0=u.col;let snapped=false,lx=x0,ly=y0;edMoved=false;
@@ -2269,7 +2293,7 @@ function dragDown(e){
     if(edMoved){u.col=c;el.style.left=c+'ch';const dy=ly-y0;el.style.transform=Math.abs(dy)>8?'translateY('+dy+'px)':'';edDropMark(el,lx,ly,b);}};
   const up=ev=>{el.classList.remove('drag');el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);
     const to=edMoved&&ev&&ev.type==='pointerup'?edDropAt(el,lx,ly):b;edDropMark();el.style.transform='';
-    if(!edMoved)edChordSheet(b,k);else{if(to>=0&&to!==b)edMoveChord(b,k,to);const u2=$('edUndo');if(u2)u2.disabled=false;}};
+    if(!edMoved)edChordMenu(b,k,el);else{if(to>=0&&to!==b)edMoveChord(b,k,to);const u2=$('edUndo');if(u2)u2.disabled=false;}};
   el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 }
 // the line under the finger while a chord is carried up / down
@@ -2278,11 +2302,13 @@ function edDropMark(el,x,y,from){document.querySelectorAll('#ed .blk.drop').forE
 function edMoveChord(b,k,to){const c=ed.blocks[b].ch.splice(k,1)[0];if(!c)return;ed.blocks[to].ch.push(c);ed.blocks[to].ch.sort((x,y)=>x.col-y.col);
   const del=!ed.blocks[b].ch.length&&ed.blocks[b].ly==null;if(del)ed.blocks.splice(b,1);edRender();}
 function edClick(e){
+  if(e.target.closest('.edin'))return;
+  if(ed&&ed.mv){const row=e.target.closest('.el,.ly');if(!row)return;edMvDrop(+row.dataset.b,colAt(row,e.clientX));return;}
   if(e.target.closest('.mv'))return;
   const row=e.target.closest('.el,.ly');if(!row)return;const b=+row.dataset.b;
   if(b<0){edSnap();ed.blocks.push({ch:[],ly:''});edRender();edWords(0);return;}
   const col=colAt(row,e.clientX);
-  if(row.classList.contains('el'))edChordSheet(b,-1,col);else edLineSheet(b,col);
+  if(row.classList.contains('el'))edInline(b,-1,col);else edLineSheet(b,col);
 }
 // list of chords to tap quickly: the song's own chords first, then common ones
 function edQuick(){const seen=[];ed.blocks.forEach(b=>b.ch.forEach(c=>{if(splitTok(c.tok)){const t=shownTok(c.tok,ed.tr);if(!seen.includes(t))seen.push(t);}}));
@@ -2505,7 +2531,7 @@ document.addEventListener('contextmenu',e=>{if(e.target&&e.target.closest&&e.tar
 document.addEventListener('contextmenu',e=>{const t=e.target;if(!(t&&t.closest&&t.closest('input,textarea,[contenteditable],.seltxt')))e.preventDefault();});
 
 /* ---- song parts (Intro, Verse, Chorus …): copy, paste somewhere else, delete ---- */
-const SEC_RE=/^\s*[\[\(]?\s*(intro|verse|chorus|pre[\s-]?chorus|bridge|outro|inter(lude)?|solo|hook|refrain|ending|end|coda|instrumental|music|tag|start|පද(ය)?|කෝරස්|ඉන්ට්‍?රෝ|ඉන්ට(?:්‍)?රෝ|වර්ස්)\s*\d*\s*(\(?\s*[x×]\s*\d+\s*\)?)?\s*[\]\)]?\s*(:-|:|-|–|\.|\|)?\s*(\S.*)?$/i;
+const SEC_RE=/^\s*[\[\(]?\s*(?:\d+(?:st|nd|rd|th)\s+)?(intro|verse|chorus|pre[\s-]?chorus|bridge|outro|inter(lude)?|solo|hook|refrain|ending|end|coda|instrumental|music|tag|start|lead|prelude|පද(ය)?|කෝරස්|ඉන්ට්‍?රෝ|ඉන්ට(?:්‍)?රෝ|වර්ස්|සංගීතය|මියුසික්)\s*\d*\s*(\(?\s*[x×]\s*\d+\s*\)?)?\s*[\]\)]?\s*(:-|:|-|–|\.|\|)?\s*(\S.*)?$/i;
 function isSecHead(l){const t=String(l||'').trim();if(!t||t.length>60)return false;const m=t.match(SEC_RE);if(!m)return false;
   const rest=m[6]||'';return !rest||!!m[5]||/^[\[(]/.test(t)||isChordLine(rest)||isChordLine(rest.replace(/[|\-–:/]+/g,' '));} // "Chorus", "[Verse 2]", "Intro: Am G C"
 // [start, end) line ranges that cover the whole song; by headers, or by empty lines when the song has none
@@ -4288,7 +4314,7 @@ function renderAbout(){
       <div class="muted" style="font-size:13px">Powered by <span class="gold">JS Sound &amp; Lighting</span> · Angunakolapelessa</div>
       <div class="muted verln" style="font-size:13px" onclick="secretTap(2)">${L('Version','Version')} ${APP_VERSION}</div></div>
   </div>
-  <button class="btn sec wide" style="margin:0 0 12px" onclick="tourStart()">${ic('info')}${L('App එක පාවිච්චි කරන හැටි (Tour)','How to use the app (Tour)')}</button>
+  ${isOwnerMode()?'':`<button class="btn sec wide" style="margin:0 0 12px" onclick="tourStart()">${ic('info')}${L('App එක පාවිච්චි කරන හැටි (Tour)','How to use the app (Tour)')}</button>`}
   <div class="sharebox"><div class="sbt">${ic('up')}<b>${L('යාළුවන්ටත් share කරන්න','Share with friends')}</b></div>
     <div class="sbb"><button onclick="shareApp(false)">${ic('link')}<span>${L('App link එක','App link')}<small>${L('link එක විතරයි','link only')}</small></span></button>
     <button class="g" onclick="shareApp(true)">${ic('songs')}<span>${L('සින්දුත් එක්ක','With my songs')}<small>${L('link + save කළ සින්දු','link + saved songs')}</small></span></button></div>
@@ -4328,7 +4354,7 @@ ${own?revBlock:''}
   ${own?`  <h3>${L('SERVER සහ CHORD WEBSITES','SERVER & CHORD WEBSITES')}</h3>
   <div class="card">
     <div class="muted" style="font-size:13px">Server</div>
-    ${own?`<div class="row" style="margin-top:6px"><input id="serverUrl" value="${esc(server)}" autocapitalize="off" autocorrect="off" inputmode="url"><button class="btn sec" onclick="saveServerOwner()">Save</button></div>`
+    ${own?`<div class="row" id="srvView" style="margin-top:6px;align-items:center"><div style="flex:1;word-break:break-all">${ic('cloud')} ${esc(host(server))}</div><button class="btn sec" onclick="$('srvView').style.display='none';$('srvEdit').style.display='';$('serverUrl').focus()">Edit</button></div><div class="row" id="srvEdit" style="margin-top:6px;display:none"><input id="serverUrl" value="${esc(server)}" autocapitalize="off" autocorrect="off" inputmode="url"><button class="btn sec" onclick="saveServerOwner()">Save</button></div>`
         :`<div style="margin:4px 0 8px;word-break:break-all">${ic('cloud')} ${esc(host(server))} <span class="src">${L('Lock','Locked')}</span></div>`}
   </div>`:''}
 
@@ -7242,7 +7268,8 @@ const bandArtists=()=>{const m=new Map();[...songs.filter(s=>s.band),...band].fo
 const bandMatch=(x,q,m)=>!q||(m==='sa'?[x.sa]:m==='ar'?[bandArName(x)]:m==='song'?[x.title]:[x.title,x.sa,x.ar]).some(t=>t&&String(t).toLowerCase().includes(q));
 /* the band editor: line by line, each part (Chorus, Verse …) as its own box with its name as a button */
 let be=null;
-const BE_HEAD=l=>{const t=l.trim();return !!t&&!isChordLine(t)&&t.length<=30&&(CH_LABEL.test(t)||/^(adlib|ad lib|intro|music|verse|chorus|bridge|interlude|outro|solo|pre[- ]?chorus|hook|coda|ending|start)\b/i.test(t.replace(/^[\[\(]|[\]\):]$/g,'')));};
+const BE_HEAD=l=>{const t=String(l||'').trim();if(!t||isChordLine(t)||t.length>30)return false;const u=t.replace(/^[\[\(]|[\]\):]$/g,'').trim();
+  return CH_LABEL.test(t)||/^(\d+(st|nd|rd|th)\s+)?(adlib|ad lib|intro|music|verse|chorus|bridge|interlude|outro|solo|pre[- ]?chorus|hook|coda|ending|start|lead|prelude|rap|refrain|instrumental)\b/i.test(u)||/^(පද(ය)?|කෝරස්|ඉන්ට්‍?රෝ|ඉන්ට(?:්‍)?රෝ|වර්ස්|සංගීතය|මියුසික්)/.test(u);};
 function beParse(text){const secs=[];let cur=null;
   for(const raw of String(text||'').replace(/\r\n?/g,'\n').split('\n')){const l=raw.replace(/\s+$/,'');
     if(BE_HEAD(l)){cur={name:l.trim().replace(/:$/,''),rows:[]};secs.push(cur);continue;}
@@ -7251,6 +7278,7 @@ function beParse(text){const secs=[];let cur=null;
   if(!secs.length)secs.push({name:'Verse',rows:['']});return secs;}
 const beText=()=>be.secs.map(s=>[s.name,...s.rows].filter((x,i)=>i||x).join('\n')).join('\n\n').replace(/\n{3,}/g,'\n\n').trim();
 function bandEdit(id,isNew){const s=getSong(id);if(!s)return;
+  if(!isNew&&s.type!=='tab'&&$('songPre')&&showSong.cur===id){bandSecEdit(id,0);return;} // v47: the sheet itself becomes the editor
   be={id,isNew:!!isNew,title:s.title||'',sa:s.sa||'',secs:beParse(s.text),sid:s.sid||''};fsMode(true);bePaint();scrollTo(0,0);}
 function bePaint(){if(!be)return;let alt=0;
   $('songsBody').innerHTML=`<div class="bar"><button class="link" onclick="beBack()">${ic('back')}${L('ආපහු','Back')}</button><span class="befs"><button onclick="fsSet(fontSize-1)" aria-label="Smaller"><small>A</small>−</button><button onclick="fsSet(fontSize+1)" aria-label="Bigger"><b>A</b>+</button></span><button class="btn sm" onclick="beSave()">${ic('check')}Save</button></div>
@@ -7398,7 +7426,7 @@ function bandSecEdit(id,a,b){const s=getSong(id),p=$('songPre');if(!s||!p)return
   if(id!=='preview'&&!premOK('edit'))return upgrade('Chords edit කරන එක Premium එකේ.','The chord editor is Premium.');
   secUnselect();stopAuto();p.querySelectorAll('.bsedit').forEach(x=>x.remove());p.querySelectorAll('.sec').forEach(x=>x.style.display='');
   const all=s.text.split('\n');a=a||0;if(b==null)b=all.length;const rows=all.slice(a,b),tail=[];while(rows.length>1&&!rows[rows.length-1].trim())tail.push(rows.pop());
-  bse={id,a,b,tail:tail.length,rows,undo:[],edit:null,ins:-1,menu:null,last:null,tr:s.tr||0};
+  bse={id,a,b,tail:tail.length,rows,undo:[],edit:null,ins:-1,menu:null,last:null,tr:s.tr||0,mv:null,secEd:null,full:a===0&&b>=all.length,title:s.title||'',sa:s.sa||''};
   const whole=a===0&&b>=all.length,secs=[...p.querySelectorAll('.sec')].filter(x=>whole||(+x.dataset.a>=a&&+x.dataset.b<=b));secs.forEach(x=>x.style.display='none');
   const box=`<div class="secedit bsedit" id="bseBox"></div>`;if(secs[0])secs[0].insertAdjacentHTML('beforebegin',box);else p.insertAdjacentHTML('afterbegin',box);
   bsePaint();const bx=$('bseBox');if(bx)bx.scrollIntoView({block:'start',behavior:'smooth'});}
@@ -7410,29 +7438,37 @@ function bseCellSet(c,t,arc){t=t.filter(Boolean);if(!t.length)t=['—'];if(arc&&
 const bseShow=t=>shownTok(t,bse.tr),bseStore=t=>storeTok(t,bse.tr);
 const bseChordy=r=>{const w=chFix(r).trim().split(/\s+/).filter(Boolean);return w.length>0&&w.filter(t=>splitTok(t.replace(/^\(|\)$/g,''))||SEP.test(t)).length>=Math.max(1,w.length*.5);};
 const bseIsBars=r=>/\|/.test(chNorm(r))&&chFix(r).trim().split(/\s+/).every(t=>splitTok(t.replace(/^\(|\)$/g,''))||SEP.test(t)||/^[—–]+$/.test(t)||/^[()]$/.test(t)||/^n\.?c\.?$/i.test(t));
-function bseRowHTML(r,i){const x=`<button class="bsex" onpointerdown="event.preventDefault()" onclick="bseDelRow(${i})" aria-label="${L('පේළිය මකන්න','Delete row')}">✕</button>`;
+function bseRowHTML(r,i){const MV=bse.mv;
+  // v47: a part's name (Chorus, Verse …) is a button: tap it for Rename, Change, Copy, Delete
+  if(bseHead(r)&&bse.secEd!==i)return `<div class="bserow"><button class="bsesec${MV&&MV.kind==='sec'&&MV.a===i?' mvsrc':''}${MV&&MV.kind==='sec'?' dt':''}" data-dt="s:${i}" onpointerdown="event.preventDefault()" onclick="bseSecTap(${i},this)">${esc(r.trim().replace(/^[\[(]|[\])]$|:$/g,''))}</button></div>`;
+  const x=`<button class="bsex" onpointerdown="event.preventDefault()" onclick="bseDelRow(${i})" aria-label="${L('පේළිය මකන්න','Delete row')}">✕</button>`;
   if(isBarChart(r)||bseIsBars(r)){const o=beBarsOf(r);if(o.cells.length){const gS=o.tail.includes('{'),gE=o.tail.includes('}'),rep=o.tail.filter(t=>!/^[{}]$/.test(t)).join(' ');
     const cells=o.cells.map((c,ci)=>{const {t,arc}=bseCell(c),last=ci===o.cells.length-1,E=bse.edit&&bse.edit.i===i&&bse.edit.ci===ci?bse.edit:null;
       const chips=t.map((tok,k)=>E&&!E.add&&E.k===k?`<input class="bsein" id="bseIn" value="${esc(bseShow(tok))}" size="${Math.max(2,bseShow(tok).length+1)}" spellcheck="false" autocapitalize="characters" autocomplete="off">`
-        :`<span class="bsech${splitTok(tok)?'':' bsesym'}" onpointerdown="event.preventDefault()" onclick="bseChip(${i},${ci},${k})">${esc(bseShow(tok))}</span>`).join('');
+        :`<span class="bsech${splitTok(tok)?'':' bsesym'}${MV&&MV.kind==='chord'&&MV.i===i&&MV.ci===ci&&MV.k===k?' mvsrc':''}${MV&&MV.kind==='chord'?' dt':''}" data-dt="c:${i}:${ci}:${k}" onpointerdown="event.preventDefault()" onclick="bseChip(${i},${ci},${k},this)">${esc(bseShow(tok))}</span>`).join('');
       const adder=E&&E.add?`<input class="bsein add" id="bseIn" value="" size="3" placeholder="…" spellcheck="false" autocapitalize="characters" autocomplete="off">`
-        :`<button class="bseadd" onpointerdown="event.preventDefault()" onclick="bseAddChord(${i},${ci})" aria-label="${L('Chord එකක් එකතු කරන්න','Add a chord')}">＋</button>`;
+        :`<button class="bseadd${MV&&MV.kind==='chord'?' dt':''}" data-dt="c:${i}:${ci}:e" onpointerdown="event.preventDefault()" onclick="bseAddChord(${i},${ci})" aria-label="${L('Chord එකක් එකතු කරන්න','Add a chord')}">＋</button>`;
       const menu=bse.menu&&bse.menu.i===i&&bse.menu.ci===ci?`<div class="bsemenu" onpointerdown="event.preventDefault()">${['|','||','|:',':|',':|:'].map(g=>`<button class="${g===c.l?'on':''}" onclick="bseSign(${i},${ci},'${g}')">${g}</button>`).join('')}
-        <button onclick="bseArc(${i},${ci})">${arc?L('⌒ arc අයින්','⌒ off'):'⌒ arc'}</button><button onclick="bseBarIns(${i},${ci})">${L('＋ Bar එකක් මෙතනට','＋ Bar here')}</button><button class="red" onclick="bseBarDel(${i},${ci})">✕ Bar</button></div>`:'';
-      return `<div class="bm lb-${barKind(c.l)}${last?' last rb-'+barKind(o.end):''}${arc?' arc':''}"><button class="bsebl" onpointerdown="event.preventDefault()" onclick="bseMenu(${i},${ci})" aria-label="Bar">${esc(c.l)}</button>${chips}${adder}${arc?'<i class="barc"></i>':''}${menu}</div>`;}).join('');
+        <button onclick="bseArc(${i},${ci})">${arc?L('⌒ arc අයින්','⌒ off'):'⌒ arc'}</button><button onclick="bseBarIns(${i},${ci})">${L('＋ Bar එකක් මෙතනට','＋ Bar here')}</button><button onclick="bseBarMv(${i},${ci},0)">⇄ Change</button><button onclick="bseBarMv(${i},${ci},1)">${ic('copy')}Copy</button><button class="red" onclick="bseBarDel(${i},${ci})">✕ ${L('Bar එක මකන්න','Delete bar')}</button></div>`:'';
+      return `<div class="bm lb-${barKind(c.l)}${last?' last rb-'+barKind(o.end):''}${arc?' arc':''}${MV&&MV.kind==='bar'&&MV.i===i&&MV.ci===ci?' mvsrc':''}"><button class="bsebl${MV&&MV.kind==='bar'?' dt':''}" data-dt="b:${i}:${ci}" onpointerdown="event.preventDefault()" onclick="bseMenu(${i},${ci})" aria-label="Bar">${esc(c.l)}</button>${chips}${adder}${arc?`<i class="barc bsearc" onpointerdown="event.preventDefault()" onclick="event.stopPropagation();bseArcTap(${i},${ci},this)"></i>`:''}${menu}</div>`;}).join('');
     return `<div class="bserow"><div class="bars bsebars${gS&&gE?' bg-se':gS?' bg-s':gE?' bg-e':''}">${o.pre.length?`<div class="blab">${esc(o.pre.join(' '))}</div>`:''}<div class="brow">${cells}${rep?`<span class="brep">${esc(rep)}</span>`:''}</div>
-      <div class="bserowbtns"><button class="bseaddbar" onpointerdown="event.preventDefault()" onclick="bseBarAdd(${i})">＋ Bar</button><button class="bsebl bend" onpointerdown="event.preventDefault()" onclick="bseEnd(${i})" aria-label="${L('අන්තිම bar ඉර','End sign')}">${esc(o.end||'·')}</button></div></div>${x}</div>`;}}
+      <div class="bserowbtns"><button class="bseaddbar${MV&&MV.kind==='bar'?' dt':''}" data-dt="b:${i}:e" onpointerdown="event.preventDefault()" onclick="bseBarAdd(${i})">＋ Bar</button><button class="bsebl bend" onpointerdown="event.preventDefault()" onclick="bseEnd(${i})" aria-label="${L('අන්තිම bar ඉර','End sign')}">${esc(o.end||'·')}</button></div></div>${x}</div>`;}}
   const head=isSecHead(r)||BE_HEAD(r),ch=!head&&r.trim()&&bseChordy(r);
-  return `<div class="bserow"><input class="bseline${head?' head':ch?' chl':''}" value="${esc(r)}" data-i="${i}" oninput="bseLineIn(${i},this)" onfocus="bseFocus(this)" spellcheck="false" autocapitalize="off" placeholder="${L('වචන / chords / කොටසේ නම','Words / chords / part name')}">${ch?`<button class="bsetobar" onpointerdown="event.preventDefault()" onclick="bseToBars(${i})" title="${L('Bars පේළියක් කරන්න','Make it a bar row')}">| ${L('Bars','Bars')} |</button>`:''}${x}</div>`;}
-function bseInsHTML(at){return bse.ins===at?`<div class="bseins open" onpointerdown="event.preventDefault()"><button onclick="bseAddRow(${at},'bars')">＋ ${L('Bars පේළියක්','Bar row')}</button><button onclick="bseAddRow(${at},'line')">＋ ${L('පේළියක් (වචන / නම)','Line (words / name)')}</button><button class="sec" onclick="bse.ins=-1;bsePaint()">✕</button></div>`
+  return `<div class="bserow"><input class="bseline${head?' head':ch?' chl':''}" value="${esc(r)}" data-i="${i}" oninput="bseLineIn(${i},this)" onfocus="bseFocus(this)" ${bse.secEd===i?`onkeydown="if(event.key==='Enter'){event.preventDefault();bse.secEd=null;bsePaint();}" onblur="setTimeout(()=>{if(bse&&bse.secEd===${i}&&document.activeElement!==this){bse.secEd=null;bsePaint();}},200)"`:''} spellcheck="false" autocapitalize="off" placeholder="${L('වචන / chords / කොටසේ නම','Words / chords / part name')}">${ch?`<button class="bsetobar" onpointerdown="event.preventDefault()" onclick="bseToBars(${i})" title="${L('Bars පේළියක් කරන්න','Make it a bar row')}">| ${L('Bars','Bars')} |</button>`:''}${x}</div>`;}
+function bseInsHTML(at){if(bse.mv&&bse.mv.kind==='sec'){const m=bse.mv;return (at===0||at===bse.rows.length||bseHead(bse.rows[at]))&&(m.copy||at<m.a||at>m.b)?`<button class="bsedrop dt" data-dt="s:${at}" onpointerdown="event.preventDefault()" onclick="bseDropSec(${at})">⤵ ${L('මෙතනට','Here')}</button>`:'';}
+  if(bse.mv)return '';return bse.ins===at?`<div class="bseins open" onpointerdown="event.preventDefault()"><button onclick="bseAddRow(${at},'bars')">＋ ${L('Bars පේළියක්','Bar row')}</button><button onclick="bseAddRow(${at},'line')">＋ ${L('පේළියක් (වචන / නම)','Line (words / name)')}</button><button class="sec" onclick="bse.ins=-1;bsePaint()">✕</button></div>`
   :`<button class="bseins" onpointerdown="event.preventDefault()" onclick="bse.ins=${at};bse.edit=null;bse.menu=null;bsePaint()" aria-label="${L('මෙතනට පේළියක් එකතු කරන්න','Add a row here')}"><i></i><b>＋</b><i></i></button>`;}
 function bseQuick(){const seen=[];bse.rows.forEach(r=>{if(isChordLine(r))chFix(r).trim().split(/\s+/).forEach(t=>{const p=splitTok(t.replace(/^\(|\)$/g,''));if(p)[p.ch,...(p.more||[])].forEach(c=>{const v=bseShow(c);if(!seen.includes(v))seen.push(v);});});});
   ['C','D','E','F','G','A','B','Am','Dm','Em','Bm','G7','D7','A7','E7'].forEach(t=>{if(!seen.includes(t))seen.push(t);});return seen.slice(0,18);}
-function bsePaint(){const bx=$('bseBox');if(!bx||!bse)return;const nm=secName(bse.rows);
-  bx.innerHTML=`<div class="secedbar bsebar"><b>${ic('edit')} ${bse.a===0&&bse.b>=getSong(bse.id).text.split('\n').length?L('Chord sheet එක edit කරනවා','Editing the chord sheet'):`“${esc(nm)}” ${L('edit කරනවා','editing')}`}</b>
+function bsePaint(){const bx=$('bseBox');if(!bx||!bse)return;const nm=secName(bse.rows);chMenuClose();
+  bx.classList.toggle('mving',!!bse.mv);mvBarShow(!!bse.mv,bse.mv&&bse.mv.copy,bseMvCancel);if(!bx.dataset.dg){bx.dataset.dg=1;bx.addEventListener('pointerdown',bseDragDown,true);}
+  const kl=keyLabel(bse.rows.join('\n'),bse.tr);
+  bx.innerHTML=`<div class="secedbar bsebar"><b>${ic('edit')} ${bse.full?L('Chord sheet එක edit කරනවා','Editing the chord sheet'):`“${esc(nm)}” ${L('edit කරනවා','editing')}`}</b>
       <button class="btn sec sm" onclick="bseCancel()">${ic('x')}${L('එපා','Cancel')}</button><button class="btn sec sm" onclick="bseUndo()" ${bse.undo.length?'':'disabled'}>${ic('back')}Undo</button><button class="btn sm" onclick="bseSave()">${ic('check')}Save</button></div>
+    <div class="bsetools"><span class="bsekey">${esc(kl)}</span><span class="befs"><button onclick="fsSet(fontSize-1)" aria-label="Smaller"><small>A</small>−</button><button onclick="fsSet(fontSize+1)" aria-label="Bigger"><b>A</b>+</button></span></div>
+    ${bse.full?`<div class="bsemeta"><label>${L('සින්දුවේ නම','Song name')}<input id="bseTitle" value="${esc(bse.title)}" oninput="bse.title=this.value"></label><label>Original artist<input id="bseSa" value="${esc(bse.sa)}" oninput="bse.sa=this.value" placeholder="${L('උදා: Victor Ratnayake','e.g. Victor Ratnayake')}"></label></div>`:''}
     <div class="bsekeys" onpointerdown="event.preventDefault()">${BE_SYM.map((x,k)=>`<button onclick="bseKey(${k})">${esc(x[1])}</button>`).join('')}<i></i>${bseQuick().map(c=>`<button class="q" onclick="bseKeyT('${esc(c)}')">${esc(c)}</button>`).join('')}</div>
-    <small>${L('Chord එක ඔබලා එතනම වෙනස් කරන්න (හිස් කළොත් මැකෙනවා, ඉඩ තියලා chords කීපයක්). තිත් ＋ ඔබලා chord එකක්, ＋ Bar එකෙන් bar එකක්, පේළි අතර ＋ එකෙන් පේළියක්. Bar ඉර ඔබුවාම | || |: :| , ⌒ arc, bar එකක් මැදට දාන්න / මකන්න.','Tap a chord to change it right there (empty = delete, spaces = several chords). Tap a dotted ＋ for a chord, ＋ Bar for a bar, the ＋ between rows for a row. Tap a bar line for | || |: :|, ⌒ arc, or to add / delete a bar.')}</small>
+    <small>${L('Chord එකක්, bar ඉරක්, කොටසක නම (Chorus…) හරි කහ පාට arc එක හරි ඔබන්න: Rename, Change (ඕන තැනකට ගෙනියන්න), Copy, Delete. ','Tap a chord, a bar line, a part name (Chorus…) or a yellow arc: Rename, Change (carry it anywhere), Copy, Delete. ')}${L('Chord එක ඔබලා එතනම වෙනස් කරන්න (හිස් කළොත් මැකෙනවා, ඉඩ තියලා chords කීපයක්). තිත් ＋ ඔබලා chord එකක්, ＋ Bar එකෙන් bar එකක්, පේළි අතර ＋ එකෙන් පේළියක්. Bar ඉර ඔබුවාම | || |: :| , ⌒ arc, bar එකක් මැදට දාන්න / මකන්න.','Tap a chord to change it right there (empty = delete, spaces = several chords). Tap a dotted ＋ for a chord, ＋ Bar for a bar, the ＋ between rows for a row. Tap a bar line for | || |: :|, ⌒ arc, or to add / delete a bar.')}</small>
     <div class="bserows">${bse.rows.map((r,i)=>bseInsHTML(i)+bseRowHTML(r,i)).join('')}${bseInsHTML(bse.rows.length)}</div>
     <div class="row" style="gap:8px;margin-top:8px"><button class="btn sec sm" onclick="bseCancel()">${ic('x')}${L('එපා','Cancel')}</button><button class="btn sm" style="flex:1" onclick="bseSave()">${ic('check')}Save</button></div>`;
   const inp=$('bseIn');if(inp){inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();bseCommit(true);}else if(e.key==='Escape'){bse.edit=null;bsePaint();}});
@@ -7453,15 +7489,16 @@ function bseCommit(paint){const E=bse&&bse.edit,inp=$('bseIn');if(!E){if(paint)b
   bseSnap();let t=cc.t.slice();
   if(E.add){if(t.length===1&&/^[—–-]+$/.test(t[0]))t=st;else t.push(...st);}else t.splice(E.k,1,...st);
   bseCellSet(c,t,cc.arc);bse.rows[E.i]=beBarsStr(o);bse.lineSnap=null;if(paint)bsePaint();return true;}
-function bseChip(i,ci,k){if(bse.edit&&!bseCommit(false))return;bse.menu=null;bse.ins=-1;bse.edit={i,ci,k};bsePaint();}
-function bseAddChord(i,ci){if(bse.edit&&!bseCommit(false))return;bse.menu=null;bse.ins=-1;bse.edit={i,ci,add:1};bsePaint();}
-function bseMenu(i,ci){if(bse.edit&&!bseCommit(false))return;bse.ins=-1;bse.menu=bse.menu&&bse.menu.i===i&&bse.menu.ci===ci?null:{i,ci};bsePaint();}
+function bseChip(i,ci,k,el){if(bseLate())return;if(bse.mv)return bseDropC(i,ci,k);if(bse.edit&&!bseCommit(false))return;bse.menu=null;bse.ins=-1;bse.secEd=null;
+  if(bse.edit===null&&el&&el.isConnected){bseChipMenu(i,ci,k,el);return;}bseChipMenu(i,ci,k,document.querySelector(`#bseBox .bsech[data-dt="c:${i}:${ci}:${k}"]`));}
+function bseAddChord(i,ci){if(bseLate())return;if(bse.mv)return bseDropC(i,ci,'e');if(bse.edit&&!bseCommit(false))return;bse.menu=null;bse.ins=-1;bse.edit={i,ci,add:1};bsePaint();}
+function bseMenu(i,ci){if(bseLate())return;if(bse.mv){if(bse.mv.kind==='bar')bseDropBar(i,ci);else if(bse.mv.kind==='chord')bseDropC(i,ci,'e');return;}if(bse.edit&&!bseCommit(false))return;bse.ins=-1;bse.menu=bse.menu&&bse.menu.i===i&&bse.menu.ci===ci?null:{i,ci};bsePaint();}
 function bseBars(i,fn){bseSnap();const o=beBarsOf(bse.rows[i]);fn(o);bse.rows[i]=o.cells.length?beBarsStr(o):'';bse.menu=null;bse.lineSnap=null;bsePaint();}
 function bseSign(i,ci,g){bseBars(i,o=>{o.cells[ci].l=g;});}
 function bseArc(i,ci){bseBars(i,o=>{const c=o.cells[ci],cc=bseCell(c);if(!cc.arc&&cc.t.length<2){toast(L('Arc එකට chords දෙකක් වත් ඕනේ','An arc needs at least two chords'));return;}bseCellSet(c,cc.t,!cc.arc);});}
 function bseBarIns(i,ci){bseBars(i,o=>{o.cells.splice(ci,0,{l:o.cells[ci].l==='|:'?'|:':'|',t:['—']});if(o.cells[ci+1].l==='|:')o.cells[ci+1].l='|';});}
-function bseBarDel(i,ci){bseBars(i,o=>{o.cells.splice(ci,1);});if(!bse.rows[i].trim()){bse.rows.splice(i,1);bsePaint();}}
-function bseBarAdd(i){if(bse.edit&&!bseCommit(false))return;bseSnap();const o=beBarsOf(bse.rows[i]);o.cells.push({l:'|',t:['—']});if(!o.end)o.end='|';bse.rows[i]=beBarsStr(o);bse.edit={i,ci:o.cells.length-1,add:1};bse.menu=null;bsePaint();}
+async function bseBarDel(i,ci){if(!(await askYN('මේ bar එක මකන්නද?','Delete this bar?'))||!bse)return;bseBars(i,o=>{o.cells.splice(ci,1);});if(!bse.rows[i].trim()){bse.rows.splice(i,1);bsePaint();}}
+function bseBarAdd(i){if(bseLate())return;if(bse.mv){if(bse.mv.kind==='bar')bseDropBar(i,'e');return;}if(bse.edit&&!bseCommit(false))return;bseSnap();const o=beBarsOf(bse.rows[i]);o.cells.push({l:'|',t:['—']});if(!o.end)o.end='|';bse.rows[i]=beBarsStr(o);bse.edit={i,ci:o.cells.length-1,add:1};bse.menu=null;bsePaint();}
 function bseEnd(i){bseBars(i,o=>{const C=['|','||',':|'];o.end=C[(C.indexOf(o.end)+1)%C.length];});}
 function bseDelRow(i){if(bse.edit&&!bseCommit(false))return;bseSnap();bse.rows.splice(i,1);bse.menu=null;bsePaint();}
 function bseAddRow(at,kind){if(bse.edit&&!bseCommit(false))return;bseSnap();
@@ -7479,16 +7516,18 @@ function bseKeyT(t){const el=bse&&bse.last&&bse.last.isConnected?bse.last:$('bse
   clearTimeout(bseBlurT);el.focus();const a=el.selectionStart??el.value.length,b=el.selectionEnd??a,pre=a>0&&!/\s$/.test(el.value.slice(0,a))&&el.classList.contains('bseline')?' ':'';
   el.setRangeText(pre+t,a,b,'end');el.dispatchEvent(new Event('input'));}
 function bseKey(k){bseKeyT(BE_SYM[k][0].trim()?BE_SYM[k][0]:BE_SYM[k][1]);}
-function bseCancel(){const e=bse;bse=null;if(!e)return;const y=scrollY;showSong(e.id);scrollTo(0,y);}
-async function bseSave(){if(!bse)return;if(bse.edit&&!bseCommit(false))return;const e=bse,s=getSong(e.id);if(!s)return;
+function bseCancel(){const e=bse;bse=null;mvBarShow(false);chMenuClose();if(!e)return;const y=scrollY;showSong(e.id);scrollTo(0,y);}
+async function bseSave(){if(!bse)return;if(bse.edit&&!bseCommit(false))return;const e=bse,s=getSong(e.id);if(!s)return;bse.mv=null;mvBarShow(false);chMenuClose();
+  const meta=e.full?{title:(e.title||'').trim()||s.title||'Song',sa:(e.sa||'').trim()}:null,metaCh=!!meta&&(meta.title!==(s.title||'')||meta.sa!==(s.sa||''));
   const all=s.text.split('\n'),part=e.rows.filter(r=>!(bseIsBars(r)&&!isChordLine(r)&&!/%|n\.?c\./i.test(r)));while(part.length&&!part[part.length-1].trim())part.pop();for(let i=0;i<e.tail;i++)part.push('');
   all.splice(e.a,e.b-e.a,...part);const text=all.join('\n').replace(/\n{3,}/g,'\n\n');bse=null;
-  if(text===s.text){showSong(e.id);return;}if(await bandStoreText(e.id,text))toast(L('Save වුණා ✓','Saved ✓'));}
+  if(text===s.text&&!metaCh){showSong(e.id);return;}if(await bandStoreText(e.id,text,meta))toast(L('Save වුණා ✓','Saved ✓'));}
 // keep a band song's new text in the same place its Edit button keeps it (an artist's or the owner's song goes to the server)
-async function bandStoreText(id,text){const s=getSong(id);if(!s)return false;const y=scrollY;
+async function bandStoreText(id,text,meta){const s=getSong(id);if(!s)return false;const y=scrollY;if(meta){if(id==='preview'||!String(id).startsWith('band:')){s.title=meta.title;s.sa=meta.sa;}}
+  const T=meta?meta.title:(s.title||'Song'),SA=meta?meta.sa:(s.sa||'');
   if(id==='preview'){s.text=text;showSong(id);scrollTo(0,y);return true;}
-  if(String(id).startsWith('band:')&&typeof art!=='undefined'&&art&&s.aid===art.id){if(await artSave({sid:s.sid,title:s.title||'Song',text,sa:s.sa||''})){bandMine(id);scrollTo(0,y);return true;}return false;}
-  if(String(id).startsWith('band:')&&isOwnerMode()){try{showOverlay('…');await post('/owner/band',{token:ownerToken,song:{id:s.sid,title:s.title||'Song',text,sa:s.sa||'',key:origKey(text)||''}});await bandPull(true);}catch(x){toast(x.message);return false;}finally{hideOverlay();}bandMine(id);scrollTo(0,y);return true;}
+  if(String(id).startsWith('band:')&&typeof art!=='undefined'&&art&&s.aid===art.id){if(await artSave({sid:s.sid,title:T,text,sa:SA})){bandMine(id);scrollTo(0,y);return true;}return false;}
+  if(String(id).startsWith('band:')&&isOwnerMode()){try{showOverlay('…');await post('/owner/band',{token:ownerToken,song:{id:s.sid,title:T,text,sa:SA,key:origKey(text)||''}});await bandPull(true);}catch(x){toast(x.message);return false;}finally{hideOverlay();}bandMine(id);scrollTo(0,y);return true;}
   histPush(s);s.text=text;saveSongs();showSong(id);scrollTo(0,y);return true;}
 /* v44 AI update: the lines of a band sheet that were not read as chords are sent to the AI on the ChordBook server.
    Only those lines can change, and only into chord rows with the same chords; every other line stays exactly as it is. */
@@ -7558,8 +7597,120 @@ function bandLook(id){const p=$('songPre');if(!p)return;p.classList.add('bandv',
   p.oncontextmenu=e=>e.preventDefault();p.ondragstart=e=>e.preventDefault();
   p.querySelectorAll('.sec').forEach(sec=>{let alt=0;
     const first=[...sec.children].find(c=>c.textContent.trim());
-    if(first&&!first.matches('.bars,.cl')&&BE_HEAD(first.textContent)){first.classList.add('bsname');first.onclick=e=>{e.stopPropagation();bandEdit(id);};}
+    const goEd=e=>{e.stopPropagation();if(!featVis('bandedit')||id==='preview')return;if(featGo('bandedit'))bandSecEdit(id,+sec.dataset.a,+sec.dataset.b);};
+    if(first&&!first.matches('.bars,.cl')&&(BE_HEAD(first.textContent)||isSecHead(first.textContent))){first.classList.add('bsname');first.onclick=goEd;}
+    else if(first&&first.matches('.cl')){ // v47: "Interlude: Am G" — the name gets its own button, the chords stay on the line
+      const cp=first.querySelector('.cp');if(cp&&!cp.querySelector('.ch')&&isSecHead(cp.textContent.trim()+' C')){const nm=cp.textContent.trim().replace(/[:\-–]+$/,'');
+        const nx=[...first.querySelectorAll('.cp')].filter(x=>x!==cp),off=nx.length?parseFloat(nx[0].style.left)||0:0;cp.remove();nx.forEach(x=>{x.style.left=Math.max(0,(parseFloat(x.style.left)||0)-off)+'ch';});
+        const d=document.createElement('div');d.className='ll bsname';d.textContent=nm;d.onclick=goEd;first.before(d);}}
     sec.querySelectorAll('.bars,.cl').forEach(r=>r.classList.add(alt++%2?'balt':'bgold'));});}
+/* ===== v47: edit right on the chord sheet =====
+   Tap a chord, a bar line, a part's name button or a yellow arc: a small menu opens right there (no pop-up page)
+   with Rename, Change (carry it to another place: tap there or drag the gold one), Copy and Delete (asks Yes / No). */
+function chMenu(anchor,items,title){chMenuClose();if(!anchor||!anchor.getBoundingClientRect)return;const r=anchor.getBoundingClientRect(),m=document.createElement('div');m.className='chmenu';m.id='chMenu';
+  m.innerHTML=(title?`<b>${esc(title)}</b>`:'')+`<div class="chmb">${items.map((it,k)=>`<button class="${it.cls||''}" data-k="${k}">${it.h||esc(it.t)}</button>`).join('')}</div>`;
+  m.addEventListener('pointerdown',e=>e.preventDefault());
+  m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const it=items[+b.dataset.k];chMenuClose();if(it)it.go();});
+  document.body.appendChild(m);const mw=m.offsetWidth||240,mh=m.offsetHeight||56,W=innerWidth||360,H=innerHeight||640;
+  let x=r.left+r.width/2-mw/2;x=Math.max(6,Math.min(x,W-mw-6));let y=r.bottom+6;if(y+mh>H-8)y=Math.max(6,r.top-mh-6);
+  m.style.left=x+'px';m.style.top=y+'px';setTimeout(()=>{document.addEventListener('pointerdown',chMenuOut,true);addEventListener('scroll',chMenuClose,{once:true,passive:true});},0);}
+function chMenuOut(e){const m=$('chMenu');if(m&&!m.contains(e.target))chMenuClose();}
+function chMenuClose(){const m=$('chMenu');if(m)m.remove();document.removeEventListener('pointerdown',chMenuOut,true);}
+// the four choices, the same everywhere
+function chItems(o){const it=[];
+  if(o.rename)it.push({h:`${ic('edit')}${o.renameT||'Rename'}`,go:o.rename});
+  if(o.change)it.push({h:`<span class="chi">⇄</span>Change`,go:o.change});
+  if(o.copy)it.push({h:`${ic('copy')}Copy`,go:o.copy});
+  if(o.more)o.more.forEach(x=>it.push(x));
+  if(o.del)it.push({h:`${ic('trash')}Delete`,cls:'red',go:o.del});return it;}
+// the bar shown while something is being carried to a new place
+function mvBarShow(on,copy,cancel){let b=$('mvBar');if(!on){if(b)b.remove();return;}
+  if(!b){b=document.createElement('div');b.id='mvBar';b.className='mvbar';document.body.appendChild(b);}
+  b.innerHTML=`<span>📍 ${copy?L('Copy එක දාන්න ඕන තැන ඔබන්න','Tap where the copy should go'):L('යන්න ඕන තැන ඔබන්න, නැත්නම් රන් පාට එක අල්ලලා අදින්න','Tap where it should go, or drag the gold one there')}</span><button class="btn sec sm">${ic('x')}${L('එපා','Cancel')}</button>`;
+  b.querySelector('button').onclick=cancel;}
+
+/* --- band (advanced) sheets: bse --- */
+const bseHead=r=>!!r&&!!r.trim()&&!bseIsBars(r)&&!isBarChart(r)&&(BE_HEAD(r)||(isSecHead(r)&&!bseChordy(String(r).replace(SEC_RE,'$6')||'x')));
+function bseSecEnd(i){let j=i+1;while(j<bse.rows.length&&!bseHead(bse.rows[j]))j++;return j;}
+const bseLate=()=>bse&&Date.now()-(bse.dropT||0)<450; // a click that comes right after a drag-and-drop
+function bseTokAt(i,ci,k){const o=beBarsOf(bse.rows[i]||''),c=o.cells[ci];return c?bseCell(c).t[k]:null;}
+function bseMv(m){bse.mv=m;bse.edit=null;bse.menu=null;bse.ins=-1;bse.secEd=null;bsePaint();}
+function bseMvCancel(){if(!bse)return;bse.mv=null;bsePaint();}
+function bseChipMenu(i,ci,k,el){const tok=bseTokAt(i,ci,k);if(tok==null)return;const nm=bseShow(tok);
+  if(!splitTok(tok.replace(/^\(|\)$/g,''))){bse.edit={i,ci,k};bsePaint();return;}
+  chMenu(el,chItems({rename:()=>{bse.edit={i,ci,k};bsePaint();},change:()=>bseMv({kind:'chord',i,ci,k,tok}),copy:()=>bseMv({kind:'chord',i,ci,k,tok,copy:1}),
+    del:()=>bseChordDel(i,ci,k)}),nm);}
+async function bseChordDel(i,ci,k){const tok=bseTokAt(i,ci,k);if(tok==null)return;const nm=bseShow(tok);
+  if(!(await askYN(`“${nm}” chord එක මකන්නද?`,`Delete the chord “${nm}”?`))||!bse)return;
+  bseSnap();const o=beBarsOf(bse.rows[i]),c=o.cells[ci],cc=bseCell(c),t=cc.t.slice();t.splice(k,1);bseCellSet(c,t,cc.arc&&t.length>1);bse.rows[i]=beBarsStr(o);bse.lineSnap=null;bsePaint();}
+// put the carried chord in a bar: before chord k, or at the end of the bar (k = 'e')
+function bseDropC(i,ci,k){const m=bse&&bse.mv;if(!m)return;if(m.kind==='bar')return bseDropBar(i,ci);if(m.kind!=='chord')return;
+  if(!m.copy&&m.i===i&&m.ci===ci&&(k===m.k||k===m.k+1)){bseMvCancel();return;}
+  bseSnap();if(!m.copy){const o=beBarsOf(bse.rows[m.i]),c=o.cells[m.ci];if(c){const cc=bseCell(c),t=cc.t.slice();t.splice(m.k,1);bseCellSet(c,t,cc.arc&&t.length>1);bse.rows[m.i]=beBarsStr(o);}
+    if(m.i===i&&m.ci===ci&&k!=='e'&&k>m.k)k--;}
+  const o=beBarsOf(bse.rows[i]),c=o.cells[ci];if(c){const cc=bseCell(c);let t=cc.t.slice();if(t.length===1&&/^[—–-]+$/.test(t[0]))t=[];
+    if(k==='e'||k>=t.length)t.push(m.tok);else t.splice(k,0,m.tok);bseCellSet(c,t,cc.arc);bse.rows[i]=beBarsStr(o);}
+  bse.mv=null;bse.lineSnap=null;bsePaint();}
+// a whole bar: before bar ci of row i, or at the end of the row (ci = 'e')
+function bseDropBar(i,ci){const m=bse&&bse.mv;if(!m||m.kind!=='bar')return;if(!m.copy&&m.i===i&&(ci===m.ci||ci===m.ci+1)){bseMvCancel();return;}
+  bseSnap();const cell=JSON.parse(JSON.stringify(m.cell));if(cell.l==='|:'||cell.l===':|:')cell.l=cell.l;
+  if(!m.copy){const o=beBarsOf(bse.rows[m.i]);o.cells.splice(m.ci,1);bse.rows[m.i]=o.cells.length?beBarsStr(o):'';if(m.i===i&&ci!=='e'&&ci>m.ci)ci--;}
+  const o=beBarsOf(bse.rows[i]);if(ci==='e'||ci>=o.cells.length)o.cells.push(cell);else o.cells.splice(ci,0,cell);if(!o.end)o.end='|';bse.rows[i]=beBarsStr(o);
+  if(!m.copy&&m.i!==i&&!bse.rows[m.i].trim())bse.rows.splice(m.i,1);bse.mv=null;bse.lineSnap=null;bsePaint();}
+function bseBarMv(i,ci,copy){const o=beBarsOf(bse.rows[i]),c=o.cells[ci];if(!c)return;bseMv({kind:'bar',i,ci,cell:{l:c.l,t:c.t.slice()},copy:copy?1:0});}
+// a part (Chorus, Verse …) with all its rows
+function bseSecTap(i,el){if(bseLate())return;if(bse.mv){if(bse.mv.kind==='sec')bseDropSec(i);return;}if(bse.edit&&!bseCommit(false))return;
+  const nm=bse.rows[i].trim().replace(/[\[\]():]/g,'').trim()||L('කොටස','Part');
+  chMenu(el,chItems({rename:()=>{bse.secEd=i;bsePaint();setTimeout(()=>{const n=document.querySelector(`#bseBox .bseline[data-i="${i}"]`);if(n){n.focus();try{n.select();}catch(e){}}},40);},
+    change:()=>bseMv({kind:'sec',a:i,b:bseSecEnd(i),nm}),copy:()=>bseMv({kind:'sec',a:i,b:bseSecEnd(i),nm,copy:1}),del:()=>bseSecDel(i)}),nm);}
+async function bseSecDel(i){const nm=bse.rows[i].trim().replace(/[\[\]():]/g,'').trim();
+  if(!(await askYN(`“${nm}” කොටස ඔක්කොම මකන්නද?`,`Delete the whole “${nm}” part?`))||!bse)return;bseSnap();bse.rows.splice(i,bseSecEnd(i)-i);if(!bse.rows.length)bse.rows.push('');bsePaint();}
+function bseDropSec(at){const m=bse&&bse.mv;if(!m||m.kind!=='sec')return;if(!m.copy&&at>=m.a&&at<=m.b){bseMvCancel();return;}
+  bseSnap();const part=bse.rows.slice(m.a,m.b);if(!m.copy){bse.rows.splice(m.a,m.b-m.a);if(at>m.a)at-=m.b-m.a;}
+  bse.rows.splice(at,0,...part);bse.mv=null;bsePaint();}
+// the yellow arc under chords that share a bar
+function bseArcTap(i,ci,el){if(bseLate()||bse.mv)return;if(bse.edit&&!bseCommit(false))return;
+  chMenu(el,chItems({rename:()=>{bse.menu={i,ci};bse.edit=null;bsePaint();},renameT:L('Edit','Edit'),change:()=>bseBarMv(i,ci,0),copy:()=>bseBarMv(i,ci,1),
+    del:async()=>{if(!(await askYN('මේ arc එක (⌒) අයින් කරන්නද?','Remove this arc (⌒)?'))||!bse)return;bseArc(i,ci);}}),'⌒ Arc');}
+// drag the gold one (the thing being carried) and let go on its new place
+function bseDragDown(e){if(!bse||!bse.mv)return;const src=e.target.closest('.mvsrc');if(!src)return;e.preventDefault();e.stopPropagation();
+  const g=document.createElement('div');g.className='mvghost';g.textContent=src.textContent.trim().slice(0,24)||'•';document.body.appendChild(g);
+  const at=(x,y)=>{g.style.left=x+'px';g.style.top=y+'px';};at(e.clientX,e.clientY);let moved=false;const x0=e.clientX,y0=e.clientY;
+  const hit=(x,y)=>{g.style.display='none';const t=document.elementFromPoint(x,y);g.style.display='';return t&&t.closest&&t.closest('[data-dt]');};
+  const mark=x=>{document.querySelectorAll('#bseBox .dthot').forEach(n=>n.classList.remove('dthot'));if(x)x.classList.add('dthot');};
+  const mv=ev=>{if(Math.abs(ev.clientX-x0)+Math.abs(ev.clientY-y0)>6)moved=true;at(ev.clientX,ev.clientY);mark(hit(ev.clientX,ev.clientY));
+    if(ev.clientY<60)scrollBy(0,-12);else if(ev.clientY>(innerHeight||640)-60)scrollBy(0,12);};
+  const up=ev=>{document.removeEventListener('pointermove',mv,true);document.removeEventListener('pointerup',up,true);document.removeEventListener('pointercancel',up,true);
+    const t=ev.type==='pointerup'&&moved?hit(ev.clientX,ev.clientY):null;g.remove();mark(null);if(t){bse.dropT=Date.now();bseDT(t.dataset.dt);}};
+  document.addEventListener('pointermove',mv,true);document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true);}
+function bseDT(dt){const p=String(dt).split(':'),n=v=>v==='e'?'e':+v;
+  if(p[0]==='c')bseDropC(+p[1],+p[2],n(p[3]));else if(p[0]==='b'){if(bse.mv&&bse.mv.kind==='chord'){if(p[2]!=='e')bseDropC(+p[1],+p[2],'e');}else bseDropBar(+p[1],n(p[2]));}else if(p[0]==='s')bseDropSec(+p[1]);}
+
+/* --- Beginner sheets: the same small menu on a chord, with the chord changed right where it is --- */
+function edChordMenu(b,k,el){const c=ed.blocks[b]&&ed.blocks[b].ch[k];if(!c)return;const nm=shownTok(c.tok,ed.tr);
+  chMenu(el,chItems({rename:()=>edInline(b,k),change:()=>edMvStart(b,k,0),copy:()=>edMvStart(b,k,1),
+    del:async()=>{if(!(await askYN(`“${nm}” chord එක මකන්නද?`,`Delete the chord “${nm}”?`))||!ed)return;edDelChord(b,k);}}),nm);}
+function edMvStart(b,k,copy){ed.mv={b,k,copy};edRender();mvBarShow(true,copy,()=>{if(ed){ed.mv=null;edRender();}mvBarShow(false);});}
+// a box right on the chord line to type the chord (k < 0 = a new chord at column col)
+function edInline(b,k,col){const row=document.querySelector(`#ed .el[data-b="${b}"]`);if(!row)return;chMenuClose();
+  const isNew=k<0,cur=isNew?'':shownTok(ed.blocks[b].ch[k].tok,ed.tr),c=isNew?col:ed.blocks[b].ch[k].col;
+  if(!isNew){const sp=row.querySelector(`.mv[data-k="${k}"]`);if(sp)sp.style.visibility='hidden';}
+  row.insertAdjacentHTML('beforeend',`<input class="edin" id="edIn" value="${esc(cur)}" style="left:${c}ch" size="${Math.max(3,cur.length+1)}" placeholder="…" spellcheck="false" autocapitalize="characters" autocomplete="off">`);
+  const inp=$('edIn');let done=false;
+  const commit=()=>{if(done)return;done=true;const v=inp.value.trim().replace(/\s+/g,'');
+    if(!v){if(!isNew){edSnap();ed.blocks[b].ch.splice(k,1);}edRender();return;}
+    if(!splitTok(v)&&!SEP.test(v)&&!/:$/.test(v)){toast(L('Chord එක හරි නැහැ (උදා: Am, G7, F#m, C/G)','Not a chord (e.g. Am, G7, F#m, C/G)'));edRender();return;}
+    const tok=storeTok(v,ed.tr);if(!isNew&&tok===ed.blocks[b].ch[k].tok){edRender();return;}
+    edSnap();if(isNew){ed.blocks[b].ch.push({col:c,tok});ed.blocks[b].ch.sort((x,y)=>x.col-y.col);}else ed.blocks[b].ch[k].tok=tok;edRender();};
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();commit();}else if(e.key==='Escape'){done=true;edRender();}});
+  inp.addEventListener('input',()=>{inp.size=Math.max(3,inp.value.length+1);});inp.addEventListener('blur',()=>setTimeout(commit,120));
+  inp.addEventListener('pointerdown',e=>e.stopPropagation());inp.addEventListener('click',e=>e.stopPropagation());
+  setTimeout(()=>{inp.focus();try{inp.select();}catch(e){}},30);}
+// carried chord: put it on the tapped line, at the tapped spot
+function edMvDrop(b,col){const m=ed.mv;if(!m)return;ed.mv=null;mvBarShow(false);const c=ed.blocks[m.b]&&ed.blocks[m.b].ch[m.k];if(!c||b<0||!ed.blocks[b]){edRender();return;}
+  edSnap();const nc={col:Math.max(0,col),tok:c.tok};if(!m.copy){ed.blocks[m.b].ch.splice(m.k,1);}
+  {let g=0;while(g++<40){const hit=ed.blocks[b].ch.find(o=>nc.col<o.col+String(o.tok).length+1&&o.col<nc.col+String(nc.tok).length+1);if(!hit)break;nc.col=hit.col+String(hit.tok).length+1;}}
+  ed.blocks[b].ch.push(nc);ed.blocks[b].ch.sort((x,y)=>x.col-y.col);if(!m.copy&&m.b!==b&&!ed.blocks[m.b].ch.length&&ed.blocks[m.b].ly==null)ed.blocks.splice(m.b,1);edRender();}
 /* PDF and print for band songs: anyone who can open the sheet; the artist's name and © ChordBook on every page */
 async function sheetPages(s){
   const W=1240,H=1754,M=90,tr=s.tr||0,mono=`ui-monospace,"SF Mono",Menlo,Consolas,monospace`,sans='-apple-system,system-ui,sans-serif';
