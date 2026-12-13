@@ -1252,6 +1252,12 @@ pre.song.bandv.nocopy::after{content:attr(data-wm);position:absolute;left:50%;to
 /* v46: app-like, no text selection on long-press except fields */
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 input,textarea,select,[contenteditable],[contenteditable] *,.seltxt,.seltxt *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+
+/* v47 */
+.ynic.q{background:rgba(240,185,11,.16);color:var(--gold,#F0B90B)}
+.btarrow .btopt{font-size:12px;font-weight:800;letter-spacing:.3px;margin-right:4px}
+.btarrow{width:auto;padding:0 8px 0 11px;border-radius:16px;gap:2px}
+/* v47-end */
 </style>
 <style id="apx">
 /* v34: owner message box types like a normal message (wraps, starts at the left with room, no sideways scrolling) */
@@ -2047,8 +2053,8 @@ function renderItems(){
   const rb=$('reoBar');if(rb)rb.innerHTML=reorder&&!q&&list.length>1?`<span>${L('ඇදලා උඩට / පහළට ගන්න · ⤒ = උඩටම · ඉවර නම් ⇅ ආයේ ඔබන්න','Drag up / down · ⤒ = to the top · tap ⇅ again when done')}</span>`:'';
   const rp=$('reoPill');if(rp){rp.classList.toggle('on',reorder);rp.style.display=list.length>1?'':'none';}
   const sc=$('savedCnt');if(sc){const n=songs.filter(s=>!s.band&&(s.type==='tab')===wantTab).length;sc.classList.toggle('none',!n);sc.innerHTML=n?`Saved <b>${n}</b>`:'No saved';}
-  // Auto ON: the saved list folds into one "Saved list" row (tap to open), so the Auto list shows first
-  if(autoOn&&!q&&!reorder&&list.length){
+  // v47: the saved list is always folded into one "Saved list" row (tap to open), not only with Auto on
+  if(!q&&!reorder&&list.length){
     $('songItems').innerHTML=`<li class="tap savedfold${savedOpen?' open':''}" onclick="savedOpen=!savedOpen;renderItemsSafe()"><span class="av">${ic('songs')}</span><div class="t">${wantTab?L('Save කරපු tabs','Saved tabs'):L('Saved list','Saved list')} <span class="muted">· ${list.length}</span></div><span class="d sfch">${ic('chev')}</span></li>`
       +(savedOpen?list.map(s=>savedRow(s)).join(''):'');
     $('songItems').style.cssText='';return;}
@@ -2544,7 +2550,7 @@ async function secDel(id,a,b){const s=getSong(id);if(!s)return;const nm=secName(
   if(!(await yesNo(`“${nm}” කොටස delete කරන්නද?`,`Delete the “${nm}” part?`,'වැරදුණොත් උඩ තියෙන ↶ Undo එකෙන් ආපහු ගන්න පුළුවන්.','If it was a mistake, the ↶ Undo arrow at the top brings it back.','ඔව්, delete','Yes, delete')))return;
   secKeep(id,s=>{const L_=s.text.split('\n');L_.splice(a,b-a);s.text=L_.join('\n').replace(/\n{3,}/g,'\n\n');secClip=null;});
   toast(L('Delete කළා ✓','Deleted ✓'));}
-function delSong(id){if(!confirm(L('මේ සින්දුව මකන්නද?','Delete this song?')))return;try{if(mp.id===id)mp3Stop();MP3DB.del('s_'+id);if(rec.on&&rec.id===id){const me=recEnd();me.cancel=true;try{me.mr.stop();}catch(x){}}((getSong(id)||{}).recs||[]).forEach(r=>MP3DB.del(r.k));}catch(e){}const wasBand=(getSong(id)||{}).band;songs=songs.filter(x=>x.id!==id);saveSongs();if(wasBand)tab('band');else showList();}
+async function delSong(id){if(!(await yesNo('මේ සින්දුව මකන්නද?','Delete this song?','මැකුවොත් ආයේ ගන්න බැහැ.','It cannot be brought back.','ඔව්, මකන්න','Yes, delete')))return;try{if(mp.id===id)mp3Stop();MP3DB.del('s_'+id);if(rec.on&&rec.id===id){const me=recEnd();me.cancel=true;try{me.mr.stop();}catch(x){}}((getSong(id)||{}).recs||[]).forEach(r=>MP3DB.del(r.k));}catch(e){}const wasBand=(getSong(id)||{}).band;songs=songs.filter(x=>x.id!==id);saveSongs();if(wasBand)tab('band');else showList();}
 function songKey(id){
   const s=getSong(id),flat=prefersFlat(s.text);
   const list=songChords(s.text).map(c=>trName(c,s.tr||0,flat)).map(parseChord).filter(Boolean);
@@ -2704,11 +2710,11 @@ function extractSheet(d){
   while(end+1<lines.length&&(stopAt<0||end+1<stopAt)&&lines[end+1].trim()&&extra<3&&lines[end+1].length<120){end++;extra++;}
   return lines.slice(start,end+1).join('\n').replace(/\n{3,}/g,'\n\n');
 }
-function savePreview(){
+async function savePreview(){
   if(!preview)return;
   if(artAdding){const p=preview;artSave({title:p.title,text:p.text,sa:p.sa||''}).then(ok=>{if(!ok)return;preview=null;if(!gdNext()){artAdding=false;bandShow();}});return;}
   if(bandAdding){const p=preview;
-    if(isOwnerMode()&&confirm(L('මේක ChordBook band songs වලට දාන්නද? (හැමෝටම පේනවා)\nCancel ඔබුවොත් මේ phone එකේ විතරක් save වෙනවා.','Add this to ChordBook band songs (everybody sees it)?\nCancel saves it on this phone only.'))){bandSaveNew(p.title,p.text,p.sa||'');return;}
+    if(isOwnerMode()&&(await yesNo('මේක ChordBook band songs වලට දාන්නද? (හැමෝටම පේනවා)','Add this to ChordBook band songs (everybody sees it)?','නැත්නම් මේ phone එකේ විතරක් save වෙනවා.','Otherwise it is saved on this phone only.','ඔව්, දාන්න','Yes, add','info','Phone එකේ විතරයි','This phone only'))){bandSaveNew(p.title,p.text,p.sa||'');return;}
     const bid=newId();songs.push({id:bid,title:p.title,url:p.url,text:p.text,tr:p.tr||0,date:Date.now(),band:1,sa:p.sa||''});bandAdding=false;
     if(saveSongs()){toast(L('Band songs වල save වුණා ✓ (මේ phone එකේ)','Saved in Band songs ✓ (on this phone)'));if(!gdNext())showSong(bid);}return;}
   if(!premOK('save'))return upgrade('Free එකේ සින්දු '+PR().freeSaves+'ක් විතරයි save කරන්න පුළුවන්.','Free lets you save '+PR().freeSaves+' songs.');
@@ -2836,7 +2842,7 @@ function sitesChanged(added,pf){save('cb_sites',sites);siteGuidePaint();if(tourO
   renderAbout();
   // keep the box ready for the next website until there are 4
   if(added&&left>0&&pf!==undefined)setTimeout(()=>{const i=$(pf+'newSite');if(i){i.focus({preventScroll:true});}},80);}
-async function sitesReset(){if(!confirm(L('ඔබගේ වෙනස්කම් අයින් කරලා මුල් websites list එක ගන්නද?','Remove your changes and use the original website list?')))return;save('cb_sites_mine',false);await pullSites();renderAbout();toast(L('මුල් list එක ආපහු ගත්තා ✓','Original list restored ✓'));}
+async function sitesReset(){if(!(await askYN('ඔබගේ වෙනස්කම් අයින් කරලා මුල් websites list එක ගන්නද?','Remove your changes and use the original website list?','info')))return;save('cb_sites_mine',false);await pullSites();renderAbout();toast(L('මුල් list එක ආපහු ගත්තා ✓','Original list restored ✓'));}
 function siteErr(m,pf=''){const e=$(pf+'siteErr');if(e)e.innerHTML=m?`<p class="regerr" style="margin:8px 0 0">${m}</p>`:'';else if(m)toast(m.replace(/<[^>]+>/g,''));}
 function addSite(pf=''){
   let v=$(pf+'newSite').value.trim();siteErr('',pf);if(!v)return;
@@ -2876,7 +2882,7 @@ async function checkSite(v,pf=''){
   if(sites.some(x=>host(siteTemplate(x))===host(v))){toast(L('මේ website එක දැනටමත් තියෙනවා','This website is already added'));return;}
   sites.push(v);if($(pf+'newSite'))$(pf+'newSite').value='';siteErr('',pf);sitesChanged(host(v),pf);
 }
-function delSite(i){const h=host(siteTemplate(sites[i]||''));if(!confirm(L('මේ website එක අයින් කරන්නද? ','Remove this website? ')+h))return;sites.splice(i,1);sitesChanged();}
+async function delSite(i){const h=host(siteTemplate(sites[i]||''));if(!(await askYN('මේ website එක අයින් කරන්නද? '+h,'Remove this website? '+h)))return;sites.splice(i,1);sitesChanged();}
 // the owner's website list is kept on the server, so every phone uses the same websites
 async function pushSites(){try{await post('/owner/sites',{token:ownerToken,sites});toast(L('Suggestions update වුණා ✓ (අනිත් අය නම type කරද්දී විතරයි පේන්නේ)','Suggestions updated ✓ (others see them only when they type a similar name)'));}catch(e){toast(L('සමාවෙන්න, Server එකට save කරන්න බැරි වුණා: ','Sorry, could not save to the server: ')+e.message);}}
 // other phones never get the owner's list as their own any more: each person adds their own websites;
@@ -3114,7 +3120,7 @@ async function makerSave(d){showOverlay(L('Save කරමින් පවතී�
     if(pay){pay.prem=Object.assign({},pay.prem||{});if(d)pay.prem.pic=d;else delete pay.prem.pic;save('cb_pay',pay);}
     renderAbout();toast(d?L('Photo එක save වුණා ✓','Photo saved ✓'):L('Photo එක අයින් කළා','Photo removed'));}
   catch(e){toast(e.message);}finally{hideOverlay();}}
-function makerRemove(){if(confirm(L('Photo එක අයින් කරන්නද?','Remove the photo?')))makerSave('');}
+async function makerRemove(){if(await askYN('Photo එක අයින් කරන්නද?','Remove the photo?'))makerSave('');}
 let ownerPic='',ownerMaker=false,ownerIntro=false;
 var makerOn=()=>!!(pay&&pay.prem&&pay.prem.maker);
 
@@ -3254,7 +3260,7 @@ function annTick(id,li){if(annPick.has(id))annPick.delete(id);else annPick.add(i
 function annAll(){const all=annPick.size<annUsers.length;annPick=new Set(all?annUsers.map(x=>x.id):[]);document.querySelectorAll('.annlist li[data-id]').forEach(li=>li.classList.toggle('on',all));$('annN').textContent=annPick.size;}
 async function annSend(){const U=annKind==='urg',key=U?'urg':'ann',tt=annTidy($('annT').value),bb=annTidy($('annB').value);$('annErr').innerHTML='';
   if(!tt&&!bb)return toast(L('පණිවිඩයක් type කරන්න','Type a message'));if(!U&&!annPick.size)return toast(L('අඩුම තරමේ එක්කෙනෙක් tick කරන්න','Tick at least one person'));
-  if(!confirm(U?L('මේ හදිසි පණිවිඩය free සහ premium හැමෝටම යවන්නද?','Send this urgent message to every free and premium user?'):L(`මේ පණිවිඩය premium අය ${annPick.size} දෙනෙකුට යවන්නද?`,`Send this message to ${annPick.size} premium users?`)))return;
+  if(!(await (U?askYN('මේ හදිසි පණිවිඩය free සහ premium හැමෝටම යවන්නද?','Send this urgent message to every free and premium user?','info','ඔව්, යවන්න','Yes, send'):askYN(`මේ පණිවිඩය premium අය ${annPick.size} දෙනෙකුට යවන්නද?`,`Send this message to ${annPick.size} premium users?`,'info','ඔව්, යවන්න','Yes, send'))))return;
   showOverlay(L('යවමින් පවතී…','Sending…'));
   try{const c=await ownerLiveCfg(),id=Date.now().toString(36),m={id,t:tt,b:bb,at:Date.now()};if(!U)m.to=[...annPick].map(annKey);c[key]=m;
     await post('/owner/paycfg',{token:ownerToken,cfg:c});
@@ -3335,7 +3341,7 @@ function pushBell(){const l=inboxGet();
       <b class="belltitle">${x.k==='reg'?esc(x.b)+L(' register වුණා',' registered'):esc(annCap(annTidy(x.t)))||(x.k==='urg'?L('වැදගත් පණිවිඩයක්','Important message'):L('අලුත් feature එකක්','A new feature'))}</b>${x.k==='reg'?'':`<div class="annbody">${annBodyHTML(x.b)}</div>`}<small class="muted">${dateStr(x.at)}</small></div>`).join('')
       :`<div class="bellempty">${ic('bell')}<p class="muted">${L('තාම notifications නැහැ. අලුත් පණිවිඩ ආවම මෙතන පේනවා.','No notifications yet. New messages show here.')}</p></div>`}</div>`);
   if(l.some(x=>!x.r)){save('cb_inbox',l.map(x=>Object.assign({},x,{r:true})));bellRefresh();}}
-async function annRemove(){const key=annKind==='urg'?'urg':'ann';if(!confirm(L('මේ පණිවිඩය ඉවත් කරන්නද?','Remove this message?')))return;showOverlay('…');
+async function annRemove(){const key=annKind==='urg'?'urg':'ann';if(!(await askYN('මේ පණිවිඩය ඉවත් කරන්නද?','Remove this message?')))return;showOverlay('…');
   try{const c=await ownerLiveCfg();c[key]=null;await post('/owner/paycfg',{token:ownerToken,cfg:c});hideOverlay();toast(L('ඉවත් කළා','Removed'));annOpen(annKind);}catch(e){hideOverlay();toast(e.message);}}
 async function ownerLiveCfg(){const r=await post('/owner/live',{token:ownerToken});const c=Object.assign({},r.pay||{});c.prem=Object.assign({},c.prem||{});
   ownerFeatOff=featOffFrom(c.prem);ownerPrem=c.prem;ownerMaker=!!c.prem.maker;ownerIntro=!!c.prem.intro;ownerPic=c.prem.pic||'';return c;}
@@ -3942,7 +3948,7 @@ function showResults(open,empty){
   const q=$('findQ').value.trim();
   $('resToggleText').textContent=autoMode&&!q?L(`${sMode==='tabs'?'Guitar tabs':'වැඩියෙන්ම බලපු සින්දු'} ${lastResults.length} — බලන්න`,`${sMode==='tabs'?'Guitar tabs':'Most played songs'} · ${lastResults.length} — show`)
     :L(`"${q}" — ප්‍රතිඵල ${lastResults.length} පෙන්නන්න`,`"${q}" · show ${lastResults.length} results`);
-  if(open)resTimer=setTimeout(()=>{if(document.activeElement!==$('findQ'))showResults(false);},20000);
+  if(open)resTimer=setTimeout(()=>{if(document.activeElement!==$('findQ'))showResults(false);},300000);
 }
 function clearSearch(){$('findQ').value='';filter='';renderItems();searchSeq++;lastResults=[];$('results').innerHTML='';showResults(false,true);$('findClear').style.visibility='hidden';$('findQ').focus();}
 function setupSearch(){
@@ -6235,7 +6241,7 @@ async function recStart(id){
 }
 function recEnd(){const me=rec;clearInterval(me.tick);cancelAnimationFrame(me.raf);try{me.wl&&me.wl.release();}catch(e){}const w=$('recBar');if(w)w.classList.remove('on');rec={on:false,id:null,mr:null,st:null,chunks:[],t0:0,tick:null,wl:null,cancel:false};recRefresh(me.id);return me;}
 function recStop(){if(!rec.on)return;const me=recEnd();me.dur=(Date.now()-me.t0)/1000;try{me.mr.stop();}catch(e){recSave(me,'audio/webm');}}
-function recCancel(){if(!rec.on)return;if(!confirm(L('මේ recording එක save නොකර අයින් කරන්නද?','Throw this recording away without saving?')))return;const me=recEnd();me.cancel=true;try{me.mr.stop();}catch(e){}}
+async function recCancel(){if(!rec.on)return;if(!(await askYN('මේ recording එක save නොකර අයින් කරන්නද?','Throw this recording away without saving?'))||!rec.on)return;const me=recEnd();me.cancel=true;try{me.mr.stop();}catch(e){}}
 async function recSave(me,type){
   if(me.saved)return;me.saved=true;try{me.st.getTracks().forEach(t=>t.stop());}catch(e){}try{me.ac&&me.ac.close();}catch(e){}
   if(me.cancel)return;
@@ -6321,11 +6327,13 @@ function recRowsPaint(playing){
     const b=e.querySelector('.mp3btn');if(b&&b.dataset.p!==String(p)){b.dataset.p=p;b.classList.toggle('on',p);b.innerHTML=ic(p?'pause':'play');}});
 }
 // a small Yes / No box (nicer than the phone's own confirm); resolves true for Yes
-function yesNo(tSi,tEn,subSi,subEn,yesSi,yesEn){return new Promise(res=>{const w=document.createElement('div');w.className='ynwrap';
-  w.innerHTML=`<div class="yncard" role="dialog" aria-modal="true"><div class="ynic">${ic('trash')}</div><h3>${L(tSi,tEn)}</h3>${subSi?`<p>${L(subSi,subEn)}</p>`:''}
-    <div class="ynbtns"><button class="ynno">${L('එපා','No')}</button><button class="ynyes">${L(yesSi||'ඔව්',yesEn||'Yes')}</button></div></div>`;
+function yesNo(tSi,tEn,subSi,subEn,yesSi,yesEn,icon,noSi,noEn){return new Promise(res=>{const w=document.createElement('div');w.className='ynwrap';
+  w.innerHTML=`<div class="yncard" role="dialog" aria-modal="true"><div class="ynic${icon&&icon!=='trash'?' q':''}">${ic(icon||'trash')}</div><h3>${L(tSi,tEn)}</h3>${subSi?`<p>${L(subSi,subEn)}</p>`:''}
+    <div class="ynbtns"><button class="ynno">${L(noSi||'එපා',noEn||'No')}</button><button class="ynyes">${L(yesSi||'ඔව්',yesEn||'Yes')}</button></div></div>`;
   const done=v=>{w.remove();res(v);};w.onclick=e=>{if(e.target===w)done(false);};
   w.querySelector('.ynno').onclick=()=>done(false);w.querySelector('.ynyes').onclick=()=>done(true);document.body.appendChild(w);});}
+// v47: every question uses the app's own Yes / No box, not the phone's pop-up
+const askYN=(si,en,icon,ySi,yEn)=>yesNo(si,en,'','',ySi||'ඔව්',yEn||'Yes',icon||'trash');
 async function recDel(id,k,fromList){
   const s=getSong(id);if(!s)return;
   if(!(await yesNo('මේ recording එක මකන්නද?','Delete this recording?','මැකුවොත් ආයේ ගන්න බැහැ.','It cannot be brought back.','ඔව්, මකන්න','Yes, delete')))return;
@@ -6969,7 +6977,7 @@ function bandShow(){bandAdding=false;artAdding=false;be=null;try{artCheck();}cat
     ${featVis('bandsearch')?'<div class="bsmode" id="bandSM"></div>':''}
     <div class="bandsrch">${ic('search')}<input id="bandQ" autocomplete="off" placeholder="${bandPh()}" value="${esc(bandQ)}" oninput="bandQ=this.value;bandPaint()" onblur="setTimeout(()=>{const s=$('bandSug');if(s)s.innerHTML='';},250)" onfocus="bandPaint()"><div id="bandSug"></div></div>
     <div id="bandChips"></div>
-    <div id="bandSvBox"></div><div id="bandMineBox"></div><div class="btop" id="bandSrvHead" style="display:none"><h3>${L('CHORDBOOK BAND SONGS','CHORDBOOK BAND SONGS')}</h3>${isOwnerMode()?`<button class="btn sec sm" onclick="artPm()">⭐ Free / Premium</button>`:''}<button class="btn sec sm${bandReo?' on':''}" onclick="bandReo=!bandReo;bandPaint()">${bandReo?ic('check')+L('හරි','Done'):'⇅ '+L('පිළිවෙළ','Order')}</button></div>
+    <div id="bandSvBox"></div><div id="bandMineBox"></div><div class="btop" id="bandSrvHead" style="display:none"><h3>${L('CHORDBOOK BAND SONGS','CHORDBOOK BAND SONGS')}</h3>${isOwnerMode()?`<button class="btn sec sm" onclick="artPm()">⭐ Free / Premium</button>`:''}<button class="btn sec sm${bandReo?' on':''}" onclick="bandReo=!bandReo;bandPaint()" aria-label="Reorder" title="${L('උඩට / පහළට','Up / down')}">${bandReo?ic('check')+L('හරි','Done'):'⇅'}</button></div>
     <ul class="list" id="bandItems"></ul><div id="bandNote"></div>
     ${art||!(isOwnerMode()||artCode())?'':`<button class="link" style="display:block;margin:18px auto 4px;font-size:12.5px;color:var(--muted)" onclick="artReg(1)">🎵 ${L('Artist login','Artist login')}</button>`}`;
   bandPaint();scrollTo(0,0);bandPull();}
@@ -7016,7 +7024,7 @@ function bandPaint(){const ul=$('bandItems');if(!ul)return;const q=bandQ.trim().
   const ok=x=>bandMatch(x,q,bandSM)&&bandIsArt(x,bandArt);
   // the band songs saved on this phone come first
   const mine=bandSort(songs.filter(s=>s.band&&ok(s)).sort((a,b)=>(b.date||0)-(a.date||0))),mb=$('bandMineBox');
-  if(mb)mb.innerHTML=mine.length?`<div class="btop"><h3>${L('මේ PHONE එකේ BAND SONGS','BAND SONGS ON THIS PHONE')}</h3>${band.length?'':`<button class="btn sec sm${bandReo?' on':''}" onclick="bandReo=!bandReo;bandPaint()">${bandReo?ic('check')+L('හරි','Done'):'⇅ '+L('පිළිවෙළ','Order')}</button>`}</div><ul class="list">${mine.map(s=>`<li class="${bandReo?'reo':'tap'}" data-bid="${s.id}" onclick="${bandReo?'':`bandMine('${s.id}')`}">${bandReo?reoHandle():`<span class="av">${ic('songs')}</span>`}<div class="t">${esc(s.title)}${bandSubHTML(s)}</div>${songKeyName(s)&&!bandReo?`<span class="kchip big">${esc(songKeyName(s))}</span>`:''}${bandReo?reoBtns(s.id):`<span class="d">${ic('chev')}</span>`}</li>`).join('')}</ul>`:'';
+  if(mb)mb.innerHTML=mine.length?`<div class="btop"><h3>${L('මේ PHONE එකේ BAND SONGS','BAND SONGS ON THIS PHONE')}</h3>${band.length?'':`<button class="btn sec sm${bandReo?' on':''}" onclick="bandReo=!bandReo;bandPaint()" aria-label="Reorder" title="${L('උඩට / පහළට','Up / down')}">${bandReo?ic('check')+L('හරි','Done'):'⇅'}</button>`}</div><ul class="list">${mine.map(s=>`<li class="${bandReo?'reo':'tap'}" data-bid="${s.id}" onclick="${bandReo?'':`bandMine('${s.id}')`}">${bandReo?reoHandle():`<span class="av">${ic('songs')}</span>`}<div class="t">${esc(s.title)}${bandSubHTML(s)}</div>${songKeyName(s)&&!bandReo?`<span class="kchip big">${esc(songKeyName(s))}</span>`:''}${bandReo?reoBtns(s.id):`<span class="d">${ic('chev')}</span>`}</li>`).join('')}</ul>`:'';
   const sv=bandSv.filter(ok).sort((a,b)=>(b.date||0)-(a.date||0)),svBox=$('bandSvBox');
   if(svBox)svBox.innerHTML=off||sv.length?`<div class="btop"><h3>📥 ${L('OFFLINE SAVE කරපු BAND SONGS','BAND SONGS SAVED FOR OFFLINE')}</h3></div><ul class="list">${sv.length?sv.map(v=>`<li class="tap" onclick="bandMine('${v.id}')"><span class="av">${ic('down')}</span><div class="t">${esc(v.title)}${bandSubHTML(v)}</div>${v.key?`<span class="kchip big">${esc(v.key)}</span>`:''}<span class="d">${ic('chev')}</span></li>`).join('')
     :`<li class="empty">${ic('down')}<div><b>${q||bandArt?L('හම්බුණේ නැහැ','Not found'):L('Offline save කරපු band songs නැහැ','No band songs saved for offline')}</b></div>${q||bandArt?'':`<div>${L('Online එකේ song එකක් open කරලා යට තියෙන 📥 Save ඔබන්න.','Open a song in Online and tap 📥 Save at the bottom.')}</div>`}</li>`}</ul>`:'';
@@ -7177,7 +7185,7 @@ function artExpired(){if(!art&&load('cb_art_exp',0))return;art=null;save('cb_art
     <h2>${L('සමාවෙන්න, artist access එක ඉවරයි','Sorry, the artist access has ended')}</h2>
     <p class="muted" style="font-size:13.5px;margin:0 0 12px">${L('Artist link එකෙන් register වුණාට පස්සේ දවසක් ඇතුළත Umesh මේ artist account එක approve කළේ නැහැ. ඒ නිසා artist වාසි නැති වුණා. කරදරයක් නැහැ, ඔබට ChordBook app එක සාමාන්‍ය විදියට දිගටම පාවිච්චි කරන්න පුළුවන්.','Umesh did not approve this artist account within a day of registering with the artist link, so the artist access has ended. No problem: you can keep using ChordBook as usual.')}${reg?' '+L('කරුණාකර සාමාන්‍ය විදියට register වෙන්න.','Please register as a normal user.'):''}</p>
     ${reg?`<button class="btn wide" onclick="closeModal();setTimeout(()=>regPrompt(true),250)">${ic('check')}${L('සාමාන්‍ය විදියට register වෙන්න','Register as a normal user')}</button><button class="link" style="margin:8px auto 0;display:block;font-size:13px;color:var(--muted)" onclick="closeModal()">${L('පස්සේ','Later')}</button>`:`<button class="btn wide" onclick="closeModal()">${ic('check')}${L('හරි','OK')}</button>`}</div>`,'glass');}
-function artOut(){if(!confirm(L('Artist account එකෙන් log out වෙන්නද?','Log out of the artist account?')))return;art=null;save('cb_artist',null);bandShow();}
+async function artOut(){if(!(await askYN('Artist account එකෙන් log out වෙන්නද?','Log out of the artist account?','info')))return;art=null;save('cb_artist',null);bandShow();}
 function artMaybeAsk(){if(art||!artCode()||!load('cb_art_ask',0)||quietNow()||$('modal').classList.contains('on')){if(!art&&artCode()&&load('cb_art_ask',0))setTimeout(artMaybeAsk,8000);return;}save('cb_art_ask',0);artReg(0);}
 // the artist's add box: PDF / photo, Google Drive link, or type it
 function artAdd(){
@@ -7270,8 +7278,8 @@ function beAdd(si,at,val){be.secs[si].rows.splice(at,0,val||'');const y=scrollY;
 function beDel(si,ri){be.secs[si].rows.splice(ri,1);const y=scrollY;bePaint();scrollTo(0,y);}
 function beMove(si,ri,d){const r=be.secs[si].rows,j=ri+d;if(j<0||j>=r.length)return;[r[ri],r[j]]=[r[j],r[ri]];const y=scrollY;bePaint();scrollTo(0,y);beFocus(si,j);}
 function beSecMove(si,d){const j=si+d;if(j<0||j>=be.secs.length)return;[be.secs[si],be.secs[j]]=[be.secs[j],be.secs[si]];const y=scrollY;bePaint();scrollTo(0,y);}
-function beSecDel(si){if(!confirm(L('මේ කොටස ඔක්කොම අයින් කරන්නද?','Remove this whole part?')))return;be.secs.splice(si,1);if(!be.secs.length)be.secs.push({name:'',rows:['']});bePaint();}
-function beBack(){const e=be;be=null;if(e.isNew){if(!confirm(L('Save නොකර ආපහු යන්නද?','Go back without saving?'))){be=e;return;}artAdding=false;bandAdding=false;bandShow();return;}showSong(e.id);}
+async function beSecDel(si){if(!(await askYN('මේ කොටස ඔක්කොම අයින් කරන්නද?','Remove this whole part?')))return;be.secs.splice(si,1);if(!be.secs.length)be.secs.push({name:'',rows:['']});bePaint();}
+async function beBack(){const e=be;be=null;if(e.isNew){if(!(await askYN('Save නොකර ආපහු යන්නද?','Go back without saving?','info'))){be=e;return;}artAdding=false;bandAdding=false;bandShow();return;}showSong(e.id);}
 async function beSave(){if(!be)return;const text=beText();if(!text.trim()){toast(L('Chords නැහැ','There are no chords'));return;}
   const title=(be.title||'').trim()||'Song',sa=(be.sa||'').trim(),e=be;
   if(e.isNew){preview=Object.assign(preview||{id:'preview'},{title,text,sa});be=null;savePreview();return;}
@@ -7300,7 +7308,7 @@ function bkpView(i){const x=bkpList[i];if(!x)return;
     <h2 style="margin:4px 0">${esc(x.title||'Song')}</h2><p class="muted" style="font-size:12.5px;margin:0 0 8px">${x.sa?'🎤 '+esc(x.sa)+' · ':''}👤 ${esc(x.name||x.code)}</p>
     <pre class="song bkpre">${esc(x.text)}</pre>
     <div class="row" style="gap:8px"><button class="btn sec" onclick="copyText(bkpList[${i}].text)">${ic('copy')}Copy</button><button class="btn" style="flex:1" onclick="bkpPublish(${i})">${ic('plus')}${L('ChordBook band songs වලට දාන්න','Add to ChordBook band songs')}</button></div>`,true);}
-async function bkpPublish(i){const x=bkpList[i];if(!x||!confirm(L('මේක ChordBook band songs වලට දාන්නද? (හැමෝටම පේනවා)','Add this to ChordBook band songs? (everybody sees it)')))return;closeModal();await bandSaveNew(x.title||'Song',x.text,x.sa||'');}
+async function bkpPublish(i){const x=bkpList[i];if(!x||!(await askYN('මේක ChordBook band songs වලට දාන්නද? (හැමෝටම පේනවා)','Add this to ChordBook band songs? (everybody sees it)','info')))return;closeModal();await bandSaveNew(x.title||'Song',x.text,x.sa||'');}
 function bkpDownload(){const blob=new Blob([JSON.stringify({made:new Date().toISOString(),items:bkpList},null,1)],{type:'application/json'});
   const name='ChordBook band backups '+new Date().toISOString().slice(0,10)+'.json',f=new File([blob],name,{type:'application/json'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(()=>{});return;}
@@ -7377,8 +7385,8 @@ function bePasteAll(){openModal(`<div class="bar"><h2>${ic('paste')} ${L('Claude
     <textarea id="bePasteTx" class="betpltx" style="height:260px" placeholder="Title: …"></textarea>
     <div class="row" style="gap:8px;margin-top:8px"><button class="btn sec" onclick="navigator.clipboard.readText().then(t=>{$('bePasteTx').value=t;}).catch(()=>$('bePasteTx').focus())">${ic('paste')}Paste</button><button class="btn" style="flex:1" onclick="bePasteUse()">${ic('check')}${L('මේක දාන්න','Use this')}</button></div>`,true);
   setTimeout(()=>{const t=$('bePasteTx');if(t)t.focus();},200);}
-function bePasteUse(){let t=($('bePasteTx').value||'').replace(/```[a-z]*\n?/gi,'').trim();if(!t){toast(L('මුලින් paste කරන්න','Paste it first'));return;}
-  const has=be.secs.some(x=>x.rows.some(r=>r.trim()));if(has&&!confirm(L('දැන් තියෙන chords වෙනුවට මේක දාන්නද?','Put this in place of the chords that are here now?')))return;
+async function bePasteUse(){let t=($('bePasteTx').value||'').replace(/```[a-z]*\n?/gi,'').trim();if(!t){toast(L('මුලින් paste කරන්න','Paste it first'));return;}
+  const has=be.secs.some(x=>x.rows.some(r=>r.trim()));if(has&&!(await askYN('දැන් තියෙන chords වෙනුවට මේක දාන්නද?','Put this in place of the chords that are here now?','info')))return;
   t=t.replace(/^\s*Title\s*:\s*(.+)$/im,(a,v)=>{be.title=v.trim();return '';}).replace(/^\s*Original artist\s*:\s*(.+)$/im,(a,v)=>{if(!/^<.*>$/.test(v.trim()))be.sa=v.trim();return '';});
   be.secs=beParse(t.replace(/^\n+/,''));closeModal();bePaint();scrollTo(0,0);toast(L('දැම්මා ✓ බලලා Save කරන්න','Done ✓ Check it, then Save'));}
 /* band song look: each part in its own box with its name as a button; chord rows gold / white in turn */
@@ -7620,7 +7628,7 @@ async function bandPrint(id){const s=getSong(id);if(!s)return;showOverlay(L('Pri
   catch(e){hideOverlay();toast(e.message);}}
 /* owner: the artist link and the artists */
 async function artAdmin(renew){openModal(`<div class="bar"><h2>🎵 ${L('Artist link','Artist link')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div><div id="artAd"><p class="muted">…</p></div>`,true);
-  try{if(renew&&!confirm(L('අලුත් link එකක් හදන්නද? පරණ link එකෙන් තවත් artist ලට register වෙන්න බැහැ (register වුණු අය එහෙමම ඉන්නවා).','Make a new link? The old link stops working for new artists (artists already registered stay).'))){renew=false;}
+  try{if(renew&&!(await askYN('අලුත් link එකක් හදන්නද? පරණ link එකෙන් තවත් artist ලට register වෙන්න බැහැ (register වුණු අය එහෙමම ඉන්නවා).','Make a new link? The old link stops working for new artists (artists already registered stay).','info'))){renew=false;}
     const d=await post('/owner/artists',{token:ownerToken,renew:!!renew});artPaint(d);}catch(e){$('artAd').innerHTML=`<p class="regerr">${esc(e.message)}</p>`;}}
 function artPaint(d){const url=shareLink()+'&artist='+d.code,b=$('artAd');if(!b)return;
   b.innerHTML=`<p class="muted" style="font-size:13px;margin:0 0 8px">${L('මේ link එක artist ලට විතරක් යවන්න. ඒකෙන් app එක open කරලා register වුණාම For band members එකට songs දාන්න පුළුවන්. මේක ඔබට විතරයි පේන්නේ.','Send this link to artists only. They open the app with it, register, and can add songs to For band members. Only you see this.')}</p>
@@ -7676,7 +7684,7 @@ const bandMetaHTML=s=>{const p=[];if(s.sa)p.push(`🎤 Original artist: <i>${esc
 // band sheet top: song name and key, then the two artists
 function bandTopHTML(s,tr){const k=keyLabel(s.text,tr).replace(/^Key:?\s*/,''),a=bandArName(s);
   return `<div class="bandtop"><div class="bt1"><h2>${esc(s.title)}</h2>${k?`<span class="btkey"><small>KEY</small>${esc(k)}</span>`:''}</div>
-    ${s.sa||a?`<div class="bt2">${s.sa?`<span>🎤 <small>Original artist</small><i>${esc(s.sa)}</i></span>`:''}${a?`<span>🎵 <small>Rearrange artist (Chords)</small><b>${esc(a)}</b></span>`:''}</div>`:''}${s.type==='tab'?'':`<button class="btarrow${bandToolsOn?' on':''}" id="btArrow" onclick="bandToolsTog()" aria-expanded="${bandToolsOn}" aria-label="${L('Key, Original, Record, MORE','Key, Original, Record, MORE')}">${ic('chev')}</button>`}</div>`;}
+    ${s.sa||a?`<div class="bt2">${s.sa?`<span>🎤 <small>Original artist</small><i>${esc(s.sa)}</i></span>`:''}${a?`<span>🎵 <small>Rearrange artist (Chords)</small><b>${esc(a)}</b></span>`:''}</div>`:''}${s.type==='tab'?'':`<button class="btarrow${bandToolsOn?' on':''}" id="btArrow" onclick="bandToolsTog()" aria-expanded="${bandToolsOn}" aria-label="${L('Key, Original, Record, MORE','Key, Original, Record, MORE')}"><span class="btopt">Options</span>${ic('chev')}</button>`}</div>`;}
 // offline save of a server band song (a copy kept on the phone; refreshed when the server song changes)
 function bandSvBtn(s){if(!s.sid||!featVis('bandsave'))return '';const v=bandSaved(s.sid);
   return v?`<button class="btn sec wide" onclick="bandMine('${v.id}')">${ic('check')}${L('Offline save කරලා තියෙන්නේ ✓','Saved for offline ✓')}</button>`
@@ -7686,7 +7694,7 @@ function bandSaveOff(sid){if(!featGo('bandsave'))return;const x=band.find(b=>b.s
   if(limOn('bandsaves')&&bandSv.length>=(isNaN(lim)?50:lim))return upgrade(`Free එකේ band songs ${isNaN(lim)?50:lim}ක් විතරයි offline save කරන්න පුළුවන්. Premium ගත්තම ඕන තරම්.`,`Free saves ${isNaN(lim)?50:lim} band songs for offline. Premium saves as many as you like.`);
   bandSv.push({id:'bsv:'+sid,sid,title:x.title,text:x.text,key:x.key,at:x.at,sa:x.sa,ar:x.ar,aid:x.aid,tr:x.tr||0,date:Date.now()});bandSvSave();
   toast(L('Offline save වුණා ✓ Internet නැතත් බලන්න පුළුවන්','Saved ✓ It opens without internet'));const y=scrollY;showSong(x.id);scrollTo(0,y);}
-function bandUnsave(sid,back){if(!confirm(L('මේ song එක offline list එකෙන් අයින් කරන්නද?','Remove this song from the offline list?')))return;bandSv=bandSv.filter(v=>v.sid!==sid);bandSvSave();toast(L('අයින් කළා','Removed'));if(back)bandShow();}
+async function bandUnsave(sid,back){if(!(await askYN('මේ song එක offline list එකෙන් අයින් කරන්නද?','Remove this song from the offline list?')))return;bandSv=bandSv.filter(v=>v.sid!==sid);bandSvSave();toast(L('අයින් කළා','Removed'));if(back)bandShow();}
 /* v43 first open: language → register (a short demo shows how; any touch stops it) → "You are registered" → add websites → tour.
    No ads and no Premium box during this. */
 let regDemoT=0;
