@@ -1287,6 +1287,7 @@ input,textarea,select,[contenteditable],[contenteditable] *,.seltxt,.seltxt *{-w
 .sprog{margin:0 4px 10px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}.sprog i{flex:1;height:4px;border-radius:4px;background:rgba(127,127,127,.2);overflow:hidden;position:relative}.sprog i b{position:absolute;inset:0 auto 0 0;background:var(--gold)}
 .upch{display:grid;gap:12px}.upbox{border:1px solid var(--line);border-radius:14px;padding:12px}.upbox>b{font-size:16px}.upbox p{margin:6px 0 10px}
 .upok{display:flex;gap:8px;align-items:center;margin:10px 0;font-weight:700}.upok input{width:20px;height:20px}#upPub:disabled{opacity:.45}
+.bkstat{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.bkstat span{background:rgba(127,127,127,.12);border-radius:10px;padding:5px 10px;font-size:13px}
 /* v47-end */
 </style>
 <style id="apx">
@@ -4413,7 +4414,7 @@ ${own?'':revBlock}
 ${own?revBlock:''}
   <div class="row" style="margin:0 0 12px"><button class="btn sec" style="flex:1" onclick="checkUpdate()">${ic('down')}${L('අලුත් update තියෙනවද බලන්න','Check for updates')}</button></div>
   <div id="updBox"></div>
-  ${iosIconNote()}
+  ${own?ownerBkCard():iosIconNote()}
   <details class="card srcs" id="newsBox"><summary>${L('මේ version එකේ අලුත් දේවල්','What is new in this version')} (${APP_VERSION})</summary>${changeList(CHANGES,APP_VERSION)}
     ${prevVer()?`<details class="prevver"><summary>${L('කලින් version එකේ අලුත් දේවල්','What was new in the previous version')} (${prevVer()})</summary>${changeList(CHANGES,prevVer())}</details>`:''}</details>
 
@@ -7396,11 +7397,77 @@ async function beSave(){if(!be)return;const text=beText();if(!text.trim()){toast
   histPush(s);Object.assign(s,{title,text,sa});saveSongs();be=null;toast('Saved ✓');showSong(e.id);}
 /* v43 backup: band songs that people add on their own phones are also kept on the ChordBook server (the owner sees them in About → Band backups) */
 function bkpSoon(){clearTimeout(bkpSoon.t);bkpSoon.t=setTimeout(bkpSync,4000);}
+/* v47 backup: every phone's saved songs (Beginner + band) go to the ChordBook server, as batches nobody can change or delete.
+   The owner downloads them as one zip of PDFs named with the date. */
+let bkCfg=load('cb_bkcfg',{on:false,t:0});
+async function bkCfgGet(){if(Date.now()-(bkCfg.t||0)<6*36e5)return bkCfg;try{const d=await api('/bkcfg');bkCfg={on:!!(d&&d.on),t:Date.now()};save('cb_bkcfg',bkCfg);}catch(e){}return bkCfg;}
+function bkHash(t){let x=0;for(let i=0;i<t.length;i++)x=(x*31+t.charCodeAt(i))|0;return x.toString(36);}
 async function bkpSync(){if(!navigator.onLine||inPreview||ownerToken||typeof songs==='undefined')return;
-  const sig=load('cb_bkp_sig',{}),h=t=>{let x=0;for(let i=0;i<t.length;i++)x=(x*31+t.charCodeAt(i))|0;return x.toString(36);};let ch=false;
-  for(const s of songs.filter(x=>x.band&&!x.bsid&&x.text)){const g=h((s.title||'')+'|'+(s.sa||'')+'|'+s.text);if(sig[s.id]===g)continue;
-    try{await post('/band/backup',{code:myCode(),name:load('cb_user_name',''),song:{lid:s.id,title:s.title||'',sa:s.sa||'',text:s.text,key:origKey(s.text)||''}});sig[s.id]=g;ch=true;}catch(e){break;}}
-  if(ch)save('cb_bkp_sig',sig);}
+  if(bkpSync.busy)return;const wait=load('cb_bk_last',0)+20*60e3-Date.now();if(wait>0){clearTimeout(bkpSync.t);bkpSync.t=setTimeout(bkpSync,wait+1000);return;}bkpSync.busy=true;
+  try{const c=await bkCfgGet(),sig=load('cb_bkp_sig2',{});
+    const pick=songs.filter(s=>s&&s.text&&s.id!=='preview'&&!s.bsid&&!String(s.id).startsWith('band:')&&(s.band||c.on)&&s.type!=='tab');
+    const out=[];let size=0;
+    for(const s of pick){const g=bkHash((s.title||'')+'|'+(s.sa||'')+'|'+s.text);if(sig[s.id]===g)continue;
+      const o={lid:s.id,kind:s.band?'band':'beg',title:s.title||'',sa:s.sa||'',key:origKey(s.text)||'',text:s.text,pv:s.pv?1:0};size+=s.text.length+200;if(size>1.5e6||out.length>=200)break;out.push([o,g]);}
+    if(!out.length)return;
+    if(c.on&&out.some(x=>x[0].kind==='beg')&&!load('cb_bk_told',false))bkTell();
+    await post('/backup',{code:myCode(),name:load('cb_user_name',''),songs:out.map(x=>x[0])});
+    out.forEach(([o,g])=>{sig[o.lid]=g;});save('cb_bkp_sig2',sig);save('cb_bk_last',Date.now());
+  }catch(e){}finally{bkpSync.busy=false;}}
+// once: tell people that their saves are kept safe on the ChordBook server
+function bkTell(){save('cb_bk_told',true);setTimeout(()=>{if($('modal')&&$('modal').classList.contains('on'))return;
+  openModal(`<div style="text-align:center"><div style="font-size:40px">🛡️</div><h2 style="margin:6px 0">${L('ඔබේ සින්දු ආරක්ෂිතයි','Your songs are kept safe')}</h2>
+    <p class="muted" style="font-size:14px">${L('ඔබ save කරන සින්දු වල ආරක්ෂිත backup copy එකක් ChordBook server එකේ තියාගන්නවා. Phone එක නැති වුණත් ඒවා නැති වෙන්නේ නැහැ. ඒවා ඔබගේමයි, වෙන කිසිවෙකුගේ අයිතියට පත් නොවේ.','A safe backup copy of the songs you save is kept on the ChordBook server, so they are not lost even if the phone is. They stay yours and do not become anyone else\'s.')}</p>
+    <button class="btn wide" onclick="closeModal()">${L('හරි','OK')}</button></div>`,'glass');},1500);}
+// owner: the Backup card in About (in place of the iPhone Home Screen note)
+let bkOwn=null;
+const ownerBkCard=()=>`<h3>BACKUP</h3><div class="card gold-edge" id="bkCard">${bkCardHTML()}</div>`;
+function bkCardHTML(){const d=bkOwn,on=d?d.on:bkCfg.on;
+  const nNew=d?d.items.filter(x=>!x.dl).reduce((a,x)=>a+x.n,0):0,nAll=d?d.items.reduce((a,x)=>a+x.n,0):0,ph=d?new Set(d.items.map(x=>x.code)).size:0;
+  return `<div class="row" style="justify-content:space-between;gap:10px"><div><b>🛡️ ${L('හැමෝගෙම saves backup කරන්න','Back up everyone\'s saves')}</b><div class="muted" style="font-size:12px">${L('Beginner + band songs. Phone එක online වුණාම ඉබේම server එකට යනවා.','Beginner + band songs. Each phone sends them when it is online.')}</div></div>
+    <button class="autosw${on?' on':''}" onclick="bkSwitch(${on?'false':'true'})" aria-label="Backup on / off"><i></i></button></div>
+    <div class="bkstat">${d?`<span><b>${nAll}</b> ${L('සින්දු','songs')}</span><span><b>${ph}</b> phones</span><span><b>${nNew}</b> ${L('අලුත් (download කරලා නැති)','new (not downloaded)')}</span>`:`<span class="muted">${L('Backup now ඔබලා බලන්න','Tap Backup now to see')}</span>`}</div>
+    <div class="row" style="gap:8px;margin-top:10px"><button class="btn sec" style="flex:1" onclick="bkNow()">${ic('up')}Backup now</button>
+      <button class="btn" style="flex:1" onclick="bkZip(false)" ${d&&nNew?'':'disabled'}>${ic('down')}${L('Zip (PDF)','Zip (PDF)')}</button></div>
+    ${d&&nAll>nNew?`<button class="btn sec sm" style="margin:8px auto 0" onclick="bkZip(true)">${L('කලින් download කරපු ඒවත් එක්ක ඔක්කොම','All, also the ones downloaded before')}</button>`:''}
+    <p class="muted" style="font-size:12px;margin:8px 2px 0">${L('Zip එක ඇරියම හැම සින්දුවක්ම PDF එකක් විදියට. Google Drive එකට දාන්න පුළුවන්. Download කරපු ඒවා server එකෙන් යන්නේ ඉඩ මදි වුණොත් විතරයි, download නොකරපු ඒවා කවදාවත් යන්නේ නැහැ.','Open the zip and each song is a PDF. You can keep it in Google Drive. Downloaded songs leave the server only if space runs out; songs not downloaded never do.')}</p>`;}
+function bkPaint(){const c=$('bkCard');if(c)c.innerHTML=bkCardHTML();}
+async function bkSwitch(on){try{const d=await post('/owner/bk',{token:ownerToken,op:'cfg',on});bkCfg={on:!!d.on,t:Date.now()};save('cb_bkcfg',bkCfg);if(bkOwn)bkOwn.on=!!d.on;bkPaint();
+  toast(on?L('Backup ON ✓ හැම phone එකකම saves එනවා','Backup on ✓ Every phone will send its saves'):L('Backup OFF (band songs විතරයි)','Backup off (band songs only)'));}catch(e){toast(e.message);}}
+async function bkNow(){showOverlay(L('Backup බලමින්…','Checking backups…'));try{bkOwn=await post('/owner/bk',{token:ownerToken,op:'list'});bkCfg={on:!!bkOwn.on,t:Date.now()};save('cb_bkcfg',bkCfg);bkPaint();
+  toast(L('Backup update වුණා ✓','Backup updated ✓'));}catch(e){toast(L('Server එකට අලුත් worker එක දාලා තියෙනවද බලන්න: ','Check that the new worker is on the server: ')+e.message);}finally{hideOverlay();}}
+// a zip file with no compression (the PDFs are already small): enough for any unzip app
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC_T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function makeZip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;const d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)),dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate());
+  for(const f of files){const nm=enc.encode(f.name),data=f.data,crc=crc32(data);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,dt,true);h.setUint16(12,dd,true);
+    h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),nm,data);
+    const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,dt,true);c.setUint16(14,dd,true);
+    c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);cen.push(new Uint8Array(c.buffer),nm);
+    off+=30+nm.length+data.length;}
+  const cs=cen.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/zip'});}
+async function songPdfBytes(s){const pages=await sheetPages(s),jpegs=[];
+  for(const p of pages){const b=await new Promise(r=>p.toBlob(r,'image/jpeg',0.85));jpegs.push({bytes:new Uint8Array(await b.arrayBuffer()),w:p.width,h:p.height});}
+  return new Uint8Array(await makePdf(jpegs).arrayBuffer());}
+const fsName=t=>String(t||'Song').replace(/[\\/:*?"<>|#&'\u0000-\u001f]/g,' ').replace(/\s+/g,' ').trim().slice(0,70)||'Song';
+async function bkZip(all){if(!bkOwn)return;const keys=bkOwn.items.filter(x=>all||!x.dl).map(x=>x.k);if(!keys.length)return toast(L('අලුත් backups නැහැ','No new backups'));
+  const day=new Date().toISOString().slice(0,10),files=[],used=new Set();let done=0,tot=bkOwn.items.filter(x=>keys.includes(x.k)).reduce((a,x)=>a+x.n,0);
+  const ov=()=>showOverlay(L(`PDF හදමින්… ${done} / ${tot}`,`Making PDFs… ${done} of ${tot}`));ov();
+  try{for(let i=0;i<keys.length;i+=20){const d=await post('/owner/bk',{token:ownerToken,op:'get',keys:keys.slice(i,i+20)});
+      for(const it of d.items||[])for(const s of it.songs||[]){const who=fsName(it.name||it.code||'phone')+' ('+String(it.code||'').slice(0,8)+')';
+        let nm=`ChordBook-backup-${day}/${who}/${s.kind==='beg'?'Beginner':'Band'}/${fsName(s.title)}`,k=1;while(used.has(nm+(k>1?' ('+k+')':'')))k++;nm+=(k>1?' ('+k+')':'');used.add(nm);
+        try{files.push({name:nm+'.pdf',data:await songPdfBytes({title:s.title,text:s.text,sa:s.sa})});}catch(e){files.push({name:nm+'.txt',data:new TextEncoder().encode((s.title||'')+'\n\n'+s.text)});}
+        done++;ov();}}
+    files.push({name:`ChordBook-backup-${day}/README.txt`,data:new TextEncoder().encode(`ChordBook backup ${day}\nSongs: ${done}\nEach folder is one phone (name and code).\n`)});
+    const name=`ChordBook-backup-${day}.zip`,file=new File([makeZip(files)],name,{type:'application/zip'});hideOverlay();
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});}catch(e){if(e.name==='AbortError'){return;}dlFile(file);}}else dlFile(file);
+    await post('/owner/bk',{token:ownerToken,op:'mark',keys,date:day}).catch(()=>{});bkOwn.items.forEach(x=>{if(keys.includes(x.k))x.dl=day;});bkPaint();
+    toast(L(`Zip එක හැදුවා ✓ සින්දු ${done}`,`Zip ready ✓ ${done} songs`));}
+  catch(e){hideOverlay();toast(L('සමාවෙන්න, zip එක හදන්න බැරි වුණා: ','Sorry, could not make the zip: ')+e.message);}}
+function dlFile(file){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);}
 setTimeout(bkpSync,9000);addEventListener('online',()=>setTimeout(bkpSync,3000));
 async function bkpAdmin(){openModal(`<div class="bar"><h2>📦 ${L('Band backups','Band backups')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div><div id="bkpAd"><p class="muted">…</p></div>`,true);
   try{const d=await post('/owner/backups',{token:ownerToken});bkpList=d.items||[];bkpPaint();}catch(e){$('bkpAd').innerHTML=`<p class="regerr">${esc(e.message)}</p><p class="muted" style="font-size:12.5px">${L('Cloudflare server එකට අලුත් worker-full.js එක දාලා තියෙනවද බලන්න.','Check that the new worker-full.js is on the Cloudflare server.')}</p>`;}}
