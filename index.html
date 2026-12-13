@@ -1281,6 +1281,10 @@ input,textarea,select,[contenteditable],[contenteditable] *,.seltxt,.seltxt *{-w
 .bsemeta input{font-size:15px}
 .ed .edin{position:absolute;top:0;z-index:3;min-width:3ch;padding:0 .2em;border-radius:6px;border:1px solid var(--gold);background:#0E1318;color:var(--gold);font:inherit;font-weight:800}
 .ed.mving .el,.ed.mving .ly{outline:1px dashed rgba(240,185,11,.45);outline-offset:-1px;cursor:copy}
+.sbadge{flex:none;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;margin-right:6px;white-space:nowrap}
+.sbadge.ok{background:#2EBD85;color:#fff}.sbadge.un{background:var(--card2,rgba(127,127,127,.15));color:var(--muted)}
+.sbadge.bad{width:30px;height:30px;padding:0;display:grid;place-items:center;border:1px solid rgba(246,70,93,.5);background:rgba(246,70,93,.15);color:var(--red);border-radius:9px}.sbadge.bad .ic{width:15px;height:15px}
+.sprog{margin:0 4px 10px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}.sprog i{flex:1;height:4px;border-radius:4px;background:rgba(127,127,127,.2);overflow:hidden;position:relative}.sprog i b{position:absolute;inset:0 auto 0 0;background:var(--gold)}
 /* v47-end */
 </style>
 <style id="apx">
@@ -2853,16 +2857,24 @@ function nearIn(w,k){if(k.includes(w))return true;if(w.length<4)return false;con
 function siteScore(q,h){const k=siteKey(h);const words=q.toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\.(com|lk|net|org|info)\b.*$/,'').split(/[^a-z0-9]+/).filter(w=>w&&w!=='www'&&w!=='sri'&&w!=='site'&&w!=='web'&&w!=='website');
   if(!words.length)return 0;let s=0;const all=words.join('');if(all.length>=2&&k.startsWith(all))s+=3;if(all.length>=3&&nearIn(canonW(all)==='chord'?'chord':all,k))s+=2;
   for(const w0 of words){if(w0.length<2)continue;const w=canonW(w0);if(nearIn(w,k))s+=w.length>=4?2:1;else if(w==='lanka'&&/lk$|lanka|sl/.test(k+h))s+=1;}return s;}
-// nothing is suggested until the typed name looks like a website ChordBook knows
+// v47: typing in the add box shows ChordBook's own websites and up to 5 websites from a web search of the typed words
+let sgT=0,sgQ='',sgWeb=[];
 function siteSuggest(pf=''){const box=$(pf+'siteSug'),inp=$(pf+'newSite');if(!box||!inp)return;
   const q=inp.value.trim(),have=new Set(sites.map(x=>host(siteTemplate(x))));
-  if(q.replace(/[^a-z0-9]/gi,'').length<3){box.innerHTML='';return;}
-  const scored=knownSites().map(x=>({x,h:host(siteTemplate(x))})).map(o=>({...o,s:siteMatch(q,o.h)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s);
-  const top=scored.length?scored[0].s:0,near=scored.filter(o=>o.s>=Math.max(2,top-1));
-  const list=near.filter(o=>!have.has(o.h)).slice(0,3),already=near.filter(o=>have.has(o.h)).slice(0,3);
-  box.innerHTML=(list.length?`<small class="muted">${L('මේකද? ඔබලා එකතු කරන්න:','Is it one of these? Tap to add:')}</small>`+list.map(o=>`<button class="sgchip" onclick="siteAddKnown('${esc(o.x).replace(/'/g,'&#39;')}','${pf}')">${ic('plus')}${esc(o.h)}</button>`).join(''):'')
-    +(already.length?`<small class="muted">${L('දැනටමත් ඔබේ list එකේ තියෙනවා: ','Already in your list: ')}${already.map(o=>esc(o.h)).join(', ')}</small>`:'')
-    +(!list.length&&!already.length&&q.replace(/[^a-z0-9]/gi,'').length>=5?`<small class="muted">${L('ChordBook දන්න website එකක් මේ නමට ගැළපෙන්නේ නැහැ. නම හරියට type කරන්න.','No website ChordBook knows matches this name. Check the spelling.')}</small>`:'');}
+  if(q.replace(/[^a-z0-9]/gi,'').length<3){box.innerHTML='';sgQ='';return;}
+  const scored=knownSites().map(x=>({x,h:host(siteTemplate(x))})).map(o=>({...o,s:siteMatch(q,o.h)})).sort((a,b)=>b.s-a.s);
+  const mine=scored.filter(o=>!have.has(o.h)).slice(0,4),already=scored.filter(o=>o.s>=2&&have.has(o.h)).slice(0,3);
+  const kh=new Set(scored.map(o=>o.h.replace(/^www\./,'')));
+  const web=sgQ===q?sgWeb.filter(o=>!have.has(o.host)&&!have.has('www.'+o.host)&&!kh.has(o.host)).slice(0,5):[];
+  const chip=(h,fn)=>`<button class="sgchip" onclick="${fn}">${ic('plus')}${esc(h)}</button>`;
+  box.innerHTML=(mine.length?`<small class="muted">${L('ChordBook websites. ඔබලා එකතු කරන්න:','ChordBook websites. Tap to add:')}</small>`+mine.map(o=>chip(o.h,`siteAddKnown('${esc(o.x).replace(/'/g,'&#39;')}','${pf}')`)).join(''):'')
+    +(web.length?`<small class="muted">${L('Web search එකෙන් හම්බුණු websites:','Websites found by a web search:')}</small>`+web.map(o=>chip(o.host,`siteAddWeb('${esc(o.host).replace(/'/g,'&#39;')}','${pf}')`)).join(''):sgQ!==q&&navigator.onLine?`<small class="muted">${L('Web එකේ හොයනවා…','Searching the web…')}</small>`:'')
+    +(already.length?`<small class="muted">${L('දැනටමත් ඔබේ list එකේ තියෙනවා: ','Already in your list: ')}${already.map(o=>esc(o.h)).join(', ')}</small>`:'');
+  if(sgQ!==q&&navigator.onLine){clearTimeout(sgT);sgT=setTimeout(async()=>{const qq=inp.value.trim();if(qq!==q)return;
+    let list=[];try{const d=await api('/websites?q='+encodeURIComponent(/chord|cord|kord/i.test(q)?q:q+' chords'));list=(d&&d.sites)||[];}catch(e){}
+    const cy=h=>/chord|cord|kord|guitar|gitar|tab|song|sindu|lyric/i.test(h)?0:1;list=list.map((o,i)=>({...o,i})).sort((a,b)=>cy(a.host)-cy(b.host)||a.i-b.i);
+    sgQ=q;sgWeb=list;if(inp.value.trim()===q)siteSuggest(pf);},500);}}
+function siteAddWeb(h,pf=''){const inp=$(pf+'newSite');if(!inp)return;inp.value=h;siteForce=true;addSite(pf);}
 function siteAddKnown(x,pf=''){if(sites.some(s=>host(siteTemplate(s))===host(siteTemplate(x))))return;sites.push(x);if($(pf+'newSite'))$(pf+'newSite').value='';siteErr('',pf);sitesChanged(host(siteTemplate(x)),pf);}
 function goAddSite(){tab('about');setTimeout(()=>{const c=$('siteAdd');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},250);}
 function siteGuidePaint(){if($('ssBox'))ssPaint();}
@@ -2912,12 +2924,35 @@ async function checkSite(v,pf=''){
   if(sites.some(x=>host(siteTemplate(x))===host(v))){toast(L('මේ website එක දැනටමත් තියෙනවා','This website is already added'));return;}
   sites.push(v);if($(pf+'newSite'))$(pf+'newSite').value='';siteErr('',pf);sitesChanged(host(v),pf);
 }
-async function delSite(i){const h=host(siteTemplate(sites[i]||''));if(!(await askYN('මේ website එක අයින් කරන්නද? '+h,'Remove this website? '+h)))return;sites.splice(i,1);sitesChanged();}
+// v47: which websites give search results. Kept on this phone from real searches: a site that gave songs is Active;
+// one that gave nothing 3 searches in a row (while another site found the song) is Not working
+let siteStat=load('cb_site_stat',{});
+function siteMark(h,n,others){const o=siteStat[h]||{};if(n>0){o.ok=Date.now();o.z=0;}else if(others>0){o.z=(o.z||0)+1;}o.t=1;siteStat[h]=o;save('cb_site_stat',siteStat);}
+const siteBad=h=>{const o=siteStat[h];return !!o&&(o.z||0)>=3;};
+function siteBadge(h){const o=siteStat[h];if(!o)return `<span class="sbadge un">${L('බලනවා…','Checking…')}</span>`;
+  return siteBad(h)?`<button class="sbadge bad" onclick="siteBadInfo('${esc(h)}')" aria-label="Not working">${ic('x')}</button>`:`<span class="sbadge ok">Active</span>`;}
+function siteBadInfo(h){openModal(`<div class="bar"><h2>${L('මේ website එක වැඩ කරන්නේ නැහැ','This website is not working')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div>
+  <p><b>${esc(h)}</b></p><p class="muted">${L('මේ website එකෙන් සින්දු හොයද්දී ප්‍රතිඵල එන්නේ නැහැ. කරුණාකර මේක අයින් කරලා, වැඩ කරන වෙන website එකක් එකතු කරන්න.','Searching this website gives no songs. Please remove it and add another website that works.')}</p>
+  <button class="btn wide" onclick="closeModal();const e=$('newSite');if(e){e.scrollIntoView({block:'center'});e.focus();}">${ic('plus')}${L('වෙන website එකක් එකතු කරන්න','Add another website')}</button>`,true);}
+const siteListHTML=()=>sites.map((x,i)=>`<li><span class="av">${ic('globe')}</span><div class="t">${esc(host(siteTemplate(x)))}</div>${siteBadge(host(siteTemplate(x)))}<button class="rbtn rdel" onclick="delSite(${i})" aria-label="Remove">${ic('trash')}</button></li>`).join('')||`<li class="muted">${L('Websites නැහැ','No websites')}</li>`;
+// sites never checked get one quiet test search when About opens
+let siteChecking=false;
+async function siteCheckAll(){if(siteChecking||!navigator.onLine)return;const todo=sites.map(siteTemplate).filter(t=>!siteStat[host(t)]);if(!todo.length)return;siteChecking=true;
+  try{await Promise.all(todo.map(async t=>{const h=host(t);let n=0;
+    try{if(isCL(t))n=(await api('/search?q=mage')).length;else{for(const q of ['mage','sanda','adare']){n=(await api('/gsearch?q='+q+'&url='+encodeURIComponent(t.replace('{q}',q)))).length;if(n)break;}}}catch(e){n=0;}
+    const o={t:1,z:n?0:3};if(n)o.ok=Date.now();siteStat[h]=o;}));save('cb_site_stat',siteStat);}finally{siteChecking=false;}
+  const ul=$('siteList');if(ul)ul.innerHTML=siteListHTML();}
+async function delSite(i){const h=host(siteTemplate(sites[i]||''));if(!(await askYN('මේ website එක අයින් කරන්නද? '+h,'Remove this website? '+h)))return;{const g=load('cb_sites_removed',[]);if(!g.includes(h)){g.push(h);save('cb_sites_removed',g.slice(-50));}}sites.splice(i,1);sitesChanged();}
 // the owner's website list is kept on the server, so every phone uses the same websites
 async function pushSites(){try{await post('/owner/sites',{token:ownerToken,sites});toast(L('Suggestions update වුණා ✓ (අනිත් අය නම type කරද්දී විතරයි පේන්නේ)','Suggestions updated ✓ (others see them only when they type a similar name)'));}catch(e){toast(L('සමාවෙන්න, Server එකට save කරන්න බැරි වුණා: ','Sorry, could not save to the server: ')+e.message);}}
 // other phones never get the owner's list as their own any more: each person adds their own websites;
 // the owner's list is only used for the suggestions that show while they type a similar name
-async function pullSites(){try{const d=await api('/sites');if(!Array.isArray(d.sites)||!d.sites.length)return;save('cb_sites_known',d.sites);if(!isOwnerMode())return;
+async function pullSites(){try{const d=await api('/sites');if(!Array.isArray(d.sites)||!d.sites.length)return;save('cb_sites_known',d.sites);
+  if(!isOwnerMode()){ // v47: a website the owner adds later is added here too on phones that came from the owner's link (unless this phone removed it)
+    const now=d.sites.map(x=>host(siteTemplate(x))),seen=load('cb_sites_seen',null),gone=load('cb_sites_removed',[]);save('cb_sites_seen',now);
+    if(seen&&load('cb_guest',false)){const have=new Set(sites.map(x=>host(siteTemplate(x))));const add=d.sites.filter(x=>{const h=host(siteTemplate(x));return !seen.includes(h)&&!have.has(h)&&!gone.includes(h);});
+      if(add.length){sites.push(...add);save('cb_sites',sites);siteGuidePaint();if($('aboutBody'))renderAbout();}}
+    return;}
   // first time after the update: the owner's own list goes up to the server instead of being replaced
   if(isOwnerMode()&&d.sites.length===1&&sites.length>1){await post('/owner/sites',{token:ownerToken,sites}).catch(()=>{});return;}
   sites=d.sites;save('cb_sites',sites);siteGuidePaint();if($('aboutBody'))renderAbout();}catch(e){}}
@@ -3848,11 +3883,12 @@ async function doSearch(full=true){
   }
   const useSites=sites; // every website the owner added
   // every website answers on its own: results are shown as soon as the first site answers, and added as the others come in
-  let list=[],failed=[],left=useSites.length,drawT=0;
+  let list=[],failed=[],left=useSites.length,drawT=0;const got={};
   const draw=()=>{if(seq!==searchSeq)return;clearTimeout(drawT);renderResults(q,saved,list.filter(r=>r.chords!==false),seq,failed,full);};
   const add=(rows)=>{const seen=new Set(list.map(r=>r.kind==='cl'?'cl'+r.id:(r.url||'').replace(/\/+$/,'')));
     rows.forEach(x=>{const k=x.kind==='cl'?'cl'+x.id:(x.url||'').replace(/\/+$/,'');if(!seen.has(k)){seen.add(k);list.push(x);}});};
-  const done=()=>{left--;if(seq!==searchSeq)return;if(left<=0)draw();else{clearTimeout(drawT);drawT=setTimeout(draw,list.length?150:0);}};
+  searchProg={left,total:useSites.length};
+  const done=()=>{left--;searchProg={left,total:useSites.length};if(seq!==searchSeq)return;if(left<=0)draw();else{clearTimeout(drawT);drawT=setTimeout(draw,list.length?150:0);}};
   await Promise.all(useSites.map(async site=>{
     const t=siteTemplate(site),src=host(t);
     try{
@@ -3864,10 +3900,12 @@ async function doSearch(full=true){
           const got=await Promise.allSettled(qs.slice(1).map(gs));rows=[];got.forEach(g=>{if(g.status==='fulfilled')rows.push(...g.value);});}
         add(rows.map(x=>({...x,src,kind:'g'})));
       }
-    }catch(e){failed.push(src+' ('+e.message+')');}
+      if(full)got[src]=list.filter(r=>r.src===src&&matchScore(q,r.title)>=1).length;
+    }catch(e){failed.push(src+' ('+e.message+')');if(full)got[src]=0;}
     done();
   }));
   if(seq!==searchSeq)return; // a newer search started
+  if(full){const tot=Object.values(got).reduce((a,b)=>a+b,0);Object.keys(got).forEach(h=>siteMark(h,got[h],tot-got[h]));}
   // found little? try simpler spellings of the name too
   if(full&&list.filter(r=>matchScore(q,r.title)>=2).length<3&&sites.some(x=>isCL(siteTemplate(x)))){
     const more=await Promise.allSettled(spellVariants(q).map(v=>api('/search?q='+encodeURIComponent(v))));
@@ -3915,11 +3953,15 @@ function renderResults(q,saved,list,seq,failed=[],full=true){
   const best=Math.max(0,...list.map(r=>r.m));
   if(best>0)list=list.filter(r=>r.m>=Math.min(best,2));
   list.sort((a,b)=>(introFirst&&sMode!=='tabs'?(!!b.intro-!!a.intro):0)||(b.m-a.m)||((a.kind==='cl'?0:1)-(b.kind==='cl'?0:1))||((b.views||0)-(a.views||0))||(a.i-b.i));
+  // v47: songs from every website take turns, so one site does not fill the whole list
+  if(sMode!=='tabs'){const rk={};list.forEach(r=>{const k=r.m+'|'+(r.src||'');rk[k]=(rk[k]||0)+1;r.rk=rk[k];});
+    list.sort((a,b)=>(introFirst?(!!b.intro-!!a.intro):0)||(b.m-a.m)||(a.rk-b.rk)||((a.kind==='cl'?0:1)-(b.kind==='cl'?0:1))||(a.i-b.i));}
   lastResults=[...saved,...list].slice(0,200);
+  const SP=sMode!=='tabs'&&searchProg&&searchProg.left>0?searchProg:null,FIRST=sMode==='tabs'?10:50;
   const others=sites.length-sites.filter(x=>isCL(siteTemplate(x))).length;
   $('results').innerHTML=(lastResults.length
-    ?`<h3>${sMode==='tabs'?'GUITAR TABS':L('INTERNET එකෙන්','FROM THE INTERNET')} · ${lastResults.length}</h3><ul class="list" id="autoUl">${lastResults.slice(0,10).map((r,i)=>resItem(r,i)).join('')}</ul>${lastResults.length>10?`<button class="btn sec wide" id="autoMore" onclick="autoMore()">${ic('down')}${L('තව පෙන්නන්න','Show more')} (${lastResults.length-10})</button>`:''}`
-    :`<div class="card muted">${sMode==='tabs'?L('ඒ නමින් guitar tabs නැහැ. Tabs තියෙන්නේ සින්දු කිහිපයකට විතරයි.','No guitar tabs with that name. Only some songs have tabs.'):L('කිසිම සින්දුවක් හම්බුණේ නැහැ.','No songs found.')}</div>`)
+    ?`${SP?`<div class="sprog">${L(`Websites ${SP.total-SP.left} / ${SP.total} උත්තර දුන්නා…`,`${SP.total-SP.left} of ${SP.total} websites answered…`)}<i><b style="width:${Math.round(100*(SP.total-SP.left)/SP.total)}%"></b></i></div>`:''}<h3>${sMode==='tabs'?'GUITAR TABS':L('INTERNET එකෙන්','FROM THE INTERNET')} · ${lastResults.length}${sMode==='tabs'?'':` <small class="muted" style="font-weight:600">· ${new Set(lastResults.map(r=>r.src).filter(Boolean)).size} websites</small>`}</h3><ul class="list" id="autoUl">${lastResults.slice(0,FIRST).map((r,i)=>resItem(r,i)).join('')}</ul>${lastResults.length>FIRST?`<button class="btn sec wide" id="autoMore" onclick="autoMore()">${ic('down')}${L('තව පෙන්නන්න','Show more')} (${lastResults.length-FIRST})</button>`:''}`
+    :SP?`<div class="card">${loaderHTML(L(`හොයනවා… websites ${SP.total-SP.left} / ${SP.total}`,`Searching… ${SP.total-SP.left} of ${SP.total} websites`))}</div>`:`<div class="card muted">${sMode==='tabs'?L('ඒ නමින් guitar tabs නැහැ. Tabs තියෙන්නේ සින්දු කිහිපයකට විතරයි.','No guitar tabs with that name. Only some songs have tabs.'):L('කිසිම සින්දුවක් හම්බුණේ නැහැ.','No songs found.')}</div>`)
     +(failed.length?`<p class="muted" style="margin:0 4px 12px;font-size:13px">${L('උත්තර ආවේ නැහැ: ','No answer from: ')}${failed.map(esc).join(', ')}</p>`:'');
   showResults(true);moreBtn();
   if(sMode!=='tabs')loadFlags(lastResults.slice(0,10));
@@ -3960,7 +4002,7 @@ async function autoList(per){
   autoMode=true;showResults(true);moreBtn();
   if(sMode!=='tabs'){if(introFirst)introCrawl();else loadFlags(lastResults.slice(0,10));}
 }
-let autoMode=false;
+let autoMode=false,searchProg=null;
 // long lists: 10 first, then 10 more each time you reach the bottom (up to 100); after that a button adds 50 at a time
 function autoMore(k){const ul=$('autoUl');if(!ul)return;const n=ul.children.length,step=k||(n>=100?50:10),next=lastResults.slice(n,n+step);
   ul.insertAdjacentHTML('beforeend',next.map((r,j)=>resItem(r,n+j)).join(''));if(sMode!=='tabs')loadFlags(next);moreBtn();showResults(true);}
@@ -4365,7 +4407,7 @@ ${own?revBlock:''}
   <h3>${L('CHORD WEBSITES','CHORD WEBSITES')}</h3>
   <div class="card" id="siteAdd">
     <p class="muted" style="font-size:13px;margin:0 0 4px">${L('සින්දු හොයන්නේ මේ websites වලින්. ඔබට කැමති website එකක් එකතු කරන්න, අයින් කරන්න පුළුවන්.','Songs are searched on these websites. You can add or remove any website.')}</p>
-    <ul class="list" style="margin-top:8px">${sites.map((x,i)=>`<li><span class="av">${ic('globe')}</span><div class="t">${esc(host(siteTemplate(x)))}</div><button class="rbtn rdel" onclick="delSite(${i})" aria-label="Remove">${ic('trash')}</button></li>`).join('')||`<li class="muted">${L('Websites නැහැ','No websites')}</li>`}</ul>
+    <ul class="list" id="siteList" style="margin-top:8px">${siteListHTML()}</ul>
     <p style="font-size:14px;margin:12px 0 0"><b>${L('Website එකක් එකතු කරන හැටි','How to add a website')}</b></p>${siteSteps(true)}${siteProgHTML()}
     <div class="row"><input id="newSite" placeholder="${L('උදා: www.codebook.com','e.g. www.codebook.com')}" autocapitalize="off" autocorrect="off" inputmode="url" oninput="siteSuggest()" onfocus="siteSuggest()" onkeydown="if(event.key==='Enter')addSite()"><button class="btn sec" onclick="addSite()" aria-label="Add">${ic('plus')}</button></div>
     <div id="siteErr"></div><div class="sgsug" id="siteSug"></div>
@@ -4373,7 +4415,7 @@ ${own?revBlock:''}
   </div>
 
   <p class="muted" style="text-align:center;font-size:12px;margin:18px 0 6px" onclick="secretTap()">${FOOT_LINE()}</p>`;
-  setStars(stars);loadReviews();if(own){ownerAdsLoad();loadRefs();loadBans();loadInbox();loadUserCount();ownerPayLoad();}
+  setStars(stars);loadReviews();siteCheckAll();if(own){ownerAdsLoad();loadRefs();loadBans();loadInbox();loadUserCount();ownerPayLoad();}
 }
 let stars=5;
 function setStars(n){stars=n;document.querySelectorAll('#rvStars button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=n));}
