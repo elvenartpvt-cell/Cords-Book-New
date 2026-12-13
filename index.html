@@ -1285,6 +1285,8 @@ input,textarea,select,[contenteditable],[contenteditable] *,.seltxt,.seltxt *{-w
 .sbadge.ok{background:#2EBD85;color:#fff}.sbadge.un{background:var(--card2,rgba(127,127,127,.15));color:var(--muted)}
 .sbadge.bad{width:30px;height:30px;padding:0;display:grid;place-items:center;border:1px solid rgba(246,70,93,.5);background:rgba(246,70,93,.15);color:var(--red);border-radius:9px}.sbadge.bad .ic{width:15px;height:15px}
 .sprog{margin:0 4px 10px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}.sprog i{flex:1;height:4px;border-radius:4px;background:rgba(127,127,127,.2);overflow:hidden;position:relative}.sprog i b{position:absolute;inset:0 auto 0 0;background:var(--gold)}
+.upch{display:grid;gap:12px}.upbox{border:1px solid var(--line);border-radius:14px;padding:12px}.upbox>b{font-size:16px}.upbox p{margin:6px 0 10px}
+.upok{display:flex;gap:8px;align-items:center;margin:10px 0;font-weight:700}.upok input{width:20px;height:20px}#upPub:disabled{opacity:.45}
 /* v47-end */
 </style>
 <style id="apx">
@@ -2744,8 +2746,26 @@ function extractSheet(d){
   while(end+1<lines.length&&(stopAt<0||end+1<stopAt)&&lines[end+1].trim()&&extra<3&&lines[end+1].length<120){end++;extra++;}
   return lines.slice(start,end+1).join('\n').replace(/\n{3,}/g,'\n\n');
 }
+// v47: Public save / Private save when an artist (or anyone) adds a band song. Public needs the "I allow" tick.
+function upChoice(canPub){return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;closeModal();res(v);};upChoice.fin=fin;
+  openModal(`<div class="bar"><h2>${L('කොහොමද save කරන්නේ?','How do you want to save it?')}</h2><button class="x" onclick="upChoice.fin(null)" aria-label="Close">${ic('x')}</button></div>
+    <div class="upch">
+      <div class="upbox"><b>🌐 Public save</b><p class="muted">${L('ChordBook පාවිච්චි කරන හැමෝටම පේනවා.','Everyone who uses ChordBook sees it.')}</p>
+        ${canPub?`<button class="btn sec sm" onclick="const d=$('upDet');d.hidden=!d.hidden">${ic('info')}${L('විස්තර','Details')}</button>
+        <div id="upDet" hidden><p style="font-size:13.5px;margin:8px 0">${L('මේ සින්දුවේ අයිතිය ඔබටමයි. Upload කිරීමෙන් එය වෙන කිසිවෙකුගේ අයිතියට පත් නොවේ. ChordBook එකේ පෙන්වීමටත්, ආරක්ෂිත backup copy එකක් තබා ගැනීමටත් ඔබ අවසර දෙනවා.','This song stays yours. Uploading it does not make it anyone else\'s. You allow ChordBook to show it and to keep a safe backup copy.')}</p></div>
+        <label class="upok"><input type="checkbox" id="upOk" onchange="$('upPub').disabled=!this.checked"> ${L('මම අවසර දෙනවා','I allow this')}</label>
+        <button class="btn wide" id="upPub" disabled onclick="upChoice.fin('pub')">🌐 Public save</button>`
+        :`<p class="muted" style="font-size:12.5px">${L('Public save කරන්න පුළුවන් ChordBook artists ලට විතරයි.','Only ChordBook artists can use Public save.')}</p>`}</div>
+      <div class="upbox"><b>🔒 Private save</b><p class="muted">${L('App එකේ පේන්නේ ඔබට විතරයි. මෙය කිසිවෙකුගේ අයිතියට පත් නොවේ. ChordBook ආරක්ෂිත backup copy එකක් තබා ගනී.','Only you see it in the app. It does not become anyone\'s property. ChordBook keeps a safe backup copy.')}</p>
+        <button class="btn sec wide" onclick="upChoice.fin('priv')">🔒 Private save</button></div>
+    </div>`,true);
+  const m=$('modal');if(m){const o=new MutationObserver(()=>{if(!m.classList.contains('on')){o.disconnect();fin(null);}});o.observe(m,{attributes:true,attributeFilter:['class']});}});}
 async function savePreview(){
   if(!preview)return;
+  if((artAdding||bandAdding)&&!isOwnerMode()){const c=await upChoice(!!art);if(!c)return;
+    if(c==='priv'){const p=preview,bid=newId();songs.push({id:bid,title:p.title,url:p.url,text:p.text,tr:p.tr||0,date:Date.now(),band:1,sa:p.sa||'',pv:1});const wasArt=artAdding;bandAdding=false;
+      if(saveSongs()){preview=null;bkpSoon();toast(L('Private save ✓ (ඔබට විතරයි)','Private save ✓ (only you)'));if(!gdNext()){artAdding=false;if(wasArt)bandShow();else showSong(bid);}}return;}
+    if(!artAdding&&art){artAdding=true;bandAdding=false;}}
   if(artAdding){const p=preview;artSave({title:p.title,text:p.text,sa:p.sa||''}).then(ok=>{if(!ok)return;preview=null;if(!gdNext()){artAdding=false;bandShow();}});return;}
   if(bandAdding){const p=preview;
     if(isOwnerMode()&&(await yesNo('මේක ChordBook band songs වලට දාන්නද? (හැමෝටම පේනවා)','Add this to ChordBook band songs (everybody sees it)?','නැත්නම් මේ phone එකේ විතරක් save වෙනවා.','Otherwise it is saved on this phone only.','ඔව්, දාන්න','Yes, add','info','Phone එකේ විතරයි','This phone only'))){bandSaveNew(p.title,p.text,p.sa||'');return;}
