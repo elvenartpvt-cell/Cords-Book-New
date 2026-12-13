@@ -1756,7 +1756,7 @@ function renderItems(){
   if($('savedHead')){$('savedHead').style.display=q&&list.length?'':'none';$('savedHead').textContent=wantTab?L('SAVE කරපු GUITAR TABS','SAVED GUITAR TABS'):L('SAVE කරපු සින්දු','SAVED SONGS');}
   if(q&&!list.length){$('songItems').innerHTML='';$('songItems').style.cssText='display:none';return;}
   $('songItems').innerHTML=list.length?list.map(s=>savedRow(s)).join('')
-    :`<li class="empty">${wantTab?ic('songs')+'<div><b>'+L('Save කරපු guitar tabs නැහැ','No saved guitar tabs')+'</b></div><div>'+L('සින්දුවේ නම search කරලා tab එක open කරලා Save කරන්න.','Search a song name, open its tab and Save it.')+'</div>':songs.length?ic('search')+'<div>'+L('හම්බුණේ නැහැ','Not found')+'</div>':ic('songs')+'<div><b>'+L('තවම සින්දු නැහැ','No songs yet')+'</b></div><div>'+L('උඩ search කොටුවේ සින්දුවේ නම type කරලා Save කරන්න.','Type a song name in the search box above and Save it.')+'</div>'}</li>`;
+    :`<li class="empty">${wantTab?ic('songs')+'<div><b>'+L('Save කරපු guitar tabs නැහැ','No saved guitar tabs')+'</b></div><div>'+L('සින්දුවේ නම search කරලා tab එක open කරලා Save කරන්න.','Search a song name, open its tab and Save it.')+'</div>':songs.some(s=>!s.band)?ic('search')+'<div>'+L('හම්බුණේ නැහැ','Not found')+'</div>':ic('songs')+'<div><b>'+L('තවම සින්දු නැහැ','No songs yet')+'</b></div><div>'+L('උඩ search කොටුවේ සින්දුවේ නම type කරලා Save කරන්න.','Type a song name in the search box above and Save it.')+'</div>'}</li>`;
   $('songItems').style.cssText=list.length?'':'background:transparent;border-color:transparent';
 }
 // your own order for saved songs (drag to move, ⤒ to the top); songs without a place stay A–Z at the bottom
@@ -6498,7 +6498,7 @@ function bandShow(){bandAdding=false;document.querySelectorAll('.view').forEach(
     <div class="bandhero"><span class="lic">${ic('family')}</span><div><h1>For band members</h1><small>${L('ChordBook එකෙන්ම හදපු advanced chord sheets. Websites වලින් නෙමෙයි.','Advanced chord sheets made by ChordBook, not from websites.')}</small></div></div>
     <button class="btn wide" style="margin:0 0 10px" onclick="bandAdd()">${ic('plus')}${L('Band song එකක් එකතු කරන්න (PDF / link)','Add a band song (PDF / link)')}</button>
     <div class="bandsrch">${ic('search')}<input id="bandQ" placeholder="${L('Band songs හොයන්න','Search band songs')}" value="${esc(bandQ)}" oninput="bandQ=this.value;bandPaint()"></div>
-    <div id="bandMineBox"></div><h3 id="bandSrvHead" style="display:none">${L('ChordBook BAND SONGS','CHORDBOOK BAND SONGS')}</h3>
+    <div id="bandMineBox"></div><h3 id="bandSrvHead" style="display:none">${L('CHORDBOOK BAND SONGS','CHORDBOOK BAND SONGS')}</h3>
     <ul class="list" id="bandItems"></ul><div id="bandNote"></div>`;
   bandPaint();scrollTo(0,0);bandPull();}
 function bandPaint(){const ul=$('bandItems');if(!ul)return;const q=bandQ.trim().toLowerCase(),own=isOwnerMode(),fr=bandFree();
