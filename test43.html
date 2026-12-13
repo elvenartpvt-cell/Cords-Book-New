@@ -1,8 +1,7 @@
 <!doctype html><html><head><meta name="viewport" content="width=device-width"><title>t43</title>
 <style>body{margin:0;font:13px sans-serif;background:#222;color:#eee}#bar{display:flex;flex-wrap:wrap;gap:4px;padding:4px}button{font-size:12px}#o{white-space:pre-wrap;padding:4px;max-height:160px;overflow:auto;background:#000}iframe{width:410px;height:780px;border:0;display:block}#img img{width:200px;border:1px solid #888;margin:2px}</style></head><body>
 <div id="bar">
-<button onclick="reset()">new phone</button><button onclick="ev('bandBusy=true;band=[{id:\'band:z1\',sid:\'z1\',title:\'Sample Song\',key:\'G\',at:1,text:\'[Intro]\n| G | D | Em | C |\n[Verse 1]\n|: G | Em | C | D :| x2\n| Em | C | G | D |\n[Chorus]\n|| C | D | G | Em |\n| C | D | G | G ||\n[Interlude]\n| Am7 | D7 | G | — |\n[Outro]\n| C | D | G | % ||\',tr:0,date:1,ar:\'Kasun Perera\',aid:\'a1\',sa:\'Victor Ratnayake\'}];bandShow();bandTap(0);1')">sample</button>
-<button onclick="ev('bandShow();1')">band page</button><button onclick="ev('bandNetSet(\'off\');1')">offline</button><button onclick="ev('bandSMSet(\'sa\');1')">mode sa</button>
+<button onclick="reset()">new phone</button><button onclick="sample()">sample</button><button onclick="ev('bandShow();1')">band page</button><button onclick="ev('bandNetSet(&quot;off&quot;);1')">offline</button><button onclick="ev('bandSMSet(&quot;sa&quot;);1')">mode sa</button><button onclick="ev('obSite(1);1')">site step2</button>
 <button onclick="go()">reload app</button>
 <button onclick="bandData()">band data</button>
 <button onclick="asArtist()">as artist</button>
@@ -26,6 +25,7 @@ function reset(){localStorage.clear();sessionStorage.clear();go();log('cleared')
 function ev(code,modal){try{const w=f.contentWindow;if(modal)w.eval("openModal('<div id=artAd></div>',true)");const r=w.eval(code);log('ok: '+code.slice(0,40)+' -> '+String(r).slice(0,100));}catch(e){log('ERR '+code+': '+e.stack);}}
 f.addEventListener('load',()=>{const w=f.contentWindow;w.addEventListener('error',e=>log('PAGE ERR: '+e.message+' @'+e.lineno));w.addEventListener('unhandledrejection',e=>log('PAGE REJ: '+(e.reason&&e.reason.stack||e.reason)));});
 const T1=`Adlib\n| C | CM7 | Dm7 | — |\n| G | G7 | C | — |\nChorus\n| C | Am | F | G |\nla la words line here\n| F | G | C | — |\nVerse\nC        G\nSome words here\nAm       F\nMore words`;
+function sample(){const T="[Intro]\n| G | D | Em | C |\n[Verse 1]\n|: G | Em | C | D :| x2\n| Em | C | G | D |\n[Chorus]\n|| C | D | G | Em |\n| C | D | G | G ||\n[Interlude]\n| Am7 | D7 | G | — |\n[Outro]\n| C | D | G | % ||";ev("bandBusy=true;band=[{id:'band:z1',sid:'z1',title:'Sample Song',key:'G',at:1,text:"+JSON.stringify(T)+",tr:0,date:1,ar:'Kasun Perera',aid:'a1',sa:'Victor Ratnayake'},{id:'band:z2',sid:'z2',title:'Sanda Kinnari',key:'C',at:1,text:'| C | Am | F | G |',tr:0,date:2,ar:'',aid:'',sa:'Amaradeva'}];bandShow();bandTap(0);1");}
 function bandData(){ev(`bandBusy=true;band=[{id:'band:s1',sid:'s1',title:'Ran Malayak',key:'C',at:1,text:${JSON.stringify(T1)},tr:0,date:1,ar:'Kasun Perera',aid:'a1',sa:'Victor Ratnayake'},
  {id:'band:s2',sid:'s2',title:'Sanda Mithuri',key:'Am',at:2,text:'Intro\\n| Am | F | G | Am |',tr:0,date:2,ar:'Nimal',aid:'a2',sa:'Victor Ratnayake'},
  {id:'band:s3',sid:'s3',title:'Mal Pipila',key:'G',at:3,text:'Verse\\nG  D\\nwords',tr:0,date:3,ar:'',aid:'',sa:'Clarence Wijewardena'}];save('cb_band',band);tab('band');1`);}
