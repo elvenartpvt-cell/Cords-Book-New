@@ -1220,6 +1220,9 @@ pre.song.bandv.nocopy::after{content:attr(data-wm);position:absolute;left:50%;to
 .mkline b{flex:0 1 auto;min-width:0;margin:0!important;font-size:18px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mkline .mkfb{flex:none;padding:5px 10px}
 @media(max-width:380px){.mkline .mkfb span{display:none}.mkline .mkfb{padding:6px}}
+.pytrial{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+.pytrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.pytrow small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.pytbox.off{opacity:.4;pointer-events:none}
 </style>
 <style id="apx">
 /* v34: owner message box types like a normal message (wraps, starts at the left with room, no sideways scrolling) */
@@ -2895,7 +2898,7 @@ setInterval(()=>{if(document.visibilityState==='visible'&&(load('cb_gift_wait',f
 const payNeeded=()=>!!(pay&&pay.on&&pay.need&&!pay.paid&&!load('cb_paid',false)&&!ownerToken);
 // count minutes of use while the app is on screen
 setInterval(()=>{if(document.visibilityState==='visible'&&payNeeded()){save('cb_trial',load('cb_trial',0)+5);payCheck();}},5000);
-function payCheck(){if(quietNow()){setTimeout(payCheck,10000);return;}if(payNeeded()&&load('cb_trial',0)>=(pay.trialMin||0)*60)showPaywall();}
+function payCheck(){if(quietNow()){setTimeout(payCheck,10000);return;}if(payNeeded()&&load('cb_trial',0)>=(pay.trialOn===false?0:(pay.trialMin||0))*60)showPaywall();}
 function paywallHTML(p,preview,prem){
   const price=(p.cur||'LKR')+' '+Number(p.price||0).toLocaleString('en-US');
   const wa=(p.wa||'').replace(/[^\d]/g,''),msg=encodeURIComponent(`ChordBook payment receipt\nCode: ${myCode()}\nName: ${load('cb_user_name','')}\nContact: ${load('cb_contact','')}`);
@@ -2903,7 +2906,7 @@ function paywallHTML(p,preview,prem){
   return `<div class="paybox"><div class="regglow"></div>
     <div class="pulse" style="width:60px;height:60px;margin:0 auto 6px">${LOGO}</div>
     ${prem||preview?`<button class="x pclose" onclick="hidePaywall()" aria-label="Close">${ic('x')}</button>`:''}
-    <div class="ptag">${preview?L('PREVIEW — අනිත් අයට පේන විදිය','PREVIEW — what others will see'):prem?'⭐ PREMIUM SUBSCRIPTION':L('නොමිලේ කාලය ඉවරයි','Free time is over')}</div>
+    <div class="ptag">${preview?L('PREVIEW — අනිත් අයට පේන විදිය','PREVIEW — what others will see'):prem||p.trialOn===false?'⭐ PREMIUM SUBSCRIPTION':L('නොමිලේ කාලය ඉවරයි','Free time is over')}</div>
     <h2>ChordBook Premium subscription</h2>
     ${refBoxHTML(preview)}
     ${prem?`<p style="margin:0 0 8px;font-weight:700;color:#FFE7A0">${esc(L(prem.si,prem.en))}</p><ul class="pperks">${prem.perks.slice(0,3).map(x=>`<li>${ic('check')}${esc(x)}</li>`).join('')}</ul>${prem.perks.length>3?`<button class="pmore" onclick="premAll()">${ic('star')}${L('Premium එකේ තියෙන හැමදේම බලන්න','See everything in Premium')} <b>(${prem.perks.length})</b>${ic('chev')}</button>`:''}`:''}
@@ -2981,7 +2984,10 @@ async function ownerPayLoad(){
   box.innerHTML=`<div class="pysec">${row('pyOn',ic('key')+' '+L('සල්ලි දීලා ගන්න විදිය','Paid access'),c.on,L('නොමිලේ විනාඩි කීපයකට පස්සේ ගෙවන්න කියනවා','Free minutes, then the payment box'))}
     <div class="pybody">
     <p class="muted" style="font-size:12.5px;margin:2px 0 4px">${L('OFF නම් කාටවත් කිසිම දෙයක් පේන්නේ නැහැ. ගාන, bank සහ WhatsApp පහළ Premium එකටත් එකමයි.','While OFF nobody sees anything. Price, bank and WhatsApp are also used for Premium below.')}</p>
-    <div class="row" style="gap:8px"><div style="flex:2">${f('pyPrice',L('ගාන','Price'),c.price,'number')}</div><div style="flex:1">${f('pyCur',L('මුදල් වර්ගය','Currency'),c.cur)}</div><div style="flex:1.2">${f('pyTrial',L('නොමිලේ විනාඩි','Free minutes'),c.trialMin,'number')}</div></div>
+    <div class="row" style="gap:8px"><div style="flex:2">${f('pyPrice',L('ගාන','Price'),c.price,'number')}</div><div style="flex:1">${f('pyCur',L('මුදල් වර්ගය','Currency'),c.cur)}</div></div>
+    ${(()=>{const tOn=c.trialOn!==undefined?!!c.trialOn:(+c.trialMin||0)>0,tm=Math.max(0,+c.trialMin||0);
+      return `<div class="pytrial"><div class="pytrow"><div><b>⏱ ${L('නොමිලේ කාලය','Free time')}</b><small>${L('ON = මේ කාලයට පස්සේ Premium subscription එක ගන්න කියනවා. OFF = නොමිලේ කාලයක් නැහැ.','ON = after this time it asks to get the Premium subscription. OFF = no free time.')}</small></div><button class="autosw${tOn?' on':''}" id="pyTrialOn" onclick="this.classList.toggle('on');$('pyTrialBox').classList.toggle('off',!this.classList.contains('on'))"><i></i></button></div>
+      <div class="row pytbox${tOn?'':' off'}" id="pyTrialBox" style="gap:8px"><div style="flex:1">${f('pyTrialH',L('පැය','Hours'),Math.floor(tm/60),'number')}</div><div style="flex:1">${f('pyTrialM',L('විනාඩි','Minutes'),tm%60,'number')}</div></div></div>`;})()}
     <div class="pybank"><b>Bank 1</b>${f('pyBank','Bank',c.bank,'','Bank of Ceylon')}${f('pyAccName',L('Account නම','Account name'),c.accName)}${f('pyAccNo','Account no.',c.accNo)}${f('pyBranch','Branch',c.branch)}</div>
     <div class="pybank"><b>Bank 2 <small class="muted">(${L('ඕන නම් විතරක්','optional')})</small></b>${f('pyBank2','Bank',c.bank2,'','Commercial Bank')}${f('pyAccName2',L('Account නම','Account name'),c.accName2)}${f('pyAccNo2','Account no.',c.accNo2)}${f('pyBranch2','Branch',c.branch2)}</div>
     ${f('pyWa',L('Receipt එවන WhatsApp අංකය','WhatsApp number for receipts'),c.wa,'tel','9477XXXXXXX')}
@@ -3011,7 +3017,7 @@ async function ownerRefSave(){const c=$('pyRef').value.trim();$('pyRef').value='
 async function ownerRefOn(on){try{await post('/owner/refon',{token:ownerToken,on:!!on});toast(on?L('Referral ON ✓','Referral ON ✓'):L('Referral OFF','Referral OFF'));loadRefs();}catch(e){toast(e.message);}}
 function payForm(){const v=id=>$(id).value,ck=id=>$(id).checked;
   const prem=Object.assign({},ownerPrem||{},{on:$('prOn').classList.contains('on'),old:ck('prOld'),new:ck('prNew')});
-  return{on:$('pyOn').classList.contains('on'),price:+v('pyPrice'),cur:v('pyCur'),trialMin:+v('pyTrial'),bank:v('pyBank'),accName:v('pyAccName'),accNo:v('pyAccNo'),branch:v('pyBranch'),
+  return{on:$('pyOn').classList.contains('on'),price:+v('pyPrice'),cur:v('pyCur'),trialOn:$('pyTrialOn').classList.contains('on'),trialMin:Math.max(0,Math.round(+v('pyTrialH')||0))*60+Math.max(0,Math.round(+v('pyTrialM')||0)),bank:v('pyBank'),accName:v('pyAccName'),accNo:v('pyAccNo'),branch:v('pyBranch'),
   bank2:v('pyBank2'),accName2:v('pyAccName2'),accNo2:v('pyAccNo2'),branch2:v('pyBranch2'),wa:v('pyWa'),msgSi:v('pyMsgSi'),msgEn:v('pyMsgEn'),old:ck('pyOld'),new:ck('pyNew'),theme:v('pyTheme'),prem};}
 async function ownerPaySave(){showOverlay(L('Save කරනවා…','Saving…'));try{const live=await ownerLiveCfg(),f=payForm();f.prem=Object.assign({},live.prem||{},{on:f.prem.on,old:f.prem.old,new:f.prem.new});await post('/owner/paycfg',{token:ownerToken,cfg:f});toast(L('Save වුණා ✓','Saved ✓'));}catch(e){toast(e.message);}finally{hideOverlay();}}
 function payPreview(){let w=$('paywall');if(!w){document.body.insertAdjacentHTML('beforeend','<div id="paywall" class="paywall"></div>');w=$('paywall');}
