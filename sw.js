@@ -22,8 +22,9 @@ self.addEventListener('fetch', e => {
   if (url.searchParams.has('u') || url.pathname.endsWith('version.json')) return; // update checks always ask the site itself
   const isPage = e.request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
   if (isPage) {
-    // network first (fresh, no browser cache). On a weak signal the saved copy opens after 4 s
+    // network first (fresh, no browser cache). On a weak signal the saved copy opens after 2.5 s
     // (9 s when there is no saved copy yet), and the fresh page is still saved for next time when it arrives.
+    // v58 speed: on a very slow (2G) line or with Data Saver on, the saved copy opens at once.
     const net = fetch(url.href, { cache: 'no-store', credentials: 'same-origin' }).then(async res => {
       if (res.ok) { const c = await caches.open(CACHE); await c.put('./index.html', res.clone()); }
       return res;
@@ -33,7 +34,9 @@ self.addEventListener('fetch', e => {
       const cache = await caches.open(CACHE);
       const saved = (await cache.match('./index.html')) || (await cache.match(e.request, { ignoreSearch: true }));
       try {
-        const res = await Promise.race([net, new Promise((_, rej) => setTimeout(() => rej(new Error('slow')), saved ? 4000 : 9000))]);
+        const cn = self.navigator && self.navigator.connection;
+        if (saved && cn && (cn.saveData || /(^|-)2g$/.test(cn.effectiveType || ''))) return saved;
+        const res = await Promise.race([net, new Promise((_, rej) => setTimeout(() => rej(new Error('slow')), saved ? 2500 : 9000))]);
         if (res.ok) return res.clone();
         throw new Error('HTTP ' + res.status);
       } catch (err) {
