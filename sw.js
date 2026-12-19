@@ -1,8 +1,8 @@
 // Keeps the app working without internet.
 // Online: always takes the newest app from the site (so updates show at once, on Home Screen apps too).
 // Offline: uses the saved copy.
-const CACHE = 'chordbook-v68.6';
-const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './favicon-32.png', './icon-maskable-512.png', './js-logo.png', './js-badge.png', './qrcode.js'];
+const CACHE = 'chordbook-v68.7';
+const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './favicon-32.png', './icon-maskable-512.png', './js-logo.png', './js-badge.png', './qrcode.js', './font-notoserifsinhala.woff2', './font-abhayalibre.woff2', './font-yaldevi.woff2', './font-gemunulibre.woff2'];
 
 self.addEventListener('install', e => {
   // 'reload' = skip the phone's browser cache, so a new version never saves an old copy
