@@ -1,7 +1,11 @@
 // Keeps the app working without internet.
 // Online: always takes the newest app from the site (so updates show at once, on Home Screen apps too).
 // Offline: uses the saved copy.
-const CACHE = 'chordbook-v68.7';
+// v68.8: the same file runs for the published app and for the owner's test version (the preview folder); each keeps its own
+// saved copy ('chordbook-…' and 'cbpv-…') and never removes the other's.
+const VER = 'v68.8';
+const PVSCOPE = /\/preview\/$/.test(new URL(self.registration.scope).pathname);
+const CACHE = (PVSCOPE ? 'cbpv-' : 'chordbook-') + VER;
 const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './favicon-32.png', './icon-maskable-512.png', './js-logo.png', './js-badge.png', './qrcode.js', './font-notoserifsinhala.woff2', './font-abhayalibre.woff2', './font-yaldevi.woff2', './font-gemunulibre.woff2'];
 
 self.addEventListener('install', e => {
@@ -11,14 +15,16 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
+  const mine = k => PVSCOPE ? k.startsWith('cbpv-') : !k.startsWith('cbpv-');
   e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => k !== CACHE && k !== 'cb-meta').map(k => caches.delete(k)))).then(() => self.clients.claim()));
+    Promise.all(keys.filter(k => mine(k) && k !== CACHE && k !== 'cb-meta').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
+  if (!PVSCOPE && url.pathname.includes('/preview/')) return; // the test version is not this app's
   if (url.searchParams.has('u') || url.pathname.endsWith('version.json')) return; // update checks always ask the site itself
   const isPage = e.request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
   if (isPage) {
@@ -46,12 +52,11 @@ self.addEventListener('fetch', e => {
     return;
   }
   // pictures and other files: saved copy first; a new ?v= number fetches the new picture
-  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+  e.respondWith(caches.open(CACHE).then(c => c.match(e.request)).then(hit => hit || fetch(e.request).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
     return res;
-  }).catch(() => caches.match(e.request, { ignoreSearch: true }))));
+  }).catch(() => caches.open(CACHE).then(c => c.match(e.request, { ignoreSearch: true })))));
 });
-
 // ---- Phone notifications ----
 // The push carries no text. The phone asks the server for the owner's latest message
 // (cfg.urg for everyone, cfg.ann for picked premium phones) and shows it.
