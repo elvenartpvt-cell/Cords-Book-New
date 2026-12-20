@@ -2401,6 +2401,38 @@ body:has(#modal.on) .pvbadge,body:has(.stswrap.on) .pvbadge,body:has(.ynwrap) .p
 #stsGrid{--a2bg:var(--bg);--a2panel:var(--panel);--a2line:var(--line);--a2mut:var(--muted);--a2acc:var(--gold)}
 #stsTools{--a2acc:var(--gold);--a2mut:var(--muted)}
 @media(max-width:600px){#stsTools .a2lab{display:none}#stsTools .a2chip{font-size:12.5px;padding:5px 9px;min-height:32px}.stsnow b{font-size:26px}}
+/* test 3: the top row (key, tempo, time, bar 1, undo / redo / save), the key time line, save to set lists */
+body.stsopen .toast{z-index:9300}body.stsopen .ynwrap{z-index:9400}body.stsopen #overlay{z-index:9100}body.stsopen #modal{z-index:9200}
+.stsplay .stsfacts{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:0 0 8px}
+.stsplay .stsfacts>span{padding:4px 8px;display:flex;flex-direction:column;justify-content:center}
+.stsplay .stsfacts b{font-size:18px}
+.stsfacts select{font:inherit;font-weight:800;font-size:16px;color:var(--gold);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:2px 4px;min-height:30px;width:auto}
+.stsrow{display:flex;align-items:center;gap:4px}
+.stsmini{min-width:32px;height:32px;padding:0 8px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font:inherit;font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.stsmini:disabled{opacity:.35;cursor:default}
+.stsmini svg{width:16px;height:16px}
+.stsmini.sv{background:var(--gold);color:#1a1405;border-color:var(--gold);padding:0 12px}
+.stsfacts>span.stsact{margin-left:auto;flex-direction:row;align-items:center;gap:6px;background:none;border:0;padding:0}
+.stsbeat{display:inline-block;min-width:44px;text-align:center;border-radius:8px;transition:background .25s,color .25s}
+.stsbeat.on{animation:stsbt .22s ease-out}.stsbeat.on.one{animation:stsb1 .3s ease-out}
+@keyframes stsbt{0%{background:rgba(240,185,11,.45)}100%{background:transparent}}
+@keyframes stsb1{0%{background:var(--gold);color:#1a1405}100%{background:transparent}}
+@media(prefers-reduced-motion:reduce){.stsbeat.on,.stsbeat.on.one{animation:none}}
+.stsrt{cursor:pointer;color:var(--muted);font-size:10.5px}
+.ststl{position:relative;height:22px;margin:-2px 0 8px;border-radius:6px;background:var(--panel2);overflow:hidden}
+.ststl span{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--kc) 35%,transparent);border-left:2px solid var(--kc);font-size:11px;font-weight:800;color:var(--text);padding:3px 4px;white-space:nowrap;overflow:hidden;cursor:pointer;box-sizing:border-box}
+.ststl i{position:absolute;top:0;bottom:0;width:2px;background:#fff;pointer-events:none}
+.stsfolds{display:flex;flex-wrap:wrap;gap:6px}
+.stsfold{display:inline-flex;border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.stsfold button{border:0;background:var(--panel2);color:var(--text);font:inherit;font-size:14px;padding:8px 10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.stsfold button svg{width:15px;height:15px}
+.stsfold .rn{border-left:1px solid var(--line);color:var(--muted)}
+.stsfold.on{border-color:var(--gold)}.stsfold.on button:first-child{background:rgba(240,185,11,.18);color:var(--gold)}
+@media(max-width:600px){.stsplay .stsfacts b{font-size:16px}.stsmini{min-width:30px;height:30px;padding:0 6px}.stsfacts>span.stsact{margin-left:0;width:100%;justify-content:flex-end}}
+.stsfacts .stsrow,.stsfacts .stsact,.stsfacts .stsrow span{background:none;border:0;padding:0}
+.stsfacts .stsbeat{font-size:18px}
+@media(max-width:600px){.stsplay .stsfacts{gap:4px;margin:0 0 6px}.stsplay .stsfacts>span{padding:2px 6px}.stsplay .stsfacts small{font-size:10px}.stsfacts select{font-size:14px;min-height:28px}.stsmini{min-width:28px;height:28px;font-size:13px}.stsfacts .stsbeat{min-width:36px;font-size:16px}
+  .stsfacts>span.stsact{width:auto;margin-left:auto}#stsAu{height:40px;margin:0 0 6px}.stsnow{padding:4px 10px;margin:0 0 6px}.stsnow b{font-size:22px}.stsnow .nx{font-size:17px}}
 
 .a2tools{padding:8px 0 4px}
 .a2lab{display:block;font-size:12px;color:var(--a2mut,#8a96a3);margin:0 0 6px}
@@ -2415,11 +2447,17 @@ body:has(#modal.on) .pvbadge,body:has(.stswrap.on) .pvbadge,body:has(.ynwrap) .p
 .a2bar.odd{border-style:dashed}
 .a2bar small{position:absolute;left:5px;top:2px;font-size:10px;color:var(--a2mut,#8a96a3)}
 .a2ticks i{position:absolute;bottom:4px;width:1px;height:6px;background:var(--a2line,#2b3139)}
-.a2bar b{position:absolute;top:22px;margin-left:5px;font-size:17px;font-weight:800;white-space:nowrap}
+.a2bar b.one{position:absolute;top:22px;left:5px;font-size:17px;font-weight:800;white-space:nowrap}
+.a2cells{position:absolute;inset:16px 0 0 0;display:grid}
+.a2c{border-left:1px dotted var(--a2line,#2b3139);padding:4px 0 0 4px;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden}
+.a2c:first-child{border-left:0}
+.a2c.g2{border-left:1px solid var(--a2mut,#8a96a3)}
+.a2bar.k2{border-color:var(--kc);box-shadow:inset 0 3px 0 var(--kc)}
+.a2key{grid-column:1/-1;font-size:12px;font-weight:800;color:var(--kc);border-top:2px dashed var(--kc);padding:4px 0 0}
 .a2bar.cur{border-color:var(--a2acc,#f5b841);background:linear-gradient(90deg,rgba(245,184,65,.28) var(--p),var(--a2panel,#141a21) var(--p))}
 .a2bar.a2drop{outline:3px solid var(--a2acc,#f5b841);outline-offset:1px}
 .a2ghost{position:fixed;z-index:99999;transform:translate(-50%,-130%);pointer-events:none;font-weight:800;font-size:14px;color:#1a1405;background:#f5b841;border-radius:999px;padding:7px 12px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-@media(max-width:520px){.a2bar b{font-size:15px}}
+@media(max-width:520px){.a2bar b.one,.a2c{font-size:14px}}
 </style>
 </head>
 <body>
@@ -4940,7 +4978,7 @@ const APP_VERSION='v68.8';
     return j2;
   }
   // the names of the test-1 method, in the list Elven chose (Intro, Verse 1-3, Pre-Chorus, Chorus, Solo, Outro)
-  function renameV1(P) { let vn = 0; const o = P.map(p => ({ a: p.a, z: p.z, name: p.name === 'Music' ? 'Solo' : p.name }));
+  function renameV1(P) { let vn = 0; const o = P.map(p => ({ a: p.a, z: p.z, name: p.name === 'Bridge' ? 'Music' : p.name }));
     o.forEach((p, q) => { if (/^(Verse|Bridge)/.test(p.name)) { if (!(q > 0 && /^Verse/.test(o[q - 1].name))) vn++; p.name = 'Verse ' + Math.min(3, Math.max(1, vn)); } });
     const j = []; o.forEach(p => { const l = j[j.length - 1]; if (l && l.name === p.name) l.z = p.z; else j.push(p); }); return j; }
   // ---- v2: the song's parts. 1) Where a new part starts: each bar is described by which other bars sound like it and how far
@@ -4948,7 +4986,7 @@ const APP_VERSION='v68.8';
   //      length (2, 4, 6, 8 … bars). 2) Parts that sound the same get the same letter. 3) Names: parts where nobody sings
   //      (the voice hint) are Intro at the start, Outro at the end, Solo between; the sung part that comes back most is the
   //      Chorus; a short sung part always right before it is the Pre-Chorus; other sung parts are Verse 1, 2, 3.
-  function structure2(bars, feat) {
+  function structure2(bars, feat, mode) {
     const N = bars.length; if (N < 8) return null;
     const cos = (a, b) => { let s = 0, x = 0, y = 0; for (let i = 0; i < a.length; i++) { s += a[i] * b[i]; x += a[i] * a[i]; y += b[i] * b[i]; } return s / Math.sqrt(x * y || 1); };
     const es = feat.map(f => f.e).filter(e => e > 0).sort((a, b) => a - b), emed = es[es.length >> 1] || 1;
@@ -4973,7 +5011,7 @@ const APP_VERSION='v68.8';
     const dp = new Float32Array(N + 1).fill(-1e9), from = new Int32Array(N + 1).fill(-1); dp[0] = 0;
     for (let z = 1; z <= N; z++) for (let a = Math.max(0, z - 24); a < z; a++) { if (dp[a] < -1e8) continue; const v = dp[a] + lenP(z - a, a === 0 || z === N) + (z < N ? sc[z] - .55 : 0); if (v > dp[z]) { dp[z] = v; from[z] = a; } }
     let keep = []; for (let z = N; z > 0; z = from[z]) if (z < N) keep.unshift(z);
-    if ("" === 'chords') { const k3 = cutByChords(bars, feat, le); if (k3) keep = k3; }
+    if ((mode || "") === 'chords') { const k3 = cutByChords(bars, feat, le); if (k3) keep = k3; }
     if (false) { console.log('rep', Array.from(rN).map(x => x.toFixed(1)).join(' ')); console.log('foote', Array.from(fN).map(x => x.toFixed(1)).join(' ')); console.log('starts', keep.join(',')); }
     const bd = [0, ...keep, N], segs = []; for (let q = 0; q + 1 < bd.length; q++) segs.push({ a: bd[q], z: bd[q + 1] });
     // same letter: the same bars again (lengths may differ by a bar or two)
@@ -4988,7 +5026,7 @@ const APP_VERSION='v68.8';
     // the first and last parts with no voice are Intro / Outro (also without a clear voice hint: a part at the edge that never comes back)
     const out = segs.map(g => ({ a: g.a, z: g.z, id: g.id, sung: sung(g), e: g.e, name: '' }));
     out.forEach((g, q) => { const edge = cnt[g.id] === 1 || !g.sung; if (q === 0 && edge && (g.z - g.a) <= 8) g.name = 'Intro'; if (q === out.length - 1 && q > 0 && ((edge && (g.z - g.a) <= 8) || ((g.z - g.a) <= 4 && out[q - 1].id !== g.id))) g.name = 'Outro'; });
-    out.forEach(g => { if (!g.name && !g.sung) g.name = 'Solo'; });
+    out.forEach(g => { if (!g.name && !g.sung) g.name = 'Music'; });
     // the chorus: the sung letter that comes back most (louder wins a tie)
     const ids = [...new Set(out.filter(g => !g.name).map(g => g.id))];
     // the chorus comes back most often, and a song mostly ends on it (the last sung part counts a lot)
@@ -5000,9 +5038,9 @@ const APP_VERSION='v68.8';
     // a part that comes back, is not the chorus and is clearly softer than the sung parts: an instrumental part (Solo)
     { const rest = [...new Set(out.filter(g => !g.name).map(g => g.id))].map(id => { const G2 = out.filter(g => g.id === id); return { id, e: G2.reduce((a, g) => a + g.e, 0) / G2.length, L: G2.reduce((a, g) => a + g.z - g.a, 0) / G2.length }; });
       const chE = out.filter(g => g.name === 'Chorus').reduce((a, g, _, A) => a + g.e / A.length, 0);
-      if (rest.length >= 2) { rest.sort((a, b) => a.e - b.e); const lo = rest[0], nx = rest[1]; if (lo.L <= 8 && lo.e < nx.e - .08 && lo.e < chE - .1) out.forEach(g => { if (!g.name && g.id === lo.id) g.name = 'Solo'; }); } }
+      if (rest.length >= 2) { rest.sort((a, b) => a.e - b.e); const lo = rest[0], nx = rest[1]; if (lo.L <= 8 && lo.e < nx.e - .08 && lo.e < chE - .1) out.forEach(g => { if (!g.name && g.id === lo.id) g.name = 'Music'; }); } }
     // an instrumental bit right after the intro is still the intro
-    for (let q = 1; q < out.length; q++) if (out[q].name === 'Solo' && out[q - 1].name === 'Intro' && out[q].a <= 8) out[q].name = 'Intro';
+    for (let q = 1; q < out.length; q++) if (out[q].name === 'Music' && out[q - 1].name === 'Intro' && out[q].a <= 8) out[q].name = 'Intro';
     // sung parts that are not chorus: Verse 1, 2, 3 (pieces right after each other are one verse)
     let vn = 0; out.forEach((g, q) => { if (g.name) return; if (!(q > 0 && /^Verse/.test(out[q - 1].name))) vn++; g.name = 'Verse ' + Math.min(3, Math.max(1, vn)); });
     // neighbours with the same name are one part
@@ -5070,6 +5108,52 @@ const APP_VERSION='v68.8';
   }
   function zs(a) { const m = a.reduce((x, y) => x + y, 0) / (a.length || 1); let v = 0; a.forEach(x => v += (x - m) * (x - m)); v = Math.sqrt(v / (a.length || 1)) || 1; return a.map(x => Math.max(-1, Math.min(3, (x - m) / v))); }
 
+  // bars from the beats, the bar starts (beat numbers) and the chord pieces: each bar with its chords and the beat each starts on
+  function makeBars(bt, S, downs, M, beat) {
+    const out = [];
+    downs.forEach((i0, k) => { const i1 = k + 1 < downs.length ? downs[k + 1] : Math.min(bt.length, i0 + M), nb = i1 - i0; if (nb < 1) return;
+      const t0 = bt[i0], t1 = i1 < bt.length ? bt[i1] : bt[bt.length - 1] + beat, ch = [];
+      S.forEach(g => { if (g.t1 <= t0 + .02 || g.t0 >= t1 - .02) return; if (g.t0 > t1 - beat * .6 && g.t1 > t1 + beat * .5) return; /* pushed into the next bar: it belongs there */ const st = Math.max(g.t0, t0); let ps = 0; for (let j = i0; j < i1; j++) if (bt[j] <= st + beat * .26) ps = j - i0 + (st - bt[j] > beat * .26 ? .5 : 0);
+        if (ch.length && ch[ch.length - 1].c === g.c) return; if (ch.length && ps <= ch[ch.length - 1].p) { ch[ch.length - 1].c = g.c; return; } ch.push({ c: g.c, p: g.t0 <= t0 + .02 ? 0 : ps, t: Math.max(g.t0, t0) }); });
+      if (!ch.length) ch.push({ c: 'N.C.', p: 0, t: t0 });
+      out.push({ t0, t1, beats: nb, chords: ch.map(x => x.c), pos: ch.map(x => x.p), ct: ch.map(x => x.t), bi: i0 }); });
+    return out;
+  }
+  // the key in each stretch of the song (from the chords of the bars around each bar); a new key must last 8 bars or more
+  function keysOf(bars, key0, sharp0) {
+    const N = bars.length; if (!N) return [];
+    const ids = bars.map(b => { const o = []; b.chords.forEach((c, k) => { const m = /^([A-G][#b]?)(m?)$/.exec(c); if (!m) return; const pc = NAMES.indexOf(m[1]) >= 0 ? NAMES.indexOf(m[1]) : NAMES_S.indexOf(m[1]); if (pc < 0) return;
+      const w = ((k + 1 < b.chords.length ? b.pos[k + 1] : (b.beats || 4)) - b.pos[k]) / (b.beats || 4); o.push({ id: pc * 2 + (m[2] ? 1 : 0), w }); }); return o; });
+    const K = []; for (let pc = 0; pc < 12; pc++) for (const mi of [0, 1]) K.push({ pc, minor: !!mi, dia: diatonic({ pc, minor: !!mi }) });
+    const g0 = K.findIndex(k => k.pc === key0.pc && k.minor === key0.minor);
+    // score of each key on each bar, then the best path where changing key costs a lot
+    const sc = ids.map(o => K.map(k => o.reduce((a, x) => a + x.w * (k.dia.has(x.id) ? 1 : -1.2) + (x.id === k.pc * 2 + (k.minor ? 1 : 0) ? .4 * x.w : 0), 0)));
+    const SW = 6, D = sc.map(() => new Float32Array(24)), B = sc.map(() => new Int16Array(24));
+    for (let j = 0; j < 24; j++) D[0][j] = sc[0][j] + (j === g0 ? 1 : 0);
+    for (let i = 1; i < N; i++) { let bj = 0; for (let j = 1; j < 24; j++) if (D[i - 1][j] > D[i - 1][bj]) bj = j;
+      for (let j = 0; j < 24; j++) { const st = D[i - 1][j], sw = D[i - 1][bj] - SW; if (st >= sw) { D[i][j] = st + sc[i][j]; B[i][j] = j; } else { D[i][j] = sw + sc[i][j]; B[i][j] = bj; } } }
+    let j = 0; for (let q = 1; q < 24; q++) if (D[N - 1][q] > D[N - 1][j]) j = q; const path = new Array(N); for (let i = N - 1; i >= 0; i--) { path[i] = j; j = B[i][j]; }
+    // runs; a run shorter than 8 bars joins its neighbour
+    let runs = []; path.forEach((k, i) => { const l = runs[runs.length - 1]; if (l && l.k === k) l.z = i + 1; else runs.push({ k, a: i, z: i + 1 }); });
+    let ch = true; while (ch && runs.length > 1) { ch = false; for (let q = 0; q < runs.length; q++) { const r = runs[q]; if (r.z - r.a >= 8) continue; const nb = q > 0 ? runs[q - 1] : runs[q + 1]; if (q > 0) nb.z = r.z; else nb.a = r.a; runs.splice(q, 1); ch = true; break; } const r2 = []; runs.forEach(r => { const l = r2[r2.length - 1]; if (l && l.k === r.k) l.z = r.z; else r2.push(r); }); runs = r2; }
+    // one run only: the song's own key
+    if (runs.length === 1) runs[0].k = g0 >= 0 ? g0 : runs[0].k;
+    return runs.map(r => { const k = K[r.k], sh = k.minor ? [4, 11, 6, 1, 8].includes(k.pc) : [7, 2, 9, 4, 11, 6].includes(k.pc); return { from: r.a, to: r.z, pc: k.pc, minor: k.minor, name: (sh ? NAMES_S : NAMES)[k.pc] + (k.minor ? 'm' : '') }; });
+  }
+  // time signature shown as text; M is beats a bar (6 = 6/8: two groups of three quick beats)
+  const tsOf = M => M === 6 ? '6/8' : M === 3 ? '3/4' : M === 2 ? '2/4' : '4/4';
+  // the bars again with another time signature or with bar 1 moved by some beats (the parts and their names follow by time)
+  function rebar(res, M, shift) { const bt = res.beats, beat = 60 / res.bpm0, base = res.downIdx0 || []; shift = shift || 0; let downs = [];
+    if (M === res.meter0) downs = base.map(i => i + shift).filter(i => i >= 0 && i < bt.length);
+    else { let s0 = ((base[0] || 0) + shift) % M; if (s0 < 0) s0 += M; for (let i = s0; i < bt.length; i += M) downs.push(i); }
+    if (downs.length && downs[0] > 0 && downs[0] < M) downs.unshift(0);
+    const marks = marksOf(res).map(m => ({ name: m.name, t: res.bars[m.bar] ? res.bars[m.bar].t0 : 0 }));
+    const out = makeBars(bt, res.segs, downs, M, beat); while (out.length && out[0].chords.every(c => c === 'N.C.')) out.shift(); while (out.length && out[out.length - 1].chords.every(c => c === 'N.C.')) out.pop();
+    res.bars = out; res.meter = M; res.ts = tsOf(M); res.shift = shift; res.downs = out.map(b => b.t0);
+    const nm = marks.map(m => { let bi = 0, bd = 1e9; out.forEach((b, i) => { const dd = Math.abs(b.t0 - m.t); if (dd < bd) { bd = dd; bi = i; } }); return { bar: bi, name: m.name }; });
+    const seen = new Set(); applyMarks(res, nm.filter(m => !seen.has(m.bar) && seen.add(m.bar)));
+    res.keys = keysOf(out, res.key); out.forEach((b, i) => { const k = res.keys.find(x => x.from <= i && i < x.to); b.key = k ? k.name : res.key.name; });
+    return res; }
   async function analyse(d, sr, opt) {
     opt = opt || {}; const prog = opt.prog || null;
     const O = await onsets(d, sr, prog);
@@ -5078,7 +5162,7 @@ const APP_VERSION='v68.8';
     // counted twice too fast? Then every other "beat" is an off-beat (hi-hat between the beats) and much weaker: halve the tempo
     { const at = f => { let m = 0; for (let k = Math.max(0, f - 2); k <= Math.min(O.env.length - 1, f + 2); k++) m = Math.max(m, O.env[k]); return m; };
       let e0 = 0, e1 = 0, n0 = 0, n1 = 0; bf.forEach((f, i) => { if (i % 2) { e1 += at(f); n1++; } else { e0 += at(f); n0++; } }); e0 /= n0 || 1; e1 /= n1 || 1;
-      if (!opt.bpmPref && tp.bpm > 100 && Math.min(e0, e1) < Math.max(e0, e1) * .45) { tp.period *= 2; tp.bpm /= 2; bf = beats(O.env, tp.period, opt.alpha); } }
+      if (!opt.bpmPref && tp.bpm >= 125 && Math.min(e0, e1) < Math.max(e0, e1) * .45) { tp.period *= 2; tp.bpm /= 2; bf = beats(O.env, tp.period, opt.alpha); } }
     const bt = bf.map(f => f / O.fps), beat = 60 / tp.bpm;
     const C = await chroma(d, sr, prog);
     prog && prog(.85); await tick();
@@ -5100,16 +5184,12 @@ const APP_VERSION='v68.8';
     const nov = zs(V.map((v, i) => i ? 1 - cs(v.tv, V[i - 1].tv) : 0));
     const bcN = bt.map(b => { const g = segAt(b + beat * .3); return g ? g.c : 'N.C.'; });
     const mt = opt.meter ? { M: opt.meter } : meter(bcN.map(c => c === 'N.C.' ? null : { r: c, m: 0 }), O.low, O.fps, bf);
-    const M = mt.M, pos = downbeats(bt, chg, bass, nov, M);
-    const downs = []; pos.forEach((p, i) => { if (p === 0) downs.push(i); });
+    const M3 = mt.M, pos = downbeats(bt, chg, bass, nov, M3);
+    let downs = []; pos.forEach((p, i) => { if (p === 0) downs.push(i); });
+    // three quick beats a bar (about 150 a minute or more) is 6/8: two groups of three make one bar
+    let M = M3; if (M3 === 3 && !opt.meter && tp.bpm >= 150) { M = 6; const d2 = []; for (let q = 0; q < downs.length; q += 2) d2.push(downs[q]); downs = d2; }
     // bars, each with its chords and the beat each chord starts on
-    const out = [];
-    downs.forEach((i0, k) => { const i1 = k + 1 < downs.length ? downs[k + 1] : Math.min(bt.length, i0 + M), nb = i1 - i0; if (nb < 1) return;
-      const t0 = bt[i0], t1 = i1 < bt.length ? bt[i1] : bt[bt.length - 1] + beat, ch = [];
-      S.forEach(g => { if (g.t1 <= t0 + .02 || g.t0 >= t1 - .02) return; if (g.t0 > t1 - beat * .6 && g.t1 > t1 + beat * .5) return; /* pushed into the next bar: it belongs there */ const st = Math.max(g.t0, t0); let ps = 0; for (let j = i0; j < i1; j++) if (bt[j] <= st + beat * .26) ps = j - i0 + (st - bt[j] > beat * .26 ? .5 : 0);
-        if (ch.length && ch[ch.length - 1].c === g.c) return; if (ch.length && ps <= ch[ch.length - 1].p) { ch[ch.length - 1].c = g.c; return; } ch.push({ c: g.c, p: g.t0 <= t0 + .02 ? 0 : ps, t: Math.max(g.t0, t0) }); });
-      if (!ch.length) ch.push({ c: 'N.C.', p: 0, t: t0 });
-      out.push({ t0, t1, beats: nb, chords: ch.map(x => x.c), pos: ch.map(x => x.p), ct: ch.map(x => x.t) }); });
+    const out = makeBars(bt, S, downs, M, beat);
     // per bar: notes, loudness and a voice hint (a sung note wobbles a little all the time; keys and guitars do not)
     out.forEach(b => { const c = new Float32Array(12); let e = 0, k = 0, wob = 0, st = 0;
       for (let f = Math.max(0, Math.floor((b.t0 - C.off) / C.hop)); f < C.T.length && f * C.hop + C.off < b.t1; f++) { if (f * C.hop + C.off < b.t0) continue; const nv = norm(Array.from(C.T[f])); for (let q = 0; q < 12; q++) c[q] += nv[q]; e += C.E[f]; k++;
@@ -5120,31 +5200,34 @@ const APP_VERSION='v68.8';
     // two ways to find the parts (the phrase grid of test 1, and the free cut of test 2): keep the one that explains more of
     // the song by repeats, with parts of usual lengths
     let parts = null; { const cand = []; try { const p2 = structure2(out, out.map(b => b.f)); if (p2) cand.push(p2); } catch (e) { if (false) console.log(e); }
+      try { const p3 = structure2(out, out.map(b => b.f), 'chords'); if (p3) cand.push(p3); } catch (e) { if (false) console.log(e); }
       try { const p1 = structure(out, out.map(b => b.f)); if (p1) cand.push(renameV1(p1)); } catch (e) { if (false) console.log(e); }
       const fam = n => n.replace(/ \d+$/, ''), Q = P => { const runs = {}; P.forEach(p => runs[fam(p.name)] = (runs[fam(p.name)] || 0) + 1); let r = 0, u = 0; P.forEach((p, q) => { const L = p.z - p.a; if (runs[fam(p.name)] >= 2 && !/Intro|Outro/.test(p.name)) r += L; if ([4, 8, 16].includes(L) || ((q === 0 || q === P.length - 1) && L <= 4)) u++; }); return r / out.length + .3 * u / P.length; };
       cand.forEach(P => P.q = Q(P)); cand.sort((a, b) => b.q - a.q); parts = cand[0] || null; if (false) console.log('cands', cand.map(P => P.q.toFixed(2) + ':' + P.map(p => p.name + '(' + (p.z - p.a) + ')').join(' '))); }
     if (parts) parts.forEach(p => { for (let i = p.a; i < p.z; i++) out[i].sec = p.name; });
     out.forEach(b => delete b.f);
+    const keys = keysOf(out, key); out.forEach((b, i) => { const k = keys.find(x => x.from <= i && i < x.to); b.key = k ? k.name : null; });
     prog && prog(1);
     return { parts: parts ? parts.map(p => ({ name: p.name, from: p.a, to: p.z, t0: out[p.a].t0, t1: out[p.z - 1].t1, bars: p.z - p.a })) : null,
-      bpm: Math.round(tp.bpm), meter: M, key: { pc: key.pc, minor: key.minor, name: (sharp ? NAMES_S : NAMES)[key.pc] + (key.minor ? 'm' : '') }, tune: C.tune,
-      beats: bt, downs: downs.map(i => bt[i]), segs: S, beatChords: bcN, bars: out };
+      bpm: Math.round(tp.bpm), bpm0: tp.bpm, meter: M, meter0: M, ts: tsOf(M), shift: 0, downIdx0: out.map(b => b.bi), key: { pc: key.pc, minor: key.minor, name: (sharp ? NAMES_S : NAMES)[key.pc] + (key.minor ? 'm' : '') }, tune: C.tune,
+      keys, beats: bt, downs: downs.map(i => bt[i]), segs: S, beatChords: bcN, bars: out };
   }
   function maj(a) { const c = {}; let best = a[0], bn = 0; a.forEach((x, i) => { c[x] = (c[x] || 0) + 1 + (i === 0 ? .1 : 0); if (c[x] > bn) { bn = c[x]; best = x; } }); return best; }
 
-  // one bar as text: one chord "C"; two on the halves "C G"; otherwise by beats, a dot for a beat with no new chord ("C . . G")
+  // one bar as text: one chord "C"; otherwise one slot a beat, a dot for a beat with no new chord ("C . G ." in 4/4)
   function barCell(b) { const n = b.chords.length; if (n <= 1) return b.chords[0] || 'N.C.'; const nb = b.beats || 4, ps = (b.pos || []).map(p => Math.min(nb - 1, Math.round(p)));
-    if (n === 2 && ps[0] === 0 && ps[1] * 2 === nb) return b.chords.join(' ');
-    const sl = new Array(nb).fill('.'); b.chords.forEach((c, k) => { sl[ps[k] != null ? ps[k] : k] = c; }); while (sl.length > 1 && sl[sl.length - 1] === '.') sl.pop(); return sl.join(' '); }
+    const sl = new Array(nb).fill('.'); b.chords.forEach((c, k) => { sl[ps[k] != null ? ps[k] : k] = c; }); return sl.join(' '); }
   // a bar chord sheet as text: part names, then | C | G | Am F | F |, 4 bars a line
   function barText(res, perLine) { perLine = perLine || 4; const L = []; let row = [], cur = null;
     const flush = () => { if (row.length) L.push('| ' + row.join(' | ') + ' |'); row = []; };
-    res.bars.forEach(b => { if (b.sec !== cur) { flush(); if (b.sec) { if (L.length) L.push(''); L.push(b.sec); } cur = b.sec; } row.push(barCell(b)); if (row.length === perLine) flush(); });
+    const at = new Map(marksOf(res).map(m => [m.bar, m.name]));
+    res.bars.forEach((b, i) => { if (at.has(i)) { flush(); if (L.length) L.push(''); L.push(at.get(i)); } row.push(barCell(b)); if (row.length === perLine) flush(); });
     flush(); return L.join('\n'); }
   // part marks (where each named part starts) <-> the part name on every bar
-  function marksOf(res) { const m = []; res.bars.forEach((b, i) => { if (b.sec && (!i || res.bars[i - 1].sec !== b.sec)) m.push({ bar: i, name: b.sec }); }); return m; }
-  function applyMarks(res, marks) { marks = marks.slice().sort((a, b) => a.bar - b.bar); let k = -1; res.bars.forEach((b, i) => { while (k + 1 < marks.length && marks[k + 1].bar <= i) k++; b.sec = k >= 0 ? marks[k].name : ''; }); }
-  const PARTS = ['Intro', 'Verse 1', 'Verse 2', 'Verse 3', 'Pre-Chorus', 'Chorus', 'Solo', 'Outro'];
+  // the marks are kept as set (two parts of the same name one after the other stay two); before any edit, from the names on the bars
+  function marksOf(res) { if (res.marks) return res.marks.filter(m => m.bar >= 0 && m.bar < res.bars.length).map(m => ({ bar: m.bar, name: m.name })); const m = []; res.bars.forEach((b, i) => { if (b.sec && (!i || res.bars[i - 1].sec !== b.sec)) m.push({ bar: i, name: b.sec }); }); return m; }
+  function applyMarks(res, marks) { marks = marks.slice().sort((a, b) => a.bar - b.bar); res.marks = marks.map(m => ({ bar: m.bar, name: m.name })); let k = -1; res.bars.forEach((b, i) => { while (k + 1 < marks.length && marks[k + 1].bar <= i) k++; b.sec = k >= 0 ? marks[k].name : ''; }); }
+  const PARTS = ['Intro', 'Verse 1', 'Verse 2', 'Verse 3', 'Pre-Chorus', 'Chorus', 'Music', 'Solo', 'Outro'];
   // decode a file / ArrayBuffer to mono at about 22 kHz (browser only)
   async function decode(ab, maxSec) {
     const OC = G.OfflineAudioContext || G.webkitOfflineAudioContext; let buf = null;
@@ -5166,7 +5249,7 @@ const APP_VERSION='v68.8';
     return new Blob([buf], { type: 'audio/wav' });
   }
 
-  G.A2S = { analyse, barText, barCell, marksOf, applyMarks, PARTS, decode, wav16k, NAMES, NAMES_S, chordName };
+  G.A2S = { analyse, rebar, keysOf, tsOf, barText, barCell, marksOf, applyMarks, PARTS, decode, wav16k, NAMES, NAMES_S, chordName };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ChordBook "Song to sheet" view (test 2): the bars with their chords placed on the beats, the part names as chips,
@@ -5178,24 +5261,33 @@ const APP_VERSION='v68.8';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function mount(root, res, opt) {
     opt = opt || {}; const T = opt.t || ((si, en) => en), A = G.A2S;
-    let marks = A.marksOf(res), pick = null, cur = -1, raf = 0, drag = null;
+    let marks = A.marksOf(res), pick = null, cur = -1, raf = 0, drag = null, lastBeat = -1;
     const changed = () => { A.applyMarks(res, marks); paint(); opt.onChange && opt.onChange(A.barText(res)); };
+    const before = () => { opt.onBefore && opt.onBefore(); };
+    // a colour for each key other than the song's own key
+    const KC = ['#4fc3f7', '#ba68c8', '#81c784', '#ff8a65', '#f06292', '#9575cd'], kcol = {}; let kn = 0;
+    const keyCol = k => { if (!k || k === res.key.name) return ''; if (!kcol[k]) kcol[k] = KC[kn++ % KC.length]; return kcol[k]; };
+    // a bar is one box a beat (4 in 4/4, 3 in 3/4, 6 in 6/8), each chord in the box of the beat it starts on
     function barHTML(b, i) {
-      const nb = b.beats || 4, ticks = Array.from({ length: nb }, (_, k) => `<i style="left:${k / nb * 100}%"></i>`).join('');
-      const ch = b.chords.map((c, k) => `<b style="left:${Math.min(nb - .6, (b.pos ? b.pos[k] : k)) / nb * 100}%">${esc(c)}</b>`).join('');
-      return `<div class="a2bar${nb !== 4 ? ' odd' : ''}" data-i="${i}" role="button" tabindex="0" aria-label="Bar ${i + 1}"><small>${i + 1}${nb !== 4 ? ' · ' + nb + '/4' : ''}</small><span class="a2ticks">${ticks}</span>${ch}</div>`;
+      const nb = b.beats || 4, M = res.meter || 4, cells = Array.from({ length: nb }, () => []);
+      b.chords.forEach((c, k) => { const p = Math.min(nb - 1, Math.max(0, Math.floor((b.pos ? b.pos[k] : k) + .01))); cells[p].push(c); });
+      const one = b.chords.length === 1, kc = keyCol(b.key);
+      const ch = one ? `<b class="one">${esc(b.chords[0])}</b>` : '';
+      const cl = cells.map((c, k) => `<span class="a2c${M === 6 && k === 3 ? ' g2' : ''}">${one ? '' : esc(c.join(' '))}</span>`).join('');
+      return `<div class="a2bar${nb !== M ? ' odd' : ''}${kc ? ' k2' : ''}" data-i="${i}" role="button" tabindex="0" aria-label="Bar ${i + 1}"${kc ? ` style="--kc:${kc}"` : ''}><small>${i + 1}${nb !== M ? ' · ' + nb + (M === 6 ? '/8' : '/4') : ''}</small><span class="a2cells" style="grid-template-columns:repeat(${nb},1fr)">${cl}</span>${ch}</div>`;
     }
     function paint() {
       const tools = `<div class="a2tools"><span class="a2lab">${T('කොටසක් අදින්න හෝ ඔබලා bar එකක් ඔබන්න', 'Drag a part onto a bar, or tap it and then a bar')}</span><div class="a2pal">${A.PARTS.map(p => `<button class="a2chip pal${pick === p ? ' on' : ''}" data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>`;
       if (opt.tools) opt.tools.innerHTML = tools; let h = (opt.tools ? '' : tools) + '<div class="a2grid">';
-      res.bars.forEach((b, i) => { const m = marks.find(x => x.bar === i); if (m) h += `<div class="a2mark"><button class="a2chip on-sheet" data-m="${i}" data-p="${esc(m.name)}">${esc(m.name)}</button><button class="a2del" data-del="${i}" aria-label="${T('අයින් කරන්න', 'Remove')}">✕</button></div>`; h += barHTML(b, i); });
+      res.bars.forEach((b, i) => { const pk = i ? res.bars[i - 1].key : res.key.name; if (b.key && b.key !== pk) { const kc = keyCol(b.key) || 'var(--a2acc,#f5b841)'; h += `<div class="a2key" style="--kc:${kc}">${T('Key එක මාරු වෙනවා', 'Key change')} → ${esc(b.key)}</div>`; }
+        const m = marks.find(x => x.bar === i); if (m) h += `<div class="a2mark"><button class="a2chip on-sheet" data-m="${i}" data-p="${esc(m.name)}">${esc(m.name)}</button><button class="a2del" data-del="${i}" aria-label="${T('අයින් කරන්න', 'Remove')}">✕</button></div>`; h += barHTML(b, i); });
       root.innerHTML = h + '</div>'; cur = -1;
     }
     function barAt(x, y) { const el = document.elementFromPoint(x, y); return el && el.closest ? el.closest('.a2bar') : null; }
-    function setMark(i, name, from) { marks = marks.filter(m => m.bar !== i && (from == null || m.bar !== from)); marks.push({ bar: i, name }); marks.sort((a, b) => a.bar - b.bar); changed(); }
+    function setMark(i, name, from) { before(); marks = marks.filter(m => m.bar !== i && (from == null || m.bar !== from)); marks.push({ bar: i, name }); marks.sort((a, b) => a.bar - b.bar); changed(); }
     const on = (t, f) => { root.addEventListener(t, f); if (opt.tools) opt.tools.addEventListener(t, f); };
     on('click', e => {
-      const d = e.target.closest('.a2del'); if (d) { marks = marks.filter(m => m.bar !== +d.dataset.del); changed(); return; }
+      const d = e.target.closest('.a2del'); if (d) { before(); marks = marks.filter(m => m.bar !== +d.dataset.del); changed(); return; }
       const c = e.target.closest('.a2chip.pal'); if (c) { if (drag && drag.moved) return; pick = pick === c.dataset.p ? null : c.dataset.p; paint(); return; }
       const b = e.target.closest('.a2bar'); if (!b) return; const i = +b.dataset.i;
       if (pick) { setMark(i, pick); pick = null; paint(); return; }
@@ -5225,12 +5317,14 @@ const APP_VERSION='v68.8';
       raf = requestAnimationFrame(tick); const a = opt.audio && opt.audio(); if (!a) return; const t = a.currentTime;
       let bi = -1; for (let i = 0; i < res.bars.length; i++) { if (res.bars[i].t0 <= t + .03) bi = i; else break; }
       if (bi !== cur) { const o = root.querySelector('.a2bar.cur'); if (o) o.classList.remove('cur'); const el = bi >= 0 ? root.querySelector(`.a2bar[data-i="${bi}"]`) : null; if (el) { el.classList.add('cur'); if (!a.paused && opt.follow !== false) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } cur = bi; }
+      if (opt.onBeat && res.beats) { let q = -1; for (let j = 0; j < res.beats.length && res.beats[j] <= t + .02; j++) q = j; if (q !== lastBeat) { lastBeat = q; if (q >= 0 && !a.paused) opt.onBeat(q); } }
       const S = res.segs || [], k = S.findIndex(g => g.t0 <= t + .03 && t < g.t1), now = k >= 0 ? S[k] : null, nx = k >= 0 ? S[k + 1] : S[0];
       opt.onNow && opt.onNow(now ? now.c : '–', nx ? nx.c : '', nx ? Math.max(0, nx.t0 - t) : 0);
       if (bi >= 0) { const el = root.querySelector('.a2bar.cur'); if (el) { const b = res.bars[bi], p = Math.max(0, Math.min(1, (t - b.t0) / (b.t1 - b.t0))); el.style.setProperty('--p', (p * 100).toFixed(1) + '%'); } }
     }
     paint(); if (opt.audio) tick();
-    return { destroy() { cancelAnimationFrame(raf); root.innerHTML = ''; if (opt.tools) opt.tools.innerHTML = ''; }, text: () => A.barText(res), repaint: paint };
+    return { destroy() { cancelAnimationFrame(raf); root.innerHTML = ''; if (opt.tools) opt.tools.innerHTML = ''; }, text: () => A.barText(res), repaint: paint,
+      marks: () => marks.map(m => ({ bar: m.bar, name: m.name })), reload() { marks = A.marksOf(res); paint(); } };
   }
   const CSS = `.a2tools{padding:8px 0 4px}
 .a2lab{display:block;font-size:12px;color:var(--a2mut,#8a96a3);margin:0 0 6px}
@@ -5245,11 +5339,17 @@ const APP_VERSION='v68.8';
 .a2bar.odd{border-style:dashed}
 .a2bar small{position:absolute;left:5px;top:2px;font-size:10px;color:var(--a2mut,#8a96a3)}
 .a2ticks i{position:absolute;bottom:4px;width:1px;height:6px;background:var(--a2line,#2b3139)}
-.a2bar b{position:absolute;top:22px;margin-left:5px;font-size:17px;font-weight:800;white-space:nowrap}
+.a2bar b.one{position:absolute;top:22px;left:5px;font-size:17px;font-weight:800;white-space:nowrap}
+.a2cells{position:absolute;inset:16px 0 0 0;display:grid}
+.a2c{border-left:1px dotted var(--a2line,#2b3139);padding:4px 0 0 4px;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden}
+.a2c:first-child{border-left:0}
+.a2c.g2{border-left:1px solid var(--a2mut,#8a96a3)}
+.a2bar.k2{border-color:var(--kc);box-shadow:inset 0 3px 0 var(--kc)}
+.a2key{grid-column:1/-1;font-size:12px;font-weight:800;color:var(--kc);border-top:2px dashed var(--kc);padding:4px 0 0}
 .a2bar.cur{border-color:var(--a2acc,#f5b841);background:linear-gradient(90deg,rgba(245,184,65,.28) var(--p),var(--a2panel,#141a21) var(--p))}
 .a2bar.a2drop{outline:3px solid var(--a2acc,#f5b841);outline-offset:1px}
 .a2ghost{position:fixed;z-index:99999;transform:translate(-50%,-130%);pointer-events:none;font-weight:800;font-size:14px;color:#1a1405;background:#f5b841;border-radius:999px;padding:7px 12px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-@media(max-width:520px){.a2bar b{font-size:15px}}`;
+@media(max-width:520px){.a2bar b.one,.a2c{font-size:14px}}`;
   G.A2SUI = { mount, CSS };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -5334,11 +5434,11 @@ let STS = null;
 const STS_MAX = 480; // 8 minutes
 function stsShortHTML() { return `<button class="sfshort strip sts" onclick="stsOpen()"><span>🎧</span><b>${L('සින්දුවෙන් chords', 'Song to chords')}</b><small>MP3 / Mic</small>${ic('chev')}</button>`; }
 function stsWrap() { let w = $('stsWrap'); if (!w) { document.body.insertAdjacentHTML('beforeend', '<div id="stsWrap" class="stswrap" role="dialog" aria-modal="true"></div>'); w = $('stsWrap'); } return w; }
-function stsOpen() { if (STS && STS.rec) return; STS = { step: 'src', tab: 'bar' }; stsPaint(); stsWrap().classList.add('on'); try { evt('sts_open'); } catch (e) {} }
+function stsOpen() { if (STS && STS.rec) return; STS = { step: 'src', tab: 'bar' }; stsPaint(); stsWrap().classList.add('on'); document.body.classList.add('stsopen'); try { evt('sts_open'); } catch (e) {} }
 async function stsClose() {
-  if (STS && STS.step === 'res' && !STS.saved && !(await askYN('Save නොකර වහන්නද?', 'Close without saving?', 'info'))) return;
+  if (STS && STS.step === 'res' && (!STS.saved || STS.dirty) && !(await askYN('Save නොකර වහන්නද?', 'Close without saving?', 'info'))) return;
   stsMicStop(true); try { if (STS && STS.url) URL.revokeObjectURL(STS.url); } catch (e) {} if (STS && STS.ui) { try { STS.ui.destroy(); } catch (e) {} }
-  STS = null; const w = $('stsWrap'); if (w) { w.classList.remove('on'); w.innerHTML = ''; } }
+  STS = null; document.body.classList.remove('stsopen'); const w = $('stsWrap'); if (w) { w.classList.remove('on'); w.innerHTML = ''; } }
 const stsHead = t => `<div class="stshead"><button class="stsx" onclick="stsBack()" aria-label="Back">${ic('back') || '‹'}</button><h2>${t}</h2><button class="stsx" onclick="stsClose()" aria-label="Close">${ic('x')}</button></div>`;
 function stsBack() { if (!STS) return; if (STS.step === 'res') { if (STS.ui) { try { STS.ui.destroy(); } catch (e) {} STS.ui = null; } STS.step = 'src'; stsPaint(); return; } if (STS.step === 'rec') { stsMicStop(true); STS.step = 'src'; stsPaint(); return; } stsClose(); }
 function stsPaint() {
@@ -5383,62 +5483,150 @@ async function stsRun() {
 // ---- the mic: the song is kept on the phone (about 22 kHz) while it plays; nothing leaves the phone unless lyrics are asked for
 async function stsMicStart() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast(recNoMic()); return; }
-  let ac; try { ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume && ac.resume(); } catch (e) { toast(L('මේ phone එකේ sound engine එක පටන් ගන්න බැරි වුණා.', 'Could not start sound on this phone.')); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) { toast(L('මේ browser එකේ sound engine එකක් නැහැ.', 'This browser has no sound engine.')); return; }
+  // a sound engine started on the tap itself (Safari lets sound start only from a tap); it is made again below if the mic needs another rate
+  let ac = null; try { ac = new AC(); ac.resume && ac.resume(); } catch (e) { ac = null; }
   if (!load('cb_sts_mic', false)) { const ok = await yesNo('Microphone එකට අවසර දෙන්නද?', 'Allow the microphone?',
       'සින්දුව අහන්න app එකට mic එක ඕනේ. ඊළඟට phone එකෙන් අහනකොට Allow ඔබන්න. ඔබ ඉවරයි කියනකම් විතරක් අහනවා. ඔක්කොම phone එකේම, කොහෙවත් යවන්නේ නැහැ.',
       'The app needs the mic to hear the song. When the phone asks next, tap Allow. It listens only until you tap Done. Everything stays on the phone; nothing is sent.', 'හරි', 'OK', 'mic', 'එපා', 'No');
-    if (!ok) { try { ac.close(); } catch (e) {} return; } save('cb_sts_mic', true); }
+    if (!ok) { try { ac && ac.close(); } catch (e) {} return; } save('cb_sts_mic', true); }
   let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
-  catch (e) { try { ac.close(); } catch (er) {} toast(L('Microphone එක පාවිච්චි කරන්න බැරි වුණා. Phone එකේ settings වලින් ChordBook ට mic අවසරය දෙන්න.', 'Could not use the microphone. Allow the mic for ChordBook in the phone settings.'), 5000); return; }
-  const src = ac.createMediaStreamSource(stream), sp = ac.createScriptProcessor(4096, 1, 1), g = ac.createGain(); g.gain.value = 0; src.connect(sp); sp.connect(g); g.connect(ac.destination);
-  const step = Math.max(1, Math.round(ac.sampleRate / 22050)), sr = ac.sampleRate / step, MAX = Math.round(sr * STS_MAX), buf = new Float32Array(MAX);
-  const R = { on: true, ac, stream, src, sp, g, buf, sr, len: 0, lvl: 0, pk: 0 };
-  sp.onaudioprocess = e => { if (!R.on) return; const x = e.inputBuffer.getChannelData(0); let s2 = 0; for (let i = 0; i < x.length; i++) s2 += x[i] * x[i]; R.lvl = Math.sqrt(s2 / x.length); R.pk = Math.max(R.pk * .9, R.lvl);
-    for (let i = 0; i + step <= x.length && R.len < MAX; i += step) { let s = 0; for (let k = 0; k < step; k++) s += x[i + k]; buf[R.len++] = s / step; } };
+  catch (e) { try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e2) {
+    try { ac && ac.close(); } catch (er) {} const nm = (e2 && e2.name) || ''; console.warn('mic', e2);
+    toast(nm === 'NotAllowedError' || nm === 'SecurityError' ? L('Mic අවසරය නැහැ. Browser එකේ address bar එක ළඟින් (Safari: Settings for This Website → Microphone → Allow) mic එකට අවසර දෙන්න.', 'The mic is not allowed. Allow the microphone for this site in the browser (Safari: Settings for This Website → Microphone → Allow).')
+      : nm === 'NotFoundError' ? L('Microphone එකක් හම්බුණේ නැහැ.', 'No microphone was found.') : L('Microphone එක පටන් ගන්න බැරි වුණා', 'Could not start the microphone') + (nm ? ' (' + nm + ')' : '') + '.', 7000); return; } }
+  // Safari: a sound engine at another rate than the mic can hear only silence, so match the mic's rate
+  let mr = 0; try { const st = stream.getAudioTracks()[0].getSettings(); mr = st && st.sampleRate || 0; } catch (e) {}
+  if (!ac || (mr && Math.abs(ac.sampleRate - mr) > 1)) { try { ac && ac.close(); } catch (e) {} try { ac = mr ? new AC({ sampleRate: mr }) : new AC(); } catch (e) { try { ac = new AC(); } catch (e2) { ac = null; } } }
+  try { ac && ac.resume && await Promise.race([ac.resume(), new Promise(r => setTimeout(r, 800))]); } catch (e) {}
+  const R = { on: true, ac, stream, buf: null, sr: 22050, len: 0, lvl: 0, pk: 0, t0: Date.now(), cb: 0, chunks: [], rec: null };
+  if (ac) { try { const src = ac.createMediaStreamSource(stream), sp = ac.createScriptProcessor(4096, 1, 1), g = ac.createGain(); g.gain.value = 0; src.connect(sp); sp.connect(g); g.connect(ac.destination);
+    const step = Math.max(1, Math.round(ac.sampleRate / 22050)); R.sr = ac.sampleRate / step; const MAX = Math.round(R.sr * STS_MAX); R.buf = new Float32Array(MAX); Object.assign(R, { src, sp, g });
+    sp.onaudioprocess = e => { if (!R.on) return; R.cb++; const x = e.inputBuffer.getChannelData(0); let s2 = 0; for (let i = 0; i < x.length; i++) s2 += x[i] * x[i]; R.lvl = Math.sqrt(s2 / x.length); R.pk = Math.max(R.pk * .9, R.lvl);
+      for (let i = 0; i + step <= x.length && R.len < MAX; i += step) { let s = 0; for (let k = 0; k < step; k++) s += x[i + k]; R.buf[R.len++] = s / step; } }; } catch (e) { console.warn('mic engine', e); } }
+  // a second copy by the browser's own recorder, started only if the sound engine hears nothing (some Safari versions)
+  R.startRec = () => { if (R.rec || !R.on) return; try { if (!window.MediaRecorder) return; const ty = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/aac', 'audio/ogg'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
+    const rec = ty ? new MediaRecorder(stream, { mimeType: ty }) : new MediaRecorder(stream); rec.ondataavailable = e => { if (e.data && e.data.size) R.chunks.push(e.data); }; rec.start(1000); R.rec = rec; R.recT0 = Date.now(); } catch (e) { console.warn('recorder', e); } };
+  R.zero = () => { if (!R.buf || !R.len) return true; for (let i = 0; i < R.len; i += 16) if (R.buf[i] !== 0) return false; return true; };
+  if (!R.sp) R.startRec();
+  if (!R.sp && !R.rec) { stsMicStop(true, R); toast(L('මේ browser එකේ mic එකෙන් අහන්න බැහැ. MP3 එකක් දෙන්න.', 'This browser cannot listen with the mic. Give an MP3 instead.'), 6000); return; }
   STS.rec = R; STS.step = 'rec'; STS.title = ''; stsPaint(); try { evt('sts_mic'); } catch (e) {}
-  R.timer = setInterval(() => { if (!R.on) return; const el = R.len / sr, t = $('stsTime'); if (t) t.textContent = sfMMSS(el);
-    const lv = $('stsLvl'); if (lv) lv.style.width = Math.min(100, Math.round(R.lvl * 400)) + '%';
-    const m = $('stsMicT'); if (m && el > 3) m.textContent = R.pk < .004 ? L('සින්දුව ඇහෙන්නේ නැති තරම්. Phone එක speaker එකට ළං කරන්න.', 'The song is hardly heard. Bring the phone closer to the speaker.') : el < 20 ? L('අහනවා… සින්දුව ඉවර වෙනකම් play කරන්න.', 'Listening… play the song to the end.') : L('හොඳයි ✓ සින්දුව ඉවර වුණාම “ඉවරයි” ඔබන්න.', 'Good ✓ Tap “Done” when the song ends.');
+  R.timer = setInterval(() => { if (!R.on) return; const live = !R.rec && R.cb > 0 && R.len > 0, el = live ? R.len / R.sr : (Date.now() - (R.rec ? R.recT0 : R.t0)) / 1000, t = $('stsTime'); if (t) t.textContent = sfMMSS(el);
+    if (!live && R.ac && R.ac.state !== 'running') { try { R.ac.resume(); } catch (e) {} }
+    if (!R.rec && Date.now() - R.t0 > 1500 && (R.cb === 0 || R.zero())) R.startRec();
+    const lv = $('stsLvl'); if (lv) lv.style.width = live ? Math.min(100, Math.round(R.lvl * 400)) + '%' : (R.rec ? 50 + 40 * Math.sin(Date.now() / 300) : 0) + '%';
+    const m = $('stsMicT'); if (m && el > 3) m.textContent = live && R.pk < .004 ? L('සින්දුව ඇහෙන්නේ නැති තරම්. Phone එක speaker එකට ළං කරන්න.', 'The song is hardly heard. Bring the phone closer to the speaker.') : el < 20 ? L('අහනවා… සින්දුව ඉවර වෙනකම් play කරන්න.', 'Listening… play the song to the end.') : L('හොඳයි ✓ සින්දුව ඉවර වුණාම “ඉවරයි” ඔබන්න.', 'Good ✓ Tap “Done” when the song ends.');
     if (el >= STS_MAX - .5) stsMicDone(); }, 500);
 }
-function stsMicStop(drop) { const R = STS && STS.rec; if (!R) return; R.on = false; clearInterval(R.timer);
-  try { R.sp.onaudioprocess = null; R.src.disconnect(); R.sp.disconnect(); R.g.disconnect(); } catch (e) {} try { R.stream.getTracks().forEach(t => t.stop()); } catch (e) {} try { R.ac.close(); } catch (e) {}
-  STS.rec = null; if (drop) R.buf = null; return R; }
-async function stsMicDone() { const R = stsMicStop(false); if (!R) return; const d = R.buf.slice(0, R.len);
-  if (R.len < R.sr * 15) { toast(L('ටිකක් වැඩිපුර අහන්න දෙන්න (තත්පර 15ක් වත්).', 'Let it listen a little longer (at least 15 seconds).')); STS.step = 'src'; stsPaint(); return; }
-  STS.A = { d, sr: R.sr, dur: R.len / R.sr }; STS.file = null; STS.title = L('Mic සින්දුව ', 'Mic song ') + new Date().toLocaleDateString();
-  try { STS.url = URL.createObjectURL(A2S.wav16k(d, R.sr)); } catch (e) {}
+function stsMicStop(drop, RR) { const R = RR || (STS && STS.rec); if (!R) return; R.on = false; clearInterval(R.timer);
+  try { R.sp && (R.sp.onaudioprocess = null); R.src && R.src.disconnect(); R.sp && R.sp.disconnect(); R.g && R.g.disconnect(); } catch (e) {}
+  const recDone = new Promise(res => { const r = R.rec; if (!r || r.state === 'inactive') return res(); r.onstop = () => res(); try { r.stop(); } catch (e) { res(); } setTimeout(res, 3000); });
+  R.recDone = recDone.then(() => { try { R.stream.getTracks().forEach(t => t.stop()); } catch (e) {} });
+  try { R.ac && R.ac.close(); } catch (e) {} if (STS && STS.rec === R) STS.rec = null; if (drop) { R.buf = null; R.chunks = []; } return R; }
+async function stsMicDone() { const R = stsMicStop(false); if (!R) return;
+  let d = R.buf ? R.buf.slice(0, R.len) : new Float32Array(0), sr = R.sr, pk = 0; for (let i = 0; i < d.length; i += 64) pk = Math.max(pk, Math.abs(d[i]));
+  const secs = (Date.now() - R.t0) / 1000;
+  const useRec = !!R.rec; const secs2 = useRec ? (Date.now() - R.recT0) / 1000 : secs;
+  if ((useRec ? secs2 < 15 : d.length < sr * 15) && secs2 < 15) { await R.recDone; toast(L('ටිකක් වැඩිපුර අහන්න දෙන්න (තත්පර 15ක් වත්).', 'Let it listen a little longer (at least 15 seconds).')); STS.step = 'src'; stsPaint(); return; }
   Object.assign(STS, { step: 'busy', busyT: L('සින්දුව අහනවා', 'Listening to the song'), ai: false, p: 0, pt: '' }); stsPaint();
+  // the sound engine heard nothing: use the browser recorder's copy instead
+  if (useRec) { await R.recDone;
+    try { if (!R.chunks.length) throw new Error('no recording'); const bl = new Blob(R.chunks, { type: R.rec && R.rec.mimeType || '' }); const A = await A2S.decode(await bl.arrayBuffer(), STS_MAX); d = A.d; sr = A.sr; }
+    catch (e) { console.warn('mic recording', e); toast(L('Mic එකෙන් සද්දයක් ආවේ නැහැ. Browser එකේ mic අවසරයයි, computer එකේ mic එකයි බලන්න.', 'No sound came from the mic. Check the mic permission in the browser and the computer’s mic.'), 7000); STS.step = 'src'; stsPaint(); return; } }
+  STS.A = { d, sr, dur: d.length / sr }; STS.file = null; STS.title = L('Mic සින්දුව ', 'Mic song ') + new Date().toLocaleDateString();
+  try { STS.url = URL.createObjectURL(A2S.wav16k(d, sr)); } catch (e) {}
   try { await stsRun(); } catch (e) { toast(L('සින්දුව කෙටි වැඩියි.', 'The song is too short.')); if (STS) { STS.step = 'src'; stsPaint(); } } }
 // ---- the result: the bars with their chords and parts, to check, fix and save
 function stsMake() { const S = STS; S.tx = { bar: A2S.barText(S.res) }; S.step = 'res'; S.saved = 0; stsPaint(); }
 function stsResPaint() {
   const S = STS, R = S.res, w = stsWrap();
   if (S.ui) { try { S.ui.destroy(); } catch (e) {} S.ui = null; }
+  if (!S.hist) { S.hist = []; S.fut = []; }
+  if (!S.rate) S.rate = 1;
   w.innerHTML = stsHead(esc(S.title || L('අලුත් සින්දුව', 'New song'))) + `<div class="stsbody">
-    <div class="stsfacts"><span><small>Key</small><b>${esc(R.key.name)}</b></span><span><small>Tempo</small><b>${R.bpm}</b></span><span><small>${L('Beats / bar', 'Beats / bar')}</small><b>${R.meter}</b></span><span><small>Bars</small><b>${R.bars.length}</b></span></div>
-    <div class="stsplay">${S.url ? `<audio id="stsAu" controls src="${S.url}"></audio>` : ''}
+    <div class="stsplay"><div class="stsfacts" id="stsFacts"></div>
+      ${S.url ? `<audio id="stsAu" controls src="${S.url}"></audio><div class="ststl" id="stsTL"></div>` : ''}
       <div class="stsnow"><small>${L('දැන්', 'Now')}</small><b id="stsNow">–</b><span>${L('ඊළඟට', 'next')} <i id="stsNT"></i></span><b class="nx" id="stsNext"></b></div><div id="stsTools"></div></div>
     <div id="stsGrid"></div>
     <label>${L('සින්දුවේ නම', 'Song name')}</label><input id="stsTitle" value="${esc(S.title || '')}" oninput="STS.title=this.value">
     <details class="stsdet"><summary>${L('Sheet එක text විදිහට (මෙතනත් හදන්න පුළුවන්)', 'The sheet as text (you can fix it here too)')}</summary>
       <textarea id="stsTx" class="ststx" rows="12" oninput="STS.tx.bar=this.value;STS.txHand=1">${esc(S.tx.bar)}</textarea></details>
-    <div class="stssave"><button class="btn wide" onclick="stsSave()">${ic('down')}${L('Advanced එකට save (මට විතරයි)', 'Save to Advanced (only me)')}</button></div></div>`;
+    <div class="stssave"><button class="btn wide" onclick="stsSaveAsk()">${ic('down')}${L('Save කරන්න', 'Save')}</button></div></div>`;
   S.ui = A2SUI.mount($('stsGrid'), R, { tools: $('stsTools'), t: (si, en) => L(si, en), audio: () => $('stsAu'),
     onSeek: t => { const a = $('stsAu'); if (a) { a.currentTime = t; a.play().catch(() => {}); } },
-    onChange: tx => { S.tx.bar = tx; S.txHand = 0; const t = $('stsTx'); if (t) t.value = tx; },
-    onNow: (c, n, dt) => { const a = $('stsNow'), b = $('stsNext'), d = $('stsNT'); if (a) a.textContent = c; if (b) b.textContent = n; if (d) d.textContent = n ? dt.toFixed(1) + ' s' : ''; } });
+    onBefore: () => stsSnap(),
+    onChange: tx => { S.tx.bar = tx; S.txHand = 0; S.dirty = 1; const t = $('stsTx'); if (t) t.value = tx; stsFacts(); },
+    onBeat: q => { const b = $('stsBeat'); if (!b) return; const M = R.meter || 4, first = R.bars.some(x => Math.abs(x.t0 - R.beats[q]) < .03); b.classList.remove('on', 'one'); void b.offsetWidth; b.classList.add('on'); if (first) b.classList.add('one'); },
+    onNow: (c, n, dt) => { const a = $('stsNow'), b = $('stsNext'), d = $('stsNT'); if (a) a.textContent = c; if (b) b.textContent = n; if (d) d.textContent = n ? (dt / S.rate).toFixed(1) + ' s' : ''; stsTLNow(); } });
+  const au = $('stsAu'); if (au) { au.preservesPitch = true; au.mozPreservesPitch = true; au.webkitPreservesPitch = true; au.playbackRate = S.rate; au.addEventListener('loadedmetadata', stsTL); }
+  stsFacts(); stsTL();
 }
+// the top row: key, tempo (beats while it plays; − / + play slower or quicker), time signature, bar 1, and undo / redo / save at the right end
+function stsFacts() {
+  const S = STS, R = S && S.res, el = $('stsFacts'); if (!el) return; const bpm = Math.round(R.bpm0 ? R.bpm0 * S.rate : R.bpm * S.rate);
+  const kn = (R.keys || []).length > 1 ? R.keys.map(k => esc(k.name)).join(' → ') : esc(R.key.name);
+  el.innerHTML = `<span><small>Key</small><b>${kn}</b></span>
+    <span class="ststempo"><small>Tempo</small><span class="stsrow"><button class="stsmini" onclick="stsRate(-1)" aria-label="${L('හෙමින්', 'Slower')}">−</button><b id="stsBeat" class="stsbeat">${bpm}</b><button class="stsmini" onclick="stsRate(1)" aria-label="${L('ඉක්මනට', 'Faster')}">+</button></span>${S.rate !== 1 ? `<small class="stsrt" onclick="stsRate(0)">${L('සින්දුවේ', 'song')} ${R.bpm} · ${Math.round(S.rate * 100)}%</small>` : ''}</span>
+    <span><small>${L('Time', 'Time')}</small><select id="stsTS" onchange="stsMeter(+this.value)">${[[4, '4/4'], [3, '3/4'], [6, '6/8']].map(([m, t]) => `<option value="${m}"${R.meter === m ? ' selected' : ''}>${t}</option>`).join('')}</select></span>
+    <span><small>${L('Bar 1', 'Bar 1')}</small><span class="stsrow"><button class="stsmini" onclick="stsShift(-1)" aria-label="${L('Beat එකක් කලින්', 'One beat earlier')}">◀</button><button class="stsmini" onclick="stsShift(1)" aria-label="${L('Beat එකක් පස්සේ', 'One beat later')}">▶</button></span></span>
+    <span class="stsact"><button class="stsmini" onclick="stsUndo()" ${S.hist.length ? '' : 'disabled'} aria-label="Undo" title="Undo">↶</button><button class="stsmini" onclick="stsRedo()" ${S.fut.length ? '' : 'disabled'} aria-label="Redo" title="Redo">↷</button><button class="stsmini sv" onclick="stsSaveAsk()">${ic('down')}Save</button></span>`;
+}
+// play slower or quicker (the pitch stays); 0 = back to the song's own tempo
+function stsRate(d) { const S = STS; if (!S) return; S.rate = d === 0 ? 1 : Math.max(.5, Math.min(1.5, Math.round((S.rate + d * .05) * 100) / 100)); const a = $('stsAu'); if (a) a.playbackRate = S.rate; stsFacts(); }
+// undo / redo: what is kept is the part names, the time signature and where bar 1 is
+function stsState() { const R = STS.res; return { marks: STS.ui ? STS.ui.marks() : A2S.marksOf(R), meter: R.meter, shift: R.shift || 0 }; }
+function stsSnap() { const S = STS; S.hist.push(stsState()); if (S.hist.length > 100) S.hist.shift(); S.fut = []; }
+function stsLoad(st) { const S = STS, R = S.res; if (st.meter !== R.meter || st.shift !== (R.shift || 0)) A2S.rebar(R, st.meter, st.shift);
+  A2S.applyMarks(R, st.marks); S.ui.reload(); S.tx.bar = A2S.barText(R); S.txHand = 0; S.dirty = 1; const t = $('stsTx'); if (t) t.value = S.tx.bar; stsFacts(); stsTL(); }
+function stsUndo() { const S = STS; if (!S || !S.hist.length) return; S.fut.push(stsState()); stsLoad(S.hist.pop()); }
+function stsRedo() { const S = STS; if (!S || !S.fut.length) return; S.hist.push(stsState()); stsLoad(S.fut.pop()); }
+// another time signature, or bar 1 one beat earlier / later; the part names stay where they were in the song
+function stsMeter(m) { const S = STS; if (!S || m === S.res.meter) return; stsSnap(); A2S.rebar(S.res, m, 0); stsAfterBar(); }
+function stsShift(d) { const S = STS; if (!S) return; stsSnap(); A2S.rebar(S.res, S.res.meter, (S.res.shift || 0) + d); stsAfterBar(); }
+function stsAfterBar() { const S = STS; S.ui.reload(); S.tx.bar = A2S.barText(S.res); S.txHand = 0; S.dirty = 1; const t = $('stsTx'); if (t) t.value = S.tx.bar; stsFacts(); stsTL(); }
+// the player's time line: where the key changes (like Key Finder), and where we are now
+function stsTL() { const S = STS, el = $('stsTL'), a = $('stsAu'); if (!S || !el) return; const R = S.res, ks = R.keys || [];
+  const dur = (a && isFinite(a.duration) && a.duration) || (R.bars.length ? R.bars[R.bars.length - 1].t1 : 1);
+  if (ks.length < 2) { el.innerHTML = ''; el.style.display = 'none'; return; } el.style.display = '';
+  const col = ['var(--a2acc,#f5b841)', '#4fc3f7', '#ba68c8', '#81c784', '#ff8a65', '#f06292']; const cm = {}; let n = 0; const cOf = k => cm[k] || (cm[k] = k === R.key.name ? col[0] : col[1 + (n++ % 5)]);
+  el.innerHTML = ks.map(k => { const t0 = k.from ? R.bars[k.from].t0 : 0, t1 = k.to < R.bars.length ? R.bars[k.to].t0 : dur; return `<span style="left:${t0 / dur * 100}%;width:${(t1 - t0) / dur * 100}%;--kc:${cOf(k.name)}" onclick="(function(){const a=$('stsAu');if(a){a.currentTime=${t0.toFixed(2)};a.play().catch(()=>{});}})()" title="Key ${esc(k.name)}">${esc(k.name)}</span>`; }).join('') + '<i id="stsTLNow"></i>'; }
+function stsTLNow() { const i = $('stsTLNow'), a = $('stsAu'); if (!i || !a || !isFinite(a.duration) || !a.duration) return; i.style.left = (a.currentTime / a.duration * 100) + '%'; }
+// save: always to Advanced (only me); also into set lists of Advanced if picked, and a set list can be given a new name here
+function stsSaveAsk() {
+  const S = STS; if (!S) return; const ti = $('stsTitle'); if (ti) S.title = ti.value.trim(); const t = $('stsTx'); if (t) S.tx.bar = t.value;
+  if (!S.fsel) S.fsel = new Set(); const fl = (typeof slFolders === 'function' ? slFolders('band') : FOLDERS.filter(f => f.sec === 'band')).filter(f => !f.rcv);
+  const chips = () => fl.map(f => `<span class="stsfold${S.fsel.has(f.id) ? ' on' : ''}"><button onclick="stsFoldTog('${f.id}')">${ic('folder')} ${esc(f.name)}${S.fsel.has(f.id) ? ' ✓' : ''}</button><button class="rn" onclick="stsFoldRen('${f.id}')" aria-label="${L('නම වෙනස් කරන්න', 'Rename')}">✎</button></span>`).join('');
+  openModal(`<div class="bar"><h2>${L('Save කරන්න', 'Save')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div>
+    <label>${L('සින්දුවේ නම', 'Song name')}</label><input id="stsSvName" maxlength="80" value="${esc(S.title || '')}" placeholder="${L('අලුත් සින්දුව', 'New song')}">
+    <p class="muted" style="font-size:13px;margin:10px 0 6px">${ic('check')} ${L('Advanced list එකට (මට විතරයි) හැම වෙලාවෙම යනවා.', 'Always goes to the Advanced list (only me).')}</p>
+    <p style="margin:12px 0 6px"><b>${L('Set list එකකටත් දාන්න (ඕන නම්)', 'Also put it in a set list (if you like)')}</b></p>
+    <p class="muted" style="font-size:12px;margin:0 0 6px">${L('✎ ඔබලා set list එකට අලුත් නමක් දෙන්න (අලුත් list එකක් වගේ). පස්සේ Set list එකේ “Add songs” එකෙන් සින්දු කිහිපයක් තෝරලා දාන්නත් පුළුවන්.', 'Tap ✎ to give a set list a new name (like a new list). Later, “Add songs” in the set list lets you pick several songs and put them in.')}</p>
+    <div class="stsfolds" id="stsFolds">${chips()}</div>
+    <button class="btn wide" style="margin-top:12px" onclick="stsSave()">${ic('down')}${S.savedId ? L('Update කරන්න', 'Update') : L('Save කරන්න', 'Save')}</button>`, true);
+  stsSaveAsk.redraw = () => { const b = $('stsFolds'); if (b) b.innerHTML = chips(); };
+}
+function stsFoldTog(id) { const S = STS; if (!S) return; if (S.fsel.has(id)) S.fsel.delete(id); else S.fsel.add(id); stsSaveAsk.redraw && stsSaveAsk.redraw(); }
+function stsFoldRen(id) { const f = FOLDERS.find(x => x.id === id); if (!f) return; const box = $('stsFolds'); if (!box) return;
+  const nm = $('stsSvName') ? $('stsSvName').value : ''; box.innerHTML = `<div class="row" style="gap:6px"><input id="stsFRn" maxlength="24" value="${esc(f.name)}" placeholder="${esc(f.def)}" style="flex:1"><button class="btn sm" onclick="stsFoldRenOk('${id}')">${ic('check')}OK</button></div>`;
+  setTimeout(() => { const i = $('stsFRn'); if (i) { i.focus(); i.select(); } }, 60); }
+function stsFoldRenOk(id) { const f = FOLDERS.find(x => x.id === id), i = $('stsFRn'); if (!f || !i) return; const v = (i.value || '').trim().slice(0, 24) || f.def;
+  if (v !== f.name) { try { mlTouchMark(f.id); } catch (e) {} } f.name = v; if (v === f.def) delete FOLDER_NAMES[id]; else FOLDER_NAMES[id] = v; save('cb_folder_names', FOLDER_NAMES);
+  try { renderSets(); } catch (e) {} if (STS) STS.fsel.add(id); stsSaveAsk.redraw && stsSaveAsk.redraw(); toast(L('නම වෙනස් කළා ✓', 'Renamed ✓')); }
 function stsSave() {
-  const S = STS; if (!S) return; const t = $('stsTx'); if (t) S.tx.bar = t.value; const ti = $('stsTitle'); if (ti) S.title = ti.value.trim();
-  const title = (S.title || L('අලුත් සින්දුව', 'New song')).slice(0, 80); if (!S.tx.bar.trim()) return;
-  const id = newId(); songs.push({ id, title, url: '', text: S.tx.bar, tr: 0, date: Date.now(), band: 1, sa: '', pv: 1 });
-  if (!saveSongs()) { songs.pop(); return; } try { bkpSoon(); } catch (e) {} S.saved = 1; try { evt('sts_save'); } catch (e) {}
-  toast(L('Save වුණා ✓ Advanced (මට විතරයි)', 'Saved ✓ Advanced (only me)'), 3000);
-  stsClose().then(() => { try { bandMine(id); } catch (e) { showSong(id); } }); }
+  const S = STS; if (!S) return; const n = $('stsSvName'); if (n) S.title = n.value.trim(); const ti = $('stsTitle'); if (ti) ti.value = S.title;
+  const t = $('stsTx'); if (t) S.tx.bar = t.value; const title = (S.title || L('අලුත් සින්දුව', 'New song')).slice(0, 80); if (!S.tx.bar.trim()) return;
+  let sg = S.savedId ? songs.find(x => x.id === S.savedId) : null, id;
+  if (sg) { sg.title = title; sg.text = S.tx.bar; sg.date = Date.now(); id = sg.id; if (!saveSongs()) return; }
+  else { id = newId(); songs.push({ id, title, url: '', text: S.tx.bar, tr: 0, date: Date.now(), band: 1, sa: '', pv: 1 }); if (!saveSongs()) { songs.pop(); return; } S.savedId = id; }
+  try { bkpSoon(); } catch (e) {} S.saved = 1; S.dirty = 0; try { evt('sts_save'); } catch (e) {}
+  // the set lists picked: put the song on the next free number (not twice)
+  const put = []; (S.fsel || new Set()).forEach(fid => { if (!sets[fid] || sets[fid].indexOf(id) >= 0) { if (sets[fid]) put.push(fid); return; } const keep = folderPicker.redraw; folderPicker.redraw = () => {}; try { toggleFolder(fid, id); if (sets[fid].indexOf(id) >= 0) put.push(fid); } catch (e) {} folderPicker.redraw = keep; });
+  closeModal(); try { renderItemsSafe(); } catch (e) {}
+  const fn = put.map(f => (FOLDERS.find(x => x.id === f) || {}).name).filter(Boolean);
+  toast(L('Save වුණා ✓ Advanced (මට විතරයි)', 'Saved ✓ Advanced (only me)') + (fn.length ? ' · ' + fn.join(', ') : ''), 3500); const h = document.querySelector('#stsWrap .stshead b, #stsWrap .stshead h2'); if (h) h.textContent = title; }
 
 setTimeout(()=>{try{pvBoot();}catch(e){}},1200);
-const PV_BUILD=2,IS_PV=/\/preview\/(index\.html)?$/.test(location.pathname); // v68.8: the owner's test version (preview folder) and its build number
+const PV_BUILD=3,IS_PV=/\/preview\/(index\.html)?$/.test(location.pathname); // v68.8: the owner's test version (preview folder) and its build number
 const FOOT_LINE=()=>`Version ${APP_VERSION} © 2026 Umesh Samaraweera`; // the one footer line
 const OWNER_NAME_SI='Umesh Samaraweera', OWNER_NAME_EN='Umesh Samaraweera'; // always in English
 const DEFAULT_SERVER='https://cordsbook.elvenart-pvt.workers.dev';
