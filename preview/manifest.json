@@ -1,6 +1,6 @@
 {
-  "name": "ChordBook",
-  "short_name": "ChordBook",
+  "name": "Stage Go",
+  "short_name": "Stage Go",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

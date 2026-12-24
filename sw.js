@@ -3,7 +3,7 @@
 // Offline: uses the saved copy.
 // v68.8: the same file runs for the published app and for the owner's test version (the preview folder); each keeps its own
 // saved copy ('chordbook-…' and 'cbpv-…') and never removes the other's.
-// build 7.0.9.7-5 (the Store shows its new look from the first moment): same version, the offline copy refreshes
+// build 7.0.9.7-6 (Stage Go name, the right-side dock, smooth part switch and Store tiles): same version, the offline copy refreshes
 const VER = 'v709.7';
 const PVSCOPE = /\/preview\/$/.test(new URL(self.registration.scope).pathname);
 const CACHE = (PVSCOPE ? 'cbpv-' : 'chordbook-') + VER;
@@ -67,7 +67,7 @@ const annKey = id => { let h = 2166136261; for (const ch of String(id || '')) h 
 const metaText = async (m, k) => { const r = await m.match(k); return r ? r.text() : ''; };
 self.addEventListener('push', e => {
   e.waitUntil((async () => {
-    let title = 'ChordBook', body = 'අලුත් පණිවිඩයක් තියෙනවා. App එක open කරන්න.', tag = 'cb-msg';
+    let title = 'Stage Go', body = 'අලුත් පණිවිඩයක් තියෙනවා. App එක open කරන්න.', tag = 'cb-msg';
     try {
       const meta = await caches.open('cb-meta');
       const id = await metaText(meta, '/cb-id'), srv = (await metaText(meta, '/cb-server')) || PUSH_SERVER;
@@ -80,7 +80,7 @@ self.addEventListener('push', e => {
       c.sort((a, b) => (b.at || 0) - (a.at || 0));
       const m = c.find(x => !seen.includes(x.id)) || c[0];
       if (m) {
-        title = m.k === 'reg' ? '🆕 අලුත් registration එකක්' : (m.k === 'urg' ? '⚠️ ' : '⭐ ') + (m.t || 'ChordBook');
+        title = m.k === 'reg' ? '🆕 අලුත් registration එකක්' : (m.k === 'urg' ? '⚠️ ' : '⭐ ') + (m.t || 'Stage Go');
         body = m.k === 'reg' ? String(m.b || '') + ' register වුණා' : String(m.b || '').replace(/^\s*([-*•]|\d+[.)])\s*/gm, '• ').slice(0, 300);
         tag = m.id;
         await meta.put('/cb-pushed', new Response([m.id, ...seen.filter(x => x !== m.id)].slice(0, 10).join(',')));
