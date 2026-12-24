@@ -3206,6 +3206,12 @@ html.lite .bar .brand .name .nb::after{color:#fff!important;-webkit-text-fill-co
 html.cbpro .bar .brand .name .nb::after{color:#F0B90B!important;-webkit-text-fill-color:#F0B90B!important}
 html.lightm.cbfree .bar .brand .name .nb::after{color:#12895A!important;-webkit-text-fill-color:#12895A!important;text-shadow:none!important}
 html.lightm.lite .bar .brand .name .nb::after{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 0 2px rgba(0,0,0,.85),0 0 1px #000!important}
+.view.v79sld{animation:none!important}
+/* Elven 21:08: dock tiles: a white symbol on a soft green light in the middle that fades out toward the edges */
+#v79dock .v79di{background:radial-gradient(circle at 50% 50%,rgba(52,214,150,.85) 0%,rgba(46,189,133,.38) 32%,rgba(46,189,133,.08) 58%,rgba(46,189,133,0) 72%),linear-gradient(180deg,#3f444c 0%,#262a30 50%,#141619 100%)!important;color:#fff!important}
+#v79dock .v79di svg{color:#fff!important;filter:drop-shadow(0 0 6px rgba(80,230,160,.75)) drop-shadow(0 1px 1px rgba(0,0,0,.6))!important}
+#v79dock .v79di::before{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.02))!important}
+html.lightm #v79dock .v79di{background:radial-gradient(circle at 50% 50%,rgba(46,189,133,.6) 0%,rgba(46,189,133,.25) 36%,rgba(46,189,133,0) 70%),linear-gradient(180deg,#4a4f57,#22262b)!important}
 
 
 /* v70 Light mode twins (made at build time) */
@@ -9063,7 +9069,7 @@ function v79Mic(btn){const box=btn.closest('.v79mw'),inp=box&&box.querySelector(
 function v79BandFold(){try{const h=$('bandSrvHead'),it=$('bandItems');if(!h||!it)return;const q=(($('bandQ')||{}).value||'').trim(),n=it.querySelectorAll(':scope>li').length;
   const ob=$('v79bf');if(ob)ob.remove();const h3=h.querySelector('h3');const show=!!q||V79BF;
   if(h3&&!q&&n){if(!h3.classList.contains('v79h3')){h3.classList.add('v79h3');h3.onclick=()=>{V79BF=!V79BF;v79BandFold();};}
-    const html=`${L('STAGE GO BAND SONGS','STAGE GO BAND SONGS')} <small>· ${n}</small>${ic('chev')}`;if(h3.innerHTML!==html)h3.innerHTML=html;h3.classList.toggle('open',V79BF);}
+    const html=`${L('STAGE GO BAND SONGS','STAGE GO BAND SONGS')} <small>· ${n}</small>${ic('chev')}`,hk=L('a','b')+n;if(h3.dataset.v79k!==hk){h3.innerHTML=html;h3.dataset.v79k=hk;}h3.classList.toggle('open',V79BF);}
   else if(h3&&h3.classList.contains('v79h3')){h3.classList.remove('v79h3','open');h3.onclick=null;h3.textContent=L('STAGE GO BAND SONGS','STAGE GO BAND SONGS');}
   it.classList.toggle('v79hide',!show);const nt=$('bandNote');if(nt)nt.classList.toggle('v79hide',!show);}catch(e){}}
 /* D) My list: the set lists made by imports go into one "Stage Go backup" folder at the very bottom */
@@ -9598,7 +9604,7 @@ const v79PartIx=()=>{if(V79LYM)return 2;const n=document.querySelector('nav.tabs
 let V79PIX=null;
 function v79SlideCheck(){const ix=v79PartIx();if(V79PIX===null){V79PIX=ix;return;}if(ix===V79PIX)return;const dir=ix>V79PIX?'R':'L';V79PIX=ix;
   if(document.documentElement.classList.contains('lite'))return;const v=document.querySelector('.view.on');if(!v)return;
-  v.classList.remove('v79slR','v79slL');void v.offsetWidth;document.documentElement.classList.add('v79slx');v.classList.add('v79sl'+dir);clearTimeout(v79SlideCheck.t);v79SlideCheck.t=setTimeout(()=>{v.classList.remove('v79slR','v79slL');document.documentElement.classList.remove('v79slx');},520);}
+  v.classList.remove('v79slR','v79slL');void v.offsetWidth;document.documentElement.classList.add('v79slx');v.classList.add('v79sl'+dir);clearTimeout(v79SlideCheck.t);v79SlideCheck.t=setTimeout(()=>{v.classList.add('v79sld');v.classList.remove('v79slR','v79slL');document.documentElement.classList.remove('v79slx');},520);}
 {const _t11=tab;tab=function(){const r=_t11.apply(this,arguments);try{v79SlideCheck();}catch(e){}return r;};}
 {const _n11=navMode;navMode=function(){const r=_n11.apply(this,arguments);setTimeout(()=>{try{v79SlideCheck();}catch(e){}},0);return r;};}
 setTimeout(()=>{try{if(V79PIX===null)V79PIX=v79PartIx();}catch(e){}},300);
@@ -9798,6 +9804,11 @@ function v79SplashPct(){const e=document.querySelector('#splash .sgpct');if(!e||
   const f=()=>{if(!e.isConnected)return;const k=Math.min(1,(performance.now()-t0)/D);e.textContent=Math.round(k*100)+'%';if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
 try{v79SplashPct();}catch(e){}
 {const _ss=typeof showSplash==='function'?showSplash:null;if(_ss)showSplash=function(){const r=_ss.apply(this,arguments);try{v79SplashPct();}catch(e){}return r;};}
+
+/* Elven 21:07: a part switch is one smooth slide. The page's own fade-in stays off until the next ordinary page change
+   (it used to start again just after the slide, which looked like a refresh), and the search mic is in place from the start */
+{const _t12=tab;tab=function(){try{document.querySelectorAll('.view.v79sld').forEach(v=>v.classList.remove('v79sld'));}catch(e){}const r=_t12.apply(this,arguments);try{v79MicAdd();}catch(e){}return r;};}
+{const _nm12=navMode;navMode=function(){const r=_nm12.apply(this,arguments);try{v79MicAdd();}catch(e){}return r;};}
 
 setTimeout(()=>{try{pvBoot();}catch(e){}},1200);
 const PV_BUILD=1,IS_PV=/\/preview\/(index\.html)?$/.test(location.pathname); // v68.8: the owner's test version (preview folder) and its build number
