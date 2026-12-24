@@ -3,7 +3,7 @@
 // Offline: uses the saved copy.
 // v68.8: the same file runs for the published app and for the owner's test version (the preview folder); each keeps its own
 // saved copy ('chordbook-…' and 'cbpv-…') and never removes the other's.
-// build 7.0.9.7-4 (the Store no longer shows inside For band members): same version, the offline copy refreshes
+// build 7.0.9.7-5 (the Store shows its new look from the first moment): same version, the offline copy refreshes
 const VER = 'v709.7';
 const PVSCOPE = /\/preview\/$/.test(new URL(self.registration.scope).pathname);
 const CACHE = (PVSCOPE ? 'cbpv-' : 'chordbook-') + VER;

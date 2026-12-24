@@ -9459,6 +9459,11 @@ setInterval(v79StoreDeco,800);
    and no longer opens the Store inside the band members list */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button.v70ic.st');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
   try{const w=document.querySelector('.v77dockw');if(w){w.remove();document.querySelectorAll('.v77apps.open').forEach(x=>x.classList.remove('open'));}}catch(_){}v79StoreTab();},true);
+/* the new Store look from the first moment: drawn as soon as the page loads and again right before the Store opens */
+{const _vs=v70Store;v70Store=function(){try{v79StoreDeco();}catch(e){}return _vs.apply(this,arguments);};}
+{const _st9=v79StoreTab;v79StoreTab=function(){try{v79StoreDeco();}catch(e){}return _st9.apply(this,arguments);};}
+try{v79StoreDeco();}catch(e){}document.addEventListener('DOMContentLoaded',()=>{try{v79StoreDeco();}catch(e){}});
+new MutationObserver(()=>{const S=$('storeList');if(S&&!S.dataset.v79)v79StoreDeco();}).observe(document.documentElement,{childList:true,subtree:true});
 
 setTimeout(()=>{try{pvBoot();}catch(e){}},1200);
 const PV_BUILD=1,IS_PV=/\/preview\/(index\.html)?$/.test(location.pathname); // v68.8: the owner's test version (preview folder) and its build number
