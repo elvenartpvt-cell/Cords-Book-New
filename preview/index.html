@@ -9453,6 +9453,10 @@ function v79StoreDeco(){const S=$('storeList');if(!S||S.dataset.v79)return;S.dat
   const last=[...S.querySelectorAll('.stit')].pop();if(last)last.insertAdjacentHTML('afterend',`<div class="v79stsam"><div class="v79stsh"><b>${L('ඉක්මනින් Store එකට','Coming soon to the Store')}</b><small>${L('මේවා samples විතරයි','These are samples only')}</small></div>
     <div class="v79stsr">${V79SAMP.map(([k,t,c])=>`<button class="v79stc" onclick="storeSoon('${k}')"><span class="v79stci v79c-${V79STC[k]||'g'}">${V79STI[k]}</span><i class="v79stsm">${L('Sample','Sample')}</i><b>${t}</b><small>${c}</small><em>${L('ඉක්මනින්','Coming soon')}</em></button>`).join('')}</div></div>`);}
 setInterval(v79StoreDeco,800);
+/* 7.0.9.7 (Elven 13:10): the Store icon in For band members → Apps goes to the Store page (the same as the bottom-bar Store),
+   and no longer opens the Store inside the band members list */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button.v70ic.st');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+  try{const w=document.querySelector('.v77dockw');if(w){w.remove();document.querySelectorAll('.v77apps.open').forEach(x=>x.classList.remove('open'));}}catch(_){}v79StoreTab();},true);
 
 setTimeout(()=>{try{pvBoot();}catch(e){}},1200);
 const PV_BUILD=1,IS_PV=/\/preview\/(index\.html)?$/.test(location.pathname); // v68.8: the owner's test version (preview folder) and its build number
