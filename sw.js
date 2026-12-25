@@ -3,7 +3,7 @@
 // Offline: uses the saved copy.
 // v68.8: the same file runs for the published app and for the owner's test version (the preview folder); each keeps its own
 // saved copy ('chordbook-…' and 'cbpv-…') and never removes the other's.
-// build 7.0.9.7-12 (Lyrics to chords, a page of its own): same version, the offline copy refreshes
+// build 7.0.9.7-13 (Lyrics to chords: chords by bars, an editor that lights up as it plays, a fast PDF read): same version, the offline copy refreshes
 const VER = 'v709.7';
 const PVSCOPE = /\/preview\/$/.test(new URL(self.registration.scope).pathname);
 const CACHE = (PVSCOPE ? 'cbpv-' : 'chordbook-') + VER;
