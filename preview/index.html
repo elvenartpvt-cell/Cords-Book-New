@@ -3336,17 +3336,17 @@ html.lite .tile.full.v80pl{background:#fff!important}
 .l2ced{font-family:-apple-system,system-ui,"Noto Sans Sinhala",sans-serif;padding:10px 12px;border-radius:16px;background:#0F1215;border:1px solid #252A31;font-size:17px;white-space:normal}
 .l2ced .l2cpn{display:inline-block;margin:14px 0 6px;padding:3px 12px;border-radius:999px;background:#F0B90B;color:#111;font-weight:900;font-size:.78em}
 .l2cL{position:relative;padding:4px 6px 6px;margin:2px -6px;border-radius:12px;border-left:3px solid transparent;cursor:pointer}
-.l2cL.now{background:rgba(240,185,11,.07);border-left-color:#F0B90B}
+.l2cL.now{background:rgba(255,255,255,.06);border-left-color:#fff}
 .l2cbars{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0 4px}
 .l2cbar{border:1px solid #2B3139;background:#14171B;color:#8B93A0;border-radius:7px;font:inherit;font-size:11px;font-weight:800;padding:2px 7px;min-width:34px;line-height:1.5}
-.l2cbar.now{background:#F0B90B;color:#111;border-color:#F0B90B}
+.l2cbar.now{background:#fff;color:#111;border-color:#fff}
 .l2cmus{margin-bottom:6px}.l2cmus .l2cbar{font-size:13px;padding:4px 9px;color:#F0B90B}
 .l2cwl{line-height:1.5;padding-top:1.7em;word-spacing:.12em}
 .l2cw{position:relative;display:inline-block;border-radius:6px;padding:0 1px;transition:background .12s,color .12s}
-.l2cw.now{background:#F0B90B;color:#111}.l2cw.fx{text-decoration:underline dotted rgba(124,196,255,.8);text-underline-offset:4px}
+.l2cw.now{background:#fff;color:#111}.l2cw.fx{text-decoration:underline dotted rgba(124,196,255,.8);text-underline-offset:4px}
 .l2cct{position:absolute;left:0;bottom:100%;display:flex;gap:4px;white-space:nowrap}
 .l2cc{border:0;background:none;padding:0 2px;font:inherit;font-size:.92em;font-weight:900;color:#F0B90B;border-radius:6px;line-height:1.3}
-.l2cc.now{background:#F0B90B;color:#111}
+.l2cc.now{background:#fff;color:#111}
 .l2ctail{margin-top:4px;font-weight:900;color:#F0B90B;white-space:pre;font-size:.92em}
 .l2cdock{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(17,19,23,.97);border-top:1px solid #26262e;display:flex;flex-direction:column;gap:8px}
 .l2cpos{display:flex;align-items:center;gap:8px;font-size:12px;color:#9AA2AE}.l2cpos input{flex:1;accent-color:#F0B90B}
@@ -3358,6 +3358,9 @@ html.lite .tile.full.v80pl{background:#fff!important}
 .l2cmv{display:flex;gap:8px;margin:0 0 10px}.l2cmv .btn{margin:0;flex:1}
 .l2cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.l2cgrid button{height:40px;border-radius:10px;border:1px solid #2E343C;background:#161A1E;color:#EAECEF;font:inherit;font-weight:800}.l2cgrid button.on{background:#F0B90B;color:#111;border-color:#F0B90B}
 body.l2con .modal,body.l2con #modal{z-index:9400!important}
+
+/* Elven, Dec 25: the playing highlight is white with black letters; the chords keep their gold so none is hidden */
+.l2cw.now .l2cc:not(.now){color:#F0B90B!important;background:none}
 
 
 /* v70 Light mode twins (made at build time) */
@@ -3807,12 +3810,12 @@ html.lightm .l2cfile{background:var(--panel)}
 html.lightm .l2cfile.on{color:#2EBD85}
 html.lightm .l2cpb{background:var(--panel)}
 html.lightm .l2ced{background:var(--panel)}
-html.lightm .l2cL.now{background:rgba(240,185,11,.07)}
+html.lightm .l2cL.now{background:rgba(255,255,255,.06)}
 html.lightm .l2cbar{background:var(--panel)}
-html.lightm .l2cbar.now{background:#F0B90B;color:#111}
+html.lightm .l2cbar.now{background:#fff;color:#111}
 html.lightm .l2cmus .l2cbar{color:#F0B90B}
-html.lightm .l2cw.now{background:#F0B90B;color:#111}
-html.lightm .l2cc.now{background:#F0B90B;color:#111}
+html.lightm .l2cw.now{background:#fff;color:#111}
+html.lightm .l2cc.now{background:#fff;color:#111}
 html.lightm .l2cdock{background:var(--panel)}
 html.lightm .l2cb{background:var(--panel);color:var(--text)}
 html.lightm .l2cgrid button{background:var(--panel);color:var(--text)}
@@ -10210,14 +10213,117 @@ function v80Onset(VO,t,lo,hi){if(!VO)return null;const fa=v80Fr(VO,lo),fb=v80Fr(
 // items by weight over the time the voice sings inside [a,b]: each item's start
 function v80Spread(VO,a,b,w){const F=[];if(VO){const fa=v80Fr(VO,a),fb=Math.max(fa+1,v80Fr(VO,b));for(let i=fa;i<fb;i++)if(VO.on[i])F.push(i);}
   const W=w.reduce((x,y)=>x+y,0)||1;let acc=0;return w.map(x=>{const fr=acc/W;acc+=x;if(F.length<4)return a+(b-a)*fr;return F[Math.min(F.length-1,Math.floor(fr*F.length))]*VO.hop;});}
-function v80LastVoice(VO,a,b){if(!VO)return b;const fa=v80Fr(VO,a),fb=v80Fr(VO,b);for(let i=fb;i>fa;i--)if(VO.on[i])return Math.min(b,(i+1)*VO.hop);return a;}
+function v80LastVoice(VO,a,b){if(!VO)return b;const fa=v80Fr(VO,a);let fb=v80Fr(VO,b);while(fb>fa&&VO.on[fb]&&VO.on[fb-1])fb--; // the voice at b is the next line coming in
+  for(let i=fb-1;i>fa;i--)if(VO.on[i])return Math.min(b,(i+1)*VO.hop);return a;}
 
 /* ---- build: parts → lines → words → chords ---- */
+/* ---- the lyrics as they are sung: repeat marks opened up (Elven, Dec 25, Mihiraviye) ----
+   Sri Lankan lyric sheets write a repeated chorus as its first words with dots and slashes: "මිහිරාවියේ.../" is the
+   chorus once more, "මිහිරාවියේ...//" twice. A full line that ends with // is sung twice. "x2" or "(2)" after a line
+   or a part name means twice too. Blocks with the same first line are the same part. */
+const v80Norm=s=>String(s||'').replace(/[.…\/\\|,;:!?'"“”‘’()\[\]\-–—x×0-9\s]/gi,'').toLowerCase();
+function v80L2CTimes(s){const m=String(s).match(/(?:\s*(?:x|×)\s*(\d)|\s*\((\d)\)|\s*(\/{1,3}))\s*$/i);if(!m)return [String(s).trim(),1,0];
+  const n=m[1]?+m[1]:m[2]?+m[2]:m[3].length;return [String(s).slice(0,m.index).trim(),Math.max(1,Math.min(4,n)),m[3]?m[3].length:0];}
+function v80L2CSeq(B){const seq=[],keys=[];
+  B.forEach(b=>{const [nm,nt]=b.name?v80L2CTimes(b.name):['',1];
+    // a block that is only the first words of an earlier block: that block again (slashes = how many times)
+    if(b.lines.length===1){const [t0,n0,sl]=v80L2CTimes(b.lines[0]),k=v80Norm(t0);
+      if(k.length>=3){const j=keys.findIndex(o=>o.k!==k&&o.k.startsWith(k));const ref=/\.\.|…/.test(b.lines[0])||sl>0;
+        if(j>=0&&(ref||k.length<keys[j].k.length*.7)){for(let r=0;r<Math.max(1,n0);r++)seq.push(Object.assign({},keys[j].blk,{rep:1}));return;}}}
+    const lines=[];b.lines.forEach(l=>{const [t,n,sl]=v80L2CTimes(l);const tt=t||l;for(let r=0;r<(sl===1?1:n);r++)lines.push(tt);});
+    const k=v80Norm(lines[0]);let o=keys.find(x=>x.k===k);
+    if(!o){o={k,blk:{key:'b'+keys.length,lines,name:nm||''}};keys.push(o);for(let r=0;r<nt;r++)seq.push(Object.assign({},o.blk,{rep:r?1:0}));}
+    else for(let r=0;r<nt;r++)seq.push(Object.assign({},o.blk,{lines,rep:1}));});
+  // names: a part sung more than once is the Chorus; the others are Verse 1, 2 …
+  const cnt={};seq.forEach(s=>cnt[s.key]=(cnt[s.key]||0)+1);let vn=0;const nmOf={};
+  seq.forEach(s=>{if(!nmOf[s.key])nmOf[s.key]=s.name||(cnt[s.key]>1?'Chorus':'Verse '+(++vn));s.name=nmOf[s.key];});
+  if(vn===1)seq.forEach(s=>{if(s.name==='Verse 1')s.name='Verse';});
+  return seq;}
+/* variants for a sheet that writes the chorus once: the chorus again after each verse, as songs are sung */
+function v80L2CVariants(seq){const out=[seq],keys=[...new Set(seq.map(s=>s.key))];if(keys.length<2||keys.length>8)return out;
+  const rep=keys.some(k=>seq.filter(s=>s.key===k).length>1);
+  keys.slice(0,3).forEach(ck=>{const C=seq.find(s=>s.key===ck);const v=[];seq.forEach((s,i)=>{v.push(Object.assign({},s));const nx=seq[i+1];if(s.key!==ck&&(!nx||nx.key!==ck))v.push(Object.assign({},C,{name:'Chorus',rep:1}));});
+    if(!rep&&v.length>seq.length){v.forEach(s=>{if(s.key===ck)s.name='Chorus';});let n=0;const nm={};v.forEach(s=>{if(s.key!==ck){if(!nm[s.key])nm[s.key]='Verse '+(++n);s.name=nm[s.key];}});out.push(v);
+      const v2=v.map(x=>Object.assign({},x));v2.push(Object.assign({},C,{name:'Chorus',rep:1}));out.push(v2);}});
+  return out;}
+/* the voice as phrases: each place the voice comes in, and how long it sings */
+function v80L2CPhr(VO){const P=[];if(!VO)return P;let i=0;const n=VO.n;while(i<n){if(!VO.on[i]){i++;continue;}let j=i;while(j<n&&VO.on[j])j++;if(j-i>=2)P.push({a:i*VO.hop,b:j*VO.hop});i=j;}
+  // a blip of "voice" alone in the music (a lead instrument) is not singing: a group of runs under 0.6 s with nothing near it
+  let Q=P.filter(p=>p.b-p.a>=.12||P.some(o=>o!==p&&(Math.abs(o.a-p.b)<.3||Math.abs(p.a-o.b)<.3)));
+  for(let pass=0;pass<3;pass++){const G=[];Q.forEach(p=>{const g=G[G.length-1];if(g&&p.a-g.b<.3){g.b=p.b;g.r.push(p);}else G.push({a:p.a,b:p.b,r:[p]});});
+    const Z=[];G.forEach((g,k)=>{const g0=k?g.a-G[k-1].b:9,g1=k+1<G.length?G[k+1].a-g.b:9;if(g.b-g.a<.6&&g0>1.2&&g1>1.2)return;Z.push(...g.r);});if(Z.length===Q.length)break;Q=Z;}
+  Q.forEach((p,k)=>{p.g=k?p.a-Q[k-1].b:p.a;});return Q;}
+/* where each line starts: every line starts where the voice comes in, in the order of the lyrics. The best fit is the one
+   where the lines of a part follow each other as its syllables need, every time that part is sung the same way (the
+   verses of a song share a tune), the voice between the lines is all sung lyrics, lines start after a breath and near a
+   bar, and no line runs over a break in the singing. */
+function v80L2CAlign(seq,VO,R){const PH=v80L2CPhr(VO);if(PH.length<2)return null;const beat=60/(R.bpm||100),M=PH.length;
+  const L=[];seq.forEach((s,si)=>s.lines.forEach((t,li)=>L.push({t,si,li,key:s.key,syl:Math.max(2,t.split(' ').reduce((x,y)=>x+v80Syl(y),0))})));const N=L.length;if(N>M)return null;
+  L.forEach((l,i)=>{l.last=!(L[i+1]&&L[i+1].si===l.si);});
+  const ce=new Int32Array(M);for(let j=M-1;j>=0;j--)ce[j]=(j+1<M&&PH[j+1].a-PH[j].b<3)?ce[j+1]:j; // the phrases sung on from j without a break
+  const cum=new Float64Array(M+1);for(let j=0;j<M;j++)cum[j+1]=cum[j]+(PH[j].b-PH[j].a);
+  const bt=R.bars.map(b=>b.t0);const sc=new Float64Array(M);
+  for(let j=0;j<M;j++){const c=PH[j].a;let d=1e9;for(const t of bt){const x=c-t;if(x>=-beat*1.15&&x<=beat*.35){d=0;break;}d=Math.min(d,Math.abs(x+beat*.4));}
+    sc[j]=(d?.2*Math.min(1,d/beat):0)+(PH[j].g<.2?.45:PH[j].g<.32?.12:0)-Math.min(.3,PH[j].g*.12);}
+  const ext=(j,k)=>{const e=ce[j]>=k-1?(k<M?PH[k-1].b:PH[ce[j]].b):PH[ce[j]].b;const un=ce[j]>=k-1?0:cum[k]-cum[ce[j]+1];return [e,un];};
+  // sung time in all, and the pace a syllable takes, to start with
+  let tot=0;for(let j=0;j<M;j++){const d=PH[j].b-PH[j].a;if(d>=.5||(j+1<M&&PH[j+1].a-PH[j].b<1))tot+=d+(j+1<M?Math.min(1,PH[j+1].a-PH[j].b):0);}
+  const sy=L.reduce((x,l)=>x+l.syl,0),r0=Math.max(.15,Math.min(1.2,tot/sy));
+  // the chords that sound as each phrase starts: the same line of the same part starts on the same chord each time
+  const CH=[];R.bars.forEach(b=>(b.chords||[]).forEach((c,k)=>{if(c&&c!=='N.C.')CH.push({t:b.ct&&b.ct[k]!=null?b.ct[k]:b.t0,c});}));
+  const chs=PH.map(p=>{const S=new Set();let c0='';for(const e of CH){if(e.t<=p.a-.2)c0=e.c;else if(e.t<=p.a+beat*1.25)S.add(e.c);else break;}if(c0)S.add(c0);return S;});
+  let maj=null;
+  let T=L.map(l=>l.syl*r0),E=L.map(l=>l.syl*r0*.85),best=null;
+  for(let it=0;it<4;it++){const INF=1e18,D=new Float64Array(N*M).fill(INF),F=new Int32Array(N*M).fill(-1);
+    // the cost of line i from phrase j while the next line starts at phrase k
+    const lc=(i,j,k)=>{const [e,un]=ext(j,k);const d=Math.max(.2,e-PH[j].a);let c=1.1*un;
+      if(k<M&&PH[k].a-e<3.2){const x=Math.log((PH[k].a-PH[j].a)/T[i]);c+=3*x*x;} // sung straight on into the next line
+      else{const x=Math.log(d/E[i]);c+=2*x*x;if(!L[i].last)c+=5;}return c;};
+    for(let j=0;j<=M-N;j++)D[j]=sc[j]+.35*cum[j]+(maj&&maj[0]&&!chs[j].has(maj[0])?.7:0);
+    for(let i=1;i<N;i++)for(let k=i;k<=M-N+i;k++){let bv=INF,bj=-1;for(let j=i-1;j<k;j++){const v=D[(i-1)*M+j];if(v>=INF)continue;const c=v+lc(i-1,j,k);if(c<bv){bv=c;bj=j;}}if(bj>=0){D[i*M+k]=bv+sc[k]+(maj&&maj[i]&&!chs[k].has(maj[i])?.7:0);F[i*M+k]=bj;}}
+    let bv=INF,bk=-1;for(let k=N-1;k<M;k++){const v=D[(N-1)*M+k];if(v>=INF)continue;const e=PH[ce[k]].b,un=cum[M]-cum[ce[k]+1];const x=Math.log(Math.max(.2,e-PH[k].a)/E[N-1]);const c=v+2*x*x+.35*un;if(c<bv){bv=c;bk=k;}}
+    if(bk<0)return null;const st=new Int32Array(N);st[N-1]=bk;for(let i=N-1;i>0;i--)st[i-1]=F[i*M+st[i]];
+    const out=L.map((l,i)=>{const k=i+1<N?st[i+1]:M;const [e]=i+1<N?ext(st[i],k):[PH[ce[st[i]]].b];const a=PH[st[i]].a,nx=i+1<N?PH[st[i+1]].a:1e9;return Object.assign({},l,{a,e,sp:nx-a,cont:nx-e<3.2,nk:i+1<N?L[i+1].key+'/'+L[i+1].li:''});});
+    // how well the lyrics fit the singing, to choose between ways of reading the sheet: one pace for all syllables (each
+    // line's time against the others) and no sung time left without words
+    const rs=out.map(l=>(l.cont?l.sp:l.e-l.a)/l.syl).sort((a,b)=>a-b),rm=rs[Math.floor(rs.length/2)];let fit=0,un=0;
+    out.forEach(l=>{const x=Math.log((l.cont?l.sp:l.e-l.a)/l.syl/rm);fit+=x*x;});for(let i=0;i<N;i++){const k=i+1<N?st[i+1]:M;un+=i+1<N?ext(st[i],k)[1]:0;}
+    best={L:out,cost:bv/N,raw:bv,fit:fit+1.1*un+.35*(cum[st[0]]+cum[M]-cum[ce[st[N-1]]+1])};
+    // learn: the same line of the same part takes the same time each time it is sung
+    const med=xs=>{xs=xs.slice().sort((a,b)=>a-b);return xs[Math.floor(xs.length/2)];};
+    const cnt={};out.forEach((l,i)=>{const k=l.key+'/'+l.li,m=cnt[k]=cnt[k]||{};chs[st[i]].forEach(c=>m[c]=(m[c]||0)+1);});
+    maj=out.map(l=>{const m=cnt[l.key+'/'+l.li],n=out.filter(x=>x.key===l.key&&x.li===l.li).length;if(n<2)return '';let b='',bn=0;for(const c in m)if(m[c]>bn){bn=m[c];b=c;}return bn>=Math.max(2,n*.6)?b:'';});
+    const kr={};out.forEach(l=>{(kr[l.key]=kr[l.key]||[]).push((l.cont?l.sp:l.e-l.a)/l.syl);});
+    T=out.map(l=>{const same=out.filter(x=>x.key===l.key&&x.li===l.li&&x.cont&&(l.last?x.nk===l.nk:1)).map(x=>x.sp);const own=l.syl*med(kr[l.key]);return same.length?Math.max(own*.5,Math.min(own*2,med(same))):own;});
+    E=out.map(l=>{const same=out.filter(x=>x.key===l.key&&x.li===l.li&&!x.cont).map(x=>x.e-x.a);return same.length?med(same):l.syl*med(kr[l.key])*.85;});}
+  return best;}
+/* parts from the lines: Intro before the voice, each sung part, Music in the breaks, Outro after */
+function v80L2CParts(AL,seq,R){const bars=R.bars,beat=60/(R.bpm||100),nb=bars.length;
+  const barAt=t=>{let k=0;for(let i=0;i<nb;i++){if(bars[i].t0<=t+beat*1.2)k=i;else break;}return k;};
+  const P=[],lines=[];let cur=null;
+  AL.L.forEach((l,i)=>{if(!cur||cur.si!==l.si){cur={si:l.si,name:seq[l.si].name,t0:l.a,t1:l.e,from:barAt(l.a)};P.push(cur);}cur.t1=l.e;lines.push({t:l.t,part:cur,a:l.a,b:0,ws:null});});
+  const out=[];const first=P[0];if(first.from>0)out.push({name:'Intro',from:0,to:first.from,t0:bars[0].t0,t1:bars[first.from].t0});
+  P.forEach((p,i)=>{const nx=P[i+1];let to=nx?nx.from:nb;const endB=Math.min(nb,barAt(p.t1)+1);
+    if(nx&&nx.from-endB>=2){p.to=endB;out.push(p);out.push({name:'Music',from:endB,to:nx.from,t0:bars[endB].t0,t1:bars[nx.from].t0});}
+    else if(!nx&&nb-endB>=2){p.to=endB;out.push(p);out.push({name:'Outro',from:endB,to:nb,t0:bars[Math.min(nb-1,endB)].t0,t1:bars[nb-1].t1});}
+    else{p.to=Math.max(p.from+1,to);out.push(p);}
+    p.t1=p.to<nb?bars[p.to].t0:bars[nb-1].t1;});
+  const seen={};out.forEach(p=>{if(p.name==='Music'||p.name==='Intro'||p.name==='Outro')return;seen[p.name]=(seen[p.name]||0)+1;if(seen[p.name]>1)p.name=p.name+' ('+seen[p.name]+')';});
+  return {P:out,lines};}
 function v80L2CBuild(){const S=L2C,R=S.R;if(!S.VO)S.VO=v80L2CVoice(S.V);const VO=S.VO,beat=60/(R.bpm||100);
-  const P=(R.parts&&R.parts.length?R.parts:[{name:'Chorus',from:0,to:R.bars.length,t0:R.bars[0].t0,t1:R.bars[R.bars.length-1].t1}]).map(p=>Object.assign({},p));S.P=P;
   // bar chords in time: each chord of each bar with its own beat time (the tempo grid of Song to chords)
   const ev=[];R.bars.forEach((b,bi)=>(b.chords||[]).forEach((c,k)=>{const t=(b.ct&&b.ct[k]!=null)?b.ct[k]:b.t0;if(!c||c==='N.C.')return;if(!ev.length||ev[ev.length-1].c!==c)ev.push({t,c,bar:bi});}));S.ev=ev;
-  if(!S.lines){const voc=P.filter(p=>v80Vocal(p.name)),B=S.blocks,named=B.some(b=>b.name),map=new Map();
+  if(!S.lines||!S.P){let ok=false;
+    // the lines placed by where the voice sings (the repeat marks of the sheet opened up), not by the names of the parts
+    try{const seq0=v80L2CSeq(S.blocks);let best=null,bs=null;v80L2CVariants(seq0).forEach((sq,vi)=>{const al=v80L2CAlign(sq,VO,R);if(al){al.fit+=vi?1:0;if(!best||al.fit<best.fit){best=al;bs=sq;}}});
+      if(best){const r=v80L2CParts(best,bs,R);S.P=r.P;S.lines=r.lines;S.seq=bs;ok=true;}}catch(e){console.warn('l2c align',e);}
+    if(!ok)v80L2COld();}
+  S.lines.forEach((l,i)=>{const nx=S.lines[i+1];l.b=nx&&nx.part===l.part?nx.a:l.part.t1;v80L2CWords(l);if(!l.fix)v80L2CPut(l);});
+  S.text=v80L2CText();}
+// the first way (when the voice can not be followed): each block of lyrics to a part found from the chords
+function v80L2COld(){const S=L2C,R=S.R,VO=S.VO,beat=60/(R.bpm||100);
+  const P=(R.parts&&R.parts.length?R.parts:[{name:'Chorus',from:0,to:R.bars.length,t0:R.bars[0].t0,t1:R.bars[R.bars.length-1].t1}]).map(p=>Object.assign({},p));S.P=P;
+  {const voc=P.filter(p=>v80Vocal(p.name)),B=S.blocks,named=B.some(b=>b.name),map=new Map();
     if(named){const used=new Set();voc.forEach(p=>{const bn=v80Base(p.name).toLowerCase(),kind=bn.replace(/\s*\d+$/,'');let i=B.findIndex((b,j)=>!used.has(j)&&b.name&&v80Base(b.name).toLowerCase()===bn);
         if(i<0&&kind==='chorus')i=B.findIndex(b=>/chorus|කෝරස්/i.test(b.name||''));if(i<0)i=B.findIndex((b,j)=>!used.has(j)&&!/chorus/i.test(b.name||''));if(i>=0){map.set(p,B[i]);if(kind!=='chorus')used.add(i);}});}
     else if(B.length===voc.length)voc.forEach((p,i)=>map.set(p,B[i]));
@@ -10230,8 +10336,7 @@ function v80L2CBuild(){const S=L2C,R=S.R;if(!S.VO)S.VO=v80L2CVoice(S.V);const VO
       for(let i=1;i<st.length;i++)if(st[i]<st[i-1]+.8)st[i]=st[i-1]+.8;
       b.lines.forEach((t,i)=>lines.push({t,part:p,a:st[i],b:i+1<st.length?st[i+1]:p.t1,ws:null}));});
     S.lines=lines;}
-  S.lines.forEach((l,i)=>{const nx=S.lines[i+1];l.b=nx&&nx.part===l.part?nx.a:l.part.t1;v80L2CWords(l);if(!l.fix)v80L2CPut(l);});
-  S.text=v80L2CText();}
+}
 // the words of a line in time: syllables over the sung time, each moved to the syllable start nearest to it; a tapped word stays
 function v80L2CWords(l){const S=L2C,VO=S.VO,old=l.ws;const ws=[...l.t.matchAll(/\S+/g)].map((m,i)=>({s:m.index,e:m.index+m[0].length,x:m[0],w:v80Syl(m[0]),fx:old&&old[i]&&old[i].fx!=null?old[i].fx:null}));
   const end=v80LastVoice(VO,l.a,l.b),st=v80Spread(VO,l.a,Math.max(l.a+.5,end),ws.map(x=>x.w));
@@ -10246,7 +10351,8 @@ function v80L2CWords(l){const S=L2C,VO=S.VO,old=l.ws;const ws=[...l.t.matchAll(/
 // the chords of a line: each bar's chord over the word sung on its beat; chords after the words are a line of their own
 function v80L2CPut(l){const S=L2C,ev=S.ev,beat=60/(S.R.bpm||100),ws=l.ws;const chAt=t=>{let c='';for(const e of ev){if(e.t<=t+.15)c=e.c;else break;}return c;};
   const put=[],tail=[];const c0=chAt(l.a+.05);if(c0)put.push({w:0,c:c0,t:l.a});
-  ev.forEach((e,i)=>{if(e.t<=l.a+.25||e.t>=l.b-.12)return;const nx=ev[i+1];if(nx&&nx.t-e.t<Math.min(.45,beat*.9)&&nx.t<l.b-.12)return; // a passing chord of a moment
+  const nxC=chAt(l.b+.05);ev.forEach((e,i)=>{if(e.t<=l.a+.25||e.t>=l.b-.12)return;if(e.t>l.b-beat*2.5&&e.c===nxC&&e.t>l.end-.45)return; // the next line's chord, a moment early
+    const nx=ev[i+1];if(nx&&nx.t-e.t<Math.min(.45,beat*.9)&&nx.t<l.b-.12)return; // a passing chord of a moment
     if(e.t>l.end+beat*.5){if(tail[tail.length-1]!==e.c&&!(tail.length===0&&put.length&&put[put.length-1].c===e.c))tail.push(e.c);return;}
     let k=0;for(let j=0;j<ws.length;j++)if(ws[j].t<=e.t+.12)k=j;
     // the beat fell in a breath after word k: the chord belongs to the next word
@@ -10310,7 +10416,8 @@ function v80L2CHi(){const S=L2C,a=$('l2cAu'),ed=$('l2cEd');if(!S||!a||!ed||!S.li
   if(li>=0){const l=S.lines[li];if(t<=l.end+.3)l.ws.forEach((w,i)=>{if(t>=w.t-.04)wi=i;});l.put.forEach((x,i)=>{const tw=l.ws[Math.min(x.w,l.ws.length-1)].t;if(t>=Math.min(tw,x.t||tw)-.05)pi=i;});}
   const k=bi+'|'+li+'|'+wi+'|'+pi;if(k===v80L2CHi.k)return;v80L2CHi.k=k;
   ed.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));
-  if(bi>=0)ed.querySelectorAll(`.l2cbar[data-bar="${bi}"]`).forEach(e=>e.classList.add('now'));
+  // the bar lights up once: in the line that plays now, or in its music strip
+  if(bi>=0){const own=li>=0?ed.querySelector(`.l2cL[data-l="${li}"] .l2cbar[data-bar="${bi}"]`):null;const all=[...ed.querySelectorAll(`.l2cbar[data-bar="${bi}"]`)];(own?[own]:all.slice(0,1)).forEach(e=>e.classList.add('now'));}
   if(li>=0){const L_=ed.querySelector(`.l2cL[data-l="${li}"]`);if(L_){L_.classList.add('now');const w=$('v80l2c');if(w&&!a.paused&&v80L2CHi.li!==li){const r=L_.getBoundingClientRect(),wr=w.getBoundingClientRect();if(r.top<wr.top+90||r.bottom>wr.bottom-170)w.scrollTo({top:w.scrollTop+r.top-wr.top-140,behavior:'smooth'});}}
     if(wi>=0){const W=ed.querySelector(`.l2cw[data-l="${li}"][data-w="${wi}"]`);if(W)W.classList.add('now');}if(pi>=0){const C=ed.querySelector(`.l2cc[data-l="${li}"][data-p="${pi}"]`);if(C)C.classList.add('now');}}
   v80L2CHi.li=li;}
