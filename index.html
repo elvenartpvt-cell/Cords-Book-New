@@ -3381,6 +3381,19 @@ body.l2con .modal,body.l2con #modal{z-index:9400!important}
 .l2cwl{line-height:2.85!important;padding-top:.9em!important}
 .l2cbz{padding:16px 18px 30px}
 .l2cbz .v74bars,.l2cbz .v74wv,.l2cbz .v74steps{width:100%}
+.l2cinfo{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.l2cinfo small{flex:1 1 auto}
+.l2clc{border:1px solid #3A4049;background:#161A1E;color:#EAECEF;border-radius:999px;font:inherit;font-size:12px;font-weight:800;padding:5px 12px}
+.l2clc.on{background:#F0B90B;border-color:#F0B90B;color:#111}
+.l2cinfo{flex-direction:row}.l2cinfo b{flex:1 0 100%}
+/* Dec 26: each word with its chords right over it, the word as wide as its chords: a long line that wraps keeps every
+   chord over its own word, and two chords on short words never run together */
+.l2cwl{line-height:1.35!important;padding-top:0!important;word-spacing:.1em}
+.l2cw{display:inline-flex!important;flex-direction:column;align-items:flex-start;vertical-align:bottom;margin:0 0 6px;background:none!important;padding:0!important}
+.l2cw .l2cct{position:static!important;min-height:1.35em;display:flex;gap:6px;padding-right:6px}
+.l2cx{border-radius:6px;padding:0 2px;transition:background .12s,color .12s}
+.l2cw.now .l2cx{background:#fff;color:#111}
+.l2cend{display:inline-flex;flex-direction:column;vertical-align:bottom}.l2cend .l2cct{position:static!important;min-height:1.35em;display:flex;gap:6px}
 
 
 /* v70 Light mode twins (made at build time) */
@@ -3842,6 +3855,8 @@ html.lightm .l2cgrid button{background:var(--panel);color:var(--text)}
 html.lightm .l2cgrid button.on{background:#F0B90B;color:#111}
 html.lightm .l2cmi{background:var(--panel)}
 html.lightm .l2ctp{background:var(--panel);color:var(--text)}
+html.lightm .l2clc{background:var(--panel);color:var(--text)}
+html.lightm .l2clc.on{background:#F0B90B;color:#111}
 html.lightm .sheet,html.lightm .yncard,html.lightm .toast{background:var(--panel)!important;color:var(--text)}html.lightm .sheet h2,html.lightm .yncard h3{color:var(--text)}html.lightm .autosw i{background:#CDBE9E}html.lightm .autosw.on i{background:#0ECB81}
 </style>
 </head>
@@ -10197,7 +10212,7 @@ function v80L2CBusyTick(now){const S=L2C;if(!S||S.step!=='busy'||!S.bz)return;co
   const st=$('l2cSt');if(st)[...st.children].forEach((li,i)=>{const a=V80L2C_STEPS[i][0],e=i<V80L2C_STEPS.length-1?V80L2C_STEPS[i+1][0]:1.01;li.className=pd>=e?'ok':pd>=a?'on':'';});
   requestAnimationFrame(v80L2CBusyTick);}
 const L2C_I=V80I('<path d="M15 18l-6-6 6-6"/>');
-function v80L2C(){v80L2CClose(true);L2C={step:'in',ly:load('cb_l2c_ly','')||'',title:''};document.body.insertAdjacentHTML('beforeend','<div id="v80l2c" role="dialog" aria-modal="true" aria-label="Lyrics to chords"></div>');document.body.classList.add('stsopen','l2con');v80L2CPaint();}
+function v80L2C(){v80L2CClose(true);L2C={step:'in',ly:load('cb_l2c_ly','')||'',title:'',showBars:!!load('cb_l2c_bars',0)};document.body.insertAdjacentHTML('beforeend','<div id="v80l2c" role="dialog" aria-modal="true" aria-label="Lyrics to chords"></div>');document.body.classList.add('stsopen','l2con');v80L2CPaint();}
 function v80L2CClose(quiet){const w=$('v80l2c');if(w){try{const a=$('l2cAu');if(a)a.pause();}catch(e){}w.remove();}cancelAnimationFrame(v80L2CLoop.r);document.body.classList.remove('stsopen','l2con');if(L2C&&L2C.url)try{URL.revokeObjectURL(L2C.url);}catch(e){}if(!quiet)L2C=null;}
 function v80L2CBack(){const S=L2C;if(S&&S.step==='res'&&S.saved&&!S.dirty){v80L2CClose();return;}if(S&&S.step==='res'){S.step='in';try{$('l2cAu').pause();}catch(e){}v80L2CPaint();return;}v80L2CClose();}
 function v80Key(R){if(!R)return '';const k=R.key;if(typeof k==='string')return k;if(k&&typeof k==='object')return String(k.name||k.label||k.k||k.key||(R.bars&&R.bars[0]&&R.bars[0].key)||'');return String(R.bars&&R.bars[0]&&R.bars[0].key||'');}
@@ -10216,7 +10231,7 @@ function v80L2CPaint(){const w=$('v80l2c');if(!w||!L2C)return;const S=L2C;
     <button type="button" class="btn sec l2cclr" onclick="v80L2CClear()">🔄 ${L('ඊළඟ සින්දුව (Clear)','Next song (clear)')}</button>
     <button type="button" class="btn l2cgo" onclick="v80L2CGo()">✨ ${L('Sheet එක හදන්න','Make the sheet')}</button></div>`;return;}
   if(S.step==='res'){w.innerHTML=head+`<div class="l2cres">
-    <div class="l2cinfo"><b>${esc(S.title||'Song')}</b><small>Key ${esc(v80Key(S.R))} · ${Math.round(S.R.bpm||0)} BPM · ${S.R.meter||4}/4</small></div>
+    <div class="l2cinfo"><b>${esc(S.title||'Song')}</b><small>Key ${esc(v80Key(S.R))} · ${Math.round(S.R.bpm||0)} BPM · ${S.R.meter||4}/4</small><button type="button" class="l2clc${S.showBars?' on':''}" onclick="v80L2CBars()" aria-pressed="${S.showBars?'true':'false'}">🎼 Live chords</button></div>
     <p class="l2cnote">${L('Play කරලා බලන්න: දැන් වාදනය වෙන bar එක, chord එක සහ කියන වචනය දැල්වෙනවා. පේළියක් පටන් ගන්නකොට ඒ පේළිය tap කරන්න, වචනයක් කියනකොට ඒ වචනය tap කරන්න: ඒ මොහොතටම යනවා. Play නොවෙද්දී chord එකක් tap කරලා වෙනස් කරන්න, නැත්තම් වචනයක් එහාට මෙහාට කරන්න.','Play it: the bar, the chord and the word that play now light up. Tap a line as it starts, or a word as it is sung: it moves to that moment. When it is not playing, tap a chord to change it or move it a word.')}</p>
     <div id="l2cEd" class="l2ced song">${v80L2CEdHTML()}</div>
     <div class="l2cdock"><audio id="l2cAu" src="${S.url}" preload="auto"></audio>
@@ -10291,13 +10306,25 @@ function v80L2CSeq(B){const seq=[],keys=[];
   seq.forEach(s=>{if(!nmOf[s.key])nmOf[s.key]=s.name||(cnt[s.key]>1?'Chorus':'Verse '+(++vn));s.name=nmOf[s.key];});
   if(vn===1)seq.forEach(s=>{if(s.name==='Verse 1')s.name='Verse';});
   return seq;}
-/* variants for a sheet that writes the chorus once: the chorus again after each verse, as songs are sung */
+/* readings of a sheet that writes the chorus once (Elven, Dec 26: "find the chorus and sing its words again where it
+   is sung again"): the chorus 0, 1 or 2 times before the first verse, once or twice after each verse, and once more at
+   the end. Each reading is lined up with the voice, and the one that fits the song best is kept (see v80L2CBest). */
 function v80L2CVariants(seq){const out=[seq],keys=[...new Set(seq.map(s=>s.key))];if(keys.length<2||keys.length>8)return out;
-  const rep=keys.some(k=>seq.filter(s=>s.key===k).length>1);
-  keys.slice(0,3).forEach(ck=>{const C=seq.find(s=>s.key===ck);const v=[];seq.forEach((s,i)=>{v.push(Object.assign({},s));const nx=seq[i+1];if(s.key!==ck&&(!nx||nx.key!==ck))v.push(Object.assign({},C,{name:'Chorus',rep:1}));});
-    if(!rep&&v.length>seq.length){v.forEach(s=>{if(s.key===ck)s.name='Chorus';});let n=0;const nm={};v.forEach(s=>{if(s.key!==ck){if(!nm[s.key])nm[s.key]='Verse '+(++n);s.name=nm[s.key];}});out.push(v);
-      const v2=v.map(x=>Object.assign({},x));v2.push(Object.assign({},C,{name:'Chorus',rep:1}));out.push(v2);}});
+  if(seq.some(s=>s.rep))return out; // the sheet marks its own repeats: it is sung as written
+  const seen=new Set([seq.map(s=>s.key).join()]);
+  const named=seq.find(s=>/chorus|කෝරස්|pallavi/i.test(s.name||''));const cands=named?[named.key]:keys.slice(0,3);
+  cands.forEach(ck=>{const C=seq.find(s=>s.key===ck),V=[];seq.forEach(s=>{if(s.key!==ck&&!V.some(v=>v.key===s.key))V.push(s);});if(!V.length)return;
+    for(const pre of [0,1,2])for(const c of [1,2])for(const ex of [0,1]){const v=[];const ch=()=>v.push(Object.assign({},C,{name:'Chorus',rep:1}));
+      for(let r=0;r<pre;r++)ch();V.forEach((x,vi)=>{v.push(Object.assign({},x));for(let r=0;r<c+(vi===V.length-1?ex:0);r++)ch();});
+      const sig=v.map(x=>x.key).join();if(seen.has(sig))continue;seen.add(sig);let n=0;const nm={};v.forEach(x=>{if(x.key!==ck){if(!nm[x.key])nm[x.key]=x.name&&!/^Verse/.test(x.name)?x.name:'Verse '+(++n);x.name=nm[x.key];}});out.push(v);}});
   return out;}
+// line every reading of the sheet up with the voice; keep the one that fits best (as written wins a close call)
+function v80L2CBest(B,VO,R){const seq0=v80L2CSeq(B);let best=null,bs=null;v80L2CVariants(seq0).forEach((sq,vi)=>{const al=v80L2CAlign(sq,VO,R);if(!al)return;al.fit+=vi?.15:0;if(!best||al.fit<best.fit){best=al;bs=sq;}});
+  // the reading chosen: lined up once more, now also by the syllables heard in each line
+  if(bs&&PKF){const k=PKW;PKW=PKF;try{const a2=v80L2CAlign(bs,VO,R);if(a2)best=a2;}finally{PKW=k;}}return {best,bs};}
+// voice before the first line or after the last: a few seconds can be a hum or an ad-lib; more is sung lyrics left out
+let PKW=0,PKF=.5;
+const v80Edge=u=>u<=4?.35*u:1.4+1.1*(u-4);
 /* the voice as phrases: each place the voice comes in, and how long it sings */
 function v80L2CPhr(VO){const P=[];if(!VO)return P;let i=0;const n=VO.n;while(i<n){if(!VO.on[i]){i++;continue;}let j=i;while(j<n&&VO.on[j])j++;if(j-i>=2)P.push({a:i*VO.hop,b:j*VO.hop});i=j;}
   // a blip of "voice" alone in the music (a lead instrument) is not singing: a group of runs under 0.6 s with nothing near it
@@ -10325,22 +10352,28 @@ function v80L2CAlign(seq,VO,R){const PH=v80L2CPhr(VO);if(PH.length<2)return null
   const CH=[];R.bars.forEach(b=>(b.chords||[]).forEach((c,k)=>{if(c&&c!=='N.C.')CH.push({t:b.ct&&b.ct[k]!=null?b.ct[k]:b.t0,c});}));
   const chs=PH.map(p=>{const S=new Set();let c0='';for(const e of CH){if(e.t<=p.a-.2)c0=e.c;else if(e.t<=p.a+beat*1.25)S.add(e.c);else break;}if(c0)S.add(c0);return S;});
   let maj=null;
+  const pkc=new Int32Array(VO.n+1);{const P=new Uint8Array(VO.n);(VO.pk||[]).forEach(f=>{if(f<VO.n)P[f]=1;});for(let i=0;i<VO.n;i++)pkc[i+1]=pkc[i]+P[i];}
+  const pkIn=(a,e)=>{const fa=v80Fr(VO,a),fe=v80Fr(VO,e);return pkc[fe+1]-pkc[fa];};let pr=Math.max(.2,(pkc[VO.n]+1)/Math.max(1,L.reduce((x,l)=>x+l.syl,0)));
   let T=L.map(l=>l.syl*r0),E=L.map(l=>l.syl*r0*.85),best=null;
   for(let it=0;it<4;it++){const INF=1e18,D=new Float64Array(N*M).fill(INF),F=new Int32Array(N*M).fill(-1);
     // the cost of line i from phrase j while the next line starts at phrase k
-    const lc=(i,j,k)=>{const [e,un]=ext(j,k);const d=Math.max(.2,e-PH[j].a);let c=1.1*un;
+    const lc=(i,j,k)=>{const [e,un]=ext(j,k);const d=Math.max(.2,e-PH[j].a);let c=1.1*un;if(PKW){const y=Math.log((pkIn(PH[j].a,e)+1)/(L[i].syl*pr));c+=PKW*y*y;}
       if(k<M&&PH[k].a-e<3.2){const x=Math.log((PH[k].a-PH[j].a)/T[i]);c+=3*x*x;} // sung straight on into the next line
       else{const x=Math.log(d/E[i]);c+=2*x*x;if(!L[i].last)c+=5;}return c;};
-    for(let j=0;j<=M-N;j++)D[j]=sc[j]+.35*cum[j]+(maj&&maj[0]&&!chs[j].has(maj[0])?.7:0);
-    for(let i=1;i<N;i++)for(let k=i;k<=M-N+i;k++){let bv=INF,bj=-1;for(let j=i-1;j<k;j++){const v=D[(i-1)*M+j];if(v>=INF)continue;const c=v+lc(i-1,j,k);if(c<bv){bv=c;bj=j;}}if(bj>=0){D[i*M+k]=bv+sc[k]+(maj&&maj[i]&&!chs[k].has(maj[i])?.7:0);F[i*M+k]=bj;}}
-    let bv=INF,bk=-1;for(let k=N-1;k<M;k++){const v=D[(N-1)*M+k];if(v>=INF)continue;const e=PH[ce[k]].b,un=cum[M]-cum[ce[k]+1];const x=Math.log(Math.max(.2,e-PH[k].a)/E[N-1]);const c=v+2*x*x+.35*un;if(c<bv){bv=c;bk=k;}}
+    for(let j=0;j<=M-N;j++)D[j]=sc[j]+v80Edge(cum[j])+(maj&&maj[0]&&!chs[j].has(maj[0])?.7:0);
+    for(let i=1;i<N;i++)for(let k=i;k<=M-N+i;k++){let bv=INF,bj=-1;for(let j=Math.max(i-1,k-60);j<k;j++){const v=D[(i-1)*M+j];if(v>=INF)continue;const c=v+lc(i-1,j,k);if(c<bv){bv=c;bj=j;}}if(bj>=0){D[i*M+k]=bv+sc[k]+(maj&&maj[i]&&!chs[k].has(maj[i])?.7:0);F[i*M+k]=bj;}}
+    let bv=INF,bk=-1;for(let k=N-1;k<M;k++){const v=D[(N-1)*M+k];if(v>=INF)continue;const e=PH[ce[k]].b,un=cum[M]-cum[ce[k]+1];const x=Math.log(Math.max(.2,e-PH[k].a)/E[N-1]);const c=v+2*x*x+v80Edge(un);if(c<bv){bv=c;bk=k;}}
     if(bk<0)return null;const st=new Int32Array(N);st[N-1]=bk;for(let i=N-1;i>0;i--)st[i-1]=F[i*M+st[i]];
     const out=L.map((l,i)=>{const k=i+1<N?st[i+1]:M;const [e]=i+1<N?ext(st[i],k):[PH[ce[st[i]]].b];const a=PH[st[i]].a,nx=i+1<N?PH[st[i+1]].a:1e9;return Object.assign({},l,{a,e,sp:nx-a,cont:nx-e<3.2,nk:i+1<N?L[i+1].key+'/'+L[i+1].li:''});});
     // how well the lyrics fit the singing, to choose between ways of reading the sheet: one pace for all syllables (each
     // line's time against the others) and no sung time left without words
     const rs=out.map(l=>(l.cont?l.sp:l.e-l.a)/l.syl).sort((a,b)=>a-b),rm=rs[Math.floor(rs.length/2)];let fit=0,un=0;
-    out.forEach(l=>{const x=Math.log((l.cont?l.sp:l.e-l.a)/l.syl/rm);fit+=x*x;});for(let i=0;i<N;i++){const k=i+1<N?st[i+1]:M;un+=i+1<N?ext(st[i],k)[1]:0;}
-    best={L:out,cost:bv/N,raw:bv,fit:fit+1.1*un+.35*(cum[st[0]]+cum[M]-cum[ce[st[N-1]]+1])};
+    // and the syllables the voice really starts in each line (the onsets heard) against the line's syllables: the same
+    // share in every line when each line sits where it is sung; a line stretched over words that are not its own has more
+    const qs=out.map(l=>(pkIn(l.a,l.e)+1)/l.syl),qm=qs.slice().sort((a,b)=>a-b)[Math.floor(qs.length/2)];
+    out.forEach((l,i)=>{const x=Math.log((l.cont?l.sp:l.e-l.a)/l.syl/rm),y=Math.log(qs[i]/qm);fit+=(x*x+8*y*y)*12/N;});for(let i=0;i<N;i++){const k=i+1<N?st[i+1]:M;un+=i+1<N?ext(st[i],k)[1]:0;}
+    pr=Math.max(.2,qm);
+    best={L:out,cost:bv/N,raw:bv,fit:fit+1.1*un+v80Edge(cum[st[0]])+v80Edge(cum[M]-cum[ce[st[N-1]]+1])};
     // learn: the same line of the same part takes the same time each time it is sung
     const med=xs=>{xs=xs.slice().sort((a,b)=>a-b);return xs[Math.floor(xs.length/2)];};
     const cnt={};out.forEach((l,i)=>{const k=l.key+'/'+l.li,m=cnt[k]=cnt[k]||{};chs[st[i]].forEach(c=>m[c]=(m[c]||0)+1);});
@@ -10349,11 +10382,26 @@ function v80L2CAlign(seq,VO,R){const PH=v80L2CPhr(VO);if(PH.length<2)return null
     T=out.map(l=>{const same=out.filter(x=>x.key===l.key&&x.li===l.li&&x.cont&&(l.last?x.nk===l.nk:1)).map(x=>x.sp);const own=l.syl*med(kr[l.key]);return same.length?Math.max(own*.5,Math.min(own*2,med(same))):own;});
     E=out.map(l=>{const same=out.filter(x=>x.key===l.key&&x.li===l.li&&!x.cont).map(x=>x.e-x.a);return same.length?med(same):l.syl*med(kr[l.key])*.85;});}
   return best;}
+/* the chords of a repeated part (Elven, Dec 26: "some songs still get other chords"): a chorus, or the verses that share
+   a tune, is played the same way each time. Beat by beat, the chord heard in most of its times is the chord; one time
+   that was heard wrong (a C#m in one chorus where the others have A7) takes the chord of the others. */
+function v80L2CVote(){const S=L2C;const G={};S.lines.forEach(l=>{if(l.key==null||l.fix||!l.put)return;const g=(/^Verse/.test(v80Base(l.part.name))?'V':l.key)+'/'+l.li;(G[g]=G[g]||[]).push(l);});
+  Object.values(G).forEach(ls=>{if(ls.length<3)return;const need=Math.max(2,Math.ceil(ls.length*.6));
+    // the same chords in the same order: by its place in the line (the word it sits on and its time stay the line's own)
+    const byN={};ls.forEach(l=>{(byN[l.put.length]=byN[l.put.length]||[]).push(l);});
+    Object.values(byN).forEach(gs=>{if(gs.length<need)return;const n=gs[0].put.length;
+      for(let k=0;k<n;k++){const m={};gs.forEach(l=>{const c=l.put[k].c;m[c]=(m[c]||0)+1;});let b='',bn=0;for(const c in m)if(m[c]>bn){bn=m[c];b=c;}
+        if(bn>=need)gs.forEach(l=>{if(l.put[k].c!==b){l.put[k].was=l.put[k].c;l.put[k].c=b;l.voted=1;}});}});
+    // a time with chords more than the others, where the others' chords are all there in order: the extra ones were heard wrong
+    const pat={};ls.forEach(l=>{const k=l.put.map(x=>x.c).join(' ');pat[k]=(pat[k]||0)+1;});let P='',pn=0;for(const k in pat)if(pat[k]>pn){pn=pat[k];P=k;}if(pn<need||!P)return;const pc=P.split(' ');
+    ls.forEach(l=>{if(l.put.length<=pc.length)return;let j=0;const keep=[];l.put.forEach((x,i)=>{if(j<pc.length&&x.c===pc[j]){keep.push(i);j++;}});if(j<pc.length)return;
+      l.put=keep.map(i=>l.put[i]);l.voted=1;});});}
+
 /* parts from the lines: Intro before the voice, each sung part, Music in the breaks, Outro after */
 function v80L2CParts(AL,seq,R){const bars=R.bars,beat=60/(R.bpm||100),nb=bars.length;
   const barAt=t=>{let k=0;for(let i=0;i<nb;i++){if(bars[i].t0<=t+beat*1.2)k=i;else break;}return k;};
   const P=[],lines=[];let cur=null;
-  AL.L.forEach((l,i)=>{if(!cur||cur.si!==l.si){cur={si:l.si,name:seq[l.si].name,t0:l.a,t1:l.e,from:barAt(l.a)};P.push(cur);}cur.t1=l.e;lines.push({t:l.t,part:cur,a:l.a,b:0,ws:null});});
+  AL.L.forEach((l,i)=>{if(!cur||cur.si!==l.si){cur={si:l.si,name:seq[l.si].name,t0:l.a,t1:l.e,from:barAt(l.a)};P.push(cur);}cur.t1=l.e;lines.push({t:l.t,part:cur,a:l.a,b:0,ws:null,key:l.key,li:l.li});});
   const out=[];const first=P[0];if(first.from>0)out.push({name:'Intro',from:0,to:first.from,t0:bars[0].t0,t1:bars[first.from].t0});
   P.forEach((p,i)=>{const nx=P[i+1];let to=nx?nx.from:nb;const endB=Math.min(nb,barAt(p.t1)+1);
     if(nx&&nx.from-endB>=2){p.to=endB;out.push(p);out.push({name:'Music',from:endB,to:nx.from,t0:bars[endB].t0,t1:bars[nx.from].t0});}
@@ -10367,10 +10415,11 @@ function v80L2CBuild(){const S=L2C,R=S.R;if(!S.VO)S.VO=v80L2CVoice(S.V);const VO
   const ev=[];R.bars.forEach((b,bi)=>(b.chords||[]).forEach((c,k)=>{const t=(b.ct&&b.ct[k]!=null)?b.ct[k]:b.t0;if(!c||c==='N.C.')return;if(!ev.length||ev[ev.length-1].c!==c)ev.push({t,c,bar:bi});}));S.ev=ev;
   if(!S.lines||!S.P){let ok=false;
     // the lines placed by where the voice sings (the repeat marks of the sheet opened up), not by the names of the parts
-    try{const seq0=v80L2CSeq(S.blocks);let best=null,bs=null;v80L2CVariants(seq0).forEach((sq,vi)=>{const al=v80L2CAlign(sq,VO,R);if(al){al.fit+=vi?1:0;if(!best||al.fit<best.fit){best=al;bs=sq;}}});
+    try{const {best,bs}=v80L2CBest(S.blocks,VO,R);
       if(best){const r=v80L2CParts(best,bs,R);S.P=r.P;S.lines=r.lines;S.seq=bs;ok=true;}}catch(e){console.warn('l2c align',e);}
     if(!ok)v80L2COld();}
-  S.lines.forEach((l,i)=>{const nx=S.lines[i+1];l.b=nx&&nx.part===l.part?nx.a:l.part.t1;v80L2CWords(l);if(!l.fix)v80L2CPut(l);});
+  S.lines.forEach((l,i)=>{const nx=S.lines[i+1];l.b=nx&&nx.part===l.part?nx.a:l.part.t1;});
+  S.lines.forEach(l=>{v80L2CWords(l);if(!l.fix)v80L2CPut(l);});try{v80L2CVote();}catch(e){console.warn('l2c vote',e);}
   S.text=v80L2CText();}
 // the first way (when the voice can not be followed): each block of lyrics to a part found from the chords
 function v80L2COld(){const S=L2C,R=S.R,VO=S.VO,beat=60/(R.bpm||100);
@@ -10402,8 +10451,8 @@ function v80L2CWords(l){const S=L2C,VO=S.VO,old=l.ws;const ws=[...l.t.matchAll(/
   l.ws=ws;l.end=Math.max(end,ws[ws.length-1].t+.25);}
 // the chords of a line: each bar's chord over the word sung on its beat; chords after the words are a line of their own
 function v80L2CPut(l){const S=L2C,ev=S.ev,beat=60/(S.R.bpm||100),ws=l.ws;const chAt=t=>{let c='';for(const e of ev){if(e.t<=t+.15)c=e.c;else break;}return c;};
-  const put=[],tail=[];const c0=chAt(l.a+.05);if(c0)put.push({w:0,c:c0,t:l.a});
-  const nxC=chAt(l.b+.05);ev.forEach((e,i)=>{if(e.t<=l.a+.25||e.t>=l.b-.12)return;if(e.t>l.b-beat*2.5&&e.c===nxC&&e.t>l.end-.45)return; // the next line's chord, a moment early
+  const put=[],tail=[];const t0=l.a+Math.min(beat*1.05,.75),c0=chAt(t0);if(c0)put.push({w:0,c:c0,t:l.a});
+  const nxC=chAt(l.b+.05);ev.forEach((e,i)=>{if(e.t<=t0||e.t>=l.b-.12)return;if(e.t>l.b-beat*2.5&&e.c===nxC&&e.t>l.end-.45)return; // the next line's chord, a moment early
     const nx=ev[i+1];if(nx&&nx.t-e.t<Math.min(.45,beat*.9)&&nx.t<l.b-.12)return; // a passing chord of a moment
     if(e.t>l.end+beat*.5){if(tail[tail.length-1]!==e.c&&!(tail.length===0&&put.length&&put[put.length-1].c===e.c))tail.push(e.c);return;}
     let k=0;for(let j=0;j<ws.length;j++)if(ws[j].t<=e.t+.12)k=j;
@@ -10436,7 +10485,7 @@ function v80L2CEdHTML(){const S=L2C,R=S.R,P=S.P;let h='';const bar=(i,cls)=>{con
     if(!mine.length){h+=`<div class="l2cbars l2cmus">`;for(let i=p.from||0;i<(p.to||0);i++)h+=bar(i);h+='</div>';return;}
     mine.forEach(([l,li])=>{const b0=R.bars.findIndex(b=>b.t1>l.a+.05),bs=[];for(let i=Math.max(0,b0);i<R.bars.length&&R.bars[i].t0<l.b-.1;i++)bs.push(i);
       const byW={};l.put.forEach((x,pi)=>{(byW[x.w]=byW[x.w]||[]).push(`<button type="button" class="l2cc" data-l="${li}" data-p="${pi}">${esc(x.c)}</button>`);});
-      h+=`<div class="l2cL" data-l="${li}"><div class="l2cbars">${bs.map(i=>bar(i)).join('')}</div><div class="l2cwl">${l.ws.map((w,wi)=>`<span class="l2cw${w.fx!=null?' fx':''}" data-l="${li}" data-w="${wi}"><span class="l2cct">${(byW[wi]||[]).join('')}</span>${esc(w.x)}</span>`).join(' ')}${l.tail&&l.tail.length?` <span class="l2cend"><span class="l2cct">${l.tail.map(c=>`<span class="l2cc l2ctc">${esc(c)}</span>`).join('')}</span>&nbsp;</span>`:''}</div></div>`;});});
+      h+=`<div class="l2cL" data-l="${li}">${S.showBars?`<div class="l2cbars">${bs.map(i=>bar(i)).join('')}</div>`:''}<div class="l2cwl">${l.ws.map((w,wi)=>`<span class="l2cw${w.fx!=null?' fx':''}" data-l="${li}" data-w="${wi}"><span class="l2cct">${(byW[wi]||[]).join('')}</span><span class="l2cx">${esc(w.x)}</span></span>`).join(' ')}${l.tail&&l.tail.length?` <span class="l2cend"><span class="l2cct">${l.tail.map(c=>`<span class="l2cc l2ctc">${esc(c)}</span>`).join('')}</span>&nbsp;</span>`:''}</div></div>`;});});
   return h;}
 function v80L2CEdBind(){const ed=$('l2cEd');if(!ed||ed.dataset.b)return;ed.dataset.b=1;
   ed.addEventListener('click',e=>{const S=L2C,a=$('l2cAu');if(!S||!a)return;const playing=!a.paused,now=a.currentTime;
@@ -10529,7 +10578,7 @@ async function v80L2CScan(inp){const f=inp&&inp.files&&inp.files[0];if(inp)inp.v
 
 /* ---- Next song: clear the MP3, the lyrics and the sheet at once ---- */
 function v80L2CClear(){const S=L2C;if(!S)return;try{const a=$('l2cAu');if(a)a.pause();}catch(e){}if(S.url)try{URL.revokeObjectURL(S.url);}catch(e){}
-  L2C={step:'in',ly:'',title:'',rate:S.rate||1};save('cb_l2c_ly','');v80L2CPaint();toast(L('අලුත් සින්දුවකට ලෑස්තියි','Ready for a new song'),1400);}
+  L2C={step:'in',ly:'',title:'',rate:S.rate||1,showBars:S.showBars};save('cb_l2c_ly','');v80L2CPaint();toast(L('අලුත් සින්දුවකට ලෑස්තියි','Ready for a new song'),1400);}
 /* ---- lyrics from the app's own sheets: saved songs and saved lyrics, the chord lines left out ---- */
 function v80L2CLyOnly(txt){return String(txt||'').replace(/\r/g,'').split('\n').filter(l=>{const t=l.trim();if(!t)return true;try{if(isChordLine(t))return false;}catch(e){}return true;}).join('\n').replace(/\n{3,}/g,'\n\n').trim();}
 function v80L2CMineList(q){q=String(q||'').trim().toLowerCase();const out=[];
@@ -10564,7 +10613,7 @@ async function v80L2CKeep(id){const S=L2C;const blob=S.blob||S.file;if(!blob)ret
 // open a saved sheet in the player: the same page, the words and chords lighting up on the MP3's own timing
 async function v80L2CPlayOpen(id){const r=await v80L2CGet(id);if(!r||!r.data){toast(L('මේ sheet එකේ MP3 එක phone එකේ නැහැ','This sheet’s MP3 is not on this phone'),2500);return;}const d=r.data,sg=songs.find(x=>String(x.id)===String(id));
   v80L2CClose(true);const P=d.P.map(p=>Object.assign({},p));
-  L2C={step:'res',title:(sg&&sg.title)||d.title||'',R:{bars:d.bars,bpm:d.bpm,meter:d.meter,key:d.key},P,dur:d.dur,blob:r.mp3,mp3name:r.name,saved:String(id),dirty:0,rate:1,
+  L2C={step:'res',showBars:!!load('cb_l2c_bars',0),title:(sg&&sg.title)||d.title||'',R:{bars:d.bars,bpm:d.bpm,meter:d.meter,key:d.key},P,dur:d.dur,blob:r.mp3,mp3name:r.name,saved:String(id),dirty:0,rate:1,
     VO:d.VO,url:URL.createObjectURL(r.mp3)};
   const ev=[];d.bars.forEach((b,bi)=>(b.chords||[]).forEach((c,k)=>{const t=(b.ct&&b.ct[k]!=null)?b.ct[k]:b.t0;if(!c||c==='N.C.')return;if(!ev.length||ev[ev.length-1].c!==c)ev.push({t,c,bar:bi});}));L2C.ev=ev;
   L2C.lines=d.lines.map(l=>({t:l.t,part:P[l.p]||P[0],a:l.a,b:l.b,end:l.end,fix:l.fix,ws:l.ws,put:l.put,tail:l.tail}));L2C.text=v80L2CText();
@@ -10575,6 +10624,10 @@ async function v80L2CSheetBar(id){const sg=songs.find(x=>String(x.id)===String(i
   tt.insertAdjacentHTML('afterend',`<div class="l2cpbar" data-id="${esc(String(id))}"><button type="button" class="btn l2cpgo" onclick="v80L2CPlayOpen('${esc(String(id))}')">▶ ${L('MP3 එක්ක play කරන්න','Play with the MP3')}</button><small>MP3 · ${(r.size/1048576).toFixed(1)} MB</small><button type="button" class="btn sec sm" onclick="v80L2CDrop('${esc(String(id))}')" aria-label="Remove the MP3">🗑</button></div>`);}
 async function v80L2CDrop(id){if(!(await yesNo('MP3 එක අයින් කරන්නද?','Remove the MP3?','Sheet එක තියෙනවා. MP3 එක්ක play කරන්න බැරි වෙනවා.','The sheet stays. It can’t play with the MP3 any more.','ඔව්','Yes','x','නැහැ','No')))return;await v80L2CDel(id);document.querySelectorAll('.l2cpbar').forEach(e=>e.remove());toast(L('MP3 එක අයින් කළා','MP3 removed'),1600);}
 document.addEventListener('DOMContentLoaded',()=>{if(typeof showSong!=='function'||showSong.l2c)return;const _s=showSong;showSong=function(id){const r=_s.apply(this,arguments);setTimeout(()=>{try{v80L2CSheetBar(id);}catch(e){}},60);return r;};showSong.l2c=1;});
+
+/* the bar-by-bar chords over the lyric lines: hidden, so the sheet looks like a Beginner sheet; "Live chords" shows them
+   (Elven, Dec 26). The music parts (Intro, Music) keep their bars. */
+function v80L2CBars(){const S=L2C;if(!S)return;S.showBars=!S.showBars;save('cb_l2c_bars',S.showBars?1:0);const ed=$('l2cEd');if(ed)ed.innerHTML=v80L2CEdHTML();const b=document.querySelector('.l2clc');if(b){b.classList.toggle('on',!!S.showBars);b.setAttribute('aria-pressed',S.showBars?'true':'false');}v80L2CHiReset();}
 
 /* ===== v81 Back (Elven, Dec 26): the phone's own Back works like the app's Back arrow, one step at a time:
    whatever is open closes first (the dock, a page, a panel), a chord sheet goes back to the list or search it came
