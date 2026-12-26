@@ -5207,12 +5207,12 @@ function blNoLyHTML(again){const s=bl&&bl.song,q=s?String(s.t||'').replace(/\s*[
     <div id="blLyRes"><p class="muted" style="font-size:12.5px">${L('Stage Go එකේ සහ websites වලින් හොයලා lyrics විතරක් දෙනවා (chords අයින් කරලා).','Searches Stage Go and the websites and gives the lyrics only (chords taken out).')}</p></div></div>`;}
 async function blLyFind(){const q=(($('blLyQ')||{}).value||'').trim(),box=$('blLyRes');if(!box)return;if(q.length<2){toast(L('සින්දුවේ නම','Song name'));return;}
   box.innerHTML=loaderHTML(L('හොයනවා…','Searching…'));const res=[];
-  try{const [a,b]=await Promise.all([pubFind(q,'ly'),pubFind(q,'beg')]);[...(a||[]),...(b||[])].slice(0,8).forEach(x=>res.push({src:'cb',i:x.i,t:x.t,sub:x.mp?(x.mp==='mic'?'Mic':'MP3'):x.by?CB_ME:CB_BK,by:x.by,mp:x.mp}));}catch(e){}
+  try{const [a,b]=await Promise.all([pubFind(q,'ly'),pubFind(q,'beg')]);[...(a||[]),...(b||[])].slice(0,8).forEach(x=>res.push({src:'cb',i:x.i,t:x.t,sub:x.mp?(x.mp==='mic'?'Mic':'MP3'):v81By(x,x.k,1),by:x.by,mp:x.mp,k:x.k}));}catch(e){}
   paint();
   try{const d=await api('/lyrics?q='+encodeURIComponent(q)+'&sites='+encodeURIComponent((typeof lyHosts==='function'?lyHosts():[]).join(',')),{tmo:45000,once:true});
     ((d&&d.list)||[]).slice(0,10).forEach(x=>res.push({src:'web',url:x.url,t:x.title||x.url,sub:x.host||'',sheet:!!x.sheet,kind:x.kind,id:x.id}));}catch(e){}
   paint(true);
-  function paint(done){if(!$('blLyRes'))return;$('blLyRes').innerHTML=res.length?res.map((x,i)=>`<button class="blpk" onclick="blLyTake(${i})"><b>${esc(x.t)}</b><small>${x.src==='cb'?(x.mp?(x.mp==='mic'?'🎤 Mic':'🎧 MP3'):x.by?'🎵 '+CB_ME:'⭐ '+CB_BK):esc(x.sub)}</small></button>`).join('')+(done?'':loaderHTML(L('websites බලනවා…','Checking websites…')))
+  function paint(done){if(!$('blLyRes'))return;$('blLyRes').innerHTML=res.length?res.map((x,i)=>`<button class="blpk" onclick="blLyTake(${i})"><b>${esc(x.t)}</b><small>${x.src==='cb'?(x.mp?(x.mp==='mic'?'🎤 Mic':'🎧 MP3'):v81By(x,x.k,0,1)):esc(x.sub)}</small></button>`).join('')+(done?'':loaderHTML(L('websites බලනවා…','Checking websites…')))
     :done?`<p class="muted">${L('හම්බුණේ නැහැ. වෙන නමකින් හොයන්න.','Nothing found. Try another name.')}</p>`:loaderHTML(L('හොයනවා…','Searching…'));blLyFind.res=res;}}
 async function blLyTake(i){const x=(blLyFind.res||[])[i];if(!x)return;showOverlay(L('Lyrics ගේනවා…','Getting the lyrics…'));let text='';
   try{if(x.src==='cb'){const d=await api('/pub?i='+encodeURIComponent(x.i),{tmo:20000});text=d.k==='ly'?String(d.x||''):lyNoChords(String(d.x||''));}
@@ -7230,7 +7230,9 @@ function stsFoldRenOk(id) { const f = FOLDERS.find(x => x.id === id), i = $('sts
 /* ================= v68.8 (Elven): Settings, Backup & history, Beginner lyrics → Lyrics, song names from the words,
    search in saved lyrics, the owner's name on what the owner adds, phone ↔ computer kept the same ================= */
 var CB_ME=cbMeName(); // the name on songs and sheets the owner adds (Elven, 20 Dec 2026: Kasun; v68.9: changed in Settings)
-const CB_BK='ChordBook Backup'; // songs that came from people's backups to the Stage Go server
+const CB_BK='ChordBook Backup';
+// 7.0.9.7: who added a Stage Go sheet: lyrics from other people say "User added", the owner's say Stage Go
+function v81By(x,k,plain,star){k=k||(x&&x.k);if(k==='ly')return x&&x.by?(plain?'Stage Go':'🎵 Stage Go'):(plain?'':'👤 ')+L('User කෙනෙක් එකතු කළා','User added');return x&&x.by?(plain?CB_ME:'🎵 '+CB_ME):(plain?CB_BK:(star?'⭐ ':'')+CB_BK);} // songs that came from people's backups to the Stage Go server
 const cbSrc=x=>x&&x.src&&x.src!=='ChordBook'&&x.src!=='cb'?String(x.src):CB_BK;
 const v19Day=at=>{try{return new Date(at).toLocaleString(lang==='en'?'en-GB':'si-LK',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});}catch(e){return new Date(at).toLocaleString();}};
 const v19H=t=>{t=String(t==null?'':t);let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36)+t.length.toString(36);};
@@ -10084,15 +10086,19 @@ function v80FsBind(body){let d=null,last=0,tm=0;
 
 /* Prepare next (leader): the band keeps the song that is on. The leader picks the next one on their own,
    it shows as "Up next" for the leader only, and "Send to band now" moves everyone together.
-   (Seeing "Up next" on the band's phones needs the server, so it waits for the next server update.) */
+   With the server update (7.0.9.7 server), the band's phones show the Up next name and key too. */
 let v80Cap=0;
 function v80NextOpen(){if(!bl||bl.role!=='lead')return;v80Cap=1;blPick();setTimeout(()=>{const fp=$('blFP');if(!fp)return;const T=$('fpT');if(T)T.textContent=L('ඊළඟ සින්දුව','Prepare the next song');
   if(!fp.querySelector('.v80priv'))fp.querySelector('.fphd').insertAdjacentHTML('afterend',`<div class="v80priv">👁 ${L('මේක පේන්නේ ඔයාට විතරයි. Band එකේ දැන් තියෙන සින්දුව එහෙමම තියෙනවා.','Only you see this. The band keeps the song that is on now.')}</div>`);},60);}
-function v80NextPaint(){const box=$('v80next');if(!box)return;const n=bl&&bl.role==='lead'&&bl.next;if(!n){box.innerHTML='';box.classList.remove('on');return;}
+// the band sees the leader's Up next (its name and key) once the server is updated; an older server just ignores it
+function v80NextTell(song){try{blSend({nx:song?{t:song.t||'',a:song.a||'',k:song.k||'',tr:song.tr||0}:null});}catch(e){}}
+function v80NextMem(box){const n=bl&&bl.role!=='lead'&&bl.nxS;if(!n||!n.t){box.innerHTML='';box.classList.remove('on');return;}
+  box.classList.add('on');box.innerHTML=`<div class="v80up v80upm"><div class="v80upt"><small>UP NEXT · ${L('Leader ගෙන්','from the leader')}</small><b>${esc(n.t)}</b>${n.k?`<em>Key ${esc(n.k)}</em>`:''}</div></div>`;}
+function v80NextPaint(){const box=$('v80next');if(!box)return;if(bl&&bl.role!=='lead'){v80NextMem(box);return;}const n=bl&&bl.role==='lead'&&bl.next;if(!n){box.innerHTML='';box.classList.remove('on');return;}
   box.classList.add('on');box.innerHTML=`<div class="v80up"><div class="v80upt"><small>UP NEXT · ${L('ඔයාට විතරයි','only you see this')}</small><b>${esc(n.t||'Song')}</b>${n.k?`<em>Key ${esc(n.k)}</em>`:''}</div>
     ${n.x?`<button type="button" class="v80upv" onclick="v80NextPeek()">${L('බලන්න','Preview')}</button>`:''}<button type="button" class="v80ups" onclick="v80NextSend()">${L('Band එකට යවන්න','Send to band now')}</button><button type="button" class="v80upx" onclick="v80NextDrop()" aria-label="Remove">${ic('x')}</button></div>`;}
 function v80NextSend(){if(!bl||!bl.next)return;const s=bl.next;bl.next=null;v80NextPaint();blSetSong(s);toast('🔴 '+L('Band එකට යැව්වා','Sent to the band'),1500);}
-function v80NextDrop(){if(!bl)return;bl.next=null;v80NextPaint();}
+function v80NextDrop(){if(!bl)return;bl.next=null;v80NextPaint();v80NextTell(null);}
 function v80NextPeek(){const n=bl&&bl.next;if(!n||!n.x)return;let h='';try{h=n.part==='ly'?`<div class="lysheet">${esc(n.x).replace(/\n/g,'<br>')}</div>`:renderSecs(n.x,n.tr||0,'v80p');}catch(e){h=esc(n.x);}
   openModal(`<div class="bar"><h2>${esc(n.t||'Song')}${n.k?' · Key '+esc(n.k):''}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div><p class="muted" style="margin:0 0 8px;font-size:12px">👁 ${L('ඔයාට විතරයි','Only you see this')}</p><pre class="song v80peek">${h}</pre>
     <button class="btn" onclick="closeModal();v80NextSend()">${L('Band එකට යවන්න','Send to band now')}</button>`);}
@@ -10130,7 +10136,8 @@ function v80Install(){
   W('blScreen',o=>function(){const r=o.apply(this,arguments);try{v80ScrFix();v80Seg();v80Sub();v80Tools();v80NextPaint();}catch(e){console.warn(e);}return r;});
   W('blHead',o=>function(){const r=o.apply(this,arguments);try{v80ScrFix();v80Seg();v80Sub();v80Tools();v80NextPaint();}catch(e){console.warn(e);}return r;});
   W('blBarPaint',o=>function(){const r=o.apply(this,arguments);try{v80Tab();}catch(e){}return r;});
-  W('blSetSong',o=>function(song){if(v80Cap&&typeof bl!=='undefined'&&bl&&bl.role==='lead'){v80Cap=0;bl.next=song;v80NextPaint();toast('⏭ Up next: '+(song&&song.t||''),1800);return Promise.resolve();}return o.apply(this,arguments);});
+  W('blSetSong',o=>function(song){if(v80Cap&&typeof bl!=='undefined'&&bl&&bl.role==='lead'){v80Cap=0;bl.next=song;v80NextPaint();v80NextTell(song);toast('⏭ Up next: '+(song&&song.t||''),1800);return Promise.resolve();}return o.apply(this,arguments);});
+  W('blPost',o=>async function(path,body){const d=await o.apply(this,arguments);try{if(path==='/blive/get'&&d&&typeof bl!=='undefined'&&bl){const n=d.nx&&d.nx.t?d.nx:null,k=n?n.t+'|'+n.k:'';if(k!==(bl.nxK||'')){bl.nxK=k;bl.nxS=n;v80NextPaint();if(n&&bl.role!=='lead')try{navigator.vibrate&&navigator.vibrate(10);}catch(e){}}}}catch(e){}return d;});
   W('blFPClose',o=>function(){const c=v80Cap;const r=o.apply(this,arguments);if(c)setTimeout(()=>{v80Cap=0;},0);return r;});
   /* a sheet the leader opens while the live is small no longer goes to the band by itself: the sheet's Live button, or Send to band now, sends it */
   W('blPushNow',()=>async function(){});
@@ -10515,8 +10522,9 @@ async function v80L2CScan(inp){const f=inp&&inp.files&&inp.files[0];if(inp)inp.v
   if(typeof featGo==='function'&&!featGo('lyscan'))return;if(!navigator.onLine)return toast(L('Photo එකක් scan කරන්න internet ඕනේ','Scanning a photo needs the internet'));
   if(typeof dayOK==='function'&&!dayOK('lyscanday',(f.name||'')+f.size))return;if(typeof crGo==='function'&&!crGo('ai',(f.name||'')+f.size))return;
   aiWait('AI මඟින් lyrics කියවමින් පවතී…','The AI is reading the lyrics…');
-  try{const imgs=isPdf?await pdfToImages(f,4):[await v80LyJpegFast(f)];const d=await post('/lyscan',{images:imgs},{once:true,tmo:120000});hideOverlay();
-    const t=d&&String(d.lyrics||'').trim()?lyIn(d.lyrics):'';if(!t){try{crBack();}catch(e){}toast(L('Lyrics කියවන්න බැරි වුණා. පැහැදිලි photo එකක් දාන්න.','Could not read the lyrics. Use a clearer photo.'));return;}put(t,d.title);}
+  try{const imgs=isPdf?await pdfToImages(f,4):[await v80LyJpegFast(f)];const d=await post('/lyscan',{images:imgs,fast:1},{once:true,tmo:120000});hideOverlay();
+    const t=d&&String(d.lyrics||'').trim()?lyIn(d.lyrics):'';if(!t){try{crBack();}catch(e){}toast(L('Lyrics කියවන්න බැරි වුණා. පැහැදිලි photo එකක් දාන්න.','Could not read the lyrics. Use a clearer photo.'));return;}put(t,d.title);
+    {const ta=$('l2cLy'),was=ta?ta.value:'';v81LyCheck(imgs,d,()=>{const a=$('l2cLy');return a&&a.value===was;},x=>{const a=$('l2cLy');const nt=lyIn(x);a.value=nt;if(L2C)L2C.ly=nt;save('cb_l2c_ly',nt);});}}
   catch(e){hideOverlay();try{crBack();}catch(er){}toast(L('Scan එක බැරි වුණා: ','Scan failed: ')+(e&&e.message||''));}}
 
 /* ---- Next song: clear the MP3, the lyrics and the sheet at once ---- */
@@ -10605,6 +10613,13 @@ async function v81Step(){
   if(V81B.dock){V81B.dock=0;try{v79DockClose();}catch(e){}return;}
   if(document.querySelector('.ynwrap')||v70Vis($('appLock'))||($('modal')&&$('modal').classList.contains('on'))||(typeof STS!=='undefined'&&STS))return _b.apply(this,arguments);
   if(await v81Step())return;return _b.apply(this,arguments);};}
+
+/* ===== v81 with the 7.0.9.7 server update (Elven, Dec 26): a lyrics photo is read fast (seconds), shown at once, and the
+   Sinhala letters are checked again in the background; the checked words replace the first reading only if nobody
+   changed them meanwhile. An older server reads it the slow way as before (it has no fast reading). ===== */
+async function v81LyCheck(imgs,d,still,apply){if(!d||!d.fast||!/[\u0D80-\u0DFF]/.test(String(d.lyrics||'')))return;
+  try{const v=await post('/lyscan',{images:imgs,check:1,lyrics:String(d.lyrics)},{once:true,tmo:100000});if(!v||!v.checked||!v.lyrics||v.lyrics===d.lyrics)return;
+    if(!still())return;apply(v.lyrics);toast('✓ '+L('සිංහල අකුරු ආයේ check කළා','Sinhala letters checked again'),1800);}catch(e){}}
 
 setTimeout(()=>{try{pvBoot();}catch(e){}},1200);
 const PV_BUILD=1,IS_PV=/\/preview\/(index\.html)?$/.test(location.pathname); // v68.8: the owner's test version (preview folder) and its build number
@@ -12191,7 +12206,7 @@ const cbIcon=(k,x)=>`<span class="lic cbic ${pubLock(x)?'prem':'free'}">${ic(x&&
 const popIcon=k=>k==='ly'?ic('mic'):k==='band'?'🎼':'🎸';
 function popHTML(k){const l=popL[k]||[];if(!l.length)return '';const on=!!popOpenSt[k];
   return `<div class="pubbox popbox2"><h3 class="poph" onclick="popToggle('${k}')" role="button" aria-expanded="${on}">🔥 Stage Go · <small>${L('වැඩියෙන්ම බලපු ඒවා','most opened')}</small> · ${Math.min(l.length,15)}<span class="popchev">${on?'▴':'▾'}</span></h3>
-  ${on?`<ul class="list pubres">${l.slice(0,15).map((x,i)=>`<li class="tap" onclick="popOpen('${k}',${i})">${cbIcon(k,x)}<div class="t"><b>${esc(x.t)}</b><small>${x.mp?(x.mp==='mic'?'🎤 Mic':'🎧 MP3'):x.by?'🎵 '+CB_ME:CB_BK}${x.key?' · Key '+esc(x.key):''} ${pubStars(x.r,x.n)}</small></div><span class="stb ${pubLock(x)?'prem':'free'}">${pubLock(x)?'★ Premium':'FREE'}</span></li>`).join('')}</ul>`:''}</div>`;}
+  ${on?`<ul class="list pubres">${l.slice(0,15).map((x,i)=>`<li class="tap" onclick="popOpen('${k}',${i})">${cbIcon(k,x)}<div class="t"><b>${esc(x.t)}</b><small>${x.mp?(x.mp==='mic'?'🎤 Mic':'🎧 MP3'):v81By(x,k)}${x.key?' · Key '+esc(x.key):''} ${pubStars(x.r,x.n)}</small></div><span class="stb ${pubLock(x)?'prem':'free'}">${pubLock(x)?'★ Premium':'FREE'}</span></li>`).join('')}</ul>`:''}</div>`;}
 function popToggle(k){popOpenSt[k]=!popOpenSt[k];const b=k==='beg'?$('popTop'):$(PUBBOX[k]);if(b)b.innerHTML=popHTML(k);}
 function popFill(k){if(popQ(k))return;if(!popL[k]){popLoad(k);return;}
   if(k==='beg'){const b=$('popTop');if(b)b.innerHTML=popHTML(k);return;}
@@ -17276,9 +17291,10 @@ async function lyScan(inp){const fs=[...((inp&&inp.files)||[])],f=fs[0];inp.valu
   {const isPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);if(isPdf){let n=1;try{n=(await openPdf(f)).numPages||1;}catch(e){}if(n>1)return lyScanMulti(f,n);}}
   aiWait('AI මඟින් lyrics කියවමින් පවතී…','The AI is reading the lyrics…');
   try{const isPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name),imgs=isPdf?await pdfToImages(f,4):[await v70LyJpeg(f)];
-    const d=await post('/lyscan',{images:imgs},{once:true,tmo:120000});hideOverlay();
+    const d=await post('/lyscan',{images:imgs,fast:1},{once:true,tmo:120000});hideOverlay();
     if(!d||!String(d.lyrics||'').trim())return crBack(),toast(L('Lyrics කියවන්න බැරි වුණා. පැහැදිලි photo එකක් දාන්න.','Could not read the lyrics. Use a clearer photo.'));
-    lyCur={id:'t'+Date.now(),title:d.title||(f.name||'').replace(/\.[a-z0-9]+$/i,''),artist:d.artist||'',text:lyIn(d.lyrics),key:lyKeyOK(d.key),src:'scan',tmp:1};lyCur.simg='si'+lyCur.id;lyScanMem[lyCur.simg]=imgs.slice(0,3);lyOpen(lyCur.id);}
+    lyCur={id:'t'+Date.now(),title:d.title||(f.name||'').replace(/\.[a-z0-9]+$/i,''),artist:d.artist||'',text:lyIn(d.lyrics),key:lyKeyOK(d.key),src:'scan',tmp:1};lyCur.simg='si'+lyCur.id;lyScanMem[lyCur.simg]=imgs.slice(0,3);lyOpen(lyCur.id);
+    {const me=lyCur,was=me.text;try{v81LyCheck(imgs,d,()=>me.text===was,x=>{me.text=lyIn(x);try{if(typeof lyCur!=='undefined'&&lyCur===me)lyOpen(me.id);}catch(e){}});}catch(e){}}}
   catch(e){hideOverlay();toast(L('Scan එක බැරි වුණා: ','Scan failed: ')+e.message);crBack();}}
 /* v63: a PDF with many songs (a song book): every page is read, 3 pages at a time; the AI finds each song separately
    (a song running onto the next pages is joined back). Then a list of the songs found: tick them and "Save all" adds
@@ -18992,7 +19008,7 @@ const pubStars=(r,n)=>n?`<span class="pstar">★ ${(+r).toFixed(1)} <i>(${n})</i
 const pubLock=x=>x&&x.pm==='p'&&!isOwnerMode()&&!featPaid();
 function pubHitsHTML(k){const l=(typeof pubHits!=='undefined'&&pubHits&&pubHits[k])||[];if(!l.length)return '';
   return `<div class="pubbox"><h3>🎵 Stage Go · ${l.length} <small>${L('Stage Go එකේම sheets','Stage Go\'s own sheets')}</small></h3><ul class="list pubres">${l.slice(0,15).map((x,i)=>{const my=pubMyRate(x.i);
-    return `<li class="tap" onclick="pubOpen('${k}',${i})">${k==='band'&&x.in?cbIcon(k,x).replace('</span>','<i class="avin">Intro</i></span>'):cbIcon(k,x)}<div class="t"><b>${pubLock(x)?'🔒 ':''}${esc(x.t)}</b>${x.in&&k!=='band'?introTag():''}<small>${x.mp?(x.mp==='mic'?'🎤 Mic':'🎧 MP3'):x.by?'🎵 '+CB_ME:CB_BK}${x.key?' · Key '+esc(x.key):''} ${pubStars(x.r,x.n)}</small></div>
+    return `<li class="tap" onclick="pubOpen('${k}',${i})">${k==='band'&&x.in?cbIcon(k,x).replace('</span>','<i class="avin">Intro</i></span>'):cbIcon(k,x)}<div class="t"><b>${pubLock(x)?'🔒 ':''}${esc(x.t)}</b>${x.in&&k!=='band'?introTag():''}<small>${x.mp?(x.mp==='mic'?'🎤 Mic':'🎧 MP3'):v81By(x,k)}${x.key?' · Key '+esc(x.key):''} ${pubStars(x.r,x.n)}</small></div>
     <button class="pubrate${my?' on':''}" onclick="event.stopPropagation();pubRateOpen('${k}',${i})" aria-label="Rate">${my?'★ '+my:'☆'}</button><button class="pubrep" onclick="event.stopPropagation();pubReport('${k}',${i})" aria-label="Report">Report</button></li>`;}).join('')}</ul></div>`;}
 async function pubOpen(k,i){const x=(pubHits[k]||[])[i];if(!x)return;if(pubLock(x))return upgrade('මේ band song එක Premium එකේ.','This band song is in Premium.');
   showOverlay(L('ගේනවා…','Loading…'));
