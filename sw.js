@@ -3,7 +3,7 @@
 // Offline: uses the saved copy.
 // v68.8: the same file runs for the published app and for the owner's test version (the preview folder); each keeps its own
 // saved copy ('chordbook-…' and 'cbpv-…') and never removes the other's.
-// build 7.0.9.7-18 (Lyrics to chords: repeated parts placed by their music, voice told by its wavering pitch, words light on their first syllable; before: finds the chorus in the song, repeated parts share chords, Live chords button, chords stay over their words): same version, the offline copy refreshes
+// build 7.0.9.7-19 (sheet ▶ plays the MP3, music rows in 4 bars on the sheet, Voice slider, one tap sets a line in every chorus; before: Lyrics to chords: repeated parts placed by their music, voice told by its wavering pitch, words light on their first syllable; before: finds the chorus in the song, repeated parts share chords, Live chords button, chords stay over their words): same version, the offline copy refreshes
 const VER = 'v709.7';
 const PVSCOPE = /\/preview\/$/.test(new URL(self.registration.scope).pathname);
 const CACHE = (PVSCOPE ? 'cbpv-' : 'chordbook-') + VER;
