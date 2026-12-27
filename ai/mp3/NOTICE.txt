@@ -1,0 +1,1 @@
+lamejs 1.2.1 (npm lamejs, LGPL-3.0), unchanged. LAME: https://lame.sourceforge.net
