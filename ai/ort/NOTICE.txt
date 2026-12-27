@@ -1,0 +1,3 @@
+ONNX Runtime Web 1.20.1 (onnxruntime-web on npm)
+Copyright (c) Microsoft Corporation. Licensed under the MIT License.
+Used by Stage Go for the AI Voice remove Beta. The voice model (HT-Demucs, MIT, Meta Platforms) is downloaded on the phone from Hugging Face the first time.

@@ -3,7 +3,7 @@
 // Offline: uses the saved copy.
 // v68.8: the same file runs for the published app and for the owner's test version (the preview folder); each keeps its own
 // saved copy ('chordbook-…' and 'cbpv-…') and never removes the other's.
-// build 7.0.9.7-23 (the next update list: duplicates always ask, delete asks about the other parts, who added it, one song in three places, Creation PDFs, owner Beta and Chord Rules; before: Band Live: Beginner sheets stay Beginner sheets on every phone; before: dock without Store and Learn; own My list list, kept off the backup, scan like Lyrics with parts marked; before: player music rows: every chord at its beat; before: sheet ▶ plays the MP3, music rows in 4 bars on the sheet, Voice slider, one tap sets a line in every chorus; before: Lyrics to chords: repeated parts placed by their music, voice told by its wavering pitch, words light on their first syllable; before: finds the chorus in the song, repeated parts share chords, Live chords button, chords stay over their words): same version, the offline copy refreshes
+// build 7.0.9.7-24 (imports into one Restore folder, Store opens on the first tap, owner-only AI Voice remove Beta, the AI model kept through updates; before: the next update list: duplicates always ask, delete asks about the other parts, who added it, one song in three places, Creation PDFs, owner Beta and Chord Rules; before: Band Live: Beginner sheets stay Beginner sheets on every phone; before: dock without Store and Learn; own My list list, kept off the backup, scan like Lyrics with parts marked; before: player music rows: every chord at its beat; before: sheet ▶ plays the MP3, music rows in 4 bars on the sheet, Voice slider, one tap sets a line in every chorus; before: Lyrics to chords: repeated parts placed by their music, voice told by its wavering pitch, words light on their first syllable; before: finds the chorus in the song, repeated parts share chords, Live chords button, chords stay over their words): same version, the offline copy refreshes
 const VER = 'v709.7';
 const PVSCOPE = /\/preview\/$/.test(new URL(self.registration.scope).pathname);
 const CACHE = (PVSCOPE ? 'cbpv-' : 'chordbook-') + VER;
@@ -18,7 +18,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   const mine = k => PVSCOPE ? k.startsWith('cbpv-') : !k.startsWith('cbpv-');
   e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => mine(k) && k !== CACHE && k !== 'cb-meta').map(k => caches.delete(k)))).then(() => self.clients.claim()));
+    Promise.all(keys.filter(k => mine(k) && k !== CACHE && k !== 'cb-meta' && !k.startsWith('sg-ai')).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', e => {
