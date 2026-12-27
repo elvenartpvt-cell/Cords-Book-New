@@ -10450,7 +10450,7 @@ async function v82PdfBrand(out,s){const LG=await v82Logos(),W=1240,H=1754,M=70,f
 
 const v82Notice=()=>L('Stage Go එකේ තියෙන chord sheets, lyrics sheets, ඒවායේ layout එක, design එක සහ app එක Stage Go එකට අයිතියි. ඒවා Stage Go එක ඇතුළේ භාවිතා කරන්න විතරයි. අවසරයක් නැතුව copy කරන්න, වෙනත් website / app / group වලට upload කරන්න, print කරලා විකුණන්න තහනම්. සින්දු වල වචන සහ සංගීතය ඒ ගායකයන්ට, පද රචකයන්ට සහ සංගීතඥයන්ට අයිතියි.',
   'The chord sheets, lyrics sheets, their layout and design, and the Stage Go app belong to Stage Go and are for use inside Stage Go only. Copying them, uploading them to other websites, apps or groups, or printing and selling them without permission is not allowed. The words and music of every song belong to their singers, lyricists and composers.');
-if(typeof pubCardHTML==='function'){const _pc=pubCardHTML;pubCardHTML=function(){return `<div class="card v82note"><b>©️ ${L('Copy කරන්න එපා','Do not copy')}</b><div class="muted" style="font-size:12.5px;margin-top:4px">${v82Notice()}</div>${featVis('pubsheets')?'':`<button class="link" style="margin-top:8px" onclick="termsOpen()">${L('භාවිත නියම (Terms of use)','Terms of use')}</button>`}</div>`+_pc.apply(this,arguments);};}
+if(typeof pubCardHTML==='function'){const _pc=pubCardHTML;pubCardHTML=function(){return `<div class="card v82note"><b>©️ ${L('Copy කරන්න එපා','Do not copy')}</b><div class="muted" style="font-size:12.5px;margin-top:4px">${v82Notice()}</div>${featVis('pubsheets')?'':`<button class="link" style="margin-top:8px" onclick="termsOpen()">${L('භාවිත නියම (Terms of use)','Terms of use')}</button><button class="link" style="margin-top:8px;margin-left:14px" onclick="v86PolOpen()">${L('පෞද්ගලිකත්ව ප්‍රතිපත්තිය','Privacy policy')}</button>`}</div>`+_pc.apply(this,arguments);};}
 if(typeof termsOpen==='function'){const _to=termsOpen;termsOpen=function(){const r=_to.apply(this,arguments);try{const t=document.querySelector('#modal .terms');if(t&&!t.querySelector('.v82t')){t.insertAdjacentHTML('beforeend',L(
   `<p class="v82t"><b>8. Account එකත් එක්ක.</b> ඔබ Stage Go account එකකින් sign in වෙලා ඉන්නකොට, app එකේ කරන දේවල් (උදා. හම්බ නොවුණ searches) ඔබේ account එකේ කෙටි නමත් එක්ක Stage Go server එකේ තියාගන්න පුළුවන්, නැති සින්දු ඉක්මනට එකතු කරන්න. ඒවා විකුණන්නේ හෝ වෙන අයට දෙන්නේ නැහැ.</p><p class="v82t"><b>9. Copy කිරීම.</b> ${v82Notice()}</p>`,
   `<p class="v82t"><b>8. With your account.</b> When you are signed in to a Stage Go account, what you do in the app (for example searches that found nothing) may be kept on the Stage Go server with your account's short name, so missing songs can be added quickly. It is never sold or given to anyone else.</p><p class="v82t"><b>9. Copying.</b> ${v82Notice()}</p>`));}}catch(e){}return r;};}
@@ -10563,7 +10563,7 @@ async function v83SmLoad(){const b=$('v83smb');if(!b)return;const K={beg:'Beginn
   catch(e){b.innerHTML=`<p class="muted" style="font-size:12.5px">${L('මේක පේන්නේ server එක අලුත් කළාට පස්සේ. (Phones වල තියාගෙන ඉන්නවා, server එක ආවම එවනවා.)','This shows once the server is updated. (Phones keep them and send them then.)')}</p>`;}}
 async function v83SmDel(k,btn){try{await post('/owner/searchmiss',{token:ownerToken,del:k},{tmo:10000,once:true});const r=btn.closest('.v83smr');if(r)r.remove();}catch(e){toast(e.message);}}
 
-var SG_BUILD=34;
+var SG_BUILD=35;
 
 const v84Fresh=(()=>{try{return !localStorage.getItem('cb_first_at')&&!localStorage.getItem('cb_welcome')&&!localStorage.getItem('cb_songs');}catch(e){return false;}})();
 const v84Pv=()=>{try{return !!IS_PV;}catch(e){return /\/preview\//.test(location.pathname);}};
@@ -10648,6 +10648,66 @@ function v84OwnRow(){try{const f=$('ownFold');if(!f||f.querySelector('#v84own'))
 function v84Tile(){try{const t=document.querySelector('#ownFold .otiles');if(!t||t.querySelector('.v84tile'))return;
   t.insertAdjacentHTML('afterbegin',`<button class="otile wide v84tile" onclick="v84OwnOpen()"><span class="oti">🚀</span><span style="flex:1"><b>Updates${v84Avail?' · build '+v84Avail.b:''}</b><br><small>${L('All phones update, කවුද කොයි build එකේ, update වුණාට පස්සේ ප්‍රශ්න','All phones update, who is on which build, trouble after updating')}</small></span></button>`);}catch(e){}}
 setInterval(()=>{if(v84Own()){v84OwnRow();v84Tile();}},1500);
+/* 7.0.9.7-35 (Elven, Dec 27): the privacy policy. The text lives in privacy.html on the site (the page App Store and Google Play
+   link to). The owner can change it, the email and the site address in Owner panel → Privacy policy; the server keeps that
+   (only the owner can save it) and every phone and the page show it. The page's address switches to stagego.lk by itself as
+   soon as stagego.lk/privacy answers; until then it is this site's own privacy.html. */
+function sgPolMd(md,email,site){
+  var esc=function(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+  site=String(site||'https://stagego.lk').replace(/\/+$/,'');
+  var inl=function(t){t=esc(t).replace(/\{EMAIL\}/g,esc(email)).replace(/\{SITE\}/g,esc(site));
+    t=t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+    t=t.replace(/(https:\/\/[^\s<]+[^\s<.,;:)])/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+    t=t.replace(/([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g,'<a href="mailto:$1">$1</a>');return t;};
+  var out=[],ul=false,L=String(md||'').replace(/\r/g,'').split('\n');
+  for(var i=0;i<L.length;i++){var l=L[i];
+    if(/^\s*[-*] /.test(l)){if(!ul){out.push('<ul>');ul=true;}out.push('<li>'+inl(l.replace(/^\s*[-*] /,''))+'</li>');continue;}
+    if(ul){out.push('</ul>');ul=false;}
+    if(!l.trim())continue;
+    var m=l.match(/^(#{1,3}) (.*)$/);
+    if(m){var n=m[1].length;out.push('<h'+n+'>'+inl(m[2])+'</h'+n+'>');}else out.push('<p>'+inl(l)+'</p>');}
+  if(ul)out.push('</ul>');return out.join('\n');}
+let v86Pol=null,v86PolT=0;
+async function v86PolLoad(force){if(!force&&v86Pol&&Date.now()-v86PolT<10*60e3)return v86Pol;
+  const o={si:'',en:'',dsi:'',den:'',email:'kasunxumesh@gmail.com',site:'',at:0,srv:false};
+  try{const r=await fetch('./privacy.html?u='+Date.now(),{cache:'no-store'});if(r.ok){const d=new DOMParser().parseFromString(await r.text(),'text/html');
+    const a=d.getElementById('sgpol-si'),b=d.getElementById('sgpol-en');o.dsi=a?a.textContent:'';o.den=b?b.textContent:'';}}catch(e){}
+  try{const c=await api('/polcfg');if(c&&c.ok){o.srv=true;o.si=c.si||'';o.en=c.en||'';if(c.email)o.email=c.email;o.site=c.site||'';o.at=c.at||0;}}catch(e){}
+  v86Pol=o;v86PolT=Date.now();return o;}
+const v86Here=()=>new URL('privacy.html',location.href.split('#')[0].split('?')[0].replace(/\/preview\/.*$/,'/')).href;
+async function v86PolUrl(o){if(o&&o.site)return o.site.replace(/\/+$/,'')+'/privacy';
+  if(/(^|\.)stagego\.lk$/i.test(location.hostname))return 'https://stagego.lk/privacy';
+  try{const ok=await Promise.race([fetch('https://stagego.lk/privacy',{mode:'no-cors',cache:'no-store'}).then(()=>true),new Promise(r=>setTimeout(()=>r(false),4000))]);if(ok)return 'https://stagego.lk/privacy';}catch(e){}
+  return v86Here();}
+async function v86PolOpen(){openModal(`<div class="bar"><h2>${L('පෞද්ගලිකත්ව ප්‍රතිපත්තිය','Privacy policy')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div>
+  <div class="terms" id="v86pb">${loaderHTML(L('ගේනවා…','Loading…'))}</div><div id="v86pl"></div><button class="btn wide" onclick="closeModal()">${L('හරි','OK')}</button>`);
+  const o=await v86PolLoad(),b=$('v86pb');if(!b)return;const k=lang==='en'?'en':'si',t=(o[k]&&o[k].trim())?o[k]:o['d'+k];
+  if(!t||!t.trim()){b.innerHTML=`<p>${L('Internet එක නැති නිසා ප්‍රතිපත්තිය පෙන්නන්න බැරි වුණා. පස්සේ ආයේ බලන්න.','The policy needs the internet to open. Please try again later.')}</p>`;return;}
+  b.innerHTML=sgPolMd(t,o.email,o.site||'https://stagego.lk');
+  const u=await v86PolUrl(o),pl=$('v86pl');if(pl)pl.innerHTML=`<p class="muted" style="font-size:12px;word-break:break-all">${L('වෙනම page එක','As its own page')}: <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></p>`;}
+async function v86PolEdit(){if(!v84Own())return toast(L('Owner ට විතරයි','Owner only'));
+  openModal(`<div class="bar"><h2>📜 ${L('Privacy policy edit කරන්න','Edit the privacy policy')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div><div id="v86pe">${loaderHTML(L('ගේනවා…','Loading…'))}</div>`,true);
+  const o=await v86PolLoad(true),b=$('v86pe');if(!b)return;
+  const ta=(id,v)=>`<textarea id="${id}" spellcheck="false" style="width:100%;min-height:240px;box-sizing:border-box;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:13px/1.5 monospace">${esc(v)}</textarea>`;
+  b.innerHTML=(o.srv?'':`<p class="sfwarn sm">${L('Server එකට සම්බන්ධ වුණේ නැහැ, නැත්තම් server එක (7.0.9.7-s5) තාම දාලා නැහැ. Save කරන්න බැහැ.','Could not reach the server, or the server update (7.0.9.7-s5) is not in yet. Saving will not work.')}</p>`)+
+   `<p class="muted" style="font-size:12px">${L('Text එකේ {EMAIL} සහ {SITE} කියන තැන් වලට පහළ email එකයි site එකයි තනියම වැටෙනවා. # මාතෘකාව, ## කොටස, - list එක, **තද අකුරු**.','In the text, {EMAIL} and {SITE} are filled in from the email and site below. # title, ## section, - list item, **bold**.')}</p>
+   <label class="muted" style="font-size:12px">Email</label><input id="v86em" type="email" value="${esc(o.email)}" style="width:100%;box-sizing:border-box">
+   <label class="muted" style="font-size:12px">${L('Site ලිපිනය (හිස් නම්: stagego.lk active වුණාම තනියම, ඒ වෙනකම් මේ site එක)','Site address (empty: stagego.lk by itself once it is active, until then this site)')}</label><input id="v86st" placeholder="https://stagego.lk" value="${esc(o.site)}" style="width:100%;box-sizing:border-box">
+   <h4 class="fthd">සිංහල</h4>${ta('v86si',o.si||o.dsi)}<h4 class="fthd">English</h4>${ta('v86en',o.en||o.den)}
+   <button class="btn wide" onclick="v86PolSave()" style="margin-top:10px">💾 ${L('Save කරන්න (හැමෝටම)','Save (for everyone)')}</button>
+   <button class="btn sec wide" onclick="v86PolReset()" style="margin-top:8px">↩️ ${L('මුල් text එකට','Back to the original text')}</button>
+   <p class="muted" style="font-size:12px">${o.at?L('අන්තිමට save කළේ: ','Last saved: ')+new Date(o.at).toLocaleString():L('දැන් පේන්නේ මුල් text එක.','The original text is showing now.')}</p>`;}
+async function v86PolSend(body,okSi,okEn){try{const d=await post('/owner/polcfg',Object.assign({token:ownerToken},body),{tmo:20000,once:true});
+    if(!d||!d.ok)throw new Error(d&&d.error==='email'?L('Email එක වැරදියි','The email is not right'):d&&d.error==='site'?L('Site ලිපිනය https:// වලින් පටන් ගන්න ඕනේ','The site address must start with https://'):L('Server එක ගත්තේ නැහැ','The server did not take it'));
+    v86Pol=null;toast(L(okSi,okEn),3000);closeModal();}catch(e){toast(e.message||String(e));}}
+async function v86PolSave(){const g=id=>($(id)&&$(id).value)||'',o=v86Pol||{};const si=g('v86si'),en=g('v86en');
+  await v86PolSend({email:g('v86em').trim(),site:g('v86st').trim(),si:si.trim()===String(o.dsi||'').trim()?'':si,en:en.trim()===String(o.den||'').trim()?'':en},'✓ Privacy policy එක save කළා','✓ Privacy policy saved');}
+async function v86PolReset(){if(!(await yesNo('මුල් text එකට යන්නද?','Go back to the original text?','ඔබ වෙනස් කරපු සිංහල සහ English text එක අයින් වෙනවා. Email එකයි site එකයි එහෙමම.','Your changed Sinhala and English text goes. The email and site stay.','ඔව්','Yes','undo','එපා','No')))return;
+  await v86PolSend({si:'',en:''},'✓ මුල් text එක ආයේ පේනවා','✓ The original text is back');}
+function v86OwnRow(){try{const f=$('ownFold');if(!f||f.querySelector('#v86own'))return;const feat=f.querySelector('.ocat[data-c="feat"]');if(!feat)return;
+  feat.insertAdjacentHTML('beforeend',`<details class="og" id="v86own"><summary>📜 Privacy policy<small>${L('Text එක, email එක, site එක','Text, email, site')}</small></summary><button class="orow" onclick="v86PolEdit()">📜<span>${L('Privacy policy edit කරන්න','Edit the privacy policy')}<small>${L('ඔබට විතරයි. Save කළාම හැමෝටම','Only you. Saved for everyone')}</small></span>${ic('chev')}</button><button class="orow" onclick="v86PolOpen()">👁<span>${L('බලන්න','View')}<small>${L('Users ලාට පේන විදිය','As users see it')}</small></span>${ic('chev')}</button></details>`);}catch(e){}}
+setInterval(()=>{if(v84Own())v86OwnRow();},1500);
+
 if(typeof aboutPvHTML==='function'){const _ap=aboutPvHTML;aboutPvHTML=function(){const h=_ap.apply(this,arguments);return h&&h.endsWith('</div>')?h.slice(0,-6)+`<button class="btn wide" onclick="v84OwnOpen()" style="margin-top:8px">🚀 Updates</button></div>`:h;};}
 
 const V85G='sgr',V85GN='Stage Go Restore';
@@ -18930,7 +18990,7 @@ setTimeout(()=>pubSync(),15000);
 
 function pubCardHTML(){if(!featVis('pubsheets'))return '';
   return `<div class="card"><b>🌐 ${L('Save කරන sheets හැමෝටම පේනවා','Saved sheets are public')}</b><div class="muted" style="font-size:12.5px;margin-top:4px">${L('ඔබ save කරන Beginner chord sheets සහ lyrics Stage Go search එකේ අනිත් අයටත් පේනවා, “Stage Go” නමින් විතරයි (ඔබේ නම පේන්නේ නැහැ). Advanced (band) සින්දු යන්නේ Public කළොත් විතරයි. එකක් hold කරලා 🔒 ඔබලා Private කරන්න පුළුවන්. හොඳ sheets වලට ★ දෙන්න පුළුවන්, ගොඩක් ★ තියෙන ඒවා උඩින්ම එනවා.','The Beginner chord sheets and lyrics you save show to others in Stage Go search, as “Stage Go” only (your name is never shown). Advanced (band) songs go only if you make them Public. Hold one and tap 🔒 to keep it private. You can give good sheets ★, and the best rated come first.')}</div>
-    <button class="link" style="margin-top:8px" onclick="termsOpen()">${L('භාවිත නියම (Terms of use)','Terms of use')}</button></div>`;}
+    <button class="link" style="margin-top:8px" onclick="termsOpen()">${L('භාවිත නියම (Terms of use)','Terms of use')}</button><button class="link" style="margin-top:8px;margin-left:14px" onclick="v86PolOpen()">${L('පෞද්ගලිකත්ව ප්‍රතිපත්තිය','Privacy policy')}</button></div>`;}
 function termsOpen(){openModal(`<div class="bar"><h2>${L('භාවිත නියම','Terms of use')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div>
   <div class="terms">${L(`<p><b>1. ඔබ දාන දේ.</b> ඔබ save කරන, Public කරන, share කරන හෝ Store එකේ විකුණන chord sheets, lyrics සහ lists වලට ඔබ වගකියනවා. වෙන කෙනෙක්ගේ අයිතිය (copyright) තියෙන දේවල් අවසරයක් නැතුව දාන්න එපා.</p>
     <p><b>2. Save කරන sheets Public.</b> ඔබ save කරන Beginner chord sheets සහ lyrics sheets Stage Go search එකේ හැමෝටම පේනවා, “Stage Go” නමින් විතරයි. ඔබේ නම, phone එක හෝ contact එක කාටවත් පේන්නේ නැහැ. Advanced (band) සින්දු යන්නේ ඔබ Public තෝරපු ඒවා විතරයි. ඕන sheet එකක් hold කරලා 🔒 ඔබලා Private කරන්න පුළුවන්.</p>
