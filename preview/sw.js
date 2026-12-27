@@ -1,9 +1,9 @@
 // Keeps the app working without internet.
-// Online: always takes the newest app from the site (so updates show at once, on Home Screen apps too).
+// 7.0.9.7-25: the app stays as it is on the phone until the person says Yes to an update (Elven, Dec 27). The owner's test version (preview) still takes the newest.
 // Offline: uses the saved copy.
 // v68.8: the same file runs for the published app and for the owner's test version (the preview folder); each keeps its own
 // saved copy ('chordbook-…' and 'cbpv-…') and never removes the other's.
-// build 7.0.9.7-24 (imports into one Restore folder, Store opens on the first tap, owner-only AI Voice remove Beta, the AI model kept through updates; before: the next update list: duplicates always ask, delete asks about the other parts, who added it, one song in three places, Creation PDFs, owner Beta and Chord Rules; before: Band Live: Beginner sheets stay Beginner sheets on every phone; before: dock without Store and Learn; own My list list, kept off the backup, scan like Lyrics with parts marked; before: player music rows: every chord at its beat; before: sheet ▶ plays the MP3, music rows in 4 bars on the sheet, Voice slider, one tap sets a line in every chorus; before: Lyrics to chords: repeated parts placed by their music, voice told by its wavering pitch, words light on their first syllable; before: finds the chorus in the song, repeated parts share chords, Live chords button, chords stay over their words): same version, the offline copy refreshes
+// build 7.0.9.7-25 (updates only on the person's Yes, the phone keeps its own copy and goes back by itself if a new one does not start, owner Updates place; before 24: imports into one Restore folder, Store opens on the first tap, owner-only AI Voice remove Beta, the AI model kept through updates; before: the next update list: duplicates always ask, delete asks about the other parts, who added it, one song in three places, Creation PDFs, owner Beta and Chord Rules; before: Band Live: Beginner sheets stay Beginner sheets on every phone; before: dock without Store and Learn; own My list list, kept off the backup, scan like Lyrics with parts marked; before: player music rows: every chord at its beat; before: sheet ▶ plays the MP3, music rows in 4 bars on the sheet, Voice slider, one tap sets a line in every chorus; before: Lyrics to chords: repeated parts placed by their music, voice told by its wavering pitch, words light on their first syllable; before: finds the chorus in the song, repeated parts share chords, Live chords button, chords stay over their words): same version, the offline copy refreshes
 const VER = 'v709.7';
 const PVSCOPE = /\/preview\/$/.test(new URL(self.registration.scope).pathname);
 const CACHE = (PVSCOPE ? 'cbpv-' : 'chordbook-') + VER;
@@ -11,14 +11,14 @@ const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './ico
 
 self.addEventListener('install', e => {
   // 'reload' = skip the phone's browser cache, so a new version never saves an old copy
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(async () => { if (PVSCOPE) return; const p = await caches.open(PIN); if (!(await p.match('./index.html'))) { try { await pinFresh(); } catch (x) {} } }));
   self.skipWaiting();
 });
 
 self.addEventListener('activate', e => {
   const mine = k => PVSCOPE ? k.startsWith('cbpv-') : !k.startsWith('cbpv-');
   e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => mine(k) && k !== CACHE && k !== 'cb-meta' && !k.startsWith('sg-ai')).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+    Promise.all(keys.filter(k => mine(k) && k !== CACHE && k !== PIN && k !== 'cb-meta').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', e => {
@@ -28,6 +28,26 @@ self.addEventListener('fetch', e => {
   if (!PVSCOPE && url.pathname.includes('/preview/')) return; // the test version is not this app's
   if (url.searchParams.has('u') || url.pathname.endsWith('version.json')) return; // update checks always ask the site itself
   const isPage = e.request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
+  if (isPage && !PVSCOPE) {
+    // 7.0.9.7-25 (Elven, Dec 27): the app stays on the version this phone has until the person says Yes to an update.
+    // The page comes from the phone's own pinned copy, never straight from the site. If a new copy fails to start three
+    // times in a row, the copy before it comes back by itself.
+    e.respondWith((async () => {
+      const pin = await caches.open(PIN);
+      let saved = await pin.match('./index.html');
+      if (!saved) { // the first time (or after Reset): from the site, and pinned
+        try { const r = await fetch(url.href, { cache: 'no-store', credentials: 'same-origin' }); if (r.ok && /SG_BUILD=\d+/.test(await r.clone().text())) await pinPut(r.clone()); return r; }
+        catch (err) { const c = await caches.open(CACHE); return (await c.match('./index.html')) || fetch(e.request); }
+      }
+      try {
+        const m = await caches.open('cb-meta'), tries = +(await metaText(m, '/cb-boot-try')) || 0;
+        if (tries >= 3) { const prev = await pin.match('./index.prev.html'); if (prev) { const bad = await pin.match('./index.html'); await pin.put('./index.html', prev.clone()); await pin.delete('./index.prev.html'); await m.put('/cb-rolled', new Response(String(Date.now()))); try { const t = await bad.text(); await m.put('/cb-bad-b', new Response((t.match(/SG_BUILD=(\d+)/) || [])[1] || '')); } catch (x) {} saved = prev; await m.put('/cb-boot-try', new Response('0')); } }
+        await m.put('/cb-boot-try', new Response(String((+(await metaText(m, '/cb-boot-try')) || 0) + 1)));
+      } catch (err) {}
+      return saved;
+    })());
+    return;
+  }
   if (isPage) {
     // network first (fresh, no browser cache). On a weak signal the saved copy opens after 2.5 s
     // (9 s when there is no saved copy yet), and the fresh page is still saved for next time when it arrives.
@@ -57,6 +77,20 @@ self.addEventListener('fetch', e => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
     return res;
   }).catch(() => caches.open(CACHE).then(c => c.match(e.request, { ignoreSearch: true })))));
+});
+// ---- 7.0.9.7-25: the pinned copy of the app, and updates only on the person's Yes ----
+const PIN = (PVSCOPE ? 'cbpv-' : 'chordbook-') + 'pin';
+async function pinPut(res) { const c = await caches.open(PIN); const old = await c.match('./index.html'); if (old) await c.put('./index.prev.html', old); await c.put('./index.html', res); const m = await caches.open('cb-meta'); await m.put('/cb-boot-try', new Response('0')); }
+async function pinFresh() { const r = await fetch('./index.html?u=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' }); if (!r.ok) throw new Error('HTTP ' + r.status);
+  const t = await r.clone().text(), b = +((t.match(/SG_BUILD=(\d+)/) || [])[1] || 0); if (!b) throw new Error('not the app'); await pinPut(new Response(t, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })); return b; }
+self.addEventListener('message', e => {
+  const d = e.data || {}, reply = o => { try { if (e.ports && e.ports[0]) e.ports[0].postMessage(o); } catch (x) {} };
+  if (d.t === 'booted') e.waitUntil(caches.open('cb-meta').then(m => m.put('/cb-boot-try', new Response('0'))).then(() => reply({ ok: 1 })));
+  else if (d.t === 'apply') e.waitUntil(pinFresh().then(b => reply({ ok: 1, b }), err => reply({ ok: 0, e: String(err && err.message || err) })));
+  else if (d.t === 'back') e.waitUntil((async () => { const c = await caches.open(PIN), p = await c.match('./index.prev.html'); if (!p) return reply({ ok: 0 }); const cur = await c.match('./index.html'); await c.put('./index.html', p); if (cur) await c.put('./index.prev.html', cur); reply({ ok: 1 }); })());
+  else if (d.t === 'pinned') e.waitUntil((async () => { const c = await caches.open(PIN), r = await c.match('./index.html'), p = await c.match('./index.prev.html'), m = await caches.open('cb-meta');
+    const bOf = async x => x ? +(((await x.text()).match(/SG_BUILD=(\d+)/) || [])[1] || 0) : 0;
+    reply({ ok: 1, b: await bOf(r), prev: await bOf(p), rolled: +(await metaText(m, '/cb-rolled')) || 0, bad: +(await metaText(m, '/cb-bad-b')) || 0 }); })());
 });
 // ---- Phone notifications ----
 // The push carries no text. The phone asks the server for the owner's latest message
