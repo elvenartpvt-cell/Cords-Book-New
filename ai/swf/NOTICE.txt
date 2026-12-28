@@ -1,0 +1,1 @@
+SwiftF0 pitch model (swift-f0 0.3.0, model.onnx), MIT License, by Lars Nieradzik. From https://pypi.org/project/swift-f0/ . Used by Stage Go Tuner AI.
