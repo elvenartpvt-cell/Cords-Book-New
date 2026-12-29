@@ -1,0 +1,4 @@
+Fonts in this folder (all free to use in apps and websites, bundled with Stage Go):
+- SIL Open Font License 1.1 (fonts-OFL-license.txt): Montserrat, Poppins, Outfit, Noto Sans Sinhala, Gemunu Libre, Yaldevi, Abhaya Libre, Caveat, Kalam, Patrick Hand, Dancing Script, Kaushan Script.
+- Apache License 2.0: Permanent Marker.
+Icons in icons.js: Lucide, ISC License.
