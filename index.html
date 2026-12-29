@@ -3618,6 +3618,30 @@ html.lightm .plawood{fill:#5A3A22}
 .v105dots i:nth-child(2){animation-delay:.15s}.v105dots i:nth-child(3){animation-delay:.3s}
 @keyframes v105dot{0%,80%,100%{transform:scale(.55);opacity:.45}40%{transform:scale(1.25);opacity:1}}
 @media (prefers-reduced-motion: reduce){.v105dots i{animation:none;opacity:.8}}
+.v107help{font-size:12.5px;color:var(--muted,#9aa);margin:6px 2px 10px;line-height:1.45}
+.v107warn{font-size:12.5px;background:rgba(240,185,11,.12);border:1px solid rgba(240,185,11,.4);border-radius:10px;padding:8px 10px;margin:6px 0 10px}
+.v107h{font-size:12.5px;margin:10px 2px 6px;color:var(--gold,#F0B90B)}
+.v107rm{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.06)}
+.v107rm input{margin-top:3px;width:18px;height:18px;accent-color:#F0B90B}.v107rm span{display:flex;flex-direction:column;min-width:0}.v107rm small{color:var(--muted,#9aa);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v107not div b{color:#ffb4a8}
+.v107bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin:4px 0}.v107bar i{display:block;height:100%;background:#F0B90B;transition:width .2s}
+#v107prog small{font-size:11.5px;color:var(--muted,#9aa)}
+.v107row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.06)}
+.v107row>b{flex:1 1 100%;font-size:13.5px}.v107row>span{flex:1;font-size:13px;color:var(--muted,#bbb)}
+.v107n{flex:1 1 100%;display:flex;flex-direction:column}.v107n small{font-size:11px;color:var(--muted,#9aa)}
+.v107c{flex:1 1 100%;display:flex;gap:6px;align-items:center;padding-left:10px}.v107c span{flex:1;display:flex;flex-direction:column;font-size:13px}.v107c small{font-size:11px;color:var(--muted,#9aa)}
+.v107two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.v107two h4{font-size:13px;margin:4px 0}.v107two pre{white-space:pre-wrap;font-size:11.5px;max-height:50vh;overflow:auto;background:rgba(255,255,255,.04);border-radius:8px;padding:6px;margin:0}
+.v107acts{display:flex;gap:8px;margin-top:10px}.v107acts .btn{flex:1}
+html.lightm .v107rm,html.lightm .v107row{border-color:rgba(0,0,0,.08)}html.lightm .v107two pre{background:rgba(0,0,0,.04)}
+#v107box .btn.wide,#v107box .btn.danger{width:100%;box-sizing:border-box;max-width:100%}
+#v107box .ostat.v107not{display:grid;grid-template-columns:1fr 1fr}
+#v107box details.og{overflow:hidden}
+#v107box details.og>.btn{display:block;width:calc(100% - 4px)!important;margin:8px 2px!important}
+.v108seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:4px;margin:2px auto 10px;max-width:340px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.v108seg button{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border-radius:10px;border:0;background:transparent;color:var(--muted,#9aa);font-weight:700;font-size:14px}
+.v108seg button i{font-style:normal}.v108seg button.on{background:#F0B90B;color:#111;box-shadow:0 3px 10px rgba(240,185,11,.3)}
+.v108seg .v108bs i{filter:saturate(.4) brightness(.85)}
+html.lightm .v108seg{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.08)}html.lightm .v108seg button{color:#555}html.lightm .v108seg button.on{color:#111}
 html.lightm b,html.lightm strong{color:var(--text)}
 html.lightm .muted{color:var(--muted)}
 html.lightm .btn.sec{background:var(--panel2);color:var(--text)}
@@ -4111,6 +4135,7 @@ html.lightm .beatsigs button.on{color:var(--bc)}
 html.lightm .beatbx.on{background:var(--bc)}
 html.lightm .beatrow i.on.hit::after{background:var(--bc)}
 html.lightm .v105dots i{background:var(--panel)}
+html.lightm .v108seg button.on{background:#F0B90B;color:#111}
 html.lightm .sheet,html.lightm .yncard,html.lightm .toast{background:var(--panel)!important;color:var(--text)}html.lightm .sheet h2,html.lightm .yncard h3{color:var(--text)}html.lightm .autosw i{background:#CDBE9E}html.lightm .autosw.on i{background:#0ECB81}
 </style>
 </head>
@@ -10996,7 +11021,7 @@ async function v83SmLoad(){const b=$('v83smb');if(!b)return;const K={beg:'Beginn
   catch(e){b.innerHTML=`<p class="muted" style="font-size:12.5px">${L('මේක පේන්නේ server එක අලුත් කළාට පස්සේ. (Phones වල තියාගෙන ඉන්නවා, server එක ආවම එවනවා.)','This shows once the server is updated. (Phones keep them and send them then.)')}</p>`;}}
 async function v83SmDel(k,btn){try{await post('/owner/searchmiss',{token:ownerToken,del:k},{tmo:10000,once:true});const r=btn.closest('.v83smr');if(r)r.remove();}catch(e){toast(e.message);}}
 
-var SG_BUILD=45;
+var SG_BUILD=46;
 
 const v84Fresh=(()=>{try{return !localStorage.getItem('cb_first_at')&&!localStorage.getItem('cb_welcome')&&!localStorage.getItem('cb_songs');}catch(e){return false;}})();
 const v84Pv=()=>{try{return !!IS_PV;}catch(e){return /\/preview\//.test(location.pathname);}};
@@ -11438,7 +11463,7 @@ function v95Sheet(){try{const sb=$('songsBody');if(!sb)return;const id=showSong.
   if(id!=='preview'&&songs.includes(s)){const on=v95FavHas(id);const fav=document.createElement('button');fav.className='v95fav'+(on?' on':'');fav.innerHTML=on?'♥':'♡';fav.setAttribute('aria-label','Favourite');
     fav.onclick=()=>{const now=v95FavTog(id);fav.classList.toggle('on',now);fav.innerHTML=now?'♥':'♡';};t.appendChild(fav);}
   const save=bar&&[...bar.querySelectorAll('button')].find(b=>/save/i.test(b.textContent+(b.getAttribute('onclick')||'')));
-  if(save){save.classList.add('v95save');save.innerHTML='⬇ Save';t.appendChild(save);}
+  if(save){save.classList.add('v95save');save.innerHTML='Save';t.appendChild(save);}
   const k=(()=>{try{return keyLabel(s.text,s.tr||0).replace(/^Key:?\s*/,'').replace(/\s*\(.*\)\s*$/,'');}catch(e){return '';}})();
   (back?bar:t).insertAdjacentHTML('afterend',`<div class="v95sub">Key ${esc(k||'?')}${s.bpm?' · '+s.bpm+' BPM':''}${s.ts?' · '+esc(s.ts):''}</div><div class="v95row"></div>`);
   const row=sb.querySelector('.v95row');const kk=kc&&kc.querySelector('.v70k');if(kk)row.appendChild(kk);
@@ -12676,10 +12701,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     const g=[...b.querySelectorAll('.kbsc')].find(x=>/plalong/.test(x.getAttribute('onclick')||''));if(g)g.after(c);else b.appendChild(c);}}catch(e){}return r;};}
 
 const V105RX=/^(Save|Save කරන්න|Save කරන්න \(හැමෝටම\)|Save \(for everyone\))$/;
-function v105Txt(b){return (b.textContent||'').replace(/[💾✓✔]/g,'').replace(/\s+/g,' ').trim();}
+function v105Txt(b){return (b.textContent||'').replace(/[💾✓✔⬇\uFE0F]/g,'').replace(/\s+/g,' ').trim();}
 function v105Is(b){return b&&b.tagName==='BUTTON'&&V105RX.test(v105Txt(b));}
 function v105Clean(b){try{if(!v105Is(b)||b.v105c)return;b.v105c=1;b.querySelectorAll(':scope>svg.ic').forEach(s=>s.remove());
-  for(const n of [...b.childNodes])if(n.nodeType===3&&/[💾✓✔]/.test(n.nodeValue)){n.nodeValue=n.nodeValue.replace(/[💾✓✔]\s*/g,'');}
+  for(const n of [...b.childNodes])if(n.nodeType===3&&/[💾✓✔⬇]/.test(n.nodeValue)){n.nodeValue=n.nodeValue.replace(/[💾✓✔⬇]\uFE0F?\s*/g,'');}
   if(b.childNodes.length===1&&b.firstChild.nodeType===3){const t=b.firstChild.nodeValue.trim();if(t!==b.firstChild.nodeValue)b.firstChild.nodeValue=t;}}catch(e){}}
 function v105Scan(root){try{if(!root||!root.querySelectorAll)return;if(root.tagName==='BUTTON')v105Clean(root);root.querySelectorAll('button').forEach(v105Clean);}catch(e){}}
 function v105Start(){v105Scan(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){const b=m.target.parentElement&&m.target.parentElement.closest('button');if(b){b.v105c=0;v105Clean(b);}continue;}
@@ -12694,6 +12719,143 @@ addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closes
   const d=document.createElement('span');d.className='v105dots';d.setAttribute('aria-hidden','true');d.innerHTML='<i></i><i></i><i></i>';
   b.classList.add('v105busy');b.appendChild(d);b.setAttribute('aria-busy','true');
   setTimeout(()=>{try{d.remove();b.classList.remove('v105busy');b.removeAttribute('aria-busy');b.v105go=1;b.click();}catch(er){}finally{b.v105go=0;}},650);},{capture:true});
+
+function v106Mark(){try{if(!ownerToken)return 0;const sig=load('cb_pub_sig2',{}),L=typeof lyList!=='undefined'?lyList:[];let n=0;
+  const one=(x,lid)=>{if(!x||!x.pf||x.cbm||x.tmp||x.id==='preview'||!x.ph||!x.text)return;if(x.ph===bkHash(String(x.text)))return; 
+    if(sig[lid])return; 
+    x.cbm=x.pf;x.cbmh=x.ph;n++;};
+  songs.forEach(s=>one(s,(s&&s.band?'a':'b')+(s&&s.id)));L.forEach(x=>one(x,'l'+(x&&x.id)));
+  if(n){try{saveSongs();}catch(e){}try{if(L.length&&typeof lySave==='function')lySave();}catch(e){}}return n;}catch(e){return 0;}}
+{const _pi=pubItems;pubItems=function(){v106Mark();return _pi.apply(this,arguments);};}
+{const _cs=cbmSync;cbmSync=async function(){v106Mark();return _cs.apply(this,arguments);};}
+
+let V107=(()=>{try{return Object.assign({map:{},no:{},at:0,got:0},load('cb_v107',{})||{});}catch(e){return {map:{},no:{},at:0,got:0};}})();
+async function v107Load(force){if(!navigator.onLine)return V107;if(!force&&Date.now()-(V107.got||0)<6*36e5)return V107;
+  try{const d=await api('/lylink',{tmo:15000,once:true});if(d&&d.ok){V107={map:d.map||{},no:d.no||{},at:d.at||0,got:Date.now(),srv:1};save('cb_v107',V107);}}catch(e){V107.got=Date.now();V107.srv=0;}return V107;}
+setTimeout(()=>{try{v107Load();}catch(e){}},25000);
+function v107Key(s){if(!s)return '';const id=String(s.id||'');if(id.startsWith('band:'))return 'b:'+(s.sid||id.slice(5));if(s.bsid)return 'b:'+s.bsid;if(s.pf)return 'p:'+s.pf;return '';}
+const V107TX=new Map();
+async function v107Text(k,i){const key=k+i;if(V107TX.has(key))return V107TX.get(key);let t='';
+  try{if(k==='b'){const b=(typeof band!=='undefined'?band:[]).find(x=>String(x.sid)===String(i));t=b&&b.text?String(b.text):'';}
+    else{const d=ownerToken?await post('/owner/pubrep',{token:ownerToken,op:'get',i},{tmo:20000}):await api('/pub?i='+encodeURIComponent(i),{tmo:20000});t=d&&d.x?String(d.x):'';}}catch(e){}
+  if(V107TX.size>1500)V107TX.clear();V107TX.set(key,t);return t;}
+
+var v107BlLy=null;
+if(typeof blPickMine==='function'){const _bp=blPickMine;blPickMine=async function(k,id){v107BlLy=null;
+  if(k!=='l'){try{const s=getSong(id)||getSong(isNaN(+id)?id:+id),key=v107Key(s),ly=key&&V107.map[key];
+    if(ly){showOverlay(L('Lyrics ගේනවා…','Getting the lyrics…'));try{const d=await api('/pub?i='+encodeURIComponent(ly),{tmo:15000});if(d&&d.x)v107BlLy=d.k==='ly'?String(d.x):lyNoChords(String(d.x));}catch(e){}finally{hideOverlay();}}}catch(e){}}
+  return _bp.apply(this,arguments);};}
+if(typeof blSetSong==='function'){const _bs=blSetSong;blSetSong=function(song){try{if(v107BlLy&&song&&song.part!=='ly'){v82BlLy=typeof lyTidy==='function'?lyTidy(v107BlLy):v107BlLy;}}catch(e){}v107BlLy=null;return _bs.apply(this,arguments);};}
+
+if(typeof b2lRun==='function'){b2lRun=function(){return 0;};}
+if(typeof chFoundSave==='function'){const _cf=chFoundSave;chFoundSave=function(){try{const S=chFound;if(S&&S.cb&&!S.band){S.forEach(x=>{if(x&&x.kind==='ly')x.ok=false;});}}catch(e){}return _cf.apply(this,arguments);};}
+
+const v107BegA=()=>(typeof lyList!=='undefined'?lyList:[]).filter(x=>x&&!x.tmp&&(x.fromBeg||x.src==='beg'));
+const v107BegB=()=>(typeof lyList!=='undefined'?lyList:[]).filter(x=>x&&!x.tmp&&x.from==='beg'&&!x.fromBeg&&x.src!=='beg');
+function v107BegHTML(){const A=v107BegA(),B=v107BegB();const row=(x,on)=>`<label class="v107rm"><input type="checkbox" data-id="${esc(String(x.id))}"${on?' checked':''}><span><b>${esc(x.title||'')}</b><small>${esc(String(x.text||'').split('\n').find(l=>l.trim())||'').slice(0,60)}</small></span></label>`;
+  return `<details class="og v107box"${A.length+B.length?' open':''}><summary>🧹 ${L('Beginner එකෙන් Lyrics වලට ආපු ඒවා','Lyrics that came from Beginner')} <b>${A.length+B.length}</b></summary>
+    <p class="v107help">${L('Beginner sheet එකකින් ඉබේම හැදුණු lyrics (සමහර සිංහල වචන වැරදියි). Lyrics / Singers කොටසෙන්ම ඔබ දාපු lyrics මෙතන නැහැ, ඒවා අයින් වෙන්නේ නැහැ. Beginner sheets එහෙමම තියෙනවා.','Lyrics made by themselves from Beginner sheets (some Sinhala words are wrong). Lyrics you added in Lyrics / Singers are not here and are never removed. The Beginner sheets stay as they are.')}</p>
+    ${A.length?`<h4 class="v107h">${L('Beginner sheet එකකින් ඉබේම හැදුණු ඒවා','Made by themselves from a Beginner sheet')} · ${A.length}</h4>${A.map(x=>row(x,1)).join('')}`:''}
+    ${B.length?`<h4 class="v107h">${L('Beginner එකේ file import එකක් එක්ක ආපු ඒවා (tick කරලා නැහැ, ඕන නම් tick කරන්න)','Came with a file imported in Beginner (not ticked; tick them if you want)')} · ${B.length}</h4>${B.map(x=>row(x,0)).join('')}`:''}
+    ${A.length+B.length?`<button class="btn danger wide" onclick="v107BegRemove()">${ic('trash')}${L('Tick කරපු ඒවා අයින් කරන්න','Remove the ticked ones')}</button>
+    <p class="v107help">${L('අයින් කරන්න කලින් backup file එකක් phone එකට save වෙනවා, app එක ඇතුළෙත් තියාගන්නවා. Stage Go cloud එකේ තිබ්බ ඒවගේ copies ත් අයින් වෙනවා.','Before removing, a backup file is saved to the phone and kept inside the app too. Their copies in the Stage Go cloud go as well.')}</p>`:`<p class="muted">${L('එහෙම එකක්වත් නැහැ ✓','None ✓')}</p>`}</details>`;}
+async function v107BegRemove(){const ids=[...document.querySelectorAll('.v107rm input:checked')].map(i=>i.dataset.id);if(!ids.length)return toast(L('එකක්වත් tick කරලා නැහැ','Nothing is ticked'));
+  const go=lyList.filter(x=>ids.includes(String(x.id)));
+  if(!(await yesNo(`Lyrics ${go.length}ක් අයින් කරන්නද?`,`Remove ${go.length} lyrics?`,'Backup file එකක් මුලින් save වෙනවා. Lyrics කොටසෙන් ඔබ දාපු lyrics අයින් වෙන්නේ නැහැ.','A backup file is saved first. Lyrics you added in the Lyrics part are not removed.','අයින් කරන්න','Remove')))return;
+  const bk={at:Date.now(),kind:'stage-go-lyrics-backup',list:go};
+  try{const old=load('cb_v107_lybk',[])||[];old.push(bk);save('cb_v107_lybk',old.slice(-5));}catch(e){}
+  try{const blob=new Blob([JSON.stringify(bk,null,1)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='stage-go-lyrics-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},4000);}catch(e){}
+  lyList=lyList.filter(x=>!ids.includes(String(x.id)));lySave();try{pubSoon&&pubSoon(3000);}catch(e){}
+  toast(L(`Lyrics ${go.length}ක් අයින් කළා ✓ (backup එක save වුණා)`,`${go.length} lyrics removed ✓ (backup saved)`),3500);v107Paint();}
+function v107BkUndo(){const old=load('cb_v107_lybk',[])||[];const b=old[old.length-1];if(!b)return;const have=new Set(lyList.map(x=>String(x.id)));let n=0;b.list.forEach(x=>{if(!have.has(String(x.id))){lyList.push(x);n++;}});lySave();old.pop();save('cb_v107_lybk',old);toast(L(`ආපහු ගත්තා ✓ ${n}`,`Brought back ✓ ${n}`));v107Paint();}
+
+let V107S=(()=>{try{return load('cb_v107scan',null);}catch(e){return null;}})()||{sure:[],rev:[],none:[],done:{},n:{}};
+const v107SSave=()=>{try{save('cb_v107scan',V107S);}catch(e){}};
+let V107L=null; 
+async function v107Lists(){if(V107L&&Date.now()-V107L.at<30*6e4)return V107L;
+  const d=await post('/owner/pubrep',{token:ownerToken,op:'all'},{tmo:60000});const all=(d&&d.list)||[];
+  const ch=[],ly=[];all.forEach(e=>{if(e.hid)return;if(e.k==='ly')ly.push({i:e.i,t:e.t,o:e.o||0});else if(e.k==='band'||(e.k==='beg'&&e.c))ch.push({key:'p:'+e.i,i:e.i,src:'p',k:e.k,t:e.t,o:e.o||0});});
+  try{(typeof band!=='undefined'?band:[]).forEach(b=>{if(b&&b.sid)ch.push({key:'b:'+b.sid,i:b.sid,src:'b',k:'band',t:b.title||'',o:0,art:1});});}catch(e){}
+  ch.sort((a,b)=>(b.art?1:0)-(a.art?1:0)||b.o-a.o);V107L={ch,ly,at:Date.now()};return V107L;}
+function v107Cands(c,ly){const no=(V107.no||{})[c.key]||[];return ly.map(l=>({l,ns:v82NameSim(c.t,l.t)})).filter(x=>x.ns>=.7&&!no.includes(x.l.i)).sort((a,b)=>b.ns-a.ns||b.l.o-a.l.o).slice(0,3);}
+async function v107Scan(max){if(!ownerToken)return;const box=$('v107prog');let Ls;try{Ls=await v107Lists();}catch(e){toast(e.message);return;}
+  const todo=Ls.ch.filter(c=>!V107.map[c.key]&&!V107S.done[c.key]).slice(0,max||300);let k=0;
+  for(const c of todo){k++;if(box)box.innerHTML=`<div class="v107bar"><i style="width:${Math.round(k/todo.length*100)}%"></i></div><small>${k} / ${todo.length} · ${esc(c.t)}</small>`;
+    const cs=v107Cands(c,Ls.ly);if(!cs.length){V107S.done[c.key]='none';continue;}
+    const ct=await v107Text(c.src,c.i);const sc=[];
+    for(const x of cs){const lt=await v107Text('p',x.l.i);const ws=ct&&lt?v82WordSim(ct,lt):0;sc.push({li:x.l.i,lt:x.l.t,ns:Math.round(x.ns*100)/100,ws:Math.round(ws*100)/100,o:x.l.o});}
+    const ok=sc.filter(x=>(x.ns>=.85&&x.ws>=.5)||x.ws>=.75);const row={key:c.key,ct:c.t,src:c.src,k:c.k,c:sc};
+
+    if(ok.length&&(ok.length===1||ok.every(x=>x.ws>=.9))){row.li=ok.sort((a,b)=>b.ws-a.ws||b.o-a.o)[0].li;V107S.sure=V107S.sure.filter(r=>r.key!==c.key);V107S.sure.push(row);V107S.done[c.key]='sure';}
+    else{V107S.rev=V107S.rev.filter(r=>r.key!==c.key);V107S.rev.push(row);V107S.done[c.key]='rev';}}
+  v107SSave();if(box)box.innerHTML='';v107Paint();toast(L(`බැලුවා ✓ ${todo.length}`,`Checked ✓ ${todo.length}`));}
+async function v107Send(b){try{showOverlay(L('Save කරනවා…','Saving…'));const d=await post('/owner/lylink',Object.assign({token:ownerToken},b),{tmo:30000});hideOverlay();
+    if(!d||!d.ok)throw new Error((d&&d.error)||'error');V107={map:d.map||{},no:d.no||{},at:d.at||0,got:Date.now(),srv:1};save('cb_v107',V107);return true;}
+  catch(e){hideOverlay();toast(/404|not found|bad|owner only/i.test(String(e.message))?L('Cloudflare server එකට අලුත් worker-full.js (7.0.9.7-s7) එක දාන්න','Put the new worker-full.js (7.0.9.7-s7) on the Cloudflare server'):e.message,5000);return false;}}
+async function v107SaveSure(){const S=V107S.sure.filter(r=>r.li);if(!S.length)return;const set={};S.forEach(r=>set[r.key]=r.li);
+  if(await v107Send({set})){V107S.sure=[];v107SSave();toast(L(`Link ${S.length}ක් save වුණා ✓`,`${S.length} links saved ✓`));v107Paint();}}
+async function v107Link(key,li){if(await v107Send({set:{[key]:li}})){V107S.rev=V107S.rev.filter(r=>r.key!==key);V107S.sure=V107S.sure.filter(r=>r.key!==key);V107S.done[key]='linked';v107SSave();toast(L('Link කළා ✓','Linked ✓'));v107Paint();}}
+async function v107No(key,li){if(await v107Send({no:{[key]:li}})){V107S.rev.forEach(r=>{if(r.key===key)r.c=r.c.filter(x=>x.li!==li);});V107S.rev=V107S.rev.filter(r=>r.c.length);v107SSave();v107Paint();}}
+async function v107Unlink(key){if(!(await yesNo('මේ link එක අයින් කරන්නද?','Remove this link?','Band Live එකේදී singer ට මේ lyrics එක තවදුරටත් පේන්නේ නැහැ.','The singer no longer gets these lyrics in Band Live.','අයින් කරන්න','Remove')))return;
+  if(await v107Send({del:[key]})){delete V107S.done[key];v107SSave();toast(L('Link එක අයින් කළා','Link removed'));v107Paint();}}
+async function v107Peek(key,li){const r=[...V107S.rev,...V107S.sure].find(x=>x.key===key)||{key,src:key[0],ct:''};const c=(V107L&&V107L.ch.find(x=>x.key===key))||{src:key[0]==='b'?'b':'p',i:key.slice(2),t:r.ct};
+  showOverlay('…');const [a,b]=await Promise.all([v107Text(c.src,c.i),v107Text('p',li)]);hideOverlay();
+  const lt=((V107L&&V107L.ly.find(x=>x.i===li))||{}).t||'';
+  openModal(`<div class="bar"><h2>👁 ${L('එකම සින්දුවද?','The same song?')}</h2><button class="x" onclick="closeModal();v107Open()" aria-label="Close">${ic('x')}</button></div>
+    <div class="v107two"><div><h4>🎸 ${esc(c.t||'')}</h4><pre>${esc(String(a||'').slice(0,2500))}</pre></div><div><h4>📝 ${esc(lt)}</h4><pre>${esc(String(b||'').slice(0,2500))}</pre></div></div>
+    <div class="v107acts"><button class="btn" onclick="closeModal();v107Link('${esc(key)}','${esc(li)}')">🔗 ${L('Link කරන්න','Link')}</button><button class="btn sec" onclick="closeModal();v107No('${esc(key)}','${esc(li)}')">${L('මේක නෙමෙයි','Not this one')}</button></div>`,true);}
+function v107RevRow(r){return `<div class="v107row"><div class="v107n"><b>🎸 ${esc(r.ct)}</b><small>${r.k==='beg'?L('Beginner එකෙන්','from Beginner'):r.src==='b'?L('Band song','Band song'):'Advanced'}</small></div>
+  ${(r.c||[]).map(x=>`<div class="v107c"><span>📝 ${esc(x.lt)}<small>${L('නම','Name')} ${Math.round(x.ns*100)}% · ${L('වචන','Words')} ${Math.round(x.ws*100)}%</small></span>
+    <button class="btn sm" onclick="v107Link('${esc(r.key)}','${esc(x.li)}')">🔗 Link</button><button class="btn sec sm" onclick="v107Peek('${esc(r.key)}','${esc(x.li)}')">👁</button><button class="btn sec sm" onclick="v107No('${esc(r.key)}','${esc(x.li)}')" aria-label="${L('මේක නෙමෙයි','Not this one')}">✕</button></div>`).join('')}</div>`;}
+function v107Body(){const Ls=V107L,map=V107.map||{},nLinks=Object.keys(map).length;
+  const chN=Ls?Ls.ch.length:0,lyN=Ls?Ls.ly.length:0,chNot=Ls?Ls.ch.filter(c=>!map[c.key]).length:0,lyUsed=new Set(Object.values(map)),lyNot=Ls?Ls.ly.filter(l=>!lyUsed.has(l.i)).length:0;
+  const none=Ls?Ls.ch.filter(c=>!map[c.key]&&V107S.done[c.key]==='none'):[];const tName=k=>{const c=Ls&&Ls.ch.find(x=>x.key===k);return c?c.t:k;},lName=i=>{const l=Ls&&Ls.ly.find(x=>x.i===i);return l?l.t:i;};
+  return `<p class="v107help">${L('Band Live එකේදී keyboardist කෙනෙක් chord sheet එකක් play කරනකොට, singer ට පේන්නේ මෙතන link කරපු lyrics sheet එක. එකම lyrics එකක් chord sheets ගොඩකට link කරන්න පුළුවන්. Link කරන්නේ ඔබ විතරයි, හැමෝටම යනවා.','In Band Live, when a keyboardist plays a chord sheet, the singer sees the lyrics sheet linked here. One lyrics sheet can go with many chord sheets. Only you make the links; they go to everyone.')}</p>
+  ${V107.srv===0?`<p class="v107warn">⚠️ ${L('Links තියාගන්න Cloudflare server එකට අලුත් worker-full.js (7.0.9.7-s7) එක දාන්න ඕනේ. ඒක දාන්න කලින් මෙතන බලන්න පුළුවන්, save කරන්න බැහැ.','To keep links, the Cloudflare server needs the new worker-full.js (7.0.9.7-s7). Before that you can look here but not save.')}</p>`:''}
+  <div class="ostat"><div><b>${Ls?chN:'–'}</b><small>${L('Chord sheets','Chord sheets')}</small></div><div><b>${Ls?lyN:'–'}</b><small>Lyrics</small></div><div><b>${nLinks}</b><small>${L('Link කරපු','Linked')}</small></div></div>
+  ${Ls?`<div class="ostat v107not"><div><b>${chNot}</b><small>${L('Lyrics link නැති chord sheets','Chord sheets with no lyrics')}</small></div><div><b>${lyNot}</b><small>${L('කිසිම chord sheet එකකට link නැති lyrics','Lyrics linked to no chord sheet')}</small></div></div>`:''}
+  <div id="v107prog"></div>
+  <button class="btn wide" onclick="v107Scan(300)">🔎 ${Ls?L('තව chord sheets 300ක් බලන්න','Check 300 more chord sheets'):L('Stage Go sheets බලන්න','Check Stage Go sheets')}</button>
+  <p class="v107help">${L('නමයි වචනයි දෙකම ගැළපෙන ඒවා "සහතික" කියලා එනවා. ටිකක් සැක ඒවා "බලන්න ඕන" list එකට එනවා: 👁 ඔබලා දෙකම බලලා 🔗 Link හරි ✕ (මේක නෙමෙයි) හරි ඔබන්න.','When the name and the words both match, it comes as "sure". Ones in doubt go to the "to check" list: tap 👁 to see both, then 🔗 Link or ✕ (not this one).')}</p>
+  <details class="og"${V107S.sure.length?' open':''}><summary>✅ ${L('සහතික ඒවා','Sure')} <b>${V107S.sure.length}</b></summary>
+    ${V107S.sure.length?`${V107S.sure.slice(0,200).map(r=>{const x=(r.c||[]).find(y=>y.li===r.li)||{};return `<div class="v107row v107ok"><b>🎸 ${esc(r.ct)}</b><span>→ 📝 ${esc(x.lt||'')}</span><button class="btn sec sm" onclick="v107Peek('${esc(r.key)}','${esc(r.li)}')">👁</button></div>`;}).join('')}
+    <button class="btn wide" onclick="v107SaveSure()">🔗 ${L(`මේ ${V107S.sure.length} ම link කරන්න`,`Link all ${V107S.sure.length}`)}</button>`:`<p class="muted">${L('දැනට නැහැ','None for now')}</p>`}</details>
+  <details class="og"${V107S.rev.length?' open':''}><summary>🟡 ${L('බලන්න ඕන ඒවා','To check')} <b>${V107S.rev.length}</b></summary>${V107S.rev.slice(0,150).map(v107RevRow).join('')||`<p class="muted">${L('දැනට නැහැ','None for now')}</p>`}</details>
+  <details class="og"><summary>🔗 ${L('Link කරපු ඒවා','Linked')} <b>${nLinks}</b></summary>${Object.entries(map).slice(0,400).map(([k,i])=>`<div class="v107row"><b>🎸 ${esc(tName(k))}</b><span>→ 📝 ${esc(lName(i))}</span><button class="btn sec sm" onclick="v107Unlink('${esc(k)}')">${L('Unlink','Unlink')}</button></div>`).join('')||`<p class="muted">${L('තාම නැහැ','None yet')}</p>`}</details>
+  <details class="og"><summary>⚪ ${L('ගැළපෙන lyrics හම්බ නොවුණ chord sheets','Chord sheets with no matching lyrics')} <b>${none.length}</b></summary>${none.slice(0,300).map(c=>`<div class="v82cv">${esc(c.t)}</div>`).join('')||`<p class="muted">${L('තාම නැහැ','None yet')}</p>`}
+    <p class="v107help">${L('මේවට Lyrics කොටසෙන් lyrics එකක් දාලා ආයේ බැලුවොත් link වෙනවා.','Add lyrics for these in the Lyrics part, then check again to link them.')}</p></details>`;}
+async function v107Open(){openModal(`<div class="bar"><h2>🔗 ${L('Lyrics links','Lyrics links')}</h2><button class="x" onclick="closeModal()" aria-label="Close">${ic('x')}</button></div><div id="v107box">${v107BegHTML()}<div id="v107lk">${loaderHTML('')}</div></div>
+  ${(load('cb_v107_lybk',[])||[]).length?`<button class="link" onclick="v107BkUndo()">↩ ${L('අන්තිමට අයින් කරපු lyrics ආපහු ගන්න','Bring back the lyrics removed last')}</button>`:''}`,true);
+  await v107Load(true);try{await v107Lists();}catch(e){}v107Paint();}
+function v107Paint(){const b=$('v107box');if(!b)return;b.innerHTML=v107BegHTML()+`<div id="v107lk">${v107Body()}</div>`;}
+
+function v107OwnRow(){try{const f=$('ownFold');if(!f||f.querySelector('#v107own'))return;const sg=f.querySelector('.ocat[data-c="songs"]');if(!sg)return;
+  sg.insertAdjacentHTML('afterbegin',`<details class="og" id="v107own"><summary>🔗 ${L('Lyrics links','Lyrics links')}<small>${L('Chord sheet එකට ගැළපෙන lyrics (Band Live)','The right lyrics for each chord sheet (Band Live)')}</small></summary><button class="orow" onclick="v107Open()">🔗<span>${L('Lyrics links බලන්න','Open Lyrics links')}<small>${L('Link නැති ගාන, බලන්න ඕන ඒවා, Beginner lyrics අයින් කිරීම','Not linked counts, ones to check, removing Beginner lyrics')}</small></span>${ic('chev')}</button></details>`);}catch(e){}}
+setInterval(()=>{if(typeof ownerToken!=='undefined'&&ownerToken)v107OwnRow();},2000);
+
+function v108Add(){try{if(!TUNINGS.some(t=>t.id==='violin'))TUNINGS.push({id:'violin',si:'Violin (G D A E)',en:'Violin (G D A E)',m:[55,62,69,76]});if($('tTunings')&&typeof buildTuner==='function')buildTuner();}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',v108Add);else v108Add();
+const v108Mode=()=>tn.tuning==='violin'?'violin':tn.tuning==='bass'?'bass':'guitar';
+const V108G=['std','half','dropd','openg','dadgad'];
+function v108Go(m){try{const was=v108Mode();if(m===was&&m!=='guitar')return;save('cb_v108_a4_'+was,tn.a4);
+  const a=load('cb_v108_a4_'+m,null);tn.a4=a!=null?+a:(m==='violin'?440:tn.a4);
+  const id=m==='violin'?'violin':m==='bass'?'bass':(V108G.includes(load('cb_v108_gt','std'))?load('cb_v108_gt','std'):'std');
+  const restart=tn.on;if(restart)stopTuner();setTuning(id);if(restart)startTuner();}catch(e){console.warn(e);}}
+{const _st=setTuning;setTuning=function(id){if(V108G.includes(id))save('cb_v108_gt',id);return _st.apply(this,arguments);};}
+{const _a=setA4;setA4=function(d){const r=_a.apply(this,arguments);if(d===0&&v108Mode()==='violin'){tn.a4=440;save('cb_a4b',440);buildTuner();}try{save('cb_v108_a4_'+v108Mode(),tn.a4);}catch(e){}return r;};}
+{const _b=buildTuner;buildTuner=function(){const r=_b.apply(this,arguments);try{const m=v108Mode(),tt=$('tTunings');if(!tt)return r;
+  let sg=$('v108seg');if(!sg){sg=document.createElement('div');sg.id='v108seg';sg.className='v108seg';tt.parentNode.insertBefore(sg,tt);}
+  sg.innerHTML=[['violin','🎻','Violin'],['guitar','🎸','Guitar'],['bass','🎸','Bass']].map(([k,i,n])=>`<button class="${k===m?'on':''}${k==='bass'?' v108bs':''}" onclick="v108Go('${k}')" aria-pressed="${k===m}"><i>${i}</i>${n}</button>`).join('');
+  tt.querySelectorAll('button').forEach(b=>{const id=(b.getAttribute('onclick')||'').match(/setTuning\('(\w+)'\)/);b.style.display=m==='guitar'&&id&&V108G.includes(id[1])?'':'none';});
+  tt.style.display=m==='guitar'?'':'none';
+  const h=$('tHelp');if(h&&m==='violin')h.textContent=L('Phone එක violin එකට ළඟින් තියාගෙන එක string එකක් bow කරන්න හරි pluck කරන්න හරි. මුලින්ම A string එක tune කරන්න, ඊට පස්සේ D, G, E. ලොකු වෙනසක් නම් peg එකෙන්, පොඩි වෙනසක් නම් fine tuner එකෙන්. A = 440 Hz (orchestra එකක 442 නම් + ඔබන්න).','Hold the phone near the violin and bow or pluck one string. Tune the A string first, then D, G and E. Use the peg for big changes and the fine tuner for small ones. A = 440 Hz (press + if your orchestra uses 442).');
+  else if(h&&m==='bass')h.textContent=L('Phone එක bass එකට ළඟින් තියාගෙන එක string එකක් play කරන්න. පහළ E string එකට සද්දේ ටිකක් වැඩියෙන් ඕනේ, tick එක ඇවිල්ලා ටිකක් ඉන්න. Peg එකක් ඔබුවාම ඒ string එකට lock වෙනවා.','Hold the phone near the bass and play one string. The low E needs it a little louder; let it ring for a moment. Tap a peg to lock to that string.');}catch(e){}return r;};}
+
+{const _t=tab;tab=function(name){const r=_t.apply(this,arguments);try{if(name==='tuner'&&v108Mode()!=='guitar')v108Go('guitar');}catch(e){}return r;};}
+
+{const _sp=showPitch;showPitch=function(f,now){try{const m=v108Mode();if(m!=='guitar'&&f>0){const T=curTuning().m.map(tFreq),c=(a,b)=>Math.abs(1200*Math.log2(a/b));
+  const near=x=>tn.lock>=0?c(x,T[tn.lock]):Math.min(...T.map(t=>c(x,t)));
+  if(near(f)>60){let best=f,bd=near(f);[f/2,f*2,f/3].forEach(x=>{const d=near(x);if(d<50&&d<bd){best=x;bd=d;}});f=best;}}}catch(e){}return _sp.call(this,f,now);};}
 
 setTimeout(()=>{try{pvBoot();}catch(e){}},1200);
 const PV_BUILD=1,IS_PV=/\/preview\/(index\.html)?$/.test(location.pathname); 
